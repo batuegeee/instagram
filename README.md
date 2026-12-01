@@ -9,9 +9,11 @@
 | 1. Karakter | Karakter kartı + görsel kimlik prompt'u | `karakterler/*.md` |
 | 2. Senaryo | 15–30 sn, 3–6 sahne, sonda punchline | `bolumler/NNN-isim/bolum.json` |
 | 3. Görsel | Her sahne için 9:16 fotogerçekçi kare | ElevenLabs görsel üretimi |
-| 4. Video | Kareyi 5 sn'lik hareketli klibe çevir | ElevenLabs video üretimi |
-| 5. Ses | Repliklerin Türkçe seslendirmesi (`eleven_v3`) | ElevenLabs TTS |
+| 4. Lipsync | Kare + ses → konuşan karakter videosu | ElevenLabs lipsync (ücretli plan) |
+| 3b. Ses | Repliklerin Türkçe seslendirmesi (`eleven_v3`) | ElevenLabs TTS |
 | 6. Montaj | Klip + ses + altyazı → `reel.mp4` | `araclar/reel_yap.py` |
+
+Kararlar ve hesap durumu: [`PROJE.md`](PROJE.md).
 
 Claude Code'a "**001 numaralı bölümü üret**" demeniz yeterli: 3–5. adımları ElevenLabs
 bağlantısı üzerinden yapıp dosyaları bölüm klasörüne koyar ve montajı çalıştırır.
