@@ -7,10 +7,10 @@
 | Adım | Ne yapılır | Araç |
 |---|---|---|
 | 1. Karakter | Karakter kartı + görsel kimlik prompt'u | `karakterler/*.md` |
-| 2. Senaryo | 15–30 sn, 3–6 sahne, sonda punchline | `bolumler/NNN-isim/bolum.json` |
+| 2. Senaryo | En fazla 3 dk, gerekirse parçalara bölünür | `bolumler/NNN-isim/bolum.json` |
 | 3. Görsel | Her sahne için 9:16 fotogerçekçi kare | ElevenLabs görsel üretimi |
-| 4. Lipsync | Kare + ses → konuşan karakter videosu | ElevenLabs lipsync (ücretli plan) |
-| 3b. Ses | Repliklerin Türkçe seslendirmesi (`eleven_v3`) | ElevenLabs TTS |
+| 4. Ses | Repliklerin Türkçe seslendirmesi (`eleven_v3`) | ElevenLabs TTS |
+| 5. Lipsync | Kare + ses → konuşan karakter videosu | ElevenLabs lipsync (ücretli plan) |
 | 6. Montaj | Klip + ses + altyazı → `reel.mp4` | `araclar/reel_yap.py` |
 
 Kararlar ve hesap durumu: [`PROJE.md`](PROJE.md).
