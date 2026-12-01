@@ -1,0 +1,10 @@
+# Üretilen medya dosyaları repoya girmesin (büyük dosyalar)
+*.mp4
+*.mp3
+*.wav
+*.png
+*.jpg
+*.webp
+*.ass
+cikti/
+__pycache__/
