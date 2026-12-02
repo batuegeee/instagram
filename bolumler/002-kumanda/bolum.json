@@ -1,0 +1,296 @@
+{
+ "baslik": "Kumanda",
+ "arka_plan": "salon",
+ "karakterler": [
+  "husnu",
+  "nermin",
+  "mucahit"
+ ],
+ "sesler": {
+  "husnu": "DUnzBkwtjRWXPr6wRbmL",
+  "nermin": "Hr3W7yWIljG9YBJn39oK",
+  "mucahit": "pDx8Z50wrzWlatwIixrm"
+ },
+ "model": "eleven_v3",
+ "replikler": [
+  {
+   "no": 1,
+   "konusan": "husnu",
+   "metin": "[shouting] NERMİİİN! Kumanda nerede?!",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "goz_devir",
+     "poz": "dinlen"
+    },
+    "mucahit": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "konusan": "nermin",
+   "metin": "[sarcastic] Kumandayı bana mı emanet ettin Hüsnü Bey? Ben bu evde hizmetçi miyim?!",
+   "ifade": "yan_bakis",
+   "poz": "belde",
+   "kamera": "genis",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "konusan": "husnu",
+   "metin": "[frustrated] Maç başlıyor! Beş dakika kaldı, beş!",
+   "ifade": "kizgin",
+   "poz": "eller_havada",
+   "kamera": "genis",
+   "tepkiler": {}
+  },
+  {
+   "no": 4,
+   "konusan": "mucahit",
+   "metin": "[whispers] Baba... kumandayı bulana ne var?",
+   "ifade": "sinsi",
+   "poz": "dinlen",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "yan_bakis",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "konusan": "husnu",
+   "metin": "[suspicious] Ne demek ne var? Yoksa... sen mi sakladın?",
+   "ifade": "yan_bakis",
+   "poz": "isaret",
+   "kamera": "genis",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "konusan": "mucahit",
+   "metin": "[innocently] Ben mi? Ben daha sekiz yaşındayım baba, kumandadan ne anlarım?",
+   "ifade": "mutlu",
+   "poz": "kollar_bagli",
+   "kamera": "yakin",
+   "tepkiler": {}
+  },
+  {
+   "no": 7,
+   "konusan": "nermin",
+   "metin": "[laughs] Geçen hafta televizyona şifre koyan çocuk bu ama!",
+   "ifade": "mutlu",
+   "poz": "isaret",
+   "kamera": "genis",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "mucahit": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "konusan": "husnu",
+   "metin": "[desperate] Tamam, tamam! Bulana... bir dondurma!",
+   "ifade": "utanc",
+   "poz": "eller_havada",
+   "kamera": "genis",
+   "tepkiler": {}
+  },
+  {
+   "no": 9,
+   "konusan": "mucahit",
+   "metin": "[scoffs] Dondurma mı? Baba, enflasyon var. En az bir tablet.",
+   "ifade": "goz_devir",
+   "poz": "kollar_bagli",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "unlem",
+     "poz": "dinlen"
+    },
+    "nermin": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "konusan": "husnu",
+   "metin": "[shouting] TABLET Mİ?! Ben senin yaşındayken tahta bir arabayla on yıl oynadım!",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "konusan": "nermin",
+   "metin": "[sighs] Yine başladı tahta araba hikâyesi...",
+   "ifade": "goz_devir",
+   "poz": "kafa_kasi",
+   "kamera": "genis",
+   "tepkiler": {}
+  },
+  {
+   "no": 12,
+   "konusan": "mucahit",
+   "metin": "[playfully] Maça üç dakika kaldı babacığım. Tik tak, tik tak...",
+   "ifade": "sinsi",
+   "poz": "el_salla",
+   "kamera": "genis",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "konusan": "husnu",
+   "metin": "[crying] Tamam! Tablet senin! Yeter ki o kumanda bulunsun!",
+   "ifade": "aglama",
+   "poz": "eller_havada",
+   "kamera": "yakin",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "konusan": "mucahit",
+   "metin": "[excited] Anlaştık! Kumanda... babamın cebinde!",
+   "ifade": "mutlu",
+   "poz": "isaret",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "nermin": {
+     "ifade": "unlem",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "konusan": "husnu",
+   "metin": "[confused] Benim... cebimde mi?",
+   "ifade": "soru",
+   "poz": "kafa_kasi",
+   "kamera": "yakin",
+   "tepkiler": {}
+  },
+  {
+   "no": 16,
+   "konusan": "nermin",
+   "metin": "[laughs] Sabahtan beri üstünde Hüsnü Bey, üstünde!",
+   "ifade": "mutlu",
+   "poz": "isaret",
+   "kamera": "genis",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 17,
+   "konusan": "husnu",
+   "metin": "[clears throat] Şey... o zaman anlaşma bozuldu. Kumandayı ben buldum.",
+   "ifade": "sinsi",
+   "poz": "kollar_bagli",
+   "kamera": "genis",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "konusan": "mucahit",
+   "metin": "[shouting] ANNEEE! Babam yine sözünden döndü!",
+   "ifade": "aglama",
+   "poz": "eller_havada",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "kizgin",
+     "poz": "belde"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "konusan": "nermin",
+   "metin": "[angry] HÜSNÜÜÜ!",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "utanc",
+     "poz": "yuz_kapat"
+    },
+    "mucahit": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 20,
+   "konusan": "husnu",
+   "metin": "[whispers] Maç başladı mı acaba...",
+   "ifade": "utanc",
+   "poz": "yuz_kapat",
+   "kamera": "yakin",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "kizgin",
+     "poz": "belde"
+    },
+    "mucahit": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    }
+   }
+  }
+ ]
+}

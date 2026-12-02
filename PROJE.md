@@ -1,40 +1,30 @@
 # Proje Kararları
 
 ## Format
-- **Tek karakter serisi:** Hüsnü Amca'nın başına gelen komik olaylar (`karakterler/husnu-amca.md`).
-- **Süre:** Bir video toplamda en fazla **3 dakika**. Gerekirse parça parça üretilir,
-  parçaları kanal sahibi kendisi birleştirir.
-- **Üretim/paylaşım sıklığı:** Kanal sahibi belirler.
+- **Çizgi film ailesi:** Hüsnü (baba, 45), Nermin (anne, 42), Mücahit (oğul, 8).
+- **Süre:** Bölüm ≈ 1,5 dakika (en fazla 3 dk). Üretim/paylaşım sıklığını kanal sahibi belirler.
+- **Tarz:** Abartılı yüz ifadeleri, el-kol hareketleri, inişli çıkışlı duygulu konuşma.
 
-## Görüntü tarzı: konuşan karakter (lipsync)
-Her sahne için:
-1. Referans görselden türetilmiş 9:16 fotogerçekçi kare (görsel üretimi)
-2. Türkçe replik (`eleven_v3`, Ümit sesi)
-3. Kare + ses → konuşan karakter videosu (lipsync modeli: OmniHuman / Creatify Aurora)
-4. `araclar/reel_yap.py` ile birleştirme + altyazı
+## Görüntü: kodla 2D animasyon (ücretsiz)
+SVG karakterler, tarayıcıda kare kare çizim (Playwright), ffmpeg montaj. Ayrıntı:
+`docs/superpowers/specs/2026-12-02-cizgi-aile-design.md`.
 
-## ElevenLabs durumu (2026-12-01 kontrolü, plan yükseltmesi sonrası)
-| | Durum |
-|---|---|
-| Plan | **Starter** — 40.000 kredi/ay |
-| Video / lipsync modelleri | Açık |
-| Görsel | Seedream 5 Pro ≈ 820, Gemini 3 Pro ≈ 1.220 kredi/görsel |
-| Türkçe ses (`eleven_v3`) | 90 karakterlik replik ≈ 95 kredi (~1 kredi/karakter) |
-| Lipsync (kare + ses → konuşan video), ~5 sn replik için tahmin | HeyGen Avatar 6 Turbo ≈ **2.700**, OmniHuman 1.5 ≈ 5.900, Creatify Aurora ≈ 6.000 |
-| Metinden video, 5 sn (karşılaştırma) | Kling 3 Pro ≈ 5.100, Seedance 2.5 ≈ 14.000 |
+Denenip bırakılan yollar (2026-12-01/02):
+- Kaggle ücretsiz GPU (SDXL + SadTalker): GPU kuyruğu 1 günden uzun başlamadı.
+- Hugging Face ücretsiz GPU demoları: girişsiz kota doldu.
+- ElevenLabs lipsync: ~2.700 kredi / 5 sn; 1,5 dk bölüm Starter planı aşar.
 
-Lipsync tahminleri ses üretilmeden alındı; gerçek fiyat replik süresine göre değişir.
-İlk gerçek üretimde doğrulanacak.
+## Ses: ElevenLabs (Starter, 40.000 kredi/ay)
+| Karakter | Ses | voice_id |
+|---|---|---|
+| Hüsnü | Mad Scientist | `DUnzBkwtjRWXPr6wRbmL` |
+| Nermin | Gamze | `Hr3W7yWIljG9YBJn39oK` |
+| Mücahit | Zuu | `pDx8Z50wrzWlatwIixrm` |
 
-**Bütçe hesabı (Starter, 40.000 kredi):** Konuşan sahne başına ≈ 2.700 (lipsync) + 95 (ses)
-+ görsel (kare tekrar kullanılırsa sıfır). Ayda yaklaşık **12–14 konuşan sahne ≈ 1 dakika**
-lipsync'li içerik. 3 dakikalık tamamen lipsync'li video bu planla mümkün değil
-(~100.000+ kredi gerekir).
+Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kredi, ayda ~30 bölüm.
 
 ## Açık konular
-- [x] Ücretli plana geçiş (Starter) — video/lipsync açık, fiyatlar ölçüldü
-- [ ] Ücretli planda ticari kullanım/atıf koşullarını kontrol et (ücretsiz plan ticari kullanıma uygun değil)
-- [ ] Üretilen dosyaların bu ortama indirilebildiğini ilk gerçek üretimde doğrula
-      (ses önizleme sunucusu erişilebilir; `elevenlabsusercontent.com` şu an engelli)
-- [ ] Saat karakteri için robotik ses seç (ya da ElevenLabs "Robot" ses efekti)
+- [ ] Ücretli planda ticari kullanım/atıf koşullarını kontrol et
+- [ ] Üretilen seslerin bu ortama indirilebildiğini ilk üretimde doğrula
+- [ ] Yeni arka planlar (mutfak, araba, okul) ve yürüme/ayağa kalkma hareketleri
 - [x] Superpowers eklentisi yüklü

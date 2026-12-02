@@ -1,49 +1,49 @@
 # Komik Reels Stüdyosu 🎬
 
-3D fotogerçekçi karakterlerle, Türkçe seslendirmeli komik Instagram Reels üretim hattı.
+Hüsnü, Nermin ve Mücahit'ten oluşan çizgi film ailesiyle, Türkçe seslendirmeli komik
+Instagram Reels (≈1,5 dk) üretim hattı. Video tarafı tamamen ücretsiz; ses ElevenLabs.
 
 ## Üretim hattı
 
 | Adım | Ne yapılır | Araç |
 |---|---|---|
-| 1. Karakter | Karakter kartı + görsel kimlik prompt'u | `karakterler/*.md` |
-| 2. Senaryo | En fazla 3 dk, gerekirse parçalara bölünür | `bolumler/NNN-isim/bolum.json` |
-| 3. Görsel | Her sahne için 9:16 fotogerçekçi kare | ElevenLabs görsel üretimi |
-| 4. Ses | Repliklerin Türkçe seslendirmesi (`eleven_v3`) | ElevenLabs TTS |
-| 5. Lipsync | Kare + ses → konuşan karakter videosu | ElevenLabs lipsync (ücretli plan) |
-| 6. Montaj | Klip + ses + altyazı → `reel.mp4` | `araclar/reel_yap.py` |
+| 1. Senaryo | Replikler + duygu etiketleri + ifade/poz/kamera | `bolumler/NNN-isim/bolum.json` |
+| 2. Ses | Her replik `ses_N.mp3` (`eleven_v3`, karakterin sesi) | ElevenLabs |
+| 3. Animasyon | Ağız senkronu, ifadeler, kol hareketleri, kamera | `araclar/cizgi/` |
+| 4. Montaj | Kareler + ses + renkli altyazı → `reel.mp4` | `araclar/cizgi/bolum_yap.py` |
 
-Kararlar ve hesap durumu: [`PROJE.md`](PROJE.md).
+Kararlar: [`PROJE.md`](PROJE.md) · Tasarım: [`docs/superpowers/specs/2026-12-02-cizgi-aile-design.md`](docs/superpowers/specs/2026-12-02-cizgi-aile-design.md)
 
-Claude Code'a "**001 numaralı bölümü üret**" demeniz yeterli: 3–5. adımları ElevenLabs
-bağlantısı üzerinden yapıp dosyaları bölüm klasörüne koyar ve montajı çalıştırır.
+Claude Code'a "**002 numaralı bölümü üret**" demeniz yeterli.
 
-## Montaj
+## Karakterler
+- [Hüsnü](karakterler/husnu.md) — baba, 45 · ses: Mad Scientist
+- [Nermin](karakterler/nermin.md) — anne, 42 · ses: Gamze
+- [Mücahit](karakterler/mucahit.md) — oğul, 8 · ses: Zuu
 
-```bash
-python3 araclar/reel_yap.py bolumler/001-husnu-amca-akilli-saat
-python3 araclar/reel_yap.py bolumler/001-husnu-amca-akilli-saat --muzik muzik.mp3
+## bolum.json
+```json
+{"no": 1, "konusan": "husnu", "metin": "[shouting] Kumanda nerede?!",
+ "ifade": "kizgin", "poz": "isaret", "kamera": "sarsinti",
+ "tepkiler": {"nermin": {"ifade": "goz_devir"}, "mucahit": {"ifade": "sinsi"}}}
 ```
+- **İfadeler:** normal, kizgin, sok, goz_devir, yan_bakis, sinsi, utanc, aglama, mutlu, unlem, soru
+- **Pozlar:** dinlen, isaret, eller_havada, belde, yuz_kapat, el_salla, kafa_kasi, kollar_bagli
+- **Kamera:** genis, yakin (konuşana yaklaşır), sarsinti
+- `[...]` etiketleri sesin tonunu belirler, altyazıda görünmez.
 
-Klasörde `sahne_N.mp4` (yoksa `sahne_N.png`, otomatik yavaş zoom) ve `ses_N.mp3`
-bulunmalı. Çıktı: `bolumler/.../cikti/reel.mp4` — 1080×1920, 30 fps, altyazılı.
-Gereksinim: `ffmpeg` (libass ile), Python 3.
+## Üretim
+```bash
+python3 araclar/cizgi/bolum_yap.py bolumler/002-kumanda
+python3 araclar/cizgi/bolum_yap.py bolumler/002-kumanda --muzik muzik.mp3
+```
+Gereksinim: Python 3 + numpy, Node + Playwright (Chromium), ffmpeg (libass). Testler: `python3 -m pytest tests`.
 
-## Karakter tutarlılığı için kurallar
-
-1. Karakter kartındaki **görsel kimlik** metnini her sahne prompt'unun başına aynen ekle.
-2. İlk beğenilen görseli **referans** olarak kaydet; sonraki sahneleri ondan türet.
-3. Her karaktere **tek bir sabit ses** (voice_id) ver.
-
-## Komedi formülü (Reels için)
-
-- **İlk 1,5 sn kanca:** karakter hemen bir iddia/problemle girer.
-- **Tekrar + tırmanma:** aynı şaka 2-3 kez, her seferinde daha absürt.
-- **Son satır = punchline**, ardından 0,5 sn tepki karesi (izleyici tekrar izlesin diye döngüye uygun bitir).
-- Replikler kısa: sahne başına en fazla ~12 kelime.
-- `[sighs]`, `[angry]`, `[whispers]`, `[laughs]` gibi v3 duygu etiketleri komik zamanlamayı güçlendirir.
+## Komedi formülü
+- **İlk 1,5 sn kanca:** bağırış/problemle gir.
+- **Tırmanma:** pazarlık, abartı, her replikte bir basamak daha absürt.
+- **Punchline + ters köşe**, ardından tepki karesi.
+- Duygu etiketleri (`[shouting]`, `[whispers]`, `[crying]`, `[laughs]`, `[sarcastic]`) inişli çıkışlı konuşma sağlar.
 
 ## Yayın notu
-
-Instagram, yapay zekâ ile üretilmiş gerçekçi içerik için **"AI ile oluşturuldu"** etiketini
-bekler; paylaşırken etiketi açmanız önerilir.
+Yapay zekâ sesi kullanıldığı için Instagram'da **"AI ile oluşturuldu"** etiketini açmanız önerilir.
