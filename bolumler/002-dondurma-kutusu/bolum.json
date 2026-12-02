@@ -1,0 +1,323 @@
+{
+ "baslik": "Dondurma Kutusu",
+ "arka_plan": "salon",
+ "karakterler": [
+  "husnu",
+  "nermin",
+  "mucahit"
+ ],
+ "sesler": {
+  "husnu": "DUnzBkwtjRWXPr6wRbmL",
+  "nermin": "Hr3W7yWIljG9YBJn39oK",
+  "mucahit": "pDx8Z50wrzWlatwIixrm"
+ },
+ "model": "eleven_v3",
+ "replikler": [
+  {
+   "no": 1,
+   "konusan": "mucahit",
+   "metin": "[excited] ANNEEE! Buzlukta dondurma kutusu var! DON-DUR-MA!",
+   "ifade": "mutlu",
+   "poz": "eller_havada",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "sinsi",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "konusan": "nermin",
+   "metin": "[calmly] Aç bakalım oğlum... aç.",
+   "ifade": "sinsi",
+   "poz": "kollar_bagli",
+   "kamera": "genis",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "yan_bakis",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "konusan": "mucahit",
+   "metin": "[devastated] Bu... bu kuru fasulye! Dondurma kutusunda fasulye var!",
+   "ifade": "sok",
+   "poz": "yuz_kapat",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "goz_devir",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "konusan": "husnu",
+   "metin": "[laughs] Hoş geldin gerçek hayata oğlum. Ben otuz yıldır bu kutulara kanıyorum.",
+   "ifade": "mutlu",
+   "poz": "isaret",
+   "kamera": "genis",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "aglama",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "konusan": "mucahit",
+   "metin": "[whining] Babaa... hadi gidip bir dondurma alalım.",
+   "ifade": "aglama",
+   "poz": "dinlen",
+   "kamera": "genis",
+   "tepkiler": {}
+  },
+  {
+   "no": 6,
+   "konusan": "nermin",
+   "metin": "[firmly] Ne gerek var? Evde dondurma var.",
+   "ifade": "normal",
+   "poz": "kollar_bagli",
+   "kamera": "yakin",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "husnu": {
+     "ifade": "goz_devir",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "konusan": "mucahit",
+   "metin": "[shouting] NEREDE?! Fasulye var, fasulye!",
+   "ifade": "kizgin",
+   "poz": "eller_havada",
+   "kamera": "sarsinti",
+   "tepkiler": {}
+  },
+  {
+   "no": 8,
+   "konusan": "husnu",
+   "metin": "[whispers] Oğlum, sana bir sır vereyim... Annen asıl dondurmayı bezelye poşetine sakladı.",
+   "ifade": "sinsi",
+   "poz": "dinlen",
+   "kamera": "yakin",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "mucahit": {
+     "ifade": "unlem",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "konusan": "nermin",
+   "metin": "[shocked] Hüsnü! O misafir için!",
+   "ifade": "unlem",
+   "poz": "isaret",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "konusan": "mucahit",
+   "metin": "[frustrated] Çikolata misafir için, lokum misafir için, güzel bardaklar misafir için! Bize ne var?!",
+   "ifade": "kizgin",
+   "poz": "eller_havada",
+   "kamera": "genis",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "konusan": "nermin",
+   "metin": "[sarcastic] Size de... fasulye var.",
+   "ifade": "sinsi",
+   "poz": "kollar_bagli",
+   "kamera": "yakin",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "husnu": {
+     "ifade": "aglama",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "konusan": "husnu",
+   "metin": "[sighs] Yirmi senedir misafir havlusuyla bir kere elimi silemedim.",
+   "ifade": "aglama",
+   "poz": "kafa_kasi",
+   "kamera": "genis",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "konusan": "mucahit",
+   "metin": "[slyly] Hmm... Tamam. O zaman ben de misafir olurum.",
+   "ifade": "sinsi",
+   "poz": "kollar_bagli",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    },
+    "nermin": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "konusan": "mucahit",
+   "metin": "[in a deep, fake adult voice] Ding dong! İyi akşamlar efendim, misafir geldi.",
+   "ifade": "sinsi",
+   "poz": "el_salla",
+   "kamera": "genis",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "husnu": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "konusan": "nermin",
+   "metin": "[suddenly very sweet and polite] Aaa hoş geldiniz efendim! Buyrun buyrun, dondurma alır mısınız?",
+   "ifade": "mutlu",
+   "poz": "el_salla",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "unlem",
+     "poz": "dinlen"
+    },
+    "mucahit": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 16,
+   "konusan": "husnu",
+   "metin": "[outraged] Nermin! Bu bizim oğlumuz!",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "yan_bakis",
+     "poz": "belde"
+    }
+   }
+  },
+  {
+   "no": 17,
+   "konusan": "nermin",
+   "metin": "[sweetly, through gritted teeth] Misafirin yanında bağırma Hüsnü.",
+   "ifade": "yan_bakis",
+   "poz": "belde",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "konusan": "husnu",
+   "metin": "[determined] Tamam! Ding dong! Ben de misafirim!",
+   "ifade": "sinsi",
+   "poz": "el_salla",
+   "kamera": "genis",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    },
+    "mucahit": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "konusan": "nermin",
+   "metin": "[flatly] Sen bulaşıkları yıka.",
+   "ifade": "goz_devir",
+   "poz": "kollar_bagli",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "aglama",
+     "poz": "yuz_kapat"
+    },
+    "mucahit": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 20,
+   "konusan": "mucahit",
+   "metin": "[laughs] Sizin evde dondurma kutusundan ne çıktı? Yorumlara yazın!",
+   "ifade": "mutlu",
+   "poz": "el_salla",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "aglama",
+     "poz": "yuz_kapat"
+    },
+    "nermin": {
+     "ifade": "sinsi",
+     "poz": "kollar_bagli"
+    }
+   }
+  }
+ ]
+}
