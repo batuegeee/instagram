@@ -29,7 +29,10 @@ Claude Code'a "**002 numaralı bölümü üret**" demeniz yeterli.
 ```
 - **İfadeler:** normal, kizgin, sok, goz_devir, yan_bakis, sinsi, utanc, aglama, mutlu, unlem, soru
 - **Pozlar:** dinlen, isaret, eller_havada, belde, yuz_kapat, el_salla, kafa_kasi, kollar_bagli
-- **Kamera:** genis, yakin (konuşana yaklaşır), sarsinti
+- **Kamera:** genis, yakin (konuşana yaklaşır), sarsinti — planlar arası doğrudan kesme
+- **Sahne:** `"sahne": "masa"` (yemek masası, belden yukarı) veya `"ayakta"` (tam boy oda, yürüyüş)
+- **Yürüyüş (ayakta):** `"baslangic": {"mucahit": -260}` ilk konum (ekran dışı olabilir);
+  replikte `"yuru": {"husnu": 400}` → karakter o x konumuna yürür (0–1080 ekran içi)
 - `[...]` etiketleri sesin tonunu belirler, altyazıda görünmez.
 
 ## Üretim

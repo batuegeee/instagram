@@ -9,3 +9,8 @@ KAMERALAR = ["genis", "yakin", "sarsinti"]
 # Sahnedeki yatay konum (kamera yakınlaşması için)
 KARAKTER_X = {"husnu": 270, "mucahit": 540, "nermin": 810}
 GORUNEN_AD = {"husnu": "Hüsnü", "nermin": "Nermin", "mucahit": "Mücahit"}
+
+# Ayakta (tam boy) sahnede varsayılan konumlar ve yürüme ayarları
+AYAKTA_X = {"husnu": 235, "mucahit": 540, "nermin": 845}
+YURUME_HIZI = {"husnu": 320, "nermin": 320, "mucahit": 470}   # piksel/sn
+ADIM_BOYU = {"husnu": 85, "nermin": 80, "mucahit": 60}        # yarım döngü başına piksel

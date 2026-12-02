@@ -25,6 +25,9 @@
      "ifade": "sinsi",
      "poz": "kollar_bagli"
     }
+   },
+   "yuru": {
+    "mucahit": 540
    }
   },
   {
@@ -121,6 +124,9 @@
      "ifade": "unlem",
      "poz": "dinlen"
     }
+   },
+   "yuru": {
+    "husnu": 400
    }
   },
   {
@@ -135,6 +141,9 @@
      "ifade": "utanc",
      "poz": "dinlen"
     }
+   },
+   "yuru": {
+    "nermin": 690
    }
   },
   {
@@ -181,6 +190,10 @@
      "ifade": "goz_devir",
      "poz": "kollar_bagli"
     }
+   },
+   "yuru": {
+    "husnu": 235,
+    "nermin": 845
    }
   },
   {
@@ -199,6 +212,9 @@
      "ifade": "soru",
      "poz": "dinlen"
     }
+   },
+   "yuru": {
+    "mucahit": -260
    }
   },
   {
@@ -217,6 +233,9 @@
      "ifade": "sok",
      "poz": "dinlen"
     }
+   },
+   "yuru": {
+    "mucahit": 540
    }
   },
   {
@@ -235,6 +254,9 @@
      "ifade": "mutlu",
      "poz": "dinlen"
     }
+   },
+   "yuru": {
+    "nermin": 690
    }
   },
   {
@@ -281,6 +303,9 @@
      "ifade": "sok",
      "poz": "dinlen"
     }
+   },
+   "yuru": {
+    "husnu": -260
    }
   },
   {
@@ -299,6 +324,9 @@
      "ifade": "mutlu",
      "poz": "dinlen"
     }
+   },
+   "yuru": {
+    "husnu": 235
    }
   },
   {
@@ -319,5 +347,11 @@
     }
    }
   }
- ]
+ ],
+ "sahne": "ayakta",
+ "baslangic": {
+  "mucahit": -260,
+  "husnu": 235,
+  "nermin": 845
+ }
 }
