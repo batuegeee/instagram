@@ -37,8 +37,8 @@ Claude Code'a "**002 numaralı bölümü üret**" demeniz yeterli.
 
 ## Üretim
 ```bash
-python3 araclar/cizgi/bolum_yap.py bolumler/002-kumanda
-python3 araclar/cizgi/bolum_yap.py bolumler/002-kumanda --muzik muzik.mp3
+python3 araclar/cizgi/bolum_yap.py bolumler/002-dondurma-kutusu
+python3 araclar/cizgi/bolum_yap.py bolumler/002-dondurma-kutusu --muzik muzik.mp3
 ```
 Gereksinim: Python 3 + numpy, Node + Playwright (Chromium), ffmpeg (libass). Testler: `python3 -m pytest tests`.
 
