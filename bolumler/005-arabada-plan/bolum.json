@@ -1,0 +1,180 @@
+{
+ "baslik": "Arabada Plan",
+ "sahne": "araba",
+ "bosluk_kare": 0,
+ "karakterler": [
+  "sofor",
+  "ozgur"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı)",
+ "replikler": [
+  {
+   "no": 1,
+   "konusan": "sofor",
+   "metin": "Özgür Bey, son bi şey söyleyebilir miyim?",
+   "ifade": "normal",
+   "poz": "dinlen",
+   "kamera": "genis",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "yan_bakis",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "konusan": "ozgur",
+   "metin": "Olumlu mu?",
+   "ifade": "yan_bakis",
+   "poz": "kollar_bagli",
+   "kamera": "yakin",
+   "tepkiler": {
+    "sofor": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "konusan": "sofor",
+   "metin": "Olumlu.",
+   "ifade": "mutlu",
+   "poz": "dinlen",
+   "kamera": "yakin",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "soru",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "konusan": "sofor",
+   "metin": "Abi abi, bak şimdi...",
+   "ifade": "sinsi",
+   "poz": "isaret",
+   "kamera": "genis",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "yan_bakis",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "konusan": "sofor",
+   "metin": "Biz bu lavuğun evine gidicez ya, o Kamil kapıdan...",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "kamera": "yakin",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "konusan": "sofor",
+   "metin": "...pencereden bizi sıyırma bi kesicek.",
+   "ifade": "yan_bakis",
+   "poz": "eller_havada",
+   "kamera": "genis",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "soru",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "konusan": "sofor",
+   "metin": "Kendini ligde zannediyo!",
+   "ifade": "kizgin",
+   "poz": "eller_havada",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "sok",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "konusan": "sofor",
+   "metin": "Bak 10'a böyle yapıcam.",
+   "ifade": "sinsi",
+   "poz": "el_salla",
+   "kamera": "yakin",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "yan_bakis",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "konusan": "sofor",
+   "metin": "Bilader, bi bakar mısın?",
+   "ifade": "mutlu",
+   "poz": "el_salla",
+   "kamera": "yakin",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "konusan": "sofor",
+   "metin": "Onun kulağının dibine bi inicem,",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "sok",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "konusan": "sofor",
+   "metin": "çat çat 2 tane koyucam!",
+   "ifade": "kizgin",
+   "poz": "el_salla",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "utanc",
+     "poz": "yuz_kapat"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "konusan": "sofor",
+   "metin": "Onun var ya, aklını alıcam!",
+   "ifade": "kizgin",
+   "poz": "eller_havada",
+   "kamera": "yakin",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "sok",
+     "poz": "yuz_kapat"
+    }
+   }
+  }
+ ]
+}

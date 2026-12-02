@@ -82,3 +82,15 @@ def test_plan_icinde_yavas_yaklasma():
     r = c["replikler"][1]
     z0, z1 = c["kareler"][r["bas"]]["kamera"]["zoom"], c["kareler"][r["bit"] - 1]["kamera"]["zoom"]
     assert z1 > z0 and z1 - z0 < 0.08
+
+
+def test_bosluk_kare_ayarlanabilir():
+    b = {**BOLUM, "bosluk_kare": 0}
+    c = cizelge(b, {1: V(30), 2: V(45)})
+    assert c["replikler"][1]["bas"] == 30
+
+
+def test_sahne_adi_cizelgeye_aynen_gecer():
+    c = cizelge({**BOLUM, "sahne": "araba"}, {1: V(30), 2: V(45)})
+    assert c["sahne"] == "araba"
+    assert "x" not in c["kareler"][0]["k"]["husnu"]

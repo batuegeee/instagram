@@ -20,7 +20,8 @@ from zamanla import cizelge, bolum_dogrula  # noqa: E402
 from reel_yap import ass_yaz  # noqa: E402
 
 # ASS renkleri (&HAABBGGRR): Hüsnü beyaz, Nermin pembe, Mücahit sarı
-STILLER = {"husnu": "&H00FFFFFF", "nermin": "&H00C58BFF", "mucahit": "&H0000E5FF"}
+STILLER = {"husnu": "&H00FFFFFF", "nermin": "&H00C58BFF", "mucahit": "&H0000E5FF",
+           "sofor": "&H0000E5FF", "ozgur": "&H00FFFFFF"}
 
 
 def altyazi_metni(metin: str) -> str:

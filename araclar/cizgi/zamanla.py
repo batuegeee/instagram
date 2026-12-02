@@ -93,7 +93,7 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
         v = sesler[r["no"]]
         bas, bit = t, t + len(v)
         replikler.append({"no": r["no"], "bas": bas, "bit": bit, "konusan": r["konusan"], "metin": r["metin"]})
-        ek = SON_KARE if i == son else BOSLUK_KARE
+        ek = SON_KARE if i == son else bolum.get("bosluk_kare", BOSLUK_KARE)
         esyalar.update(r.get("esya", {}))
         if yy:
             yy.komut(r.get("yuru", {}))
@@ -114,5 +114,5 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
                             "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta), "k": k})
         t = bit + ek
     return {"fps": fps, "toplam_kare": len(kareler), "arka_plan": bolum.get("arka_plan", "salon"),
-            "sahne": "ayakta" if ayakta else "masa",
+            "sahne": bolum.get("sahne", "masa"),
             "karakterler": bolum["karakterler"], "replikler": replikler, "kareler": kareler}

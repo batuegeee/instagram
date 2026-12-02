@@ -60,6 +60,47 @@ const KARAKTERLER = {
       <path ${CIZGI} d="M10 -190 Q30 -250 70 -240 Q40 -225 35 -190" fill="#1f1a17"/>`,
     ekstra: ``,
   },
+  sofor: {
+    x: 330, y: 830, olcek: 1.12,
+    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#1f1f26", ayakkabi: "#111",
+    ten: "#e9b48c", tenKoyu: "#cf9670", gozR: 37, gozX: 62, gozY: -6, agizY: 104, agizOlcek: 1,
+    kol: "#23232b", kolKoyu: "#16161c",
+    govde: (k) => `
+      <path ${CIZGI} d="M-120 215 Q-150 205 -175 262 Q-205 520 -175 780 L175 780 Q205 520 175 262 Q150 205 120 215 Q0 248 -120 215Z" fill="#23232b"/>
+      <path ${INCE} d="M-62 218 L0 330 L62 218 L40 212 L0 260 L-40 212Z" fill="#f4f4f4"/>
+      <path d="M-30 236 Q0 300 30 236" stroke="#e8b923" stroke-width="7" fill="none"/>
+      <path ${INCE} d="M-120 225 L-40 330 L-20 520 M120 225 L40 330 L20 520" fill="none" stroke="#3a3a46"/>`,
+    sacArka: ``,
+    sacOn: `
+      <path ${CIZGI} d="M-150 -30 Q-170 -120 -110 -160 Q-20 -200 70 -185 Q150 -160 152 -40 Q132 -100 80 -122 Q20 -112 -40 -128 Q-110 -110 -150 -30Z" fill="#141414"/>
+      <path ${CIZGI} d="M-140 -150 Q0 -250 140 -150 L150 -118 Q0 -150 -150 -118Z" fill="#1d2a4a"/>
+      <path ${CIZGI} d="M-158 -122 Q0 -160 158 -122 Q170 -100 150 -92 Q0 -128 -150 -92 Q-170 -100 -158 -122Z" fill="#111"/>
+      <rect x="-120" y="-150" width="240" height="12" rx="6" fill="#e8b923"/>
+      <circle cx="0" cy="-185" r="14" fill="#e8b923" stroke="#3a2416" stroke-width="4"/>`,
+    ekstra: `<g fill="#9c7a62" opacity=".35"><circle cx="-60" cy="120" r="4"/><circle cx="-40" cy="135" r="4"/><circle cx="60" cy="120" r="4"/><circle cx="40" cy="135" r="4"/><circle cx="0" cy="145" r="4"/></g>`,
+  },
+  ozgur: {
+    x: 790, y: 600, olcek: 0.8,
+    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#222", ayakkabi: "#111",
+    ten: "#f0b48a", tenKoyu: "#d6946c", gozR: 32, gozX: 58, gozY: -4, agizY: 100, agizOlcek: 0.95,
+    kol: "#7a1f2b", kolKoyu: "#5e1620",
+    govde: (k) => `
+      <path ${CIZGI} d="M-135 215 Q-170 205 -195 262 Q-240 520 -190 780 L190 780 Q240 520 195 262 Q170 205 135 215 Q0 250 -135 215Z" fill="#7a1f2b"/>
+      <path ${INCE} d="M-55 218 L0 320 L55 218Z" fill="#1d1d1d"/>
+      <path d="M-42 230 Q0 330 42 230" stroke="#e8b923" stroke-width="9" fill="none"/>
+      <circle cx="0" cy="318" r="12" fill="#e8b923" stroke="#3a2416" stroke-width="3"/>`,
+    sacArka: ``,
+    sacOn: `
+      <path d="M-150 -20 Q-158 40 -140 70 L-128 60 Q-140 20 -132 -20Z M150 -20 Q158 40 140 70 L128 60 Q140 20 132 -20Z" fill="#3b2d24"/>
+      <g ${CIZGI}>
+        <rect x="-118" y="-120" width="96" height="52" rx="22" fill="#222"/>
+        <rect x="22" y="-120" width="96" height="52" rx="22" fill="#222"/>
+        <path d="M-22 -100 Q0 -112 22 -100" fill="none"/>
+      </g>
+      <path d="M-100 -108 L-70 -108 M44 -108 L74 -108" stroke="#fff" stroke-width="6" opacity=".5" stroke-linecap="round"/>`,
+    ekstra: `<path ${CIZGI} d="M-28 140 Q0 200 28 140 Q0 158 -28 140Z" fill="#3b2d24"/>
+      <path d="M-70 84 Q-36 70 0 78 Q36 70 70 84" stroke="#3b2d24" stroke-width="10" fill="none" stroke-linecap="round"/>`,
+  },
 };
 
 // Sol elde tutulan eşyalar (kol dönse de dik kalsın diye JS karşı-döndürür)
@@ -216,8 +257,8 @@ function karakterSVG(id) {
       <ellipse class="yanak" cx="92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".4"/>
       ${cil}
       ${goz(k, id, -1)}${goz(k, id, 1)}
-      <g class="kas1" transform="translate(${-k.gozX} ${k.gozY - 58})"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : '#1f1a17'}"/></g>
-      <g class="kas2" transform="translate(${k.gozX} ${k.gozY - 58}) scale(-1 1)"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : '#1f1a17'}"/></g>
+      <g class="kas1" transform="translate(${-k.gozX} ${k.gozY - 58})"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : '#1f1a17'}"/></g>
+      <g class="kas2" transform="translate(${k.gozX} ${k.gozY - 58}) scale(-1 1)"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : '#1f1a17'}"/></g>
       <path ${CIZGI} d="M0 10 Q-30 60 -22 78 Q0 92 22 78 Q30 60 0 10Z" fill="${k.tenKoyu}"/>
       <g class="agiz" transform="translate(0 ${k.agizY}) scale(${k.agizOlcek})">${agizlar(k)}</g>
       ${k.ekstra}
