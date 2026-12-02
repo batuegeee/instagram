@@ -40,7 +40,19 @@ def zaman(t: float) -> str:
     return f"{h}:{m:02d}:{t % 60:05.2f}"
 
 
-def ass_yaz(satirlar, hedef: Path):
+VARSAYILAN_STILLER = {"Ana": "&H00FFFFFF", "Saat": "&H0000E5FF"}
+
+
+def ass_kacis(metin: str) -> str:
+    return metin.replace("\\", "\\\\").replace("{", "\\{").replace("}", "\\}").replace("\n", "\\N")
+
+
+def ass_yaz(satirlar, hedef: Path, stiller: dict | None = None, margin_v: int = 560):
+    """satirlar: [(başla_sn, bitir_sn, stil_adı, metin)]; stiller: {ad: ASS renk &HAABBGGRR}."""
+    stiller = stiller or VARSAYILAN_STILLER
+    stil_satirlari = "".join(
+        f"Style: {ad},DejaVu Sans,64,{renk},{renk},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,90,{margin_v},1\n"
+        for ad, renk in stiller.items())
     # Reels arayüzü alt kısmı kapattığı için altyazı ortanın biraz altında.
     bas = f"""[Script Info]
 ScriptType: v4.00+
@@ -50,16 +62,14 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Ana,DejaVu Sans,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,90,560,1
-Style: Saat,DejaVu Sans,64,&H0000E5FF,&H0000E5FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,90,560,1
-
+{stil_satirlari}
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     with open(hedef, "w", encoding="utf-8") as f:
         f.write(bas)
         for bas_t, bit_t, stil, metin in satirlar:
-            f.write(f"Dialogue: 0,{zaman(bas_t)},{zaman(bit_t)},{stil},,0,0,0,,{metin}\n")
+            f.write(f"Dialogue: 0,{zaman(bas_t)},{zaman(bit_t)},{stil},,0,0,0,,{ass_kacis(metin)}\n")
 
 
 def main():
