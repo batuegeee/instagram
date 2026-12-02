@@ -433,7 +433,7 @@
   {
    "no": 28,
    "konusan": "koylu",
-   "metin": "Bir *çay* okey mi amirim? Bir çayı da *hak ettim*.",
+   "metin": "*Birinci okey* amirim, birincisinde *hak ettim*.",
    "kamera": "yakin",
    "tepkiler": {
     "polis": {
@@ -448,6 +448,24 @@
    "no": 29,
    "konusan": null,
    "metin": "",
+   "efekt": "vurgu",
+   "kamera": "yakin",
+   "kamera_odak": "polis",
+   "tepkiler": {
+    "polis": {
+     "ifade": "sok",
+     "poz": "telefona_bak"
+    },
+    "koylu": {
+     "ifade": "mutlu",
+     "poz": "omza_el"
+    }
+   }
+  },
+  {
+   "no": 30,
+   "konusan": null,
+   "metin": "",
    "kamera": "genis",
    "tepkiler": {
     "koylu": {
@@ -455,7 +473,7 @@
      "poz": "omza_el"
     },
     "polis": {
-     "ifade": "goz_devir",
+     "ifade": "sok",
      "poz": "telefona_bak"
     }
    },
