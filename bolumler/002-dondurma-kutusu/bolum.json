@@ -28,6 +28,9 @@
    },
    "yuru": {
     "mucahit": 540
+   },
+   "esya": {
+    "mucahit": "dondurma_kutusu"
    }
   },
   {
@@ -49,13 +52,16 @@
    "konusan": "mucahit",
    "metin": "[devastated] Bu... bu kuru fasulye! Dondurma kutusunda fasulye var!",
    "ifade": "sok",
-   "poz": "yuz_kapat",
+   "poz": "dinlen",
    "kamera": "yakin",
    "tepkiler": {
     "husnu": {
      "ifade": "goz_devir",
      "poz": "dinlen"
     }
+   },
+   "esya": {
+    "mucahit": "fasulye_kutusu"
    }
   },
   {
@@ -215,6 +221,9 @@
    },
    "yuru": {
     "mucahit": -260
+   },
+   "esya": {
+    "mucahit": null
    }
   },
   {

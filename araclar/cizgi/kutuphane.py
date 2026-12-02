@@ -5,6 +5,7 @@ IFADELER = ["normal", "kizgin", "sok", "goz_devir", "yan_bakis", "sinsi", "utanc
 POZLAR = ["dinlen", "isaret", "eller_havada", "belde", "yuz_kapat", "el_salla",
           "kafa_kasi", "kollar_bagli"]
 KAMERALAR = ["genis", "yakin", "sarsinti"]
+ESYALAR = ["dondurma_kutusu", "fasulye_kutusu"]  # sol elde tutulan eşyalar
 
 # Sahnedeki yatay konum (kamera yakınlaşması için)
 KARAKTER_X = {"husnu": 270, "mucahit": 540, "nermin": 810}

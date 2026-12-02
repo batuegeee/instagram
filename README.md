@@ -33,6 +33,8 @@ Claude Code'a "**002 numaralı bölümü üret**" demeniz yeterli.
 - **Sahne:** `"sahne": "masa"` (yemek masası, belden yukarı) veya `"ayakta"` (tam boy oda, yürüyüş)
 - **Yürüyüş (ayakta):** `"baslangic": {"mucahit": -260}` ilk konum (ekran dışı olabilir);
   replikte `"yuru": {"husnu": 400}` → karakter o x konumuna yürür (0–1080 ekran içi)
+- **Eşya:** replikte `"esya": {"mucahit": "dondurma_kutusu"}` → sol elde tutar, sonraki repliklerde de elde kalır; `null` bırakır.
+  Eşyalar: dondurma_kutusu, fasulye_kutusu
 - `[...]` etiketleri sesin tonunu belirler, altyazıda görünmez.
 
 ## Üretim

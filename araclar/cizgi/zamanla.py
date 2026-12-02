@@ -1,7 +1,7 @@
 """Bölümü kare kare zaman çizelgesine çevirir: kim konuşuyor, ağız, ifade, poz, kamera."""
 from pathlib import Path
 
-from kutuphane import IFADELER, POZLAR, KAMERALAR, KARAKTER_X, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
+from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, KARAKTER_X, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
 
 FPS = 30
 BOSLUK_KARE = round(0.25 * FPS)  # replikler arası boşluk
@@ -25,6 +25,11 @@ def bolum_dogrula(bolum: dict, klasor: Path) -> None:
         for kid in r.get("tepkiler", {}):
             if kid not in kar:
                 raise ValueError(f"Replik {no}: tepkide bilinmeyen karakter '{kid}'")
+        for kid, esya in r.get("esya", {}).items():
+            if kid not in kar:
+                raise ValueError(f"Replik {no}: eşyada bilinmeyen karakter '{kid}'")
+            if esya is not None and esya not in ESYALAR:
+                raise ValueError(f"Replik {no}: bilinmeyen eşya '{esya}' (geçerli: {', '.join(ESYALAR)})")
         for kid, hedef in r.get("yuru", {}).items():
             if kid not in kar:
                 raise ValueError(f"Replik {no}: yürüyüşte bilinmeyen karakter '{kid}'")
@@ -82,12 +87,14 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
     replikler, kareler, t = [], [], 0
     ayakta = bolum.get("sahne", "masa") == "ayakta"
     yy = _Yuruyus(bolum, fps) if ayakta else None
+    esyalar = {k: None for k in bolum["karakterler"]}   # eşya bırakılana kadar elde kalır
     son = len(bolum["replikler"]) - 1
     for i, r in enumerate(bolum["replikler"]):
         v = sesler[r["no"]]
         bas, bit = t, t + len(v)
         replikler.append({"no": r["no"], "bas": bas, "bit": bit, "konusan": r["konusan"], "metin": r["metin"]})
         ek = SON_KARE if i == son else BOSLUK_KARE
+        esyalar.update(r.get("esya", {}))
         if yy:
             yy.komut(r.get("yuru", {}))
         for j in range(len(v) + ek):
@@ -101,7 +108,7 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
                     tp = r.get("tepkiler", {}).get(kid, {})
                     d = {"ifade": tp.get("ifade", "normal"), "poz": tp.get("poz", "dinlen"), "bak": r["konusan"]}
                     agiz = {"s": "X", "m": 0}
-                k[kid] = {"agiz": agiz["s"], "m": agiz["m"], **d, **konum.get(kid, {})}
+                k[kid] = {"agiz": agiz["s"], "m": agiz["m"], **d, **konum.get(kid, {}), "esya": esyalar[kid]}
             kx = konum[r["konusan"]]["x"] if yy else None
             kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"],
                             "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta), "k": k})

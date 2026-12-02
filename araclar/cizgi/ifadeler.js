@@ -40,6 +40,7 @@ function refAl(g) {
     kolSol: { ust: q(".kolSol .ust"), alt: q(".kolSol .alt"), parmak: q(".kolSol .parmak") },
     kolSag: { ust: q(".kolSag .ust"), alt: q(".kolSag .alt"), parmak: q(".kolSag .parmak") },
     baz: g.getAttribute("transform"),
+    esya: q(".kolSol .esya"), esyaTurleri: Object.fromEntries(qa(".kolSol .esya > g > g").map(e => [e.getAttribute("class").slice(2), e])),
     bacakSol: { uyluk: q(".bacakSol .uyluk"), diz: q(".bacakSol .diz") },
     bacakSag: { uyluk: q(".bacakSag .uyluk"), diz: q(".bacakSag .diz") },
   };
@@ -179,6 +180,12 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
     r.kolSag.ust.setAttribute("transform", `rotate(${L(p0.sag[0], p1.sag[0], kp) + 10 - sw})`);
   }
   r.kolSag.parmak.setAttribute("opacity", p1.sagParmak && kp > .5 ? 1 : 0);
+  // Eşya: sol elde, kol açısına karşı döndürülerek dik tutulur
+  for (const [ad, e] of Object.entries(r.esyaTurleri)) e.setAttribute("opacity", d.esya === ad ? 1 : 0);
+  if (d.esya) {
+    const aci = el => +((el.getAttribute("transform") || "").match(/rotate\(([-\d.e]+)/) || [0, 0])[1];
+    r.esya.setAttribute("transform", `rotate(${-(aci(r.kolSol.ust) + aci(r.kolSol.alt))})`);
+  }
   r.kolSol.parmak.setAttribute("opacity", 0);
 }
 

@@ -62,6 +62,31 @@ const KARAKTERLER = {
   },
 };
 
+// Sol elde tutulan eşyalar (kol dönse de dik kalsın diye JS karşı-döndürür)
+const ESYA_SVG = `
+  <g class="esya"><g transform="scale(1.4)">
+    <g class="e-dondurma_kutusu" opacity="0">
+      <path ${CIZGI} d="M-88 -150 L88 -150 L72 -18 L-72 -18Z" fill="#fff4dc"/>
+      <rect ${CIZGI} x="-96" y="-172" width="192" height="28" rx="10" fill="#ff8fb3"/>
+      <circle cx="-38" cy="-92" r="22" fill="#ffb3c7" stroke="#3a2416" stroke-width="4"/>
+      <circle cx="-14" cy="-104" r="20" fill="#fff0b3" stroke="#3a2416" stroke-width="4"/>
+      <path d="M-50 -82 L-24 -40 L2 -82Z" fill="#e2a35b" stroke="#3a2416" stroke-width="4"/>
+      <text x="34" y="-78" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="24" fill="#d64575">DON</text>
+      <text x="34" y="-52" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="24" fill="#d64575">DURMA</text>
+    </g>
+    <g class="e-fasulye_kutusu" opacity="0">
+      <path ${CIZGI} d="M-88 -150 L88 -150 L72 -18 L-72 -18Z" fill="#fff4dc"/>
+      <ellipse ${CIZGI} cx="0" cy="-150" rx="88" ry="22" fill="#c8452b"/>
+      <g fill="#fff7e8" stroke="#8a2a18" stroke-width="2">
+        <ellipse cx="-50" cy="-152" rx="13" ry="8"/><ellipse cx="-20" cy="-158" rx="13" ry="8"/><ellipse cx="12" cy="-150" rx="13" ry="8"/>
+        <ellipse cx="44" cy="-156" rx="13" ry="8"/><ellipse cx="-34" cy="-143" rx="13" ry="8"/><ellipse cx="28" cy="-142" rx="13" ry="8"/>
+        <ellipse cx="60" cy="-146" rx="11" ry="7"/></g>
+      <path d="M-70 -138 Q-74 -110 -68 -96" stroke="#c8452b" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <text x="0" y="-70" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="24" fill="#d64575">DONDURMA</text>
+      <line x1="-60" y1="-80" x2="60" y2="-62" stroke="#c8452b" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g></g>`;
+
 function agizlar(k) {
   const dis = k.eksikDis
     ? `<path d="M-30 -12 Q0 -19 30 -12 L28 2 Q0 -3 -28 2Z" fill="#fff"/><rect x="-6" y="-16" width="12" height="20" fill="#5a1d1d"/>`
@@ -116,6 +141,7 @@ function kol(k, taraf) {
       <g class="alt" transform="translate(0 165)">
         <rect ${CIZGI} x="-35" y="-20" width="70" height="175" rx="33" fill="${k.kol}"/>
         <g transform="translate(0 182)">
+          ${taraf < 0 ? ESYA_SVG : ''}
           <ellipse ${CIZGI} cx="0" cy="0" rx="40" ry="37" fill="${k.ten}"/>
           <path ${CIZGI} d="M-35 -5 Q-56 -32 -38 -46 Q-24 -36 -21 -17" fill="${k.ten}"/>
           <g class="parmak" opacity="0"><rect ${CIZGI} x="-10" y="16" width="20" height="58" rx="10" fill="${k.ten}"/></g>
