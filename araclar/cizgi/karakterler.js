@@ -109,8 +109,8 @@ const KARAKTERLER = {
     govde: (k) => `
       <path ${CIZGI} d="M-118 215 Q-150 210 -170 262 Q-198 520 -190 780 L190 780 Q198 520 170 262 Q150 210 118 215 Q0 245 -118 215Z" fill="#2e5aa8"/>
       <path ${INCE} d="M-48 218 L0 300 L48 218Z" fill="#fff"/>
-      <rect ${INCE} x="20" y="286" width="164" height="70" rx="10" fill="#fff"/>
-      <text x="102" y="335" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="42" fill="#2e5aa8">Merve</text>`,
+      <rect ${INCE} x="-82" y="306" width="164" height="70" rx="10" fill="#fff"/>
+      <text x="0" y="355" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="42" fill="#2e5aa8">Merve</text>`,
     sacArka: `<path ${CIZGI} d="M120 -60 Q230 -40 220 90 Q205 170 160 200 Q190 100 150 20Z" fill="#3b2418"/>`,
     sacOn: `
       <path ${CIZGI} d="M-156 10 Q-172 -150 -30 -182 Q110 -196 160 -90 Q170 -40 156 10 Q130 -80 60 -110 Q-40 -86 -156 10Z" fill="#3b2418"/>
