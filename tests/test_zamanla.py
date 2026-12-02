@@ -68,3 +68,17 @@ def test_yakin_kamera_sahne_disina_tasmaz():
     for k in c["kareler"]:
         z, x = k["kamera"]["zoom"], k["kamera"]["x"]
         assert x - 540 / z >= 10 and x + 540 / z <= 1070, (z, x)
+
+
+def test_kamera_replik_basinda_keserek_gecer():
+    c = cizelge(BOLUM, {1: V(30), 2: V(45)})
+    bas = c["replikler"][1]["bas"]
+    once, sonra = c["kareler"][bas - 1]["kamera"], c["kareler"][bas]["kamera"]
+    assert once["zoom"] < 1.1 and sonra["zoom"] >= 1.35  # ara geçiş yok, doğrudan kesme
+
+
+def test_plan_icinde_yavas_yaklasma():
+    c = cizelge(BOLUM, {1: V(30), 2: V(45)})
+    r = c["replikler"][1]
+    z0, z1 = c["kareler"][r["bas"]]["kamera"]["zoom"], c["kareler"][r["bit"] - 1]["kamera"]["zoom"]
+    assert z1 > z0 and z1 - z0 < 0.08

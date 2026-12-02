@@ -5,7 +5,6 @@ const fs = require("fs"), path = require("path");
 
 const GECIS_KARE = 9;      // ifade geçişi
 const POZ_GECIS_KARE = 11; // kol pozu geçişi
-const KAMERA_YUMUSAK = 0.18;
 
 function gecisler(kareler) {
   // Her karakter için: ifade/poz en son ne zaman değişti, öncesi neydi
@@ -35,15 +34,11 @@ function gecisler(kareler) {
   await p.goto("file://" + path.join(__dirname, "sahne.html"));
   await p.evaluate(ids => kur(ids), c.karakterler);
   const secili = bayrak === "--tek" ? tekler.split(",").map(Number) : c.kareler.map((_, i) => i);
-  let kam = { ...c.kareler[0].kamera };
   const t0 = Date.now();
   for (let i = 0; i < c.kareler.length; i++) {
     const k = c.kareler[i];
-    // kamera hedefe yumuşakça gitsin
-    for (const a of ["zoom", "x"]) kam[a] += (k.kamera[a] - kam[a]) * KAMERA_YUMUSAK;
-    kam.sarsinti = k.kamera.sarsinti;
     if (!secili.includes(i)) continue;
-    await p.evaluate(a => kare(a), { t: k.t, kamera: kam, k: k.k, gecis: g[i] });
+    await p.evaluate(a => kare(a), { t: k.t, kamera: k.kamera, k: k.k, gecis: g[i] });
     await p.screenshot({ path: path.join(klasor, String(i).padStart(5, "0") + ".jpg"), type: "jpeg", quality: 90 });
   }
   await b.close();
