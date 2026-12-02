@@ -30,10 +30,10 @@
   {
    "no": 2,
    "konusan": "nermin",
-   "metin": "[calmly] Aç bakalım oğlum... aç.",
+   "metin": "[calmly] Aç bakalım Mücahit... aç.",
    "ifade": "sinsi",
    "poz": "kollar_bagli",
-   "kamera": "genis",
+   "kamera": "yakin",
    "tepkiler": {
     "husnu": {
      "ifade": "yan_bakis",
@@ -58,10 +58,10 @@
   {
    "no": 4,
    "konusan": "husnu",
-   "metin": "[laughs] Hoş geldin gerçek hayata oğlum. Ben otuz yıldır bu kutulara kanıyorum.",
+   "metin": "[laughs] Hoş geldin gerçek hayata Mücahit'im. Ben otuz yıldır bu kutulara kanıyorum.",
    "ifade": "mutlu",
    "poz": "isaret",
-   "kamera": "genis",
+   "kamera": "yakin",
    "tepkiler": {
     "mucahit": {
      "ifade": "aglama",
@@ -81,7 +81,7 @@
   {
    "no": 6,
    "konusan": "nermin",
-   "metin": "[firmly] Ne gerek var? Evde dondurma var.",
+   "metin": "[firmly] Ne gerek var Mücahit? Evde dondurma var.",
    "ifade": "normal",
    "poz": "kollar_bagli",
    "kamera": "yakin",
@@ -172,10 +172,10 @@
   {
    "no": 12,
    "konusan": "husnu",
-   "metin": "[sighs] Yirmi senedir misafir havlusuyla bir kere elimi silemedim.",
+   "metin": "[sighs] Nermin, yirmi senedir misafir havlusuyla bir kere elimi silemedim.",
    "ifade": "aglama",
    "poz": "kafa_kasi",
-   "kamera": "genis",
+   "kamera": "yakin",
    "tepkiler": {
     "nermin": {
      "ifade": "goz_devir",
@@ -286,7 +286,7 @@
   {
    "no": 19,
    "konusan": "nermin",
-   "metin": "[flatly] Sen bulaşıkları yıka.",
+   "metin": "[flatly] Hüsnü... sen bulaşıkları yıka.",
    "ifade": "goz_devir",
    "poz": "kollar_bagli",
    "kamera": "yakin",
