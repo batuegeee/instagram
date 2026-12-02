@@ -30,10 +30,14 @@ def bolum_dogrula(bolum: dict, klasor: Path) -> None:
 
 
 def _kamera(r: dict) -> dict:
+    # Hafif taşma payı (1.03) sarsıntıda kenarların görünmesini önler; x sahne içinde tutulur.
     tur = r.get("kamera", "genis")
     if tur == "genis":
-        return {"zoom": 1.0, "x": 540, "sarsinti": 0}
-    return {"zoom": 1.35, "x": KARAKTER_X.get(r["konusan"], 540), "sarsinti": 1 if tur == "sarsinti" else 0}
+        return {"zoom": 1.03, "x": 540, "sarsinti": 0}
+    z = 1.35
+    yari = 540 / z + 12
+    x = min(max(KARAKTER_X.get(r["konusan"], 540), yari), 1080 - yari)
+    return {"zoom": z, "x": round(x, 1), "sarsinti": 1 if tur == "sarsinti" else 0}
 
 
 def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:

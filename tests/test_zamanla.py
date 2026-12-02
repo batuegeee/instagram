@@ -61,3 +61,10 @@ def test_bilinmeyen_ifade_hatasi(tmp_path):
     b = {**BOLUM, "replikler": [{**BOLUM["replikler"][0], "ifade": "uzaylı"}]}
     with pytest.raises(ValueError, match="uzaylı"):
         bolum_dogrula(b, tmp_path)
+
+
+def test_yakin_kamera_sahne_disina_tasmaz():
+    c = cizelge(BOLUM, {1: V(30), 2: V(45)})
+    for k in c["kareler"]:
+        z, x = k["kamera"]["zoom"], k["kamera"]["x"]
+        assert x - 540 / z >= 10 and x + 540 / z <= 1070, (z, x)
