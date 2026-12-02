@@ -460,11 +460,16 @@ window.kare = (a) => {
     kar("karUzak", 50, 70, 60); kar("karYakin", 170, 150, 200);
     // planlar: yandan geniş takip → baş kalkınca yüze yakın plan → orta plan, sonda kararma
     const basY = AY - 1080 * S, basX = AX + 50 * S;
-    // tam boy çerçeve (ayakkabılar görünür), bir tık daha yakın; baş kalkınca hafifçe sokulur
+    // tam boy çerçeve (ayakkabılar görünür); baş kalkınca kamera yavaşça yüze sokulur, sonra yavaşça geri çekilir
     const tam = zz => ({ zoom: zz, x: AX + 80, y: AY - 860 / zz });
-    if (t < 5.0) ozelKamera = tam(1.55 + 0.04 * t / 5);
-    else if (t < 10.4) ozelKamera = tam(1.59 + 0.12 * ease((t - 5.0) / 1.4));
-    else ozelKamera = tam(1.71 - 0.08 * ease((t - 10.4) / 3) + 0.04 * (t - 10.4) / 12);
+    const yuz = { zoom: 3.0, x: AX + 40, y: AY - 1050 * S };
+    const karis = (A, B, u) => { const e = ease(u), zl = Math.exp(Math.log(A.zoom) + (Math.log(B.zoom) - Math.log(A.zoom)) * e);
+      return { zoom: zl, x: A.x + (B.x - A.x) * e, y: A.y + (B.y - A.y) * e }; };
+    if (t < 4.8) ozelKamera = tam(1.55 + 0.04 * t / 4.8);
+    else if (t < 7.6) ozelKamera = karis(tam(1.59), yuz, (t - 4.8) / 2.8);              // yavaşça yüze yaklaş
+    else if (t < 8.6) ozelKamera = { ...yuz, zoom: 3.0 + 0.06 * (t - 7.6) };             // kısa bekleyiş
+    else if (t < 11.8) ozelKamera = karis({ ...yuz, zoom: 3.06 }, tam(1.6), (t - 8.6) / 3.2);  // yavaşça geri çekil
+    else ozelKamera = tam(1.6 + 0.06 * (t - 11.8) / 10.7);
     const z = ozelKamera.zoom;
     ozelKamera.y = Math.min(Math.max(ozelKamera.y, 900 / z), 1920 - 1020 / z);
     ozelKamera.x = Math.min(Math.max(ozelKamera.x, 540 / z), 1080 - 540 / z);
