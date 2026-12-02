@@ -23,6 +23,10 @@ const POZ = {
   el_salla:     { sol: [12, -98],  sag: [150, 6], sallaSag: 22 },
   kafa_kasi:    { sol: [12, -98],  sag: [172, 128], sallaSag: 8 },
   kollar_bagli: { sol: [24, -118], sag: [30, -110] },
+  atar:         { sol: [96, 70],   sag: [96, 70], salla: 34 },
+  omza_el:      { sol: [12, -98],  sag: [105, -27] },
+  yalvar:       { sol: [34, -150], sag: [34, -150] },
+  dur_isareti:  { sol: [12, -98],  sag: [122, 62] },
   telefon_kulak: { sol: [129, 94], sag: [12, -98] },
   telefona_bak: { sol: [6, -100], sag: [12, -98] },
 };
@@ -43,6 +47,7 @@ function refAl(g) {
     kolSag: { ust: q(".kolSag .ust"), alt: q(".kolSag .alt"), parmak: q(".kolSag .parmak") },
     baz: g.getAttribute("transform"),
     esya: q(".kolSol .esya"), esyaTurleri: Object.fromEntries(qa(".kolSol .esya > g > g").map(e => [e.getAttribute("class").slice(2), e])),
+    bacakKok: [q(".bacakSol"), q(".bacakSag")],
     bacakSol: { uyluk: q(".bacakSol .uyluk"), diz: q(".bacakSol .diz") },
     bacakSag: { uyluk: q(".bacakSag .uyluk"), diz: q(".bacakSag .diz") },
   };
@@ -147,6 +152,16 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
       gr += 6 * Math.sin(Math.min(1, s * 3) * Math.PI / 2); break;
   }
   if (konusuyor) { gy -= d.m * 14; gr += yon * 3 + d.m * 2 * Math.sin(t * 5); }
+  // Atar: tepinerek zıplama ve gövdeyi savurma
+  if (d.poz === "atar") { gy -= Math.abs(Math.sin(t * 8)) * 55; gr += Math.sin(t * 8) * 9; }
+  // Diz çökme: gövde aşağı iner, bacaklar kısalır (dizlerin üstünde)
+  const kd = gecis.kd ?? (d.diz ? 1 : 0);
+  if (kd > 0) { gy += 300 * kd; gr += 4 * kd; }
+  for (const b of r.bacakKok) {
+    if (!b) continue;
+    const baz = b._baz ?? (b._baz = b.getAttribute("transform"));
+    b.setAttribute("transform", kd > 0 ? `${baz} scale(1 ${(1 - 0.63 * kd).toFixed(3)})` : baz);
+  }
   const yuruyor = d.adim != null;
   if (yuruyor) { gy -= Math.abs(Math.sin(d.adim)) * 16; gr += Math.sin(d.adim) * 3.5; }
   // Bacaklar: yürürken sırayla kalkar (ön görünüşte adım), dururken düz

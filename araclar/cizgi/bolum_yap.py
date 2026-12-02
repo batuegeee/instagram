@@ -25,6 +25,32 @@ STILLER = {"husnu": "&H00FFFFFF", "nermin": "&H00C58BFF", "mucahit": "&H0000E5FF
            "gorevli": "&H00C58BFF", "arayan": "&H0000E5FF"}
 
 
+ARA_RENK = "&H0001ADE1"   # hardal sarısı (#E1AD01) — ara yazılar
+
+
+def stil_haritasi(bolum: dict) -> dict:
+    """Karakter başına altyazı rengi; bolum.json'da "altyazi_rengi": "beyaz" ise hepsi beyaz."""
+    st = {k: STILLER.get(k, "&H00FFFFFF") for k in set(STILLER) | set(bolum.get("karakterler", []))}
+    if bolum.get("altyazi_rengi") == "beyaz":
+        st = {k: "&H00FFFFFF" for k in st}
+    return st
+
+
+def ara_yazi_ekle(ass: Path, ara_yazilar: list) -> None:
+    """Hardal sarısı, ortalanmış, yavaşça beliren/kaybolan ara yazılar (başlık kartları)."""
+    if not ara_yazilar:
+        return
+    from reel_yap import zaman, ass_kacis
+    s = ass.read_text(encoding="utf-8")
+    stil = (f"Style: Ara,DejaVu Sans,86,{ARA_RENK},{ARA_RENK},&H00000000,&H90000000,-1,0,0,0,100,100,2,0,1,7,3,5,"
+            "70,70,0,1\n")
+    s = s.replace("\n[Events]", stil + "\n[Events]", 1)
+    for y in ara_yazilar:
+        s += (f"Dialogue: 1,{zaman(y['bas'])},{zaman(y['bit'])},Ara,,0,0,0,,"
+              f"{{\\fad(350,450)}}{ass_kacis(y['metin'])}\n")
+    ass.write_text(s, encoding="utf-8")
+
+
 def altyazi_metni(metin: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", "", metin)).strip()
 
@@ -75,14 +101,27 @@ def main():
 
     cmd = ["ffmpeg", "-y", "-framerate", str(fps), "-i", str(kareler / "%05d.jpg"), "-i", str(ses)]
     vf = "null"
+    if bolum.get("sinematik"):
+        # renk ayarı + film greni + köşe kararması + ince sinema bantları (altyazıdan önce: yazılar net kalsın)
+        vf = ("eq=contrast=1.07:saturation=1.12:gamma=0.98,colorbalance=rs=0.04:gs=0.01:bs=-0.04,"
+              "vignette=PI/4.5,noise=alls=6:allf=t+u,"
+              "drawbox=x=0:y=0:w=iw:h=84:color=black:t=fill,drawbox=x=0:y=ih-84:w=iw:h=84:color=black:t=fill")
     if not a.altyazisiz:
         ass = tmp / "altyazi.ass"
         ass_yaz([(r["bas"] / fps, r["bit"] / fps + 0.15, r["konusan"], altyazi_metni(r["metin"]))
-                 for r in c["replikler"] if r["konusan"] and altyazi_metni(r["metin"])], ass, STILLER,
-                **({"margin_v": 240, "hizalama": 8} if c["sahne"] == "ayakta"
+                 for r in c["replikler"] if r["konusan"] and altyazi_metni(r["metin"])], ass, stil_haritasi(bolum),
+                **({"margin_v": 240, "hizalama": 8} if c["sahne"] in ("ayakta", "yol")
                    else {"margin_v": 985} if c["sahne"] == "telefon"   # üst yarıda, masanın önünde
                    else {"margin_v": 230}))
-        vf = f"ass={ass}"
+        # repliğe bağlı ara yazılar: o repliğin süresince görünür (son replikte video sonuna kadar)
+        ara = list(bolum.get("ara_yazilar", []))
+        bilgi = {r["no"]: r for r in bolum["replikler"]}
+        for i, r in enumerate(c["replikler"]):
+            if bilgi[r["no"]].get("ara_yazi"):
+                son_k = c["replikler"][i + 1]["bas"] if i + 1 < len(c["replikler"]) else c["toplam_kare"]
+                ara.append({"bas": r["bas"] / fps + 0.15, "bit": son_k / fps, "metin": bilgi[r["no"]]["ara_yazi"]})
+        ara_yazi_ekle(ass, ara)
+        vf = (vf + "," if vf != "null" else "") + f"ass={ass}"
     if a.muzik:
         cmd += ["-stream_loop", "-1", "-i", str(a.muzik), "-filter_complex",
                 f"[0:v]{vf}[v];[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]",

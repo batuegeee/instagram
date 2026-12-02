@@ -49,3 +49,17 @@ def test_ust_hizali_altyazi(tmp_path):
     ass_yaz([(0, 1, "Ana", "x")], hedef, hizalama=8, margin_v=230)
     stil = [s for s in hedef.read_text(encoding="utf-8").splitlines() if s.startswith("Style:")][0]
     assert stil.split(",")[18] == "8" and stil.split(",")[21] == "230"
+
+
+def test_beyaz_altyazi_ve_hardal_ara_yazi(tmp_path):
+    from bolum_yap import stil_haritasi, ARA_RENK
+    st = stil_haritasi({"altyazi_rengi": "beyaz"})
+    assert set(st.values()) == {"&H00FFFFFF"}
+    assert ARA_RENK == "&H0001ADE1"   # hardal sarısı #E1AD01 (ASS: BGR sırası)
+
+
+def test_her_karakterin_altyazi_stili_var():
+    from bolum_yap import stil_haritasi
+    st = stil_haritasi({"altyazi_rengi": "beyaz", "karakterler": ["polis", "koylu", "yeni_biri"]})
+    assert {"polis", "koylu", "yeni_biri"} <= set(st)
+    assert stil_haritasi({"karakterler": ["yeni_biri"]})["yeni_biri"] == "&H00FFFFFF"

@@ -1,0 +1,439 @@
+{
+ "baslik": "Amirim Yazmayın",
+ "sahne": "yol",
+ "bosluk_kare": 0,
+ "sinematik": true,
+ "altyazi_rengi": "beyaz",
+ "karakterler": [
+  "polis",
+  "koylu"
+ ],
+ "baslangic": {
+  "koylu": -350,
+  "polis": 800
+ },
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı)",
+ "replikler": [
+  {
+   "no": 1,
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "tepkiler": {
+    "polis": {
+     "ifade": "kizgin",
+     "poz": "dur_isareti"
+    },
+    "koylu": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "efekt": "durdurma",
+   "ara_yazi": "AMİRİM YAZMAYIN!"
+  },
+  {
+   "no": 2,
+   "konusan": "koylu",
+   "metin": "Amirim yazmayın, gözünüzü seveyim!",
+   "kamera": "genis",
+   "tepkiler": {
+    "polis": {
+     "ifade": "normal",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "aglama",
+   "poz": "yalvar",
+   "yuru": {
+    "koylu": 450
+   },
+   "esya": {
+    "polis": "ceza_defteri"
+   }
+  },
+  {
+   "no": 3,
+   "konusan": "polis",
+   "metin": "Yazmak zorundayım.",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "utanc",
+     "poz": "yalvar"
+    }
+   },
+   "ifade": "normal",
+   "poz": "telefona_bak"
+  },
+  {
+   "no": 4,
+   "konusan": "koylu",
+   "metin": "Ne ki amirim? Siz Amasyalı mısınız?",
+   "kamera": "yakin",
+   "tepkiler": {
+    "polis": {
+     "ifade": "yan_bakis",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "sinsi",
+   "poz": "isaret"
+  },
+  {
+   "no": 5,
+   "konusan": "polis",
+   "metin": "Değilim.",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "yan_bakis",
+   "poz": "telefona_bak"
+  },
+  {
+   "no": 6,
+   "konusan": "koylu",
+   "metin": "Ben de değilim! Hemşeri sayılırız. Yazmayın amirim!",
+   "kamera": "iki",
+   "tepkiler": {
+    "polis": {
+     "ifade": "goz_devir",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "eller_havada"
+  },
+  {
+   "no": 7,
+   "konusan": "polis",
+   "metin": "Yav hadi kardeşim.",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "aglama",
+     "poz": "yalvar"
+    }
+   },
+   "ifade": "goz_devir",
+   "poz": "telefona_bak"
+  },
+  {
+   "no": 8,
+   "konusan": "koylu",
+   "metin": "Amirim, Allah aşkına! Amirim... Konuşsanız telefonla!",
+   "kamera": "iki",
+   "tepkiler": {
+    "polis": {
+     "ifade": "yan_bakis",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "aglama",
+   "poz": "yalvar"
+  },
+  {
+   "no": 9,
+   "konusan": "polis",
+   "metin": "Kim, Ankara'dan tanıdık mı?",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "aglama",
+     "poz": "yalvar"
+    }
+   },
+   "ifade": "soru",
+   "poz": "telefona_bak"
+  },
+  {
+   "no": 10,
+   "konusan": "koylu",
+   "metin": "Yok, annem! Yalvarıyor bak, günahsız kadın!",
+   "kamera": "genis",
+   "tepkiler": {
+    "polis": {
+     "ifade": "sok",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "aglama",
+   "poz": "yalvar",
+   "diz": {
+    "koylu": true
+   }
+  },
+  {
+   "no": 11,
+   "konusan": "koylu",
+   "metin": "Amirim, size yalvardığım kadar Allah'a yalvaraydım, günahlarım mahvolurdu! Gözünüzü seveyim!",
+   "kamera": "iki",
+   "tepkiler": {
+    "polis": {
+     "ifade": "utanc",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "aglama",
+   "poz": "yalvar"
+  },
+  {
+   "no": 12,
+   "konusan": "polis",
+   "metin": "Tövbe estağfurullah ya.",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "aglama",
+     "poz": "yalvar"
+    }
+   },
+   "ifade": "utanc",
+   "poz": "kafa_kasi"
+  },
+  {
+   "no": 13,
+   "konusan": "koylu",
+   "metin": "Amirim, yazmayın.",
+   "kamera": "iki",
+   "tepkiler": {
+    "polis": {
+     "ifade": "normal",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "aglama",
+   "poz": "yalvar"
+  },
+  {
+   "no": 14,
+   "konusan": "polis",
+   "metin": "Yazmak zorundayım.",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "sok",
+     "poz": "yalvar"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "telefona_bak"
+  },
+  {
+   "no": 15,
+   "konusan": "koylu",
+   "metin": "Yaz! İki katını yaz! Hayırdır ya!",
+   "kamera": "genis",
+   "tepkiler": {
+    "polis": {
+     "ifade": "sok",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "atar",
+   "diz": {
+    "koylu": false
+   }
+  },
+  {
+   "no": 16,
+   "konusan": "polis",
+   "metin": "Allah Allah...",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "kizgin",
+     "poz": "atar"
+    }
+   },
+   "ifade": "sok",
+   "poz": "telefona_bak"
+  },
+  {
+   "no": 17,
+   "konusan": "koylu",
+   "metin": "Hadi, iki katını yaz! Teması yok arabama, dokunmayın amirim!",
+   "kamera": "genis",
+   "tepkiler": {
+    "polis": {
+     "ifade": "sok",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "atar",
+   "yuru": {
+    "koylu": 330
+   }
+  },
+  {
+   "no": 18,
+   "konusan": "koylu",
+   "metin": "Yok, gerekirse yakarım ben bu arabayı! Tamam, yaz, istediğini yaz, hadi!",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "polis": {
+     "ifade": "sok",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "atar",
+   "yuru": {
+    "koylu": 470
+   }
+  },
+  {
+   "no": 19,
+   "konusan": "polis",
+   "metin": "Ne oluyor sana ya?",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "kizgin",
+     "poz": "kollar_bagli"
+    }
+   },
+   "ifade": "sok",
+   "poz": "eller_havada"
+  },
+  {
+   "no": 20,
+   "konusan": "koylu",
+   "metin": "He, hadi.",
+   "kamera": "yakin",
+   "tepkiler": {
+    "polis": {
+     "ifade": "goz_devir",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "yan_bakis",
+   "poz": "kollar_bagli"
+  },
+  {
+   "no": 21,
+   "konusan": "polis",
+   "metin": "Bagajda ilk yardım kitin yoktu, ona da bir dört bin yazıyorum.",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "sok",
+     "poz": "kollar_bagli"
+    }
+   },
+   "ifade": "sinsi",
+   "poz": "telefona_bak"
+  },
+  {
+   "no": 22,
+   "konusan": "koylu",
+   "metin": "Amirim, gözünüzü seveyim, bir an gaflet ettim! Valla...",
+   "kamera": "iki",
+   "tepkiler": {
+    "polis": {
+     "ifade": "sinsi",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "aglama",
+   "poz": "yalvar"
+  },
+  {
+   "no": 23,
+   "konusan": "polis",
+   "metin": "Ne oldu?",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "aglama",
+     "poz": "yalvar"
+    }
+   },
+   "ifade": "soru",
+   "poz": "telefona_bak"
+  },
+  {
+   "no": 24,
+   "konusan": "koylu",
+   "metin": "Amirim ya, ben öyle kazanıyorum... Yok, yazma! Ankara'da tanıdıklarım var!",
+   "kamera": "iki",
+   "tepkiler": {
+    "polis": {
+     "ifade": "yan_bakis",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "sinsi",
+   "poz": "isaret"
+  },
+  {
+   "no": 25,
+   "konusan": "polis",
+   "metin": "Kim var lan?",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "telefona_bak"
+  },
+  {
+   "no": 26,
+   "konusan": "koylu",
+   "metin": "Siz, amirim! Artık arkadaş olduk ya!",
+   "kamera": "iki",
+   "tepkiler": {
+    "polis": {
+     "ifade": "sok",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "omza_el",
+   "yuru": {
+    "koylu": 360
+   }
+  },
+  {
+   "no": 27,
+   "konusan": "koylu",
+   "metin": "Bir çay okey mi amirim? Bir çayı da hak ettim.",
+   "kamera": "iki",
+   "tepkiler": {
+    "polis": {
+     "ifade": "goz_devir",
+     "poz": "telefona_bak"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "omza_el"
+  },
+  {
+   "no": 28,
+   "konusan": null,
+   "metin": "",
+   "kamera": "iki",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "mutlu",
+     "poz": "omza_el"
+    },
+    "polis": {
+     "ifade": "goz_devir",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "kapanis",
+   "ara_yazi": "TİPLER SAHADA"
+  }
+ ]
+}
