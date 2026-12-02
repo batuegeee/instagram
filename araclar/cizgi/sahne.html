@@ -113,7 +113,7 @@ window.kare = (a) => {
   }
   const c = a.kamera, sx = c.sarsinti ? Math.sin(a.t * 47) * 9 : 0, sy = c.sarsinti ? Math.cos(a.t * 53) * 9 : 0;
   document.getElementById("kamera").setAttribute("transform",
-    `translate(${540 + sx} ${900 + sy}) scale(${c.zoom}) translate(${-c.x} -900)`);
+    `translate(${540 + sx} ${900 + sy}) scale(${c.zoom}) translate(${-c.x} ${-(c.y ?? 900)})`);
 };
 </script>
 </body></html>

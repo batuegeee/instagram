@@ -34,18 +34,22 @@ def bolum_dogrula(bolum: dict, klasor: Path) -> None:
             raise ValueError(f"Replik {no}: bilinmeyen kamera '{r['kamera']}'")
 
 
-def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None) -> dict:
+def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None, ayakta: bool = False) -> dict:
     """Plan başında doğrudan kesme; plan boyunca %4'e kadar yavaş yaklaşma.
     Hafif taşma payı (1.03) sarsıntıda kenarları gizler; x sahne içinde tutulur."""
     tur = r.get("kamera", "genis")
     yaklas = 1 + 0.04 * ilerleme
-    if tur == "genis":
-        return {"zoom": round(1.03 * yaklas, 4), "x": 540, "sarsinti": 0}
+    ekran_disi = konusan_x is not None and not (60 <= konusan_x <= 1020)
+    if tur == "genis" or ekran_disi:   # konuşan henüz kadraja girmediyse geniş plan
+        return {"zoom": round(1.03 * yaklas, 4), "x": 540, "y": 900, "sarsinti": 1 if tur == "sarsinti" else 0}
     z = 1.35 * yaklas
     yari = 540 / z + 12
     hedef = konusan_x if konusan_x is not None else KARAKTER_X.get(r["konusan"], 540)
     x = min(max(hedef, yari), 1080 - yari)
-    return {"zoom": round(z, 4), "x": round(x, 1), "sarsinti": 1 if tur == "sarsinti" else 0}
+    # Ayakta sahnede yakın plan biraz aşağı bakar: üstteki altyazıya yer kalsın
+    y = 760 if ayakta else 900
+    y = min(max(y, 900 / z), 1920 - 1020 / z)
+    return {"zoom": round(z, 4), "x": round(x, 1), "y": round(y, 1), "sarsinti": 1 if tur == "sarsinti" else 0}
 
 
 class _Yuruyus:
@@ -100,7 +104,7 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
                 k[kid] = {"agiz": agiz["s"], "m": agiz["m"], **d, **konum.get(kid, {})}
             kx = konum[r["konusan"]]["x"] if yy else None
             kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"],
-                            "kamera": _kamera(r, j / (len(v) + ek), kx), "k": k})
+                            "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta), "k": k})
         t = bit + ek
     return {"fps": fps, "toplam_kare": len(kareler), "arka_plan": bolum.get("arka_plan", "salon"),
             "sahne": "ayakta" if ayakta else "masa",

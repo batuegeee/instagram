@@ -53,3 +53,18 @@ def test_yuru_bilinmeyen_karakter_hatasi(tmp_path):
     b = {**AYAKTA, "replikler": [{"no": 1, "konusan": "husnu", "metin": "x", "yuru": {"dede": 100}}]}
     with pytest.raises(ValueError, match="dede"):
         bolum_dogrula(b, tmp_path)
+
+
+def test_konusan_ekran_disindaysa_genis_plan():
+    b = {**AYAKTA, "replikler": [{"no": 1, "konusan": "mucahit", "metin": "x", "kamera": "yakin",
+                                  "yuru": {"mucahit": 540}}]}
+    c = cizelge(b, {1: V(90)})
+    assert c["kareler"][0]["kamera"]["zoom"] < 1.1          # henüz kapıda: geniş plan
+    assert c["kareler"][80]["kamera"]["zoom"] >= 1.35       # içeri girince yakın plan
+
+
+def test_ayakta_kamera_sahne_disina_tasmaz_dikeyde():
+    c = cizelge(AYAKTA, {1: V(90), 2: V(30)})
+    for k in c["kareler"]:
+        z, y = k["kamera"]["zoom"], k["kamera"]["y"]
+        assert 900 - y * z <= 0 and 900 + (1920 - y) * z >= 1920, (z, y)

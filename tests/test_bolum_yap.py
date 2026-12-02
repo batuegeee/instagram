@@ -42,3 +42,10 @@ def test_turkce_altyazi_kacisi(tmp_path):
 
 def test_duygu_etiketleri_altyazidan_cikar():
     assert altyazi_metni("[shouting] Kumanda [laughs] nerede?") == "Kumanda nerede?"
+
+
+def test_ust_hizali_altyazi(tmp_path):
+    hedef = tmp_path / "u.ass"
+    ass_yaz([(0, 1, "Ana", "x")], hedef, hizalama=8, margin_v=230)
+    stil = [s for s in hedef.read_text(encoding="utf-8").splitlines() if s.startswith("Style:")][0]
+    assert stil.split(",")[18] == "8" and stil.split(",")[21] == "230"

@@ -76,7 +76,8 @@ def main():
     if not a.altyazisiz:
         ass = tmp / "altyazi.ass"
         ass_yaz([(r["bas"] / fps, r["bit"] / fps + 0.15, r["konusan"], altyazi_metni(r["metin"]))
-                 for r in c["replikler"]], ass, STILLER, margin_v=230)
+                 for r in c["replikler"]], ass, STILLER,
+                **({"margin_v": 240, "hizalama": 8} if c["sahne"] == "ayakta" else {"margin_v": 230}))
         vf = f"ass={ass}"
     if a.muzik:
         cmd += ["-stream_loop", "-1", "-i", str(a.muzik), "-filter_complex",
