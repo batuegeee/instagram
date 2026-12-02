@@ -23,6 +23,7 @@ const POZ = {
   el_salla:     { sol: [12, -98],  sag: [150, 6], sallaSag: 22 },
   kafa_kasi:    { sol: [12, -98],  sag: [172, 128], sallaSag: 8 },
   kollar_bagli: { sol: [24, -118], sag: [30, -110] },
+  telefon_kulak: { sol: [129, 94], sag: [12, -98] },
   telefona_bak: { sol: [6, -100], sag: [12, -98] },
 };
 const AGIZ_SEKIL = ["X", "M", "A", "E", "O", "S"];

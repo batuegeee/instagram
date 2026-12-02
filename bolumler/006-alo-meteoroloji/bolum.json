@@ -1,0 +1,127 @@
+{
+ "baslik": "Alo Meteoroloji",
+ "sahne": "telefon",
+ "bosluk_kare": 0,
+ "karakterler": [
+  "gorevli",
+  "arayan"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı)",
+ "replikler": [
+  {
+   "no": 1,
+   "konusan": "arayan",
+   "metin": "[shouting] Alo, orası meteoroloji mi?",
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "kamera": "genis",
+   "tepkiler": {
+    "gorevli": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "esya": {
+    "arayan": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 2,
+   "konusan": "gorevli",
+   "metin": "Evet buyrun, meteoroloji müşteri hizmetleri.",
+   "ifade": "mutlu",
+   "poz": "dinlen",
+   "kamera": "genis",
+   "tepkiler": {
+    "arayan": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "konusan": "arayan",
+   "metin": "Meteoroloji hanım, bizim Karaca'da çok kar yağıyor, Gülenca'da hiç kar yağmıyor!",
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "kamera": "genis",
+   "tepkiler": {
+    "gorevli": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "konusan": "gorevli",
+   "metin": "Ben nereden bileyim, tahminleri söylüyorum size beyefendi.",
+   "ifade": "goz_devir",
+   "poz": "eller_havada",
+   "kamera": "genis",
+   "tepkiler": {
+    "arayan": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "konusan": "arayan",
+   "metin": "Kız, Allah senin paranı versin! Siz torpil yapıyorsunuz, torpilci! Siz torpilci misiniz?",
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "gorevli": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "konusan": "gorevli",
+   "metin": "Bir kaybolun gidin ya!",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "kamera": "genis",
+   "tepkiler": {
+    "arayan": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "konusan": "arayan",
+   "metin": "Allah senin cezanı versin, siz torpil yapıyorsun, torpil!",
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "gorevli": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "konusan": "gorevli",
+   "metin": "Bir bitmediniz, bir gidin ya! Hepiniz aynısınız!",
+   "ifade": "kizgin",
+   "poz": "eller_havada",
+   "kamera": "genis",
+   "tepkiler": {
+    "arayan": {
+     "ifade": "aglama",
+     "poz": "telefon_kulak"
+    }
+   }
+  }
+ ]
+}

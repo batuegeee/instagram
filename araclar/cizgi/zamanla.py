@@ -43,13 +43,13 @@ def bolum_dogrula(bolum: dict, klasor: Path) -> None:
             raise ValueError(f"Replik {no}: bilinmeyen kamera '{r['kamera']}'")
 
 
-def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None, ayakta: bool = False) -> dict:
+def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None, ayakta: bool = False, bolunmus: bool = False) -> dict:
     """Plan başında doğrudan kesme; plan boyunca %4'e kadar yavaş yaklaşma.
     Hafif taşma payı (1.03) sarsıntıda kenarları gizler; x sahne içinde tutulur."""
     tur = r.get("kamera", "genis")
     yaklas = 1 + 0.04 * ilerleme
     ekran_disi = konusan_x is not None and not (60 <= konusan_x <= 1020)
-    if tur == "genis" or ekran_disi:   # konuşan henüz kadraja girmediyse geniş plan
+    if tur == "genis" or ekran_disi or bolunmus:   # bölünmüş ekranda hep geniş plan   # konuşan henüz kadraja girmediyse geniş plan
         return {"zoom": round(1.03 * yaklas, 4), "x": 540, "y": 900, "sarsinti": 1 if tur == "sarsinti" else 0}
     z = 1.35 * yaklas
     yari = 540 / z + 12
@@ -116,7 +116,7 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
             kx = konum[r["konusan"]]["x"] if yy and r["konusan"] else None
             efekt = {"ad": r["efekt"], "t": round(j / fps, 4)} if r.get("efekt") else None
             kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"], "efekt": efekt,
-                            "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta), "k": k})
+                            "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta, bolum.get("sahne") == "telefon"), "k": k})
         t = bit + ek
     return {"fps": fps, "toplam_kare": len(kareler), "arka_plan": bolum.get("arka_plan", "salon"),
             "sahne": bolum.get("sahne", "masa"),

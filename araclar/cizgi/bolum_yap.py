@@ -21,7 +21,8 @@ from reel_yap import ass_yaz  # noqa: E402
 
 # ASS renkleri (&HAABBGGRR): Hüsnü beyaz, Nermin pembe, Mücahit sarı
 STILLER = {"husnu": "&H00FFFFFF", "nermin": "&H00C58BFF", "mucahit": "&H0000E5FF",
-           "sofor": "&H0000E5FF", "ozgur": "&H00FFFFFF"}
+           "sofor": "&H0000E5FF", "ozgur": "&H00FFFFFF",
+           "gorevli": "&H00C58BFF", "arayan": "&H0000E5FF"}
 
 
 def altyazi_metni(metin: str) -> str:
@@ -78,7 +79,9 @@ def main():
         ass = tmp / "altyazi.ass"
         ass_yaz([(r["bas"] / fps, r["bit"] / fps + 0.15, r["konusan"], altyazi_metni(r["metin"]))
                  for r in c["replikler"] if r["konusan"] and altyazi_metni(r["metin"])], ass, STILLER,
-                **({"margin_v": 240, "hizalama": 8} if c["sahne"] == "ayakta" else {"margin_v": 230}))
+                **({"margin_v": 240, "hizalama": 8} if c["sahne"] == "ayakta"
+                   else {"margin_v": 985} if c["sahne"] == "telefon"   # üst yarıda, masanın önünde
+                   else {"margin_v": 230}))
         vf = f"ass={ass}"
     if a.muzik:
         cmd += ["-stream_loop", "-1", "-i", str(a.muzik), "-filter_complex",

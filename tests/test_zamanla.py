@@ -94,3 +94,9 @@ def test_sahne_adi_cizelgeye_aynen_gecer():
     c = cizelge({**BOLUM, "sahne": "araba"}, {1: V(30), 2: V(45)})
     assert c["sahne"] == "araba"
     assert "x" not in c["kareler"][0]["k"]["husnu"]
+
+
+def test_bolunmus_ekranda_kamera_yakinlasmaz():
+    c = cizelge({**BOLUM, "sahne": "telefon"}, {1: V(30), 2: V(45)})
+    for k in c["kareler"]:
+        assert k["kamera"]["zoom"] < 1.1 and k["kamera"]["x"] == 540
