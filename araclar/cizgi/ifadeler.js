@@ -11,6 +11,7 @@ const IFADE = {
   aglama:    { kas: [-24, -8], kapak: .45, gozOlcek: 1,    bebek: [0, 4, .9],   agiz: "aglama", gozyasi: 1 },
   mutlu:     { kas: [-6, -12], kapak: 0,   gozOlcek: 1.05, bebek: [0, 0, 1],    agiz: "gulumse", yanak: .7, altkapak: .3 },
   unlem:     { kas: [-6, -30], kapak: 0,   gozOlcek: 1.25, bebek: [0, 0, .6],   agiz: "sok", isaret: "!", zipla: 1 },
+  huzunlu:   { kas: [-16, -4], kapak: .42, gozOlcek: 1,    bebek: [0, 9, .9],   agiz: "duz", yanak: .15 },
   soru:      { kas: [6, 0],    kapak: .15, gozOlcek: 1,    bebek: [8, -8, 1],   agiz: "yamuk", kas2Ek: -26, isaret: "?", egim: 8 },
 };
 // [üst kol, ön kol] açıları; pozitif = dışa/yukarı. sol / sag ayrı.
@@ -27,6 +28,7 @@ const POZ = {
   omza_el:      { sol: [12, -98],  sag: [105, -27] },
   yalvar:       { sol: [34, -150], sag: [34, -150] },
   dur_isareti:  { sol: [12, -98],  sag: [122, 62] },
+  cep:          { sol: [3, -4],    sag: [3, -4] },
   telefon_kulak: { sol: [129, 94], sag: [12, -98] },
   telefona_bak: { sol: [6, -100], sag: [12, -98] },
 };
@@ -125,7 +127,12 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   let dy = Math.sin(t * 3) * 2 + d.m * 6;
   if (d.ifade === "kizgin") egim += Math.sin(t * 30) * 2.5;
   if (gecis.k < 1 && f.zipla) dy -= Math.sin(gecis.k * Math.PI) * 40;
-  r.kafa.setAttribute("transform", `rotate(${egim} 0 160) translate(0 ${dy})`);
+  const egik = d.egik || 0, don = d.don || 0;
+  if (egik || don) {
+    dy += egik * 34; egim += don * 6;
+    for (const gz of r.gozler) gz.bebek.setAttribute("transform", (gz.bebek.getAttribute("transform") || "") + ` translate(${don * 16} ${egik * 12})`);
+  }
+  r.kafa.setAttribute("transform", `rotate(${egim} 0 160) translate(${don * 14} ${dy})`);
 
   // Gövde hareketi: ifadeye göre zıplama, eğilme, çökme, sallanma
   const s = gecis.s ?? 9;                                  // ifade değişiminden beri geçen sn

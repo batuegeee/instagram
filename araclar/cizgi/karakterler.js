@@ -202,6 +202,27 @@ const KARAKTERLER = {
     ekstra: `
       <path ${CIZGI} d="M-80 84 Q-40 52 0 66 Q40 52 80 84 Q56 100 28 92 Q12 104 0 88 Q-12 104 -28 92 Q-56 100 -80 84Z" fill="#1d1612"/>`,
   },
+  genc: {
+    x: 540, y: 900, olcek: 0.8, ayakta: { y: 900, olcek: 0.8 },
+    kalca: 760, uyluk: 240, baldir: 220, pantolon: "#121318", ayakkabi: "#0b0b0e",
+    ten: "#eec3a4", tenKoyu: "#d3a283", gozR: 34, gozX: 58, gozY: -4, agizY: 104, agizOlcek: 0.95,
+    kol: "#17181e", kolKoyu: "#101115",
+    govde: (k) => `
+      <path ${CIZGI} d="M-122 215 Q-158 205 -180 262 Q-212 560 -200 1010 L200 1010 Q212 560 180 262 Q158 205 122 215 Q0 248 -122 215Z" fill="#17181e"/>
+      <path ${INCE} d="M-60 222 L-8 420 L-110 300Z M60 222 L8 420 L110 300Z" fill="#22242c"/>
+      <path d="M0 420 L0 1010" stroke="#0b0b0e" stroke-width="6"/>
+      <circle cx="-26" cy="520" r="9" fill="#2c2e36"/><circle cx="-26" cy="640" r="9" fill="#2c2e36"/><circle cx="-26" cy="760" r="9" fill="#2c2e36"/>
+      <path d="M-150 640 L-80 640 M80 640 L150 640" stroke="#0b0b0e" stroke-width="7"/>
+      <path ${CIZGI} d="M-96 212 Q0 262 96 212 L104 268 Q0 320 -104 268Z" fill="#0d0d10"/>
+      <path ${CIZGI} d="M30 270 L70 470 L28 482 L4 290Z" fill="#0d0d10"/>
+      <g stroke="#2a2a32" stroke-width="5"><line x1="36" y1="440" x2="66" y2="436"/><line x1="40" y1="456" x2="68" y2="452"/></g>`,
+    sacArka: `<path ${CIZGI} d="M-156 -50 Q-170 20 -150 70 Q-134 40 -134 -10Z M156 -50 Q170 20 150 70 Q134 40 134 -10Z" fill="#0f0f12"/>`,
+    sacOn: `
+      <path ${CIZGI} d="M-156 -10 Q-176 -150 -50 -190 Q80 -212 156 -120 Q178 -60 158 -6 Q146 -72 118 -96 Q110 -56 76 -40 Q78 -84 50 -100 Q28 -46 -16 -30 Q4 -78 -10 -100 Q-46 -56 -94 -48 Q-74 -84 -86 -104 Q-120 -76 -134 -40 Q-144 -30 -156 -10Z" fill="#0f0f12"/>
+      <path d="M-150 -20 Q-156 30 -148 60 L-136 50 Q-142 10 -138 -24Z M150 -20 Q156 30 148 60 L136 50 Q142 10 138 -24Z" fill="#0f0f12"/>
+      <path d="M-70 -160 Q-20 -180 40 -164 M-110 -128 Q-80 -148 -50 -142" stroke="#3a3a44" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    ekstra: `<g fill="#9c7a62" opacity=".28"><circle cx="-60" cy="128" r="4"/><circle cx="-40" cy="142" r="4"/><circle cx="-20" cy="150" r="4"/><circle cx="0" cy="154" r="4"/><circle cx="20" cy="150" r="4"/><circle cx="40" cy="142" r="4"/><circle cx="60" cy="128" r="4"/></g>`,
+  },
 };
 
 // Sol elde tutulan eşyalar (kol dönse de dik kalsın diye JS karşı-döndürür)
@@ -377,8 +398,8 @@ function karakterSVG(id) {
       <ellipse class="yanak" cx="92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".4"/>
       ${cil}
       ${goz(k, id, -1)}${goz(k, id, 1)}
-      <g class="kas1" transform="translate(${-k.gozX} ${k.gozY - 58})"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : '#1f1a17'}"/></g>
-      <g class="kas2" transform="translate(${k.gozX} ${k.gozY - 58}) scale(-1 1)"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : '#1f1a17'}"/></g>
+      <g class="kas1" transform="translate(${-k.gozX} ${k.gozY - 58})"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : id === 'genc' ? '#0f0f12' : '#1f1a17'}"/></g>
+      <g class="kas2" transform="translate(${k.gozX} ${k.gozY - 58}) scale(-1 1)"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : id === 'genc' ? '#0f0f12' : '#1f1a17'}"/></g>
       <path ${CIZGI} d="M0 10 Q-30 60 -22 78 Q0 92 22 78 Q30 60 0 10Z" fill="${k.tenKoyu}"/>
       <g class="agiz" transform="translate(0 ${k.agizY}) scale(${k.agizOlcek})">${agizlar(k)}</g>
       ${k.ekstra}

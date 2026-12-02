@@ -111,7 +111,10 @@ def main():
     vf = "null"
     if bolum.get("sinematik"):
         # renk ayarı + film greni + köşe kararması + ince sinema bantları (altyazıdan önce: yazılar net kalsın)
-        vf = ("eq=contrast=1.07:saturation=1.12:gamma=0.98,colorbalance=rs=0.04:gs=0.01:bs=-0.04,"
+        renk = ("eq=contrast=1.10:saturation=0.82:gamma=0.95,colorbalance=rs=-0.04:gs=0.0:bs=0.07:rh=0.03:bh=-0.02,"
+                if bolum.get("renk") == "gece" else
+                "eq=contrast=1.07:saturation=1.12:gamma=0.98,colorbalance=rs=0.04:gs=0.01:bs=-0.04,")
+        vf = (renk +
               "vignette=PI/4.5,noise=alls=6:allf=t+u,"
               "drawbox=x=0:y=0:w=iw:h=84:color=black:t=fill,drawbox=x=0:y=ih-84:w=iw:h=84:color=black:t=fill")
     if not a.altyazisiz:

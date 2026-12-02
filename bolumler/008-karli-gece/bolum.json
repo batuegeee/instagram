@@ -1,0 +1,28 @@
+{
+ "baslik": "Karlı Gece",
+ "sahne": "kar_gece",
+ "sinematik": true,
+ "renk": "gece",
+ "karakterler": [
+  "genc"
+ ],
+ "kaynak": "Özgün sahne; konuşma yok. Ses: burada sentezlendi (rüzgâr, ayak sesi, hüzünlü müzik)",
+ "replikler": [
+  {
+   "no": 1,
+   "konusan": null,
+   "metin": "",
+   "efekt": "kar_yuruyus",
+   "kamera": "genis",
+   "tepkiler": {
+    "genc": {
+     "ifade": "huzunlu",
+     "poz": "cep"
+    }
+   },
+   "gizli": [
+    "genc"
+   ]
+  }
+ ]
+}
