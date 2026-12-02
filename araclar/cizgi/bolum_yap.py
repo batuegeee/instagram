@@ -111,7 +111,11 @@ def main():
     vf = "null"
     if bolum.get("sinematik"):
         # renk ayarı + film greni + köşe kararması + ince sinema bantları (altyazıdan önce: yazılar net kalsın)
-        renk = ("eq=contrast=1.10:saturation=0.82:gamma=0.95,colorbalance=rs=-0.04:gs=0.0:bs=0.07:rh=0.03:bh=-0.02,"
+        renk = ("scale=540:-2:flags=bilinear,scale=1080:1920:flags=bicubic,"     # 2003 TV/DV yumuşaklığı
+                "eq=contrast=1.06:saturation=0.74:gamma=0.97,colorbalance=rs=0.02:gs=0.03:bs=0.04:rh=0.05:gh=0.03:bh=-0.04,"
+                "rgbashift=rh=2:bh=-2,noise=alls=10:allf=t+u,"
+                if bolum.get("renk") == "2003" else
+                "eq=contrast=1.10:saturation=0.82:gamma=0.95,colorbalance=rs=-0.04:gs=0.0:bs=0.07:rh=0.03:bh=-0.02,"
                 if bolum.get("renk") == "gece" else
                 "eq=contrast=1.07:saturation=1.12:gamma=0.98,colorbalance=rs=0.04:gs=0.01:bs=-0.04,")
         vf = (renk +
