@@ -17,7 +17,7 @@ function gecisler(kareler) {
       if (d.poz !== s.poz) { s.oncePoz = s.poz; s.poz = d.poz; s.pBas = i; }
       const k = Math.min(1, (i - s.iBas) / GECIS_KARE), kp = Math.min(1, (i - s.pBas) / POZ_GECIS_KARE);
       const yum = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-      g[id] = { ifade: s.onceIfade, poz: s.oncePoz, k, kp: yum(kp) };
+      g[id] = { ifade: s.onceIfade, poz: s.oncePoz, k, kp: yum(kp), s: (i - s.iBas) / 30 };
     }
     sonuc.push(g);
   }

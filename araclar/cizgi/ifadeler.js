@@ -116,7 +116,35 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   if (d.ifade === "kizgin") egim += Math.sin(t * 30) * 2.5;
   if (gecis.k < 1 && f.zipla) dy -= Math.sin(gecis.k * Math.PI) * 40;
   r.kafa.setAttribute("transform", `rotate(${egim} 0 160) translate(0 ${dy})`);
-  r.nefes.setAttribute("transform", `translate(0 ${Math.sin(t * 1.6 + kendiX) * 5})`);
+
+  // Gövde hareketi: ifadeye göre zıplama, eğilme, çökme, sallanma
+  const s = gecis.s ?? 9;                                  // ifade değişiminden beri geçen sn
+  const yon = bakX == null ? Math.sign(540 - kendiX) : Math.sign(bakX - kendiX); // muhataba doğru
+  let gx = 0, gy = Math.sin(t * 1.6 + kendiX) * 5, gr = Math.sin(t * 1.1 + kendiX) * 1.5, olcY = 1;
+  switch (d.ifade) {
+    case "sok": case "unlem": {
+      const z = Math.abs(Math.sin(s * Math.PI * 2.4)) * 80 * Math.exp(-s * 2.2);
+      gy -= z; olcY = 1 + z / 500; gr -= yon * 5 * Math.exp(-s * 1.5); break;
+    }
+    case "kizgin":
+      gx += yon * 22 + Math.sin(t * 38) * 5; gr += yon * 7; gy -= Math.abs(Math.sin(t * 7)) * 10 * (konusuyor ? 1 : .3); break;
+    case "mutlu":
+      gy -= Math.abs(Math.sin(t * 6.5)) * 22; gr += Math.sin(t * 3.2) * 4; break;
+    case "sinsi":
+      gx += yon * 14; gr += yon * 5 + Math.sin(t * 2.4) * 3; gy += 10; break;
+    case "aglama":
+      gy += 38 + Math.sin(t * 22) * 5; gr += Math.sin(t * 2) * 2; break;
+    case "utanc":
+      gy += 22; olcY = .96; gx -= yon * 8; break;
+    case "goz_devir": case "yan_bakis":
+      gr -= yon * 5; gx -= yon * 8; break;
+    case "soru":
+      gr += 6 * Math.sin(Math.min(1, s * 3) * Math.PI / 2); break;
+  }
+  if (konusuyor) { gy -= d.m * 14; gr += yon * 3 + d.m * 2 * Math.sin(t * 5); }
+  // ayaklar masanın altında: dönme ve ölçek gövdenin altından
+  r.nefes.setAttribute("transform",
+    `translate(${gx} ${gy}) rotate(${gr} 0 700) translate(0 700) scale(1 ${olcY}) translate(0 -700)`);
 
   // Kollar (poz geçişi + konuşurken el oynatma)
   const jit = d.m * 7 * Math.sin(t * 7);
@@ -125,8 +153,15 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
     k.ust.setAttribute("transform", `rotate(${L(a0[0], a1[0], kp)})`);
     k.alt.setAttribute("transform", `translate(0 165) rotate(${L(a0[1], a1[1], kp) + ek})`);
   };
-  kolUygula(r.kolSol, p0.sol, p1.sol, jit + sall(p1));
-  kolUygula(r.kolSag, p0.sag, p1.sag, -jit + sall(p1) + (p1.sallaSag || 0) * Math.sin(t * 10));
+  // Konuşurken elleri sırayla kaldırarak jest yapsın (dinlenme/belde pozunda)
+  const jestli = konusuyor && (d.poz === "dinlen" || d.poz === "kollar_bagli");
+  const jS = jestli ? Math.max(0, Math.sin(t * 2.3)) : 0, jG = jestli ? Math.max(0, -Math.sin(t * 2.3)) : 0;
+  kolUygula(r.kolSol, p0.sol, p1.sol, jit + sall(p1) + jS * 70);
+  kolUygula(r.kolSag, p0.sag, p1.sag, -jit + sall(p1) + (p1.sallaSag || 0) * Math.sin(t * 10) + jG * 70);
+  if (jestli) {
+    r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + jS * 25})`);
+    r.kolSag.ust.setAttribute("transform", `rotate(${L(p0.sag[0], p1.sag[0], kp) + jG * 25})`);
+  }
   r.kolSag.parmak.setAttribute("opacity", p1.sagParmak && kp > .5 ? 1 : 0);
   r.kolSol.parmak.setAttribute("opacity", 0);
 }
