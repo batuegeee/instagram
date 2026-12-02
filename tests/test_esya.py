@@ -34,3 +34,11 @@ def test_bilinmeyen_esya_hatasi(tmp_path):
     b = {**B, "replikler": [{**B["replikler"][0], "esya": {"mucahit": "uzay_gemisi"}}]}
     with pytest.raises(ValueError, match="uzay_gemisi"):
         bolum_dogrula(b, tmp_path)
+
+
+def test_telefon_esyalari_ve_pozu_gecerli(tmp_path):
+    (tmp_path / "ses_1.mp3").write_bytes(b"x")
+    for esya in ("telefon", "telefon_mavi_tik", "telefon_emoji"):
+        b = {"karakterler": ["nermin"], "replikler": [
+            {"no": 1, "konusan": "nermin", "metin": "x", "poz": "telefona_bak", "esya": {"nermin": esya}}]}
+        bolum_dogrula(b, tmp_path)

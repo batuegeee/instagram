@@ -85,6 +85,38 @@ const ESYA_SVG = `
       <text x="0" y="-70" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="24" fill="#d64575">DONDURMA</text>
       <line x1="-60" y1="-80" x2="60" y2="-62" stroke="#c8452b" stroke-width="7" stroke-linecap="round"/>
     </g>
+    <g class="e-telefon" opacity="0">
+      <rect ${CIZGI} x="-46" y="-178" width="92" height="160" rx="14" fill="#1d1d24"/>
+      <rect x="-38" y="-166" width="76" height="136" rx="6" fill="#ece5dd"/>
+      <rect x="-38" y="-166" width="76" height="20" rx="6" fill="#128c7e"/>
+      <circle cx="-26" cy="-156" r="6" fill="#fff"/><rect x="-16" y="-159" width="40" height="6" rx="3" fill="#fff"/>
+      <rect x="-34" y="-140" width="50" height="14" rx="5" fill="#fff"/>
+      <rect x="-16" y="-120" width="50" height="14" rx="5" fill="#dcf8c6"/><rect x="-30" y="-100" width="64" height="22" rx="5" fill="#dcf8c6"/>
+    </g>
+    <g class="e-telefon_mavi_tik" opacity="0">
+      <rect ${CIZGI} x="-46" y="-178" width="92" height="160" rx="14" fill="#1d1d24"/>
+      <rect x="-38" y="-166" width="76" height="136" rx="6" fill="#ece5dd"/>
+      <rect x="-38" y="-166" width="76" height="20" rx="6" fill="#128c7e"/>
+      <circle cx="-26" cy="-156" r="6" fill="#fff"/><rect x="-16" y="-159" width="40" height="6" rx="3" fill="#fff"/>
+      <rect x="-34" y="-140" width="50" height="14" rx="5" fill="#fff"/>
+      <rect x="-16" y="-120" width="50" height="14" rx="5" fill="#dcf8c6"/>
+      <rect x="-30" y="-100" width="64" height="22" rx="5" fill="#dcf8c6"/>
+      <path d="M8 -88 l5 5 l9 -10 M15 -88 l5 5 l9 -10" stroke="#34b7f1" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="e-telefon_emoji" opacity="0">
+      <rect ${CIZGI} x="-46" y="-178" width="92" height="160" rx="14" fill="#1d1d24"/>
+      <rect x="-38" y="-166" width="76" height="136" rx="6" fill="#ece5dd"/>
+      <rect x="-38" y="-166" width="76" height="20" rx="6" fill="#128c7e"/>
+      <circle cx="-26" cy="-156" r="6" fill="#fff"/><rect x="-16" y="-159" width="40" height="6" rx="3" fill="#fff"/>
+      <rect x="-34" y="-140" width="50" height="14" rx="5" fill="#fff"/>
+      <rect x="-16" y="-120" width="50" height="14" rx="5" fill="#dcf8c6"/>
+      <rect x="-30" y="-100" width="64" height="22" rx="5" fill="#dcf8c6"/>
+      <path d="M8 -88 l5 5 l9 -10 M15 -88 l5 5 l9 -10" stroke="#34b7f1" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="-34" y="-74" width="40" height="38" rx="6" fill="#fff"/>
+      <circle cx="-14" cy="-55" r="14" fill="#ffd21f" stroke="#c99a00" stroke-width="2"/>
+      <circle cx="-19" cy="-59" r="2.2" fill="#3a2416"/><circle cx="-9" cy="-59" r="2.2" fill="#3a2416"/>
+      <path d="M-20 -51 Q-14 -47 -8 -51" stroke="#3a2416" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </g>
   </g></g>`;
 
 function agizlar(k) {

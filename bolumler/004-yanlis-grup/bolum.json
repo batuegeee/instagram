@@ -1,0 +1,335 @@
+{
+ "baslik": "Yanlış Grup",
+ "sahne": "ayakta",
+ "karakterler": [
+  "husnu",
+  "nermin",
+  "mucahit"
+ ],
+ "baslangic": {
+  "husnu": -260,
+  "nermin": 780,
+  "mucahit": 520
+ },
+ "sesler": {
+  "husnu": "DUnzBkwtjRWXPr6wRbmL",
+  "nermin": "Hr3W7yWIljG9YBJn39oK",
+  "mucahit": "pDx8Z50wrzWlatwIixrm"
+ },
+ "model": "eleven_v3",
+ "replikler": [
+  {
+   "no": 1,
+   "konusan": "mucahit",
+   "metin": "[shocked] Anne... telefonunda tam kırk yedi WhatsApp grubu var!",
+   "ifade": "sok",
+   "poz": "dinlen",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "mutlu",
+     "poz": "telefona_bak"
+    }
+   },
+   "esya": {
+    "nermin": "telefon"
+   }
+  },
+  {
+   "no": 2,
+   "konusan": "nermin",
+   "metin": "[proudly] Kırk yedi değil, kırk sekiz. Bugün \"Pilates Kızlar\" kuruldu.",
+   "ifade": "mutlu",
+   "poz": "telefona_bak",
+   "kamera": "yakin",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "goz_devir",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "konusan": "husnu",
+   "metin": "[sighs] Nermin, sen pilatese bir kere bile gitmedin ki.",
+   "ifade": "goz_devir",
+   "poz": "kafa_kasi",
+   "kamera": "genis",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "yan_bakis",
+     "poz": "telefona_bak"
+    }
+   },
+   "yuru": {
+    "husnu": 235
+   }
+  },
+  {
+   "no": 4,
+   "konusan": "nermin",
+   "metin": "[defensive] Gitmiyorum ama grupta çok aktifim Hüsnü!",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "konusan": "mucahit",
+   "metin": "[laughing, reading aloud] Günaydın Çiçekleri, Hayırlı Cumalar, Kuzenler Resmi, Kuzenler Resmi Olmayan...",
+   "ifade": "mutlu",
+   "poz": "isaret",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    },
+    "nermin": {
+     "ifade": "mutlu",
+     "poz": "telefona_bak"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "konusan": "nermin",
+   "metin": "[panicked] Hüsnü! Bak ne yazmışlar: Akşam dokuzdan sonra soğuk su içen bir daha uyanamıyormuş!",
+   "ifade": "sok",
+   "poz": "telefona_bak",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "konusan": "husnu",
+   "metin": "[deadpan] Nermin, ben kırk beş yıldır her gece soğuk su içiyorum.",
+   "ifade": "yan_bakis",
+   "poz": "kollar_bagli",
+   "kamera": "yakin",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "konusan": "nermin",
+   "metin": "[determined] Ben yine de herkese iletiyorum. On kişiye göndermezsem başıma iş gelirmiş!",
+   "ifade": "kizgin",
+   "poz": "telefona_bak",
+   "kamera": "genis",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    },
+    "mucahit": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "konusan": "mucahit",
+   "metin": "[laughs] Anne, o mesaj ben doğmadan önce de dolaşıyordu!",
+   "ifade": "mutlu",
+   "poz": "eller_havada",
+   "kamera": "yakin",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "yan_bakis",
+     "poz": "telefona_bak"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "konusan": "nermin",
+   "metin": "[muttering while typing] Şimdi kızlara yazayım... Kaynanam yine bu akşam geliyormuş, Allah sabır versin. Gönder!",
+   "ifade": "sinsi",
+   "poz": "telefona_bak",
+   "kamera": "yakin",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "konusan": "mucahit",
+   "metin": "[slowly, horrified] Anne... o mesajı hangi gruba attın?",
+   "ifade": "sok",
+   "poz": "dinlen",
+   "kamera": "yakin",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "soru",
+     "poz": "telefona_bak"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "konusan": "nermin",
+   "metin": "[confused] Altın günü grubuna tabii ki. Değil mi Mücahit?",
+   "ifade": "soru",
+   "poz": "telefona_bak",
+   "kamera": "yakin",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "konusan": "mucahit",
+   "metin": "[whispers] Hüsnügil Aile grubuna attın. Babaannem de orada.",
+   "ifade": "utanc",
+   "poz": "dinlen",
+   "kamera": "yakin",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "unlem",
+     "poz": "telefona_bak"
+    },
+    "husnu": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "yuru": {
+    "mucahit": 640
+   }
+  },
+  {
+   "no": 14,
+   "konusan": "nermin",
+   "metin": "[screaming] SİL MÜCAHİT, SİL ŞUNU! Herkesten sil!",
+   "ifade": "kizgin",
+   "poz": "eller_havada",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "mucahit": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "konusan": "mucahit",
+   "metin": "[tense] İki mavi tik var anne... Babaannem gördü.",
+   "ifade": "utanc",
+   "poz": "isaret",
+   "kamera": "yakin",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "aglama",
+     "poz": "telefona_bak"
+    }
+   },
+   "esya": {
+    "nermin": "telefon_mavi_tik"
+   }
+  },
+  {
+   "no": 16,
+   "konusan": "husnu",
+   "metin": "[nervously] Ve... annem cevap yazmış. Sadece bir emoji.",
+   "ifade": "utanc",
+   "poz": "kafa_kasi",
+   "kamera": "yakin",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "sok",
+     "poz": "telefona_bak"
+    }
+   },
+   "esya": {
+    "nermin": "telefon_emoji"
+   }
+  },
+  {
+   "no": 17,
+   "konusan": "nermin",
+   "metin": "[terrified whisper] Hangi emoji Hüsnü?",
+   "ifade": "utanc",
+   "poz": "telefona_bak",
+   "kamera": "yakin",
+   "tepkiler": {}
+  },
+  {
+   "no": 18,
+   "konusan": "husnu",
+   "metin": "[ominously, slowly] Gülümseyen surat.",
+   "ifade": "yan_bakis",
+   "poz": "dinlen",
+   "kamera": "yakin",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "sok",
+     "poz": "telefona_bak"
+    },
+    "mucahit": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "konusan": "nermin",
+   "metin": "[panicking] Mücahit, git bavulları hazırla, bu evden taşınıyoruz!",
+   "ifade": "sok",
+   "poz": "eller_havada",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "mucahit": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   },
+   "yuru": {
+    "nermin": -260
+   }
+  },
+  {
+   "no": 20,
+   "konusan": "mucahit",
+   "metin": "[laughs] Sizin annenizin kaç tane WhatsApp grubu var? Yorumlara yazın!",
+   "ifade": "mutlu",
+   "poz": "el_salla",
+   "kamera": "yakin",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "utanc",
+     "poz": "kafa_kasi"
+    }
+   }
+  }
+ ]
+}

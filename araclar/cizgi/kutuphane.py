@@ -3,9 +3,9 @@
 IFADELER = ["normal", "kizgin", "sok", "goz_devir", "yan_bakis", "sinsi", "utanc",
             "aglama", "mutlu", "unlem", "soru"]
 POZLAR = ["dinlen", "isaret", "eller_havada", "belde", "yuz_kapat", "el_salla",
-          "kafa_kasi", "kollar_bagli"]
+          "kafa_kasi", "kollar_bagli", "telefona_bak"]
 KAMERALAR = ["genis", "yakin", "sarsinti"]
-ESYALAR = ["dondurma_kutusu", "fasulye_kutusu"]  # sol elde tutulan eşyalar
+ESYALAR = ["dondurma_kutusu", "fasulye_kutusu", "telefon", "telefon_mavi_tik", "telefon_emoji"]  # sol elde tutulan eşyalar
 
 # Sahnedeki yatay konum (kamera yakınlaşması için)
 KARAKTER_X = {"husnu": 270, "mucahit": 540, "nermin": 810}
