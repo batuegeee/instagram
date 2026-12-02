@@ -63,3 +63,8 @@ def test_her_karakterin_altyazi_stili_var():
     st = stil_haritasi({"altyazi_rengi": "beyaz", "karakterler": ["polis", "koylu", "yeni_biri"]})
     assert {"polis", "koylu", "yeni_biri"} <= set(st)
     assert stil_haritasi({"karakterler": ["yeni_biri"]})["yeni_biri"] == "&H00FFFFFF"
+
+
+def test_vurgulu_kelime_hardal_olur(tmp_path):
+    from bolum_yap import vurgula
+    assert vurgula("Ben *yazmayın* dedim") == "Ben {\\c&H0001ADE1&}yazmayın{\\c&H00FFFFFF&} dedim"

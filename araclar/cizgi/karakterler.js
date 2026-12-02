@@ -174,26 +174,33 @@ const KARAKTERLER = {
     ekstra: `<path ${CIZGI} d="M-86 82 Q-44 50 0 64 Q44 50 86 82 Q60 100 30 90 Q14 102 0 86 Q-14 102 -30 90 Q-60 100 -86 82Z" fill="#2a1d14"/>`,
   },
   koylu: {
-    x: 420, y: 733, olcek: 0.8, ayakta: { y: 733, olcek: 0.8 },
-    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#6d6a63", ayakkabi: "#4a2e1c",
-    ten: "#e7a77f", tenKoyu: "#c98a62", gozR: 34, gozX: 58, gozY: -4, agizY: 110, agizOlcek: 1,
-    kol: "#e9dcc0", kolKoyu: "#d8c8a6",
+    x: 200, y: 733, olcek: 0.8, ayakta: { y: 733, olcek: 0.8 },
+    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#5a4636", ayakkabi: "#3a2416",
+    ten: "#f1b994", tenKoyu: "#d99a72", gozR: 38, gozX: 60, gozY: -6, agizY: 106, agizOlcek: 1,
+    kol: "#b03a2e", kolKoyu: "#8e2c23",
     govde: (k) => `
-      <path ${CIZGI} d="M-130 215 Q-170 205 -195 265 Q-245 520 -200 780 L200 780 Q245 520 195 265 Q170 205 130 215 Q0 250 -130 215Z" fill="#e9dcc0"/>
-      <g stroke="#b9a37a" stroke-width="10" opacity=".8"><line x1="-150" y1="260" x2="-150" y2="780"/><line x1="-90" y1="240" x2="-90" y2="780"/><line x1="-30" y1="250" x2="-30" y2="780"/><line x1="30" y1="250" x2="30" y2="780"/><line x1="90" y1="240" x2="90" y2="780"/><line x1="150" y1="260" x2="150" y2="780"/></g>
-      <path ${CIZGI} d="M-165 280 Q-150 225 -100 222 L-30 330 L-40 760 L-200 760 Q-215 520 -165 280Z" fill="#4e3423"/>
-      <path ${CIZGI} d="M165 280 Q150 225 100 222 L30 330 L40 760 L200 760 Q215 520 165 280Z" fill="#4e3423"/>
-      <circle cx="-56" cy="420" r="9" fill="#d9b25e"/><circle cx="-60" cy="520" r="9" fill="#d9b25e"/><circle cx="-62" cy="620" r="9" fill="#d9b25e"/>
-      <path ${INCE} d="M-40 222 L0 280 L40 222" fill="none"/>`,
+      <clipPath id="koyluGovde"><path d="M-126 215 Q-160 205 -182 262 Q-220 520 -186 780 L186 780 Q220 520 182 262 Q160 205 126 215 Q0 248 -126 215Z"/></clipPath>
+      <g clip-path="url(#koyluGovde)">
+        <rect x="-240" y="180" width="480" height="620" fill="#b03a2e"/>
+        <g stroke="#7d241c" stroke-width="16" opacity=".75">${[-150,-90,-30,30,90,150].map(x => `<line x1="${x}" y1="180" x2="${x}" y2="800"/>`).join("")}</g>
+        <g stroke="#7d241c" stroke-width="14" opacity=".55">${[270,340,410,480,550,620,690].map(y => `<line x1="-240" y1="${y}" x2="240" y2="${y}"/>`).join("")}</g>
+        <g stroke="#f2d0a0" stroke-width="3" opacity=".5">${[-120,-60,0,60,120].map(x => `<line x1="${x}" y1="180" x2="${x}" y2="800"/>`).join("")}</g>
+        <rect x="-240" y="712" width="480" height="90" fill="#5a4636"/>
+      </g>
+      <path ${CIZGI} d="M-126 215 Q-160 205 -182 262 Q-220 520 -186 780 L186 780 Q220 520 182 262 Q160 205 126 215 Q0 248 -126 215Z" fill="none"/>
+      <path ${CIZGI} d="M-170 300 Q-160 236 -104 226 L-34 320 L-42 640 L-196 640 Q-206 460 -170 300Z" fill="#3e4a3a"/>
+      <path ${CIZGI} d="M170 300 Q160 236 104 226 L34 320 L42 640 L196 640 Q206 460 170 300Z" fill="#3e4a3a"/>
+      <rect ${INCE} x="-200" y="696" width="400" height="30" fill="#3a2416"/>
+      <rect ${INCE} x="-24" y="692" width="48" height="38" rx="6" fill="#d9b25e"/>
+      <path ${INCE} d="M-44 222 L0 290 L44 222" fill="#f4e1c8"/>`,
     sacArka: ``,
     sacOn: `
-      <path ${CIZGI} d="M-152 -20 Q-162 -80 -140 -110 L-120 -40Z M152 -20 Q162 -80 140 -110 L120 -40Z" fill="#5a4a3e"/>
-      <path ${CIZGI} d="M-170 -96 Q-160 -210 10 -214 Q170 -206 176 -110 Q120 -134 -10 -130 Q-120 -126 -170 -96Z" fill="#7a6e62"/>
-      <path ${CIZGI} d="M-176 -92 Q-60 -134 120 -118 Q200 -110 214 -84 Q140 -62 -10 -74 Q-120 -74 -176 -92Z" fill="#5f5549"/>
-      <g stroke="#a09486" stroke-width="5" opacity=".7"><path d="M-120 -150 l20 -20 M-80 -170 l20 -20 M-40 -180 l20 -20 M0 -186 l20 -20 M40 -184 l20 -20 M80 -176 l20 -20 M120 -160 l20 -20"/></g>`,
+      <path ${CIZGI} d="M-154 -30 Q-166 -90 -142 -118 L-122 -40Z M154 -30 Q166 -90 142 -118 L122 -40Z" fill="#1d1612"/>
+      <path ${CIZGI} d="M-170 -96 Q-160 -206 10 -212 Q170 -204 176 -110 Q120 -134 -10 -130 Q-120 -126 -170 -96Z" fill="#4b4f58"/>
+      <path ${CIZGI} d="M-176 -92 Q-60 -134 120 -118 Q200 -110 216 -84 Q140 -62 -10 -74 Q-120 -74 -176 -92Z" fill="#3a3d45"/>
+      <g stroke="#6a6f7a" stroke-width="5" opacity=".7"><path d="M-120 -150 l20 -20 M-60 -172 l20 -20 M0 -184 l20 -20 M60 -180 l20 -20 M120 -160 l20 -20"/></g>`,
     ekstra: `
-      <g fill="#7b5a44" opacity=".35"><circle cx="-70" cy="140" r="4"/><circle cx="-50" cy="155" r="4"/><circle cx="-30" cy="165" r="4"/><circle cx="30" cy="165" r="4"/><circle cx="50" cy="155" r="4"/><circle cx="70" cy="140" r="4"/><circle cx="0" cy="172" r="4"/></g>
-      <path ${CIZGI} d="M-112 88 Q-64 30 0 54 Q64 30 112 88 Q86 118 48 102 Q22 122 0 96 Q-22 122 -48 102 Q-86 118 -112 88Z" fill="#3b2a20"/>`,
+      <path ${CIZGI} d="M-80 84 Q-40 52 0 66 Q40 52 80 84 Q56 100 28 92 Q12 104 0 88 Q-12 104 -28 92 Q-56 100 -80 84Z" fill="#1d1612"/>`,
   },
 };
 
@@ -219,6 +226,14 @@ const ESYA_SVG = `
       <path d="M-70 -138 Q-74 -110 -68 -96" stroke="#c8452b" stroke-width="10" fill="none" stroke-linecap="round"/>
       <text x="0" y="-70" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="24" fill="#d64575">DONDURMA</text>
       <line x1="-60" y1="-80" x2="60" y2="-62" stroke="#c8452b" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g class="e-telefon_arama" opacity="0">
+      <rect ${CIZGI} x="-46" y="-178" width="92" height="160" rx="14" fill="#1d1d24"/>
+      <rect x="-38" y="-166" width="76" height="136" rx="6" fill="#1f8f5a"/>
+      <circle cx="0" cy="-130" r="18" fill="#fff" opacity=".9"/><circle cx="0" cy="-136" r="7" fill="#1f8f5a"/><path d="M-11 -118 Q0 -128 11 -118Z" fill="#1f8f5a"/>
+      <text x="0" y="-92" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#fff">Annem</text>
+      <text x="0" y="-74" text-anchor="middle" font-family="DejaVu Sans" font-size="11" fill="#d6ffe9">arıyor...</text>
+      <circle cx="0" cy="-50" r="13" fill="#2ecc71" stroke="#fff" stroke-width="3"/>
     </g>
     <g class="e-ceza_defteri" opacity="0">
       <rect ${CIZGI} x="-48" y="-150" width="96" height="130" rx="8" fill="#1f4fa0"/>

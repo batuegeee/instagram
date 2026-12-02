@@ -1,7 +1,7 @@
 """Bölümü kare kare zaman çizelgesine çevirir: kim konuşuyor, ağız, ifade, poz, kamera."""
 from pathlib import Path
 
-from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, EFEKTLER, KARAKTER_X, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
+from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, EFEKTLER, KARAKTER_X, KAFA_Y, AYAKTA_KAFA_Y, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
 
 FPS = 30
 KONUMLU_SAHNELER = ("ayakta", "yol")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
@@ -48,28 +48,22 @@ def bolum_dogrula(bolum: dict, klasor: Path) -> None:
 
 
 def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None, ayakta: bool = False, bolunmus: bool = False,
-            hepsi_x=None) -> dict:
-    """Plan başında doğrudan kesme; plan boyunca %4'e kadar yavaş yaklaşma.
-    Hafif taşma payı (1.03) sarsıntıda kenarları gizler; x sahne içinde tutulur."""
+            hepsi_x=None, odak=None, diz: bool = False) -> dict:
+    """KANAL KAMERA KURALI (bütün videolar):
+    - "yakin"/"sarsinti": sıkı yakın plan, kadrajda YALNIZCA konuşan (yüz + göğüs).
+    - "genis": herkes görünür. "iki" (iki kişilik orta plan) kullanılmaz; geniş plana çevrilir.
+    Plan başında doğrudan kesme, plan boyunca en fazla %3 yavaş yaklaşma; kadraj sahne dışına taşmaz."""
     tur = r.get("kamera", "genis")
-    yaklas = 1 + 0.04 * ilerleme
+    yaklas = 1 + 0.03 * ilerleme
     ekran_disi = konusan_x is not None and not (60 <= konusan_x <= 1020)
-    if tur == "genis" or ekran_disi or bolunmus:   # bölünmüş ekranda hep geniş plan   # konuşan henüz kadraja girmediyse geniş plan
-        return {"zoom": round(1.03 * yaklas, 4), "x": 540, "y": 900, "sarsinti": 1 if tur == "sarsinti" else 0}
-    if tur == "iki" and hepsi_x:   # iki kişilik orta plan: ekrandakilerin ortası
-        ekranda = [x for x in hepsi_x if 0 <= x <= 1080] or [540]
-        z = 1.2 * yaklas
-        yari = 540 / z + 12
-        x = min(max(sum(ekranda) / len(ekranda), yari), 1080 - yari)
-        y = min(max(820 if ayakta else 900, 900 / z), 1920 - 1020 / z)
-        return {"zoom": round(z, 4), "x": round(x, 1), "y": round(y, 1), "sarsinti": 0}
-    z = 1.35 * yaklas
+    if tur in ("genis", "iki") or ekran_disi or bolunmus:
+        return {"zoom": round(1.03 * yaklas, 4), "x": 540, "y": 900, "sarsinti": 0}
+    z = 1.85 * yaklas
     yari = 540 / z + 12
-    hedef = konusan_x if konusan_x is not None else KARAKTER_X.get(r["konusan"], 540)
+    hedef = konusan_x if konusan_x is not None else KARAKTER_X.get(odak or r["konusan"], 540)
     x = min(max(hedef, yari), 1080 - yari)
-    # Ayakta sahnede yakın plan biraz aşağı bakar: üstteki altyazıya yer kalsın
-    y = 760 if ayakta else 900
-    y = min(max(y, 900 / z), 1920 - 1020 / z)
+    kafa = (AYAKTA_KAFA_Y.get(odak, 733) if ayakta else KAFA_Y.get(odak, 700)) + (240 if diz else 0)
+    y = min(max(kafa + 170, 900 / z), 1920 - 1020 / z)
     return {"zoom": round(z, 4), "x": round(x, 1), "y": round(y, 1), "sarsinti": 1 if tur == "sarsinti" else 0}
 
 
@@ -127,12 +121,14 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
                     d = {"ifade": tp.get("ifade", "normal"), "poz": tp.get("poz", "dinlen"), "bak": r["konusan"]}
                     agiz = {"s": "X", "m": 0}
                 k[kid] = {"agiz": agiz["s"], "m": agiz["m"], **d, **konum.get(kid, {}), "esya": esyalar[kid],
-                           "diz": dizler[kid]}
-            kx = konum[r["konusan"]]["x"] if yy and r["konusan"] else None
+                           "diz": dizler[kid], "gizli": kid in r.get("gizli", [])}
+            odak = r.get("kamera_odak") or r["konusan"]
+            kx = konum[odak]["x"] if yy and odak else None
             efekt = {"ad": r["efekt"], "t": round(j / fps, 4)} if r.get("efekt") else None
             kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"], "efekt": efekt,
                             "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta, bolum.get("sahne") == "telefon",
-                                              [q["x"] for q in konum.values()] if yy else None), "k": k})
+                                              [q["x"] for q in konum.values()] if yy else None,
+                                              odak, bool(odak and dizler.get(odak))), "k": k})
         t = bit + ek
     return {"fps": fps, "toplam_kare": len(kareler), "arka_plan": bolum.get("arka_plan", "salon"),
             "sahne": bolum.get("sahne", "masa"),

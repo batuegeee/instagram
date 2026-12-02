@@ -222,8 +222,11 @@
       <circle cx="-160" cy="70" r="52" fill="#1d1d24"/><circle cx="-160" cy="70" r="22" fill="#9a9a9a"/>
       <circle cx="190" cy="70" r="52" fill="#1d1d24"/><circle cx="190" cy="70" r="22" fill="#9a9a9a"/>
     </g>
+    <!-- kaldırım -->
+    <rect y="1670" width="1080" height="250" fill="#c7c1b5"/>
+
     <!-- sürücünün arabası (eski sedan) -->
-    <g id="yolAraba" transform="translate(300 1470)">
+    <g id="yolAraba" transform="translate(540 1540) scale(1.25)">
       <path d="M-290 70 L-286 -20 Q-270 -60 -200 -66 L-140 -150 Q-120 -170 -80 -170 L110 -170 Q150 -170 172 -146 L230 -70 Q285 -64 296 -24 L300 70Z" fill="#c8a24a"/>
       <path d="M-128 -146 L-30 -146 L-30 -78 L-176 -78Z M-12 -146 L104 -146 Q130 -146 150 -122 L190 -78 L-12 -78Z" fill="#a9d8f0"/>
       <rect x="-286" y="8" width="586" height="16" fill="#e8e2c9" stroke="none"/>
@@ -235,8 +238,6 @@
       <rect x="-40" y="34" width="80" height="24" rx="4" fill="#fff"/>
       <text x="0" y="52" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#1d1d24" stroke="none">05 TK 05</text>
     </g>
-    <!-- kaldırım -->
-    <rect y="1670" width="1080" height="250" fill="#c7c1b5"/>
     <g stroke="#a9a294" stroke-width="5"><line x1="80" y1="1670" x2="40" y2="1920"/><line x1="240" y1="1670" x2="200" y2="1920"/><line x1="400" y1="1670" x2="360" y2="1920"/><line x1="560" y1="1670" x2="520" y2="1920"/><line x1="720" y1="1670" x2="680" y2="1920"/><line x1="880" y1="1670" x2="840" y2="1920"/><line x1="1040" y1="1670" x2="1000" y2="1920"/></g>
   </g>
   <g id="karakterler"></g>
@@ -299,6 +300,12 @@
   <g id="onYol" style="display:none">
     <rect id="polisIsigi" width="1080" height="1920" fill="#ff2d2d" opacity="0"/>
     <rect id="kapanisKarartma" width="1080" height="1920" fill="#000" opacity="0"/>
+    <g id="kapanisKart" opacity="0" transform="translate(540 900)">
+      <text x="0" y="0" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="138"
+            fill="#ff8a1e" stroke="#2a1608" stroke-width="12" paint-order="stroke">Tipler Sahada</text>
+      <g id="kapanisGoz" transform="translate(0 150)"><text x="0" y="0" text-anchor="middle" font-size="130"
+            font-family="Noto Color Emoji">👀</text></g>
+    </g>
   </g>
   <g id="kazaEfekt" style="display:none">
     <clipPath id="sagCam"><rect x="540" y="260" width="520" height="430" rx="40"/></clipPath>
@@ -346,6 +353,7 @@ window.kare = (a) => {
       const k = KARAKTERLER[id];
       KARE_REF[id].g.setAttribute("transform", `translate(${xi(id)} ${k.ayakta.y}) scale(${k.ayakta.olcek})`);
     }
+    KARE_REF[id].g.style.opacity = d.gizli ? 0 : 1;
     const bakX = d.bak ? xi(d.bak) : null;
     karakterUygula(KARE_REF[id], d, a.t, a.gecis[id], bakX, xi(id));
   }
@@ -368,15 +376,22 @@ window.kare = (a) => {
     el("polisIsigi").setAttribute("fill", faz ? "#ff2d2d" : "#2d6bff");
     el("polisIsigi").setAttribute("opacity", 0.035 + 0.02 * Math.abs(Math.sin(a.t * 18.8)));
     // açılış: araba soldan gelip yavaşlayarak durur
-    let ax = 300, teker = 0;
+    let ax = 540, teker = 0;
     if (e2 && e2.ad === "durdurma") {
       const u = Math.min(1, e2.t / 2.4), y = 1 - Math.pow(1 - u, 3);
-      ax = -760 + (300 + 760) * y; teker = ax * 1.1;
+      ax = -760 + (540 + 760) * y; teker = ax * 1.1;
     }
-    el("yolAraba").setAttribute("transform", `translate(${ax.toFixed(1)} 1470)`);
+    el("yolAraba").setAttribute("transform", `translate(${ax.toFixed(1)} 1540) scale(1.25)`);
     el("tekerArka").setAttribute("transform", `translate(-170 74) rotate(${teker})`);
     el("tekerOn").setAttribute("transform", `translate(175 74) rotate(${teker})`);
-    el("kapanisKarartma").setAttribute("opacity", e2 && e2.ad === "kapanis" ? Math.min(0.88, e2.t / 0.6) : 0);
+    const kap = e2 && e2.ad === "kapanis";
+    el("kapanisKarartma").setAttribute("opacity", kap ? Math.min(0.9, e2.t / 0.5) : 0);
+    // kapanış kartı: zıplayarak belirir, gözler sağa sola bakar
+    const kp = kap ? Math.min(1, Math.max(0, (e2.t - 0.25) / 0.35)) : 0;
+    const zip = kp < 1 ? 1 + Math.sin(kp * Math.PI) * 0.18 : 1;
+    el("kapanisKart").setAttribute("opacity", kp);
+    el("kapanisKart").setAttribute("transform", `translate(540 900) scale(${(0.4 + 0.6 * kp) * zip})`);
+    el("kapanisGoz").setAttribute("transform", `translate(${kap ? Math.sin(e2.t * 5) * 26 : 0} 150)`);
   }
   if (SAHNE === "araba") document.getElementById("yol").setAttribute("transform", `translate(${-((a.t * 650) % 1600)} 0)`);
   let c = a.kamera, sx = c.sarsinti ? Math.sin(a.t * 47) * 9 : 0, sy = c.sarsinti ? Math.cos(a.t * 53) * 9 : 0;

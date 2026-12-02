@@ -23,6 +23,16 @@ Denenip bırakılan yollar (2026-12-01/02):
 
 Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kredi, ayda ~30 bölüm.
 
+## Kamera kuralı (bütün videolar için, kanal sahibinin isteği)
+- Konuşan karakter **sıkı yakın planda**, kadrajda **yalnızca konuşan** görünür (`"kamera": "yakin"` / `"sarsinti"`).
+- Belirli anlarda (açılış, büyük hareketler, iki karakterin etkileştiği anlar, kapanış) **geniş plan** ile herkes gösterilir (`"genis"`).
+- İki kişiyi birlikte gösterip yaklaşan orta plan (`"iki"`) kullanılmaz; yazılsa da geniş plana çevrilir.
+- Planlar arası doğrudan kesme; plan içinde en fazla %3 yavaş yaklaşma.
+
+## Yazı kuralı
+- Altyazılar beyaz, vurgulu kelimeler (`*kelime*`) hardal sarısı. Ara yazılar hardal sarısı.
+- Gözyaşı gibi güçlü ifadeler bir bölümde bir kez kullanılır; tekrarında etkisini kaybeder.
+
 ## Açık konular
 - [ ] Ücretli planda ticari kullanım/atıf koşullarını kontrol et
 - [ ] Üretilen seslerin bu ortama indirilebildiğini ilk üretimde doğrula

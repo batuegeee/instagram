@@ -51,6 +51,14 @@ def ara_yazi_ekle(ass: Path, ara_yazilar: list) -> None:
     ass.write_text(s, encoding="utf-8")
 
 
+VURGU_AC, VURGU_KAPA = "\x01", "\x02"   # ASS kaçışından geçmesin diye geçici işaretler
+
+
+def vurgula(metin: str) -> str:
+    """*kelime* → hardal sarısı; geri kalan beyaz."""
+    return re.sub(r"\*(.+?)\*", lambda m: "{\\c" + ARA_RENK + "&}" + m.group(1) + "{\\c&H00FFFFFF&}", metin)
+
+
 def altyazi_metni(metin: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", "", metin)).strip()
 
@@ -108,9 +116,10 @@ def main():
               "drawbox=x=0:y=0:w=iw:h=84:color=black:t=fill,drawbox=x=0:y=ih-84:w=iw:h=84:color=black:t=fill")
     if not a.altyazisiz:
         ass = tmp / "altyazi.ass"
-        ass_yaz([(r["bas"] / fps, r["bit"] / fps + 0.15, r["konusan"], altyazi_metni(r["metin"]))
+        ass_yaz([(r["bas"] / fps, r["bit"] / fps + 0.15, r["konusan"],
+                  re.sub(r"\*(.+?)\*", VURGU_AC + r"\1" + VURGU_KAPA, altyazi_metni(r["metin"])))
                  for r in c["replikler"] if r["konusan"] and altyazi_metni(r["metin"])], ass, stil_haritasi(bolum),
-                **({"margin_v": 240, "hizalama": 8} if c["sahne"] in ("ayakta", "yol")
+                **({"margin_v": 380} if c["sahne"] in ("ayakta", "yol")   # altta, Reels düğmelerinin üstünde
                    else {"margin_v": 985} if c["sahne"] == "telefon"   # üst yarıda, masanın önünde
                    else {"margin_v": 230}))
         # repliğe bağlı ara yazılar: o repliğin süresince görünür (son replikte video sonuna kadar)
@@ -121,6 +130,8 @@ def main():
                 son_k = c["replikler"][i + 1]["bas"] if i + 1 < len(c["replikler"]) else c["toplam_kare"]
                 ara.append({"bas": r["bas"] / fps + 0.15, "bit": son_k / fps, "metin": bilgi[r["no"]]["ara_yazi"]})
         ara_yazi_ekle(ass, ara)
+        s = ass.read_text(encoding="utf-8")
+        ass.write_text(s.replace(VURGU_AC, "{\\c" + ARA_RENK + "&}").replace(VURGU_KAPA, "{\\c&H00FFFFFF&}"), encoding="utf-8")
         vf = (vf + "," if vf != "null" else "") + f"ass={ass}"
     if a.muzik:
         cmd += ["-stream_loop", "-1", "-i", str(a.muzik), "-filter_complex",

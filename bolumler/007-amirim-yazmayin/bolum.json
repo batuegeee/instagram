@@ -9,8 +9,8 @@
   "koylu"
  ],
  "baslangic": {
-  "koylu": -350,
-  "polis": 800
+  "koylu": 470,
+  "polis": 880
  },
  "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı)",
  "replikler": [
@@ -30,12 +30,15 @@
     }
    },
    "efekt": "durdurma",
-   "ara_yazi": "AMİRİM YAZMAYIN!"
+   "ara_yazi": "AMİRİM YAZMAYIN!",
+   "gizli": [
+    "koylu"
+   ]
   },
   {
    "no": 2,
    "konusan": "koylu",
-   "metin": "Amirim yazmayın, gözünüzü seveyim!",
+   "metin": "Amirim *yazmayın*, gözünüzü seveyim!",
    "kamera": "genis",
    "tepkiler": {
     "polis": {
@@ -43,10 +46,10 @@
      "poz": "telefona_bak"
     }
    },
-   "ifade": "aglama",
+   "ifade": "utanc",
    "poz": "yalvar",
    "yuru": {
-    "koylu": 450
+    "koylu": 200
    },
    "esya": {
     "polis": "ceza_defteri"
@@ -55,7 +58,7 @@
   {
    "no": 3,
    "konusan": "polis",
-   "metin": "Yazmak zorundayım.",
+   "metin": "Yazmak *zorundayım*.",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
@@ -69,7 +72,7 @@
   {
    "no": 4,
    "konusan": "koylu",
-   "metin": "Ne ki amirim? Siz Amasyalı mısınız?",
+   "metin": "Ne ki amirim? Siz *Amasyalı* mısınız?",
    "kamera": "yakin",
    "tepkiler": {
     "polis": {
@@ -83,7 +86,7 @@
   {
    "no": 5,
    "konusan": "polis",
-   "metin": "Değilim.",
+   "metin": "*Değilim.*",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
@@ -97,8 +100,8 @@
   {
    "no": 6,
    "konusan": "koylu",
-   "metin": "Ben de değilim! Hemşeri sayılırız. Yazmayın amirim!",
-   "kamera": "iki",
+   "metin": "Ben de değilim! *Hemşeri* sayılırız. Yazmayın amirim!",
+   "kamera": "yakin",
    "tepkiler": {
     "polis": {
      "ifade": "goz_devir",
@@ -111,11 +114,11 @@
   {
    "no": 7,
    "konusan": "polis",
-   "metin": "Yav hadi kardeşim.",
+   "metin": "Yav hadi *kardeşim*.",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
-     "ifade": "aglama",
+     "ifade": "utanc",
      "poz": "yalvar"
     }
    },
@@ -125,26 +128,29 @@
   {
    "no": 8,
    "konusan": "koylu",
-   "metin": "Amirim, Allah aşkına! Amirim... Konuşsanız telefonla!",
-   "kamera": "iki",
+   "metin": "Amirim, *Allah aşkına*! Amirim... Konuşsanız *telefonla*!",
+   "kamera": "yakin",
    "tepkiler": {
     "polis": {
      "ifade": "yan_bakis",
      "poz": "telefona_bak"
     }
    },
-   "ifade": "aglama",
-   "poz": "yalvar"
+   "ifade": "utanc",
+   "poz": "telefona_bak",
+   "esya": {
+    "koylu": "telefon_arama"
+   }
   },
   {
    "no": 9,
    "konusan": "polis",
-   "metin": "Kim, Ankara'dan tanıdık mı?",
+   "metin": "Kim, *Ankara'dan* tanıdık mı?",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
-     "ifade": "aglama",
-     "poz": "yalvar"
+     "ifade": "utanc",
+     "poz": "telefona_bak"
     }
    },
    "ifade": "soru",
@@ -153,8 +159,8 @@
   {
    "no": 10,
    "konusan": "koylu",
-   "metin": "Yok, annem! Yalvarıyor bak, günahsız kadın!",
-   "kamera": "genis",
+   "metin": "Yok, *annem*! Yalvarıyor bak, günahsız kadın!",
+   "kamera": "yakin",
    "tepkiler": {
     "polis": {
      "ifade": "sok",
@@ -162,33 +168,36 @@
     }
    },
    "ifade": "aglama",
-   "poz": "yalvar",
-   "diz": {
-    "koylu": true
-   }
+   "poz": "telefona_bak"
   },
   {
    "no": 11,
    "konusan": "koylu",
-   "metin": "Amirim, size yalvardığım kadar Allah'a yalvaraydım, günahlarım mahvolurdu! Gözünüzü seveyim!",
-   "kamera": "iki",
+   "metin": "Amirim, size yalvardığım kadar *Allah'a* yalvaraydım, günahlarım mahvolurdu! Gözünüzü seveyim!",
+   "kamera": "genis",
    "tepkiler": {
     "polis": {
      "ifade": "utanc",
      "poz": "telefona_bak"
     }
    },
-   "ifade": "aglama",
-   "poz": "yalvar"
+   "ifade": "utanc",
+   "poz": "yalvar",
+   "diz": {
+    "koylu": true
+   },
+   "esya": {
+    "koylu": null
+   }
   },
   {
    "no": 12,
    "konusan": "polis",
-   "metin": "Tövbe estağfurullah ya.",
+   "metin": "*Tövbe* estağfurullah ya.",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
-     "ifade": "aglama",
+     "ifade": "utanc",
      "poz": "yalvar"
     }
    },
@@ -198,21 +207,21 @@
   {
    "no": 13,
    "konusan": "koylu",
-   "metin": "Amirim, yazmayın.",
-   "kamera": "iki",
+   "metin": "Amirim, *yazmayın*.",
+   "kamera": "yakin",
    "tepkiler": {
     "polis": {
      "ifade": "normal",
      "poz": "telefona_bak"
     }
    },
-   "ifade": "aglama",
+   "ifade": "utanc",
    "poz": "yalvar"
   },
   {
    "no": 14,
    "konusan": "polis",
-   "metin": "Yazmak zorundayım.",
+   "metin": "Yazmak *zorundayım*.",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
@@ -226,7 +235,7 @@
   {
    "no": 15,
    "konusan": "koylu",
-   "metin": "Yaz! İki katını yaz! Hayırdır ya!",
+   "metin": "Yaz! *İki katını* yaz! Hayırdır ya!",
    "kamera": "genis",
    "tepkiler": {
     "polis": {
@@ -243,7 +252,7 @@
   {
    "no": 16,
    "konusan": "polis",
-   "metin": "Allah Allah...",
+   "metin": "*Allah Allah...*",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
@@ -257,7 +266,7 @@
   {
    "no": 17,
    "konusan": "koylu",
-   "metin": "Hadi, iki katını yaz! Teması yok arabama, dokunmayın amirim!",
+   "metin": "Hadi, iki katını yaz! Teması yok *arabama*, dokunmayın amirim!",
    "kamera": "genis",
    "tepkiler": {
     "polis": {
@@ -268,13 +277,13 @@
    "ifade": "kizgin",
    "poz": "atar",
    "yuru": {
-    "koylu": 330
+    "koylu": 360
    }
   },
   {
    "no": 18,
    "konusan": "koylu",
-   "metin": "Yok, gerekirse yakarım ben bu arabayı! Tamam, yaz, istediğini yaz, hadi!",
+   "metin": "Yok, gerekirse *yakarım* ben bu arabayı! Tamam, yaz, istediğini yaz, hadi!",
    "kamera": "sarsinti",
    "tepkiler": {
     "polis": {
@@ -285,13 +294,13 @@
    "ifade": "kizgin",
    "poz": "atar",
    "yuru": {
-    "koylu": 470
+    "koylu": 200
    }
   },
   {
    "no": 19,
    "konusan": "polis",
-   "metin": "Ne oluyor sana ya?",
+   "metin": "*Ne oluyor* sana ya?",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
@@ -305,7 +314,7 @@
   {
    "no": 20,
    "konusan": "koylu",
-   "metin": "He, hadi.",
+   "metin": "He, *hadi*.",
    "kamera": "yakin",
    "tepkiler": {
     "polis": {
@@ -319,7 +328,7 @@
   {
    "no": 21,
    "konusan": "polis",
-   "metin": "Bagajda ilk yardım kitin yoktu, ona da bir dört bin yazıyorum.",
+   "metin": "Bagajda *ilk yardım kitin* yoktu, ona da bir *dört bin* yazıyorum.",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
@@ -332,26 +341,44 @@
   },
   {
    "no": 22,
+   "konusan": null,
+   "metin": "",
+   "kamera": "yakin",
+   "tepkiler": {
+    "koylu": {
+     "ifade": "sok",
+     "poz": "eller_havada"
+    },
+    "polis": {
+     "ifade": "sinsi",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "vurgu",
+   "kamera_odak": "koylu"
+  },
+  {
+   "no": 23,
    "konusan": "koylu",
-   "metin": "Amirim, gözünüzü seveyim, bir an gaflet ettim! Valla...",
-   "kamera": "iki",
+   "metin": "Amirim, gözünüzü seveyim, bir an *gaflet* ettim! Valla...",
+   "kamera": "yakin",
    "tepkiler": {
     "polis": {
      "ifade": "sinsi",
      "poz": "telefona_bak"
     }
    },
-   "ifade": "aglama",
+   "ifade": "utanc",
    "poz": "yalvar"
   },
   {
-   "no": 23,
+   "no": 24,
    "konusan": "polis",
-   "metin": "Ne oldu?",
+   "metin": "*Ne oldu?*",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
-     "ifade": "aglama",
+     "ifade": "utanc",
      "poz": "yalvar"
     }
    },
@@ -359,10 +386,10 @@
    "poz": "telefona_bak"
   },
   {
-   "no": 24,
+   "no": 25,
    "konusan": "koylu",
-   "metin": "Amirim ya, ben öyle kazanıyorum... Yok, yazma! Ankara'da tanıdıklarım var!",
-   "kamera": "iki",
+   "metin": "Amirim ya, ben *öyle kazanıyorum*... Yok, yazma! *Ankara'da* tanıdıklarım var!",
+   "kamera": "yakin",
    "tepkiler": {
     "polis": {
      "ifade": "yan_bakis",
@@ -373,9 +400,9 @@
    "poz": "isaret"
   },
   {
-   "no": 25,
+   "no": 26,
    "konusan": "polis",
-   "metin": "Kim var lan?",
+   "metin": "*Kim var lan?*",
    "kamera": "yakin",
    "tepkiler": {
     "koylu": {
@@ -387,10 +414,10 @@
    "poz": "telefona_bak"
   },
   {
-   "no": 26,
+   "no": 27,
    "konusan": "koylu",
-   "metin": "Siz, amirim! Artık arkadaş olduk ya!",
-   "kamera": "iki",
+   "metin": "Siz, amirim! Artık *arkadaş* olduk ya!",
+   "kamera": "genis",
    "tepkiler": {
     "polis": {
      "ifade": "sok",
@@ -400,14 +427,14 @@
    "ifade": "mutlu",
    "poz": "omza_el",
    "yuru": {
-    "koylu": 360
+    "koylu": 440
    }
   },
   {
-   "no": 27,
+   "no": 28,
    "konusan": "koylu",
-   "metin": "Bir çay okey mi amirim? Bir çayı da hak ettim.",
-   "kamera": "iki",
+   "metin": "Bir *çay* okey mi amirim? Bir çayı da *hak ettim*.",
+   "kamera": "yakin",
    "tepkiler": {
     "polis": {
      "ifade": "goz_devir",
@@ -418,10 +445,10 @@
    "poz": "omza_el"
   },
   {
-   "no": 28,
+   "no": 29,
    "konusan": null,
    "metin": "",
-   "kamera": "iki",
+   "kamera": "genis",
    "tepkiler": {
     "koylu": {
      "ifade": "mutlu",
@@ -432,8 +459,7 @@
      "poz": "telefona_bak"
     }
    },
-   "efekt": "kapanis",
-   "ara_yazi": "TİPLER SAHADA"
+   "efekt": "kapanis"
   }
  ]
 }
