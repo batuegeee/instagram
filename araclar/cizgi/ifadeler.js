@@ -40,6 +40,8 @@ function refAl(g) {
     kolSol: { ust: q(".kolSol .ust"), alt: q(".kolSol .alt"), parmak: q(".kolSol .parmak") },
     kolSag: { ust: q(".kolSag .ust"), alt: q(".kolSag .alt"), parmak: q(".kolSag .parmak") },
     baz: g.getAttribute("transform"),
+    bacakSol: { uyluk: q(".bacakSol .uyluk"), diz: q(".bacakSol .diz") },
+    bacakSag: { uyluk: q(".bacakSag .uyluk"), diz: q(".bacakSag .diz") },
   };
   for (const s of AGIZ_SEKIL) r.agiz[s] = q(".m-" + s);
   for (const s of DINLEN_AGIZ) r.dinlen[s] = q(".r-" + s);
@@ -142,6 +144,15 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
       gr += 6 * Math.sin(Math.min(1, s * 3) * Math.PI / 2); break;
   }
   if (konusuyor) { gy -= d.m * 14; gr += yon * 3 + d.m * 2 * Math.sin(t * 5); }
+  const yuruyor = d.adim != null;
+  if (yuruyor) { gy -= Math.abs(Math.sin(d.adim)) * 16; gr += Math.sin(d.adim) * 3.5; }
+  // Bacaklar: yürürken sırayla kalkar (ön görünüşte adım), dururken düz
+  const kaldir = (b, l) => {
+    b.uyluk.setAttribute("transform", `translate(0 ${-l * 46}) scale(1 ${1 - l * 0.28})`);
+    b.diz.setAttribute("transform", b.diz.getAttribute("transform").replace(/rotate\([^)]*\)/, "") + ` rotate(${l * 8})`);
+  };
+  kaldir(r.bacakSol, yuruyor ? Math.max(0, Math.sin(d.adim)) : 0);
+  kaldir(r.bacakSag, yuruyor ? Math.max(0, -Math.sin(d.adim)) : 0);
   // ayaklar masanın altında: dönme ve ölçek gövdenin altından
   r.nefes.setAttribute("transform",
     `translate(${gx} ${gy}) rotate(${gr} 0 700) translate(0 700) scale(1 ${olcY}) translate(0 -700)`);
@@ -161,6 +172,11 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   if (jestli) {
     r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + jS * 25})`);
     r.kolSag.ust.setAttribute("transform", `rotate(${L(p0.sag[0], p1.sag[0], kp) + jG * 25})`);
+  }
+  if (yuruyor) {
+    const sw = Math.sin(d.adim) * 20;
+    r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + 10 + sw})`);
+    r.kolSag.ust.setAttribute("transform", `rotate(${L(p0.sag[0], p1.sag[0], kp) + 10 - sw})`);
   }
   r.kolSag.parmak.setAttribute("opacity", p1.sagParmak && kp > .5 ? 1 : 0);
   r.kolSol.parmak.setAttribute("opacity", 0);

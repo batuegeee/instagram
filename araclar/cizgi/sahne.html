@@ -39,9 +39,41 @@
     </g>
     <rect y="1240" width="1080" height="680" fill="#b48a5a"/>
   </g>
+
+  <g id="arkaAyakta" style="display:none" stroke="#3a2416" stroke-width="6" stroke-linejoin="round">
+    <rect width="1080" height="1920" fill="url(#duvarG)" stroke="none"/>
+    <rect width="1080" height="1920" fill="url(#duvarDesen)" stroke="none"/>
+    <rect y="1240" width="1080" height="20" fill="#8a5a33"/>
+    <rect y="1260" width="1080" height="660" fill="#c08d57"/>
+    <g stroke="#a87442" stroke-width="5"><line x1="0" y1="1380" x2="1080" y2="1380"/><line x1="0" y1="1520" x2="1080" y2="1520"/><line x1="0" y1="1680" x2="1080" y2="1680"/><line x1="0" y1="1850" x2="1080" y2="1850"/></g>
+    <!-- kapı -->
+    <rect x="30" y="640" width="230" height="620" rx="6" fill="#9a6538"/>
+    <rect x="58" y="672" width="174" height="250" rx="6" fill="#ad7444"/><rect x="58" y="960" width="174" height="270" rx="6" fill="#ad7444"/>
+    <circle cx="225" cy="960" r="14" fill="#ffd36b"/>
+    <!-- pencere -->
+    <rect x="400" y="260" width="300" height="300" rx="12" fill="#fffaf0"/>
+    <rect x="420" y="280" width="260" height="260" fill="#bfe6fb"/>
+    <path d="M420 470 Q500 430 570 460 Q630 440 680 455 L680 540 L420 540Z" fill="#9fd38a" stroke="none"/>
+    <line x1="550" y1="280" x2="550" y2="540"/><line x1="420" y1="410" x2="680" y2="410"/>
+    <path d="M380 240 Q440 400 400 580 L350 580 L350 240Z" fill="#c0504d"/>
+    <path d="M720 240 Q660 400 700 580 L750 580 L750 240Z" fill="#c0504d"/>
+    <rect x="330" y="228" width="440" height="20" rx="8" fill="#8a5a33"/>
+    <!-- koltuk -->
+    <rect x="330" y="900" width="560" height="300" rx="60" fill="#8c3f3f"/>
+    <rect x="300" y="1030" width="620" height="200" rx="50" fill="#a14b4b"/>
+    <rect x="330" y="1200" width="30" height="50" fill="#5c3b22"/><rect x="860" y="1200" width="30" height="50" fill="#5c3b22"/>
+    <path d="M520 910 Q610 880 700 910 L690 960 Q610 940 530 960Z" fill="#fffaf0"/>
+    <!-- duvar saati + lamba -->
+    <circle cx="900" cy="360" r="70" fill="#fffaf0"/><circle cx="900" cy="360" r="7" fill="#3a2416"/>
+    <line x1="900" y1="360" x2="900" y2="312"/><line x1="900" y1="360" x2="935" y2="378"/>
+    <path d="M960 760 L1060 760 L1040 680 L980 680Z" fill="#f6d77a"/><rect x="1002" y="760" width="14" height="490" fill="#6b4a2f"/>
+    <!-- halı -->
+    <ellipse cx="560" cy="1640" rx="470" ry="150" fill="#b84a4a"/>
+    <ellipse cx="560" cy="1640" rx="400" ry="115" fill="none" stroke="#f0d08a" stroke-width="10"/>
+  </g>
   <g id="karakterler"></g>
   <!-- masa (alt gövdeleri saklar) -->
-  <g transform="translate(0 45)" stroke="#3a2416" stroke-width="6" stroke-linejoin="round">
+  <g id="masa" transform="translate(0 45)" stroke="#3a2416" stroke-width="6" stroke-linejoin="round">
     <path d="M-20 1355 L1100 1355 L1100 1920 L-20 1920Z" fill="url(#ortu)"/>
     <path d="M-20 1355 L1100 1355" stroke-width="10"/>
     <ellipse cx="300" cy="1395" rx="110" ry="28" fill="#fff"/><ellipse cx="300" cy="1390" rx="70" ry="16" fill="#f3d27a"/>
@@ -57,7 +89,12 @@
 <script src="ifadeler.js"></script>
 <script>
 const KARE_REF = {};
-window.kur = (ids) => {
+let SAHNE = "masa";
+window.kur = (ids, sahne = "masa") => {
+  SAHNE = sahne;
+  document.getElementById("masa").style.display = sahne === "masa" ? "" : "none";
+  document.getElementById("arka").style.display = sahne === "masa" ? "" : "none";
+  document.getElementById("arkaAyakta").style.display = sahne === "ayakta" ? "" : "none";
   // Mücahit önde dursun diye en son çizilir
   const sira = ["husnu", "nermin", "mucahit"].filter(i => ids.includes(i));
   document.getElementById("karakterler").innerHTML = sira.map(karakterSVG).join("");
@@ -65,9 +102,14 @@ window.kur = (ids) => {
 };
 // a: {t, kamera:{zoom,x,sarsinti}, k:{id:{agiz,m,ifade,poz,bak}}, gecis:{id:{ifade,poz,k,kp}}}
 window.kare = (a) => {
+  const xi = id => (a.k[id] && a.k[id].x != null) ? a.k[id].x : KARAKTERLER[id].x;
   for (const [id, d] of Object.entries(a.k)) {
-    const bakX = d.bak ? KARAKTERLER[d.bak].x : null;
-    karakterUygula(KARE_REF[id], d, a.t, a.gecis[id], bakX, KARAKTERLER[id].x);
+    if (SAHNE === "ayakta") {
+      const k = KARAKTERLER[id];
+      KARE_REF[id].g.setAttribute("transform", `translate(${xi(id)} ${k.ayakta.y}) scale(${k.ayakta.olcek})`);
+    }
+    const bakX = d.bak ? xi(d.bak) : null;
+    karakterUygula(KARE_REF[id], d, a.t, a.gecis[id], bakX, xi(id));
   }
   const c = a.kamera, sx = c.sarsinti ? Math.sin(a.t * 47) * 9 : 0, sy = c.sarsinti ? Math.cos(a.t * 53) * 9 : 0;
   document.getElementById("kamera").setAttribute("transform",

@@ -32,7 +32,7 @@ function gecisler(kareler) {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto("file://" + path.join(__dirname, "sahne.html"));
-  await p.evaluate(ids => kur(ids), c.karakterler);
+  await p.evaluate(([ids, s]) => kur(ids, s), [c.karakterler, c.sahne || "masa"]);
   const secili = bayrak === "--tek" ? tekler.split(",").map(Number) : c.kareler.map((_, i) => i);
   const t0 = Date.now();
   for (let i = 0; i < c.kareler.length; i++) {

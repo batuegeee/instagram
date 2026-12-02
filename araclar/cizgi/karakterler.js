@@ -5,7 +5,8 @@ const INCE = 'stroke="#3a2416" stroke-width="4" stroke-linejoin="round" stroke-l
 
 const KARAKTERLER = {
   husnu: {
-    x: 270, y: 625, olcek: 1.05,
+    x: 270, y: 625, olcek: 1.05, ayakta: { y: 733, olcek: 0.8 },
+    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#46464f", ayakkabi: "#3b2a20",
     ten: "#f2b089", tenKoyu: "#d9906a", gozR: 36, gozX: 62, gozY: -8, agizY: 108, agizOlcek: 1,
     kol: "#5b7fb5", kolKoyu: "#4a6a9c",
     govde: (k) => `
@@ -24,7 +25,8 @@ const KARAKTERLER = {
       <path d="M-60 70 Q-30 60 -10 68 M10 68 Q30 60 60 70" stroke="#8a7a70" stroke-width="5" fill="none" stroke-linecap="round"/>`,
   },
   nermin: {
-    x: 810, y: 640, olcek: 1.03,
+    x: 810, y: 640, olcek: 1.03, ayakta: { y: 757, olcek: 0.78 },
+    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#f6c4a0", ayakkabi: "#ff6f91", etek: true,
     ten: "#f6c4a0", tenKoyu: "#e0a07c", gozR: 38, gozX: 60, gozY: -10, agizY: 96, agizOlcek: 0.9, kirpik: true, ruj: true,
     kol: "#d35d7a", kolKoyu: "#b84a66",
     govde: (k) => `
@@ -45,7 +47,8 @@ const KARAKTERLER = {
     ekstra: `<circle cx="-152" cy="62" r="11" fill="#ffd36b" ${INCE}/><circle cx="152" cy="62" r="11" fill="#ffd36b" ${INCE}/>`,
   },
   mucahit: {
-    x: 540, y: 1010, olcek: 0.86,
+    x: 540, y: 1010, olcek: 0.86, ayakta: { y: 986, olcek: 0.7 },
+    kalca: 680, uyluk: 175, baldir: 160, pantolon: "#2f4f7f", ayakkabi: "#f4f4f4",
     ten: "#f7c8a2", tenKoyu: "#e2a27c", gozR: 46, gozX: 60, gozY: 0, agizY: 100, agizOlcek: 0.85, eksikDis: true, cil: true,
     kol: "#e8433d", kolKoyu: "#c4322d",
     govde: (k) => `
@@ -122,12 +125,26 @@ function kol(k, taraf) {
   </g>`;
 }
 
+function bacak(k, taraf) {
+  return `
+  <g class="bacak${taraf < 0 ? 'Sol' : 'Sag'}" transform="translate(${taraf * (k.kalca > 700 ? 78 : 62)} ${k.kalca})">
+    <g class="uyluk">
+      <rect ${CIZGI} x="-52" y="-30" width="104" height="${k.uyluk + 30}" rx="44" fill="${k.pantolon}"/>
+      <g class="diz" transform="translate(0 ${k.uyluk})">
+        <rect ${CIZGI} x="-46" y="-20" width="92" height="${k.baldir + 20}" rx="40" fill="${k.pantolon}"/>
+        <ellipse ${CIZGI} cx="${taraf * 18}" cy="${k.baldir + 8}" rx="70" ry="34" fill="${k.ayakkabi}"/>
+      </g>
+    </g>
+  </g>`;
+}
+
 function karakterSVG(id) {
   const k = KARAKTERLER[id];
   const cil = k.cil ? `<g fill="#c9805a" opacity=".7"><circle cx="-95" cy="45" r="5"/><circle cx="-80" cy="60" r="5"/><circle cx="-108" cy="62" r="5"/><circle cx="95" cy="45" r="5"/><circle cx="80" cy="60" r="5"/><circle cx="108" cy="62" r="5"/></g>` : '';
   return `
   <g class="karakter" id="${id}" transform="translate(${k.x} ${k.y}) scale(${k.olcek})">
    <g class="nefes">
+    ${bacak(k, -1)}${bacak(k, 1)}
     <path ${CIZGI} d="M-34 120 L-34 225 Q0 245 34 225 L34 120Z" fill="${k.tenKoyu}"/>
     ${k.govde(k)}
     <g class="kafa">
