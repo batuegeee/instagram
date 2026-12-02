@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="duvarG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2b8"/><stop offset="1" stop-color="#e8c893"/></linearGradient>
+  <pattern id="duvarDesen" width="140" height="140" patternUnits="userSpaceOnUse">
+    <path d="M70 30 q14 20 0 40 q-14 -20 0 -40z" fill="#e4c890" opacity=".7"/>
+    <path d="M0 100 q14 20 0 40 q-14 -20 0 -40z M140 100 q14 20 0 40 q-14 -20 0 -40z" fill="#e4c890" opacity=".7"/></pattern>
+  <pattern id="ortu" width="90" height="90" patternUnits="userSpaceOnUse">
+    <rect width="90" height="90" fill="#f4f1ea"/><rect width="45" height="45" fill="#e85d5d" opacity=".85"/><rect x="45" y="45" width="45" height="45" fill="#e85d5d" opacity=".85"/></pattern>
+  <radialGradient id="vinyet" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a1608" stop-opacity=".4"/></radialGradient>
+</defs>
+<g id="kamera">
+  <g id="arka">
+    <rect width="1080" height="1920" fill="url(#duvarG)"/>
+    <rect width="1080" height="1920" fill="url(#duvarDesen)"/>
+    <g stroke="#3a2416" stroke-width="6" stroke-linejoin="round">
+      <!-- pencere -->
+      <rect x="380" y="120" width="320" height="300" rx="12" fill="#fffaf0"/>
+      <rect x="400" y="140" width="280" height="260" fill="#bfe6fb"/>
+      <path d="M400 330 Q480 290 560 320 Q620 300 680 315 L680 400 L400 400Z" fill="#9fd38a" stroke="none"/>
+      <circle cx="620" cy="200" r="30" fill="#fff4b0" stroke="none"/>
+      <line x1="540" y1="140" x2="540" y2="400"/><line x1="400" y1="270" x2="680" y2="270"/>
+      <path d="M360 100 Q420 260 380 440 L330 440 L330 100Z" fill="#c0504d"/>
+      <path d="M720 100 Q660 260 700 440 L750 440 L750 100Z" fill="#c0504d"/>
+      <rect x="310" y="88" width="460" height="20" rx="8" fill="#8a5a33"/>
+      <!-- duvar saati -->
+      <circle cx="140" cy="230" r="80" fill="#fffaf0"/><circle cx="140" cy="230" r="8" fill="#3a2416"/>
+      <line x1="140" y1="230" x2="140" y2="175"/><line x1="140" y1="230" x2="180" y2="250"/>
+      <!-- çerçeve -->
+      <rect x="850" y="160" width="170" height="210" rx="6" fill="#7a4e2c"/>
+      <rect x="866" y="176" width="138" height="178" fill="#efe6cf"/>
+      <path d="M880 340 L930 260 L960 300 L990 250 L990 340Z" fill="#7fa56b" stroke="none"/>
+      <!-- saksı -->
+      <path d="M40 1180 L130 1180 L118 1300 L52 1300Z" fill="#c8693a"/>
+      <path d="M85 1180 Q40 1080 60 1020 Q90 1090 85 1180 Q110 1060 150 1040 Q130 1120 85 1180" fill="#5fa55a"/>
+    </g>
+    <rect y="1240" width="1080" height="680" fill="#b48a5a"/>
+  </g>
+  <g id="karakterler"></g>
+  <!-- masa (alt gövdeleri saklar) -->
+  <g transform="translate(0 45)" stroke="#3a2416" stroke-width="6" stroke-linejoin="round">
+    <path d="M-20 1355 L1100 1355 L1100 1920 L-20 1920Z" fill="url(#ortu)"/>
+    <path d="M-20 1355 L1100 1355" stroke-width="10"/>
+    <ellipse cx="300" cy="1395" rx="110" ry="28" fill="#fff"/><ellipse cx="300" cy="1390" rx="70" ry="16" fill="#f3d27a"/>
+    <ellipse cx="780" cy="1395" rx="110" ry="28" fill="#fff"/><ellipse cx="780" cy="1390" rx="70" ry="16" fill="#e98a4a"/>
+    <path d="M520 1300 Q510 1350 525 1388 L575 1388 Q590 1350 580 1300Z" fill="#b5541c" fill-opacity=".9" stroke="#fff"/>
+    <ellipse cx="550" cy="1392" rx="48" ry="10" fill="#e8e8e8"/>
+    <rect x="640" y="1366" width="120" height="34" rx="10" fill="#333"/><circle cx="665" cy="1383" r="7" fill="#e33"/>
+  </g>
+  <rect width="1080" height="1920" fill="url(#vinyet)"/>
+</g>
+</svg>
+<script src="karakterler.js"></script>
+<script src="ifadeler.js"></script>
+<script>
+const KARE_REF = {};
+window.kur = (ids) => {
+  // Mücahit önde dursun diye en son çizilir
+  const sira = ["husnu", "nermin", "mucahit"].filter(i => ids.includes(i));
+  document.getElementById("karakterler").innerHTML = sira.map(karakterSVG).join("");
+  for (const id of sira) KARE_REF[id] = refAl(document.getElementById(id));
+};
+// a: {t, kamera:{zoom,x,sarsinti}, k:{id:{agiz,m,ifade,poz,bak}}, gecis:{id:{ifade,poz,k,kp}}}
+window.kare = (a) => {
+  for (const [id, d] of Object.entries(a.k)) {
+    const bakX = d.bak ? KARAKTERLER[d.bak].x : null;
+    karakterUygula(KARE_REF[id], d, a.t, a.gecis[id], bakX, KARAKTERLER[id].x);
+  }
+  const c = a.kamera, sx = c.sarsinti ? Math.sin(a.t * 47) * 9 : 0, sy = c.sarsinti ? Math.cos(a.t * 53) * 9 : 0;
+  document.getElementById("kamera").setAttribute("transform",
+    `translate(${540 + sx} ${900 + sy}) scale(${c.zoom}) translate(${-c.x} -900)`);
+};
+</script>
+</body></html>

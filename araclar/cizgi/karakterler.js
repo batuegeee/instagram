@@ -1,0 +1,170 @@
+// Karakter SVG kurucuları. Yerel koordinat: kafa merkezi (0,0).
+// Ortak iskelet (göz, kaş, ağız, kollar, efektler) + karaktere özel saç/kıyafet/aksesuar.
+const CIZGI = 'stroke="#3a2416" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
+const INCE = 'stroke="#3a2416" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+
+const KARAKTERLER = {
+  husnu: {
+    x: 270, y: 625, olcek: 1.05,
+    ten: "#f2b089", tenKoyu: "#d9906a", gozR: 36, gozX: 62, gozY: -8, agizY: 108, agizOlcek: 1,
+    kol: "#5b7fb5", kolKoyu: "#4a6a9c",
+    govde: (k) => `
+      <path ${CIZGI} d="M-128 215 Q-160 205 -185 262 Q-232 520 -182 780 L182 780 Q232 520 185 262 Q160 205 128 215 Q0 250 -128 215Z" fill="#5b7fb5"/>
+      <path d="M-40 222 L0 300 L40 222" fill="#e9eef7" ${INCE}/>
+      <circle cx="0" cy="330" r="7" fill="#e9eef7"/><circle cx="0" cy="370" r="7" fill="#e9eef7"/>
+      <path d="M-150 560 Q0 640 150 560" stroke="#4a6a9c" stroke-width="8" fill="none" opacity=".6"/>`,
+    sacArka: ``,
+    sacOn: `
+      <path ${CIZGI} d="M-146 -40 Q-160 -150 -60 -175 Q0 -188 60 -175 Q160 -150 146 -40 Q130 -95 95 -118 Q40 -100 0 -135 Q-40 -100 -95 -118 Q-130 -95 -146 -40Z" fill="#4a3426"/>
+      <path d="M-146 -40 Q-150 -90 -128 -115 Q-122 -70 -132 -30Z" fill="#c9c9c9"/>
+      <path d="M146 -40 Q150 -90 128 -115 Q122 -70 132 -30Z" fill="#c9c9c9"/>
+      <path d="M-70 -165 Q-40 -150 -20 -170 M30 -172 Q60 -150 90 -160" stroke="#bdbdbd" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    ekstra: `
+      <path ${CIZGI} d="M-95 82 Q-60 40 0 58 Q60 40 95 82 Q75 104 45 92 Q20 108 0 88 Q-20 108 -45 92 Q-75 104 -95 82Z" fill="#4a3426"/>
+      <path d="M-60 70 Q-30 60 -10 68 M10 68 Q30 60 60 70" stroke="#8a7a70" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  },
+  nermin: {
+    x: 810, y: 640, olcek: 1.03,
+    ten: "#f6c4a0", tenKoyu: "#e0a07c", gozR: 38, gozX: 60, gozY: -10, agizY: 96, agizOlcek: 0.9, kirpik: true, ruj: true,
+    kol: "#d35d7a", kolKoyu: "#b84a66",
+    govde: (k) => `
+      <path ${CIZGI} d="M-118 215 Q-150 210 -170 262 Q-200 520 -205 780 L205 780 Q200 520 170 262 Q150 210 118 215 Q0 245 -118 215Z" fill="#d35d7a"/>
+      <g fill="#fff" opacity=".85"><circle cx="-120" cy="320" r="10"/><circle cx="-60" cy="420" r="10"/><circle cx="110" cy="300" r="10"/><circle cx="140" cy="460" r="10"/><circle cx="-150" cy="560" r="10"/></g>
+      <path ${CIZGI} d="M-110 330 Q0 300 110 330 L130 780 L-130 780Z" fill="#fff6e6"/>
+      <path ${INCE} d="M-55 520 L55 520 L50 600 L-50 600Z" fill="#f4d9b0"/>
+      <path d="M-110 330 Q-150 250 -95 218 M110 330 Q150 250 95 218" stroke="#fff6e6" stroke-width="16" fill="none"/>`,
+    sacArka: `<path ${CIZGI} d="M-160 -20 Q-200 120 -150 210 Q-120 120 -130 40Z M160 -20 Q200 120 150 210 Q120 120 130 40Z" fill="#7a3b22"/>`,
+    sacOn: `
+      <path ${CIZGI} d="M-156 10 Q-175 -150 -40 -185 Q80 -200 150 -110 Q172 -50 156 10 Q140 -60 90 -95 Q30 -80 -20 -110 Q-90 -80 -156 10Z" fill="#7a3b22"/>
+      <g ${INCE}>
+        <rect x="-110" y="-215" width="60" height="44" rx="20" fill="#ff8fb3"/>
+        <rect x="-35" y="-232" width="60" height="44" rx="20" fill="#8fd3ff"/>
+        <rect x="40" y="-222" width="60" height="44" rx="20" fill="#ffd36b"/>
+      </g>
+      <g stroke="#fff" stroke-width="4" opacity=".7"><line x1="-95" y1="-205" x2="-95" y2="-180"/><line x1="-80" y1="-205" x2="-80" y2="-180"/><line x1="-20" y1="-222" x2="-20" y2="-197"/><line x1="-5" y1="-222" x2="-5" y2="-197"/><line x1="55" y1="-212" x2="55" y2="-187"/><line x1="70" y1="-212" x2="70" y2="-187"/></g>`,
+    ekstra: `<circle cx="-152" cy="62" r="11" fill="#ffd36b" ${INCE}/><circle cx="152" cy="62" r="11" fill="#ffd36b" ${INCE}/>`,
+  },
+  mucahit: {
+    x: 540, y: 1010, olcek: 0.86,
+    ten: "#f7c8a2", tenKoyu: "#e2a27c", gozR: 46, gozX: 60, gozY: 0, agizY: 100, agizOlcek: 0.85, eksikDis: true, cil: true,
+    kol: "#e8433d", kolKoyu: "#c4322d",
+    govde: (k) => `
+      <path ${CIZGI} d="M-112 215 Q-140 210 -160 262 Q-180 480 -165 700 L165 700 Q180 480 160 262 Q140 210 112 215 Q0 240 -112 215Z" fill="#e8433d"/>
+      <path ${CIZGI} d="M0 300 L22 345 L72 350 L34 382 L46 432 L0 405 L-46 432 L-34 382 L-72 350 L-22 345Z" fill="#ffd84d"/>`,
+    sacArka: ``,
+    sacOn: `
+      <path ${CIZGI} d="M-150 -10 Q-170 -140 -60 -178 Q40 -205 120 -150 Q165 -110 150 -10 Q140 -70 105 -92 L95 -60 L70 -98 L40 -70 L30 -108 L0 -78 L-20 -112 L-50 -80 L-75 -110 L-100 -72 L-120 -100 Q-145 -60 -150 -10Z" fill="#1f1a17"/>
+      <path ${CIZGI} d="M10 -190 Q30 -250 70 -240 Q40 -225 35 -190" fill="#1f1a17"/>`,
+    ekstra: ``,
+  },
+};
+
+function agizlar(k) {
+  const dis = k.eksikDis
+    ? `<path d="M-30 -12 Q0 -19 30 -12 L28 2 Q0 -3 -28 2Z" fill="#fff"/><rect x="-6" y="-16" width="12" height="20" fill="#5a1d1d"/>`
+    : `<path d="M-32 -12 Q0 -19 32 -12 L29 2 Q0 -3 -29 2Z" fill="#fff"/>`;
+  const dudak = k.ruj ? 'stroke="#b8324f" stroke-width="7"' : INCE;
+  return `
+  <g class="m-X"><path d="M-40 6 Q0 -6 40 6" stroke="#3a2416" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <g class="m-M"><path d="M-36 0 Q0 6 36 0" ${k.ruj ? 'stroke="#b8324f" stroke-width="12"' : 'stroke="#3a2416" stroke-width="9"'} fill="none" stroke-linecap="round"/></g>
+  <g class="m-A"><g class="acik"><path ${dudak} d="M-40 -10 Q0 -22 40 -10 Q34 44 0 50 Q-34 44 -40 -10Z" fill="#5a1d1d"/>${dis}
+      <path d="M-20 38 Q0 22 20 38 Q0 47 -20 38Z" fill="#e0686e"/></g></g>
+  <g class="m-E"><g class="acik"><path ${dudak} d="M-48 -8 Q0 -16 48 -8 Q40 26 0 28 Q-40 26 -48 -8Z" fill="#5a1d1d"/>${dis}</g></g>
+  <g class="m-O"><g class="acik"><ellipse ${dudak} cx="0" cy="12" rx="22" ry="28" fill="#5a1d1d"/><ellipse cx="0" cy="28" rx="12" ry="7" fill="#e0686e"/></g></g>
+  <g class="m-S"><path ${dudak} d="M-42 -6 Q0 -14 42 -6 Q36 16 0 18 Q-36 16 -42 -6Z" fill="#5a1d1d"/>
+      <path d="M-35 -7 Q0 -12 35 -7 L33 13 Q0 16 -33 13Z" fill="#fff"/><line x1="-34" y1="3" x2="34" y2="3" stroke="#bbb" stroke-width="3"/></g>
+  <g class="r-duz"><path d="M-36 4 Q0 0 36 4" stroke="#3a2416" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <g class="r-kizgin"><path ${dudak} d="M-46 -8 L46 -8 Q44 22 0 18 Q-44 22 -46 -8Z" fill="#fff"/>
+      <path d="M-46 5 L46 5 M-23 -8 L-23 19 M0 -8 L0 19 M23 -8 L23 19" stroke="#999" stroke-width="3"/></g>
+  <g class="r-sok"><ellipse ${dudak} cx="0" cy="40" rx="36" ry="62" fill="#5a1d1d"/><ellipse cx="0" cy="78" rx="22" ry="14" fill="#e0686e"/></g>
+  <g class="r-yamuk"><path d="M-36 8 Q0 6 38 -8" stroke="#3a2416" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <g class="r-sirit"><path ${dudak} d="M-44 -4 Q10 6 50 -22 Q40 22 0 22 Q-34 18 -44 -4Z" fill="#5a1d1d"/>
+      <path d="M-36 -2 Q10 6 44 -16 L40 -4 Q8 12 -32 6Z" fill="#fff"/></g>
+  <g class="r-titrek"><path d="M-40 8 Q-30 -2 -20 8 Q-10 18 0 8 Q10 -2 20 8 Q30 18 40 8" stroke="#3a2416" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <g class="r-aglama"><path ${dudak} d="M-48 30 Q0 -30 48 30 Q0 10 -48 30Z" fill="#5a1d1d"/></g>
+  <g class="r-gulumse"><path ${dudak} d="M-46 -6 Q0 50 46 -6 Q0 12 -46 -6Z" fill="#5a1d1d"/>
+      <path d="M-38 -3 Q0 12 38 -3 L34 8 Q0 18 -34 8Z" fill="#fff"/></g>`;
+}
+
+function goz(k, id, taraf) {
+  const cx = taraf * k.gozX, cy = k.gozY, r = k.gozR;
+  const kirpik = k.kirpik ? `<path class="kirpik" d="M${cx - r} ${cy - 10} l-16 -14 M${cx - r * .6} ${cy - r * .8} l-10 -18" stroke="#3a2416" stroke-width="5" stroke-linecap="round" transform="${taraf > 0 ? `translate(${2 * cx} 0) scale(-1 1)` : ''}"/>` : '';
+  return `
+  <g class="goz goz${taraf > 0 ? 2 : 1}" data-cx="${cx}" data-cy="${cy}">
+    <clipPath id="${id}-gk${taraf}"><ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * 0.92}"/></clipPath>
+    <ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * 0.92}" fill="#fff" ${INCE}/>
+    <g clip-path="url(#${id}-gk${taraf})">
+      <g class="bebek"><circle cx="${cx}" cy="${cy + 4}" r="${r * 0.46}" fill="#4a2e1e"/><circle cx="${cx}" cy="${cy + 4}" r="${r * 0.24}" fill="#120a06"/>
+        <circle cx="${cx + r * 0.18}" cy="${cy - r * 0.12}" r="${r * 0.14}" fill="#fff"/></g>
+      <rect class="kapak" x="${cx - r - 4}" y="${cy - r - 4}" width="${2 * r + 8}" height="0" fill="${k.ten}"/>
+      <rect class="altkapak" x="${cx - r - 4}" y="${cy + r}" width="${2 * r + 8}" height="0" fill="${k.ten}"/>
+    </g>
+    <line class="kapakCizgi" x1="${cx - r}" x2="${cx + r}" y1="${cy - r}" y2="${cy - r}" stroke="#3a2416" stroke-width="5" stroke-linecap="round"/>
+    ${kirpik}
+  </g>`;
+}
+
+function kol(k, taraf) {
+  const ad = taraf < 0 ? "kolSol" : "kolSag";
+  return `
+  <g class="${ad}" transform="translate(${taraf * 118} 245)${taraf > 0 ? ' scale(-1 1)' : ''}">
+    <g class="ust">
+      <rect ${CIZGI} x="-40" y="-26" width="80" height="200" rx="38" fill="${k.kol}"/>
+      <g class="alt" transform="translate(0 165)">
+        <rect ${CIZGI} x="-35" y="-20" width="70" height="175" rx="33" fill="${k.kol}"/>
+        <g transform="translate(0 182)">
+          <ellipse ${CIZGI} cx="0" cy="0" rx="40" ry="37" fill="${k.ten}"/>
+          <path ${CIZGI} d="M-35 -5 Q-56 -32 -38 -46 Q-24 -36 -21 -17" fill="${k.ten}"/>
+          <g class="parmak" opacity="0"><rect ${CIZGI} x="-10" y="16" width="20" height="58" rx="10" fill="${k.ten}"/></g>
+        </g>
+      </g>
+    </g>
+  </g>`;
+}
+
+function karakterSVG(id) {
+  const k = KARAKTERLER[id];
+  const cil = k.cil ? `<g fill="#c9805a" opacity=".7"><circle cx="-95" cy="45" r="5"/><circle cx="-80" cy="60" r="5"/><circle cx="-108" cy="62" r="5"/><circle cx="95" cy="45" r="5"/><circle cx="80" cy="60" r="5"/><circle cx="108" cy="62" r="5"/></g>` : '';
+  return `
+  <g class="karakter" id="${id}" transform="translate(${k.x} ${k.y}) scale(${k.olcek})">
+   <g class="nefes">
+    <path ${CIZGI} d="M-34 120 L-34 225 Q0 245 34 225 L34 120Z" fill="${k.tenKoyu}"/>
+    ${k.govde(k)}
+    <g class="kafa">
+      ${k.sacArka}
+      <ellipse ${CIZGI} cx="-150" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
+      <ellipse ${CIZGI} cx="150" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
+      <ellipse ${CIZGI} cx="0" cy="0" rx="152" ry="168" fill="${k.ten}"/>
+      <ellipse class="kizillik" cx="0" cy="0" rx="149" ry="165" fill="#e3242b" opacity="0"/>
+      <ellipse cx="-40" cy="-110" rx="50" ry="22" fill="#fff" opacity=".35" transform="rotate(-12 -40 -110)"/>
+      <ellipse class="yanak" cx="-92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".4"/>
+      <ellipse class="yanak" cx="92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".4"/>
+      ${cil}
+      ${goz(k, id, -1)}${goz(k, id, 1)}
+      <g class="kas1" transform="translate(${-k.gozX} ${k.gozY - 58})"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : '#1f1a17'}"/></g>
+      <g class="kas2" transform="translate(${k.gozX} ${k.gozY - 58}) scale(-1 1)"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : '#1f1a17'}"/></g>
+      <path ${CIZGI} d="M0 10 Q-30 60 -22 78 Q0 92 22 78 Q30 60 0 10Z" fill="${k.tenKoyu}"/>
+      <g class="agiz" transform="translate(0 ${k.agizY}) scale(${k.agizOlcek})">${agizlar(k)}</g>
+      ${k.ekstra}
+      ${k.sacOn}
+      <g class="ter" opacity="0"><path ${INCE} d="M118 -110 Q100 -80 108 -66 Q120 -58 130 -68 Q136 -82 118 -110Z" fill="#8fd6ff"/></g>
+      <g class="gozyasi" opacity="0">
+        <rect x="${-k.gozX - 14}" y="${k.gozY + 20}" width="28" height="160" rx="14" fill="#6cc8ff" opacity=".85"/>
+        <rect x="${k.gozX - 14}" y="${k.gozY + 20}" width="28" height="160" rx="14" fill="#6cc8ff" opacity=".85"/>
+        <g class="damla"><circle cx="${-k.gozX}" cy="${k.gozY + 190}" r="12" fill="#6cc8ff"/><circle cx="${k.gozX}" cy="${k.gozY + 190}" r="12" fill="#6cc8ff"/></g>
+      </g>
+      <g class="buhar" opacity="0">
+        <g class="puf1"><circle cx="-175" cy="-40" r="26" fill="#f2f2f2"/><circle cx="-195" cy="-62" r="20" fill="#f2f2f2"/></g>
+        <g class="puf2"><circle cx="175" cy="-40" r="26" fill="#f2f2f2"/><circle cx="195" cy="-62" r="20" fill="#f2f2f2"/></g>
+      </g>
+      <g class="isaret" opacity="0" transform="translate(0 -270)">
+        <text class="isaretYazi" x="0" y="0" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="150"
+          fill="#ffd400" stroke="#3a2416" stroke-width="8" paint-order="stroke">!</text>
+      </g>
+    </g>
+    ${kol(k, -1)}${kol(k, 1)}
+   </g>
+  </g>`;
+}
+
+if (typeof module !== "undefined") module.exports = { KARAKTERLER, karakterSVG };

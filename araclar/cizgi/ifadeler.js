@@ -1,0 +1,134 @@
+// İfade ve poz tabloları + bir karakterin bir karedeki durumunu SVG'ye uygulama.
+// kas: [açı (+ iç uç aşağı), dikey kayma], kapak: 0..1, gozOlcek, bebek: [x, y, ölçek], dinlenAgiz
+const IFADE = {
+  normal:    { kas: [0, 0],    kapak: .12, gozOlcek: 1,    bebek: [0, 0, 1],    agiz: "duz" },
+  kizgin:    { kas: [24, 10],  kapak: .35, gozOlcek: 1,    bebek: [0, 2, .8],   agiz: "kizgin", kizil: .55, buhar: 1, salla: 1 },
+  sok:       { kas: [-6, -34], kapak: 0,   gozOlcek: 1.38, bebek: [0, 0, .5],   agiz: "sok", zipla: 1 },
+  goz_devir: { kas: [-4, -14], kapak: .3,  gozOlcek: 1,    bebek: [6, -22, .9], agiz: "yamuk", kas2Ek: -14 },
+  yan_bakis: { kas: [12, 4],   kapak: .55, gozOlcek: 1,    bebek: [20, 4, .9],  agiz: "yamuk" },
+  sinsi:     { kas: [16, 2],   kapak: .5,  gozOlcek: 1,    bebek: [14, 2, .9],  agiz: "sirit", kas2Ek: -16 },
+  utanc:     { kas: [-18, -6], kapak: .2,  gozOlcek: 1,    bebek: [0, 6, .8],   agiz: "titrek", ter: 1, yanak: .85 },
+  aglama:    { kas: [-24, -8], kapak: .45, gozOlcek: 1,    bebek: [0, 4, .9],   agiz: "aglama", gozyasi: 1 },
+  mutlu:     { kas: [-6, -12], kapak: 0,   gozOlcek: 1.05, bebek: [0, 0, 1],    agiz: "gulumse", yanak: .7, altkapak: .3 },
+  unlem:     { kas: [-6, -30], kapak: 0,   gozOlcek: 1.25, bebek: [0, 0, .6],   agiz: "sok", isaret: "!", zipla: 1 },
+  soru:      { kas: [6, 0],    kapak: .15, gozOlcek: 1,    bebek: [8, -8, 1],   agiz: "yamuk", kas2Ek: -26, isaret: "?", egim: 8 },
+};
+// [üst kol, ön kol] açıları; pozitif = dışa/yukarı. sol / sag ayrı.
+const POZ = {
+  dinlen:       { sol: [12, -98],  sag: [12, -98] },
+  isaret:       { sol: [12, -98],  sag: [148, 30], sagParmak: 1, sallaSag: 6 },
+  eller_havada: { sol: [62, 84],   sag: [62, 84], salla: 5 },
+  belde:        { sol: [42, -128], sag: [42, -128] },
+  yuz_kapat:    { sol: [168, 112], sag: [168, 112] },
+  el_salla:     { sol: [12, -98],  sag: [150, 6], sallaSag: 22 },
+  kafa_kasi:    { sol: [12, -98],  sag: [172, 128], sallaSag: 8 },
+  kollar_bagli: { sol: [24, -118], sag: [30, -110] },
+};
+const AGIZ_SEKIL = ["X", "M", "A", "E", "O", "S"];
+const DINLEN_AGIZ = ["duz", "kizgin", "sok", "yamuk", "sirit", "titrek", "aglama", "gulumse"];
+
+function refAl(g) {
+  const q = s => g.querySelector(s), qa = s => [...g.querySelectorAll(s)];
+  const r = {
+    g, nefes: q(".nefes"), kafa: q(".kafa"), kas1: q(".kas1"), kas2: q(".kas2"),
+    gozler: qa(".goz").map(e => ({ e, cx: +e.dataset.cx, cy: +e.dataset.cy, bebek: e.querySelector(".bebek"),
+      kapak: e.querySelector(".kapak"), alt: e.querySelector(".altkapak"), cizgi: e.querySelector(".kapakCizgi"),
+      r: +e.querySelector("ellipse").getAttribute("rx") })),
+    agiz: {}, dinlen: {}, acik: qa(".acik"), kizillik: q(".kizillik"), yanak: qa(".yanak"), ter: q(".ter"),
+    gozyasi: q(".gozyasi"), damla: q(".damla"), buhar: q(".buhar"), puf1: q(".puf1"), puf2: q(".puf2"),
+    isaret: q(".isaret"), isaretYazi: q(".isaretYazi"),
+    kolSol: { ust: q(".kolSol .ust"), alt: q(".kolSol .alt"), parmak: q(".kolSol .parmak") },
+    kolSag: { ust: q(".kolSag .ust"), alt: q(".kolSag .alt"), parmak: q(".kolSag .parmak") },
+    baz: g.getAttribute("transform"),
+  };
+  for (const s of AGIZ_SEKIL) r.agiz[s] = q(".m-" + s);
+  for (const s of DINLEN_AGIZ) r.dinlen[s] = q(".r-" + s);
+  return r;
+}
+
+const L = (a, b, k) => a + (b - a) * k;
+const ara = (a, b, k) => ({   // iki ifade arası yumuşak geçiş (sayısal alanlar)
+  kas: [L(a.kas[0], b.kas[0], k), L(a.kas[1], b.kas[1], k)], kapak: L(a.kapak, b.kapak, k),
+  gozOlcek: L(a.gozOlcek, b.gozOlcek, k), bebek: a.bebek.map((v, i) => L(v, b.bebek[i], k)),
+  kas2Ek: L(a.kas2Ek || 0, b.kas2Ek || 0, k), kizil: L(a.kizil || 0, b.kizil || 0, k),
+  yanak: L(a.yanak ?? .4, b.yanak ?? .4, k), egim: L(a.egim || 0, b.egim || 0, k),
+  altkapak: L(a.altkapak || 0, b.altkapak || 0, k),
+  agiz: k < .5 ? a.agiz : b.agiz, buhar: k < .5 ? a.buhar : b.buhar, ter: k < .5 ? a.ter : b.ter,
+  gozyasi: k < .5 ? a.gozyasi : b.gozyasi, isaret: k < .5 ? a.isaret : b.isaret,
+  salla: b.salla, zipla: b.zipla,
+});
+
+// d: {agiz, m, ifade, poz, bak}, onceki: bir önceki ifade/poz adı ve geçiş oranı k (0..1)
+function karakterUygula(r, d, t, gecis, bakX, kendiX) {
+  const f = ara(IFADE[gecis.ifade] || IFADE.normal, IFADE[d.ifade], gecis.k);
+  const p0 = POZ[gecis.poz] || POZ.dinlen, p1 = POZ[d.poz], kp = gecis.kp;
+  const konusuyor = d.agiz !== "X" || d.m > 0.05;
+
+  // Gözler: kırpma (karaktere göre faz kaydır), bakış yönü
+  const faz = (t + kendiX / 300) % 3.4, kirp = faz < 0.15 ? Math.sin(faz / 0.15 * Math.PI) : 0;
+  const bakYon = bakX == null ? Math.sin(t * 0.7) * 4 : Math.max(-14, Math.min(14, (bakX - kendiX) / 20));
+  for (const [i, gz] of r.gozler.entries()) {
+    const s = f.gozOlcek;
+    gz.e.setAttribute("transform", `translate(${gz.cx} ${gz.cy}) scale(${s}) translate(${-gz.cx} ${-gz.cy})`);
+    const bx = f.bebek[0] * (f.bebek[0] && i === 0 && d.ifade === "goz_devir" ? 1 : 1) + bakYon;
+    gz.bebek.setAttribute("transform", `translate(${bx} ${f.bebek[1]}) translate(${gz.cx} ${gz.cy}) scale(${f.bebek[2]}) translate(${-gz.cx} ${-gz.cy})`);
+    const kap = Math.min(1, f.kapak + kirp);
+    const h = kap * gz.r * 2;
+    gz.kapak.setAttribute("height", h + 4);
+    gz.cizgi.setAttribute("y1", gz.cy - gz.r + h); gz.cizgi.setAttribute("y2", gz.cy - gz.r + h);
+    const ah = f.altkapak * gz.r;
+    gz.alt.setAttribute("y", gz.cy + gz.r - ah); gz.alt.setAttribute("height", ah + 4);
+  }
+  // Kaşlar
+  const kx = r.kas1.getAttribute("transform").match(/translate\(([-\d.]+) ([-\d.]+)\)/);
+  const k1x = r.kas1._x ?? (r.kas1._x = +kx[1]), ky = r.kas1._y ?? (r.kas1._y = +kx[2]);
+  const titre = d.ifade === "kizgin" ? Math.sin(t * 40) * 1.5 : 0;
+  r.kas1.setAttribute("transform", `translate(${k1x} ${ky + f.kas[1] + titre}) rotate(${f.kas[0]})`);
+  r.kas2.setAttribute("transform", `translate(${-k1x} ${ky + f.kas[1] + f.kas2Ek + titre}) scale(-1 1) rotate(${f.kas[0] + (f.kas2Ek ? -8 : 0)})`);
+
+  // Ağız: konuşurken visem, değilse ifadenin dinlenme ağzı
+  for (const s of AGIZ_SEKIL) r.agiz[s].setAttribute("opacity", konusuyor && d.agiz === s ? 1 : 0);
+  for (const s of DINLEN_AGIZ) r.dinlen[s].setAttribute("opacity", !konusuyor && f.agiz === s ? 1 : 0);
+  const olc = 0.55 + 0.65 * d.m;
+  for (const a of r.acik) a.setAttribute("transform", `scale(1 ${olc.toFixed(3)})`);
+
+  // Efektler
+  r.kizillik.setAttribute("opacity", f.kizil * (0.85 + 0.15 * Math.sin(t * 8)));
+  for (const y of r.yanak) y.setAttribute("opacity", f.yanak);
+  r.ter.setAttribute("opacity", f.ter ? 1 : 0);
+  r.ter.setAttribute("transform", `translate(0 ${(t * 40) % 30})`);
+  r.gozyasi.setAttribute("opacity", f.gozyasi ? 1 : 0);
+  r.damla.setAttribute("transform", `translate(0 ${(t * 300) % 80})`);
+  r.buhar.setAttribute("opacity", f.buhar ? 1 : 0);
+  const b1 = (t * 90) % 90;
+  r.puf1.setAttribute("transform", `translate(${-b1 * .3} ${-b1})`); r.puf1.setAttribute("opacity", 1 - b1 / 90);
+  const b2 = (t * 90 + 45) % 90;
+  r.puf2.setAttribute("transform", `translate(${b2 * .3} ${-b2})`); r.puf2.setAttribute("opacity", 1 - b2 / 90);
+  r.isaret.setAttribute("opacity", f.isaret ? 1 : 0);
+  if (f.isaret) {
+    r.isaretYazi.textContent = f.isaret;
+    r.isaret.setAttribute("transform", `translate(0 ${-270 + Math.sin(t * 9) * 10}) rotate(${Math.sin(t * 6) * 8})`);
+  }
+
+  // Kafa: nefes, konuşma sallantısı, ifade hareketi
+  let egim = f.egim + Math.sin(t * 1.9 + kendiX) * 1.5 + d.m * 3 * Math.sin(t * 9);
+  let dy = Math.sin(t * 3) * 2 + d.m * 6;
+  if (d.ifade === "kizgin") egim += Math.sin(t * 30) * 2.5;
+  if (gecis.k < 1 && f.zipla) dy -= Math.sin(gecis.k * Math.PI) * 40;
+  r.kafa.setAttribute("transform", `rotate(${egim} 0 160) translate(0 ${dy})`);
+  r.nefes.setAttribute("transform", `translate(0 ${Math.sin(t * 1.6 + kendiX) * 5})`);
+
+  // Kollar (poz geçişi + konuşurken el oynatma)
+  const jit = d.m * 7 * Math.sin(t * 7);
+  const sall = (p) => (p.salla || 0) * Math.sin(t * 9);
+  const kolUygula = (k, a0, a1, ek) => {
+    k.ust.setAttribute("transform", `rotate(${L(a0[0], a1[0], kp)})`);
+    k.alt.setAttribute("transform", `translate(0 165) rotate(${L(a0[1], a1[1], kp) + ek})`);
+  };
+  kolUygula(r.kolSol, p0.sol, p1.sol, jit + sall(p1));
+  kolUygula(r.kolSag, p0.sag, p1.sag, -jit + sall(p1) + (p1.sallaSag || 0) * Math.sin(t * 10));
+  r.kolSag.parmak.setAttribute("opacity", p1.sagParmak && kp > .5 ? 1 : 0);
+  r.kolSol.parmak.setAttribute("opacity", 0);
+}
+
+if (typeof module !== "undefined") module.exports = { IFADE, POZ };
