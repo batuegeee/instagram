@@ -5,6 +5,7 @@ IFADELER = ["normal", "kizgin", "sok", "goz_devir", "yan_bakis", "sinsi", "utanc
 POZLAR = ["dinlen", "isaret", "eller_havada", "belde", "yuz_kapat", "el_salla",
           "kafa_kasi", "kollar_bagli", "telefona_bak"]
 KAMERALAR = ["genis", "yakin", "sarsinti"]
+EFEKTLER = ["kaza"]  # konuşmasız özel sahneler
 ESYALAR = ["dondurma_kutusu", "fasulye_kutusu", "telefon", "telefon_mavi_tik", "telefon_emoji"]  # sol elde tutulan eşyalar
 
 # Sahnedeki yatay konum (kamera yakınlaşması için)

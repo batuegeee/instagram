@@ -38,7 +38,7 @@ function gecisler(kareler) {
   for (let i = 0; i < c.kareler.length; i++) {
     const k = c.kareler[i];
     if (!secili.includes(i)) continue;
-    await p.evaluate(a => kare(a), { t: k.t, kamera: k.kamera, k: k.k, gecis: g[i] });
+    await p.evaluate(a => kare(a), { t: k.t, kamera: k.kamera, k: k.k, gecis: g[i], efekt: k.efekt || null });
     await p.screenshot({ path: path.join(klasor, String(i).padStart(5, "0") + ".jpg"), type: "jpeg", quality: 90 });
   }
   await b.close();

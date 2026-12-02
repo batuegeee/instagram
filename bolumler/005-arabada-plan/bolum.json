@@ -175,6 +175,37 @@
      "poz": "yuz_kapat"
     }
    }
+  },
+  {
+   "no": 13,
+   "konusan": "sofor",
+   "metin": "Seni de uyandırırım!",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "kamera": "yakin",
+   "tepkiler": {
+    "ozgur": {
+     "ifade": "sok",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "konusan": null,
+   "metin": "",
+   "efekt": "kaza",
+   "kamera": "genis",
+   "tepkiler": {
+    "sofor": {
+     "ifade": "sok",
+     "poz": "eller_havada"
+    },
+    "ozgur": {
+     "ifade": "sok",
+     "poz": "eller_havada"
+    }
+   }
   }
  ]
 }

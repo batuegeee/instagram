@@ -1,7 +1,7 @@
 """Bölümü kare kare zaman çizelgesine çevirir: kim konuşuyor, ağız, ifade, poz, kamera."""
 from pathlib import Path
 
-from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, KARAKTER_X, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
+from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, EFEKTLER, KARAKTER_X, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
 
 FPS = 30
 BOSLUK_KARE = round(0.25 * FPS)  # replikler arası boşluk
@@ -14,7 +14,11 @@ def bolum_dogrula(bolum: dict, klasor: Path) -> None:
         no = r["no"]
         if not (Path(klasor) / f"ses_{no}.mp3").exists():
             raise ValueError(f"Eksik ses dosyası: ses_{no}.mp3")
-        if r["konusan"] not in kar:
+        if r["konusan"] is None and not r.get("efekt"):
+            raise ValueError(f"Replik {no}: konuşanı olmayan replik bir efekt olmalı")
+        if r.get("efekt") not in (None, *EFEKTLER):
+            raise ValueError(f"Replik {no}: bilinmeyen efekt '{r['efekt']}' (geçerli: {', '.join(EFEKTLER)})")
+        if r["konusan"] is not None and r["konusan"] not in kar:
             raise ValueError(f"Replik {no}: bilinmeyen konuşan '{r['konusan']}'")
         durumlar = [r] + list(r.get("tepkiler", {}).values())
         for d in durumlar:
@@ -109,8 +113,9 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
                     d = {"ifade": tp.get("ifade", "normal"), "poz": tp.get("poz", "dinlen"), "bak": r["konusan"]}
                     agiz = {"s": "X", "m": 0}
                 k[kid] = {"agiz": agiz["s"], "m": agiz["m"], **d, **konum.get(kid, {}), "esya": esyalar[kid]}
-            kx = konum[r["konusan"]]["x"] if yy else None
-            kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"],
+            kx = konum[r["konusan"]]["x"] if yy and r["konusan"] else None
+            efekt = {"ad": r["efekt"], "t": round(j / fps, 4)} if r.get("efekt") else None
+            kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"], "efekt": efekt,
                             "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta), "k": k})
         t = bit + ek
     return {"fps": fps, "toplam_kare": len(kareler), "arka_plan": bolum.get("arka_plan", "salon"),
