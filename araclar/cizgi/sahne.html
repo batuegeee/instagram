@@ -409,7 +409,7 @@ window.kur = (ids, sahne = "masa") => {
   document.getElementById("arkaKarGece").style.display = sahne === "kar_gece" ? "" : "none";
   document.getElementById("onKarGece").style.display = sahne === "kar_gece" ? "" : "none";
   // Mücahit önde dursun diye en son çizilir
-  const sira = ["ozgur", "husnu", "nermin", "sofor", "mucahit", "gorevli", "arayan", "polis", "koylu", "genc"].filter(i => ids.includes(i));
+  const sira = ["ozgur", "husnu", "nermin", "sofor", "mucahit", "gorevli", "arayan", "polis", "koylu", "genc", "selim"].filter(i => ids.includes(i));
   document.getElementById("karakterler").innerHTML = sira.map(karakterSVG).join("");
   // Bacaklar yalnızca tam boy (ayakta) sahnede görünür
   if (!["ayakta", "yol", "kar_gece"].includes(sahne)) document.querySelectorAll(".bacakSol, .bacakSag").forEach(e => e.style.display = "none");

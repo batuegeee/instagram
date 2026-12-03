@@ -223,6 +223,30 @@ const KARAKTERLER = {
       <path d="M-70 -160 Q-20 -180 40 -164 M-110 -128 Q-80 -148 -50 -142" stroke="#3a3a44" stroke-width="6" fill="none" stroke-linecap="round"/>`,
     ekstra: `<g fill="#9c7a62" opacity=".28"><circle cx="-60" cy="128" r="4"/><circle cx="-40" cy="142" r="4"/><circle cx="-20" cy="150" r="4"/><circle cx="0" cy="154" r="4"/><circle cx="20" cy="150" r="4"/><circle cx="40" cy="142" r="4"/><circle cx="60" cy="128" r="4"/></g>`,
   },
+  selim: {
+    x: 540, y: 625, olcek: 1.05, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 134, kafaRy: 176,
+    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#2b2f3a", ayakkabi: "#141416",
+    ten: "#d9a37c", tenKoyu: "#bf8763", gozR: 31, gozX: 54, gozY: -10, agizY: 132, agizOlcek: 0.78,
+    kol: "#17181c", kolKoyu: "#0f1013",
+    burun: `<path ${CIZGI} d="M2 -26 Q-10 30 -28 72 Q-34 92 -14 98 Q0 104 16 98 Q34 92 28 70 Q14 30 2 -26Z" fill="#bf8763"/>
+      <path d="M-12 90 Q-5 95 1 91 M7 91 Q13 95 20 90" stroke="#7a4a30" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    govde: (k) => `
+      <path ${CIZGI} d="M-128 215 Q-162 205 -186 262 Q-226 520 -188 780 L188 780 Q226 520 186 262 Q162 205 128 215 Q0 250 -128 215Z" fill="#17181c"/>
+      <path d="M-150 420 Q-120 470 -136 560 M150 420 Q120 470 136 560" stroke="#2c2e36" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M-160 690 L160 690" stroke="#0b0b0d" stroke-width="10"/>
+      <path ${CIZGI} d="M-92 196 Q0 236 92 196 L100 262 Q0 300 -100 262Z" fill="#101114"/>
+      <path d="M0 280 L0 780" stroke="#3a3c44" stroke-width="7"/>
+      <path ${INCE} d="M-4 286 L18 286 L20 330 Q9 342 -2 330Z" fill="#ff7a1a"/>`,
+    sacArka: ``,
+    sacOn: `
+      <path ${CIZGI} d="M-134 -30 Q-150 -150 -52 -182 Q0 -192 52 -182 Q150 -150 134 -30 Q128 -78 116 -100 Q104 -128 84 -150 Q46 -148 14 -142 L0 -134 L-14 -142 Q-46 -148 -84 -150 Q-104 -128 -116 -100 Q-128 -78 -134 -30Z" fill="#2a221d"/>
+      <g fill="#5a4c42" opacity=".6">${[-96,-60,-24,12,48,84].map((x,i)=>`<circle cx="${x}" cy="${-164 + (i%2)*8}" r="3"/><circle cx="${x+16}" cy="${-156 - (i%2)*6}" r="3"/>`).join("")}</g>`,
+    ekstra: `
+      <path d="M-132 30 Q-128 130 -70 166 Q-30 186 0 186 Q30 186 70 166 Q128 130 132 30 Q124 104 90 124 Q74 114 60 120 Q40 158 0 158 Q-40 158 -60 120 Q-74 114 -90 124 Q-124 104 -132 30Z" fill="#241b17" opacity=".86"/>
+      <g fill="#241b17" opacity=".4">${[-112,-96,-80,80,96,112].map(x=>`<circle cx="${x}" cy="${74 + Math.abs(x)/5}" r="4"/>`).join("")}</g>
+      <path ${INCE} d="M-70 120 Q-66 100 -36 96 Q-14 94 0 102 Q14 94 36 96 Q66 100 70 120 Q74 136 64 146 Q56 128 30 118 Q12 122 0 114 Q-12 122 -30 118 Q-56 128 -64 146 Q-74 136 -70 120Z" fill="#1c1512"/>
+      <circle cx="92" cy="40" r="6" fill="#4a2e1e"/>`,
+  },
 };
 
 // Sol elde tutulan eşyalar (kol dönse de dik kalsın diye JS karşı-döndürür)
@@ -389,18 +413,18 @@ function karakterSVG(id) {
     ${k.govde(k)}
     <g class="kafa">
       ${k.sacArka}
-      <ellipse ${CIZGI} cx="-150" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
-      <ellipse ${CIZGI} cx="150" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
-      <ellipse ${CIZGI} cx="0" cy="0" rx="152" ry="168" fill="${k.ten}"/>
-      <ellipse class="kizillik" cx="0" cy="0" rx="149" ry="165" fill="#e3242b" opacity="0"/>
+      <ellipse ${CIZGI} cx="${-(k.kafaRx || 152) + 2}" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
+      <ellipse ${CIZGI} cx="${(k.kafaRx || 152) - 2}" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
+      <ellipse ${CIZGI} cx="0" cy="0" rx="${k.kafaRx || 152}" ry="${k.kafaRy || 168}" fill="${k.ten}"/>
+      <ellipse class="kizillik" cx="0" cy="0" rx="${(k.kafaRx || 152) - 3}" ry="${(k.kafaRy || 168) - 3}" fill="#e3242b" opacity="0"/>
       <ellipse cx="-40" cy="-110" rx="50" ry="22" fill="#fff" opacity=".35" transform="rotate(-12 -40 -110)"/>
       <ellipse class="yanak" cx="-92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".4"/>
       <ellipse class="yanak" cx="92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".4"/>
       ${cil}
       ${goz(k, id, -1)}${goz(k, id, 1)}
-      <g class="kas1" transform="translate(${-k.gozX} ${k.gozY - 58})"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : id === 'genc' ? '#0f0f12' : '#1f1a17'}"/></g>
-      <g class="kas2" transform="translate(${k.gozX} ${k.gozY - 58}) scale(-1 1)"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : id === 'genc' ? '#0f0f12' : '#1f1a17'}"/></g>
-      <path ${CIZGI} d="M0 10 Q-30 60 -22 78 Q0 92 22 78 Q30 60 0 10Z" fill="${k.tenKoyu}"/>
+      <g class="kas1" transform="translate(${-k.gozX} ${k.gozY - 58})"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : id === 'genc' ? '#0f0f12' : id === 'selim' ? '#16110e' : '#1f1a17'}"/></g>
+      <g class="kas2" transform="translate(${k.gozX} ${k.gozY - 58}) scale(-1 1)"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : id === 'genc' ? '#0f0f12' : id === 'selim' ? '#16110e' : '#1f1a17'}"/></g>
+      ${k.burun || `<path ${CIZGI} d="M0 10 Q-30 60 -22 78 Q0 92 22 78 Q30 60 0 10Z" fill="${k.tenKoyu}"/>`}
       <g class="agiz" transform="translate(0 ${k.agizY}) scale(${k.agizOlcek})">${agizlar(k)}</g>
       ${k.ekstra}
       ${k.sacOn}
