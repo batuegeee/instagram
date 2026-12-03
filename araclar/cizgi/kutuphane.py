@@ -4,8 +4,8 @@ IFADELER = ["normal", "kizgin", "sok", "goz_devir", "yan_bakis", "sinsi", "utanc
             "aglama", "mutlu", "unlem", "soru", "huzunlu"]
 POZLAR = ["dinlen", "isaret", "eller_havada", "belde", "yuz_kapat", "el_salla",
           "kafa_kasi", "kollar_bagli", "telefona_bak", "telefon_kulak", "atar", "omza_el", "yalvar", "dur_isareti", "cep"]
-KAMERALAR = ["genis", "yakin", "sarsinti", "iki"]
-EFEKTLER = ["kaza", "durdurma", "kapanis", "vurgu", "kar_yuruyus", "giris"]  # konuşmasız özel sahneler
+KAMERALAR = ["genis", "yakin", "sarsinti", "iki", "takip"]
+EFEKTLER = ["kaza", "durdurma", "kapanis", "vurgu", "kar_yuruyus", "giris", "ayakkabi_vur", "tokat_kaldir"]  # konuşmasız özel sahneler
 ESYALAR = ["dondurma_kutusu", "fasulye_kutusu", "telefon", "telefon_mavi_tik", "telefon_emoji", "kulak_telefonu", "ceza_defteri", "telefon_arama", "ayakkabi_kulak"]  # sol elde tutulan eşyalar
 
 # Sahnedeki yatay konum (kamera yakınlaşması için)

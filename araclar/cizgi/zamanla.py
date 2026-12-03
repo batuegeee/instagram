@@ -60,6 +60,15 @@ def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None, ayakta: bool = False
     ekran_disi = konusan_x is not None and not (60 <= konusan_x <= 1020)
     if tur in ("genis", "iki") or ekran_disi or bolunmus:
         return {"zoom": round(1.03 * yaklas, 4), "x": 540, "y": 900, "sarsinti": 0}
+    if tur == "takip":   # yürüyen karakteri orta planda (boydan) takip eder
+        z = 1.3 * yaklas / olcek
+        yari = 540 / z + 12
+        x = min(max(konusan_x if konusan_x is not None else 540, yari), 1080 - yari)
+        kafa = AYAKTA_KAFA_Y.get(odak, 733) if ayakta else KAFA_Y.get(odak, 700)
+        if ayakta and olcek != 1.0:
+            kafa = ZEMIN_Y - (ZEMIN_Y - kafa) * olcek
+        y = min(max(kafa + 330 * olcek, 900 / z), 1920 - 1020 / z)
+        return {"zoom": round(z, 4), "x": round(x, 1), "y": round(y, 1), "sarsinti": 0}
     z = 1.85 * yaklas / olcek
     yari = 540 / z + 12
     hedef = konusan_x if konusan_x is not None else KARAKTER_X.get(odak or r["konusan"], 540)

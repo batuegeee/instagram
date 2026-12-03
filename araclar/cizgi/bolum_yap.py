@@ -123,10 +123,15 @@ def main():
               "drawbox=x=0:y=0:w=iw:h=84:color=black:t=fill,drawbox=x=0:y=ih-84:w=iw:h=84:color=black:t=fill")
     if not a.altyazisiz:
         ass = tmp / "altyazi.ass"
-        ass_yaz([(r["bas"] / fps, r["bit"] / fps + 0.15, r["konusan"],
-                  re.sub(r"\*(.+?)\*", VURGU_AC + r"\1" + VURGU_KAPA, altyazi_metni(r["metin"])))
-                 for r in c["replikler"] if r["konusan"] and altyazi_metni(r["metin"])], ass, stil_haritasi(bolum),
-                **({"margin_v": 380} if c["sahne"] in ("ayakta", "yol", "salon")   # altta, Reels düğmelerinin üstünde
+        satirlar = [(r["bas"] / fps, r["bit"] / fps + 0.15, r["konusan"],
+                     re.sub(r"\*(.+?)\*", VURGU_AC + r"\1" + VURGU_KAPA, altyazi_metni(r["metin"])))
+                    for r in c["replikler"] if r["konusan"] and altyazi_metni(r["metin"])]
+        # üst üste binmesin (çakışan altyazı bir öncekinin altına itilir)
+        satirlar = [(b0, min(b1, satirlar[i + 1][0] - 0.01) if i + 1 < len(satirlar) else b1, k, m)
+                    for i, (b0, b1, k, m) in enumerate(satirlar)]
+        ass_yaz(satirlar, ass, stil_haritasi(bolum),
+                **({"margin_v": 250, "hizalama": 8} if c["sahne"] == "salon"   # üstte, boş duvarın önünde (uzak çekim)
+                   else {"margin_v": 380} if c["sahne"] in ("ayakta", "yol")   # altta, Reels düğmelerinin üstünde
                    else {"margin_v": 985} if c["sahne"] == "telefon"   # üst yarıda, masanın önünde
                    else {"margin_v": 230}))
         # repliğe bağlı ara yazılar: o repliğin süresince görünür (son replikte video sonuna kadar)
