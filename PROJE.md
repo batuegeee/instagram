@@ -38,3 +38,7 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 - [ ] Üretilen seslerin bu ortama indirilebildiğini ilk üretimde doğrula
 - [ ] Yeni arka planlar (mutfak, araba, okul) ve yürüme/ayağa kalkma hareketleri
 - [x] Superpowers eklentisi yüklü
+
+## Yedek karakter: Selim
+- `selim` (fotoğraftan çizilen karakter): uzun yüz, kısa saç, bıyık-sakal, sağ yanakta ben, turuncu fermuarlı siyah mont.
+- Ara sıra skeçlerde kullanılır; kullanıcıya sormaya gerek yok.
