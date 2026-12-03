@@ -1,0 +1,215 @@
+{
+ "baslik": "Ayakkabı Hattı",
+ "sahne": "salon",
+ "bosluk_kare": 0,
+ "sinematik": true,
+ "altyazi_rengi": "beyaz",
+ "karakterler": [
+  "genc",
+  "selim",
+  "patron"
+ ],
+ "baslangic": {
+  "selim": 150,
+  "genc": 410,
+  "patron": 1300
+ },
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı)",
+ "replikler": [
+  {
+   "no": 1,
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "giris",
+   "ara_yazi": "BİZ NAPACAZ ŞİMDİ?",
+   "esya": {
+    "patron": "ayakkabi_kulak"
+   },
+   "tepkiler": {
+    "selim": {
+     "ifade": "sok",
+     "poz": "kafa_kasi"
+    },
+    "genc": {
+     "ifade": "sok",
+     "poz": "eller_havada"
+    },
+    "patron": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "konusan": "patron",
+   "metin": "Ya *110'dan* bana geldi zaten ya.",
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "kamera": "genis",
+   "tepkiler": {
+    "selim": {
+     "ifade": "yan_bakis",
+     "poz": "kollar_bagli"
+    },
+    "genc": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "yuru": {
+    "patron": 690
+   }
+  },
+  {
+   "no": 3,
+   "konusan": "patron",
+   "metin": "Oğlum *iki tane* var bu piyasada bu arabadan.",
+   "ifade": "unlem",
+   "poz": "telefon_kulak",
+   "kamera": "yakin",
+   "tepkiler": {
+    "selim": {
+     "ifade": "yan_bakis",
+     "poz": "kollar_bagli"
+    },
+    "genc": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "gizli": [
+    "genc",
+    "selim"
+   ]
+  },
+  {
+   "no": 4,
+   "konusan": "patron",
+   "metin": "Ulan ben sana *güzellik* yapmaz mıyım, *geri zekâ*?",
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "selim": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    },
+    "genc": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    }
+   },
+   "gizli": [
+    "genc",
+    "selim"
+   ]
+  },
+  {
+   "no": 5,
+   "konusan": "patron",
+   "metin": "Söz diyorum ya. Tamam, *115'e* bitsin ya.",
+   "ifade": "sinsi",
+   "poz": "telefon_kulak",
+   "kamera": "genis",
+   "tepkiler": {
+    "selim": {
+     "ifade": "sok",
+     "poz": "belde"
+    },
+    "genc": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "konusan": "selim",
+   "metin": "Allah aşkına sen kendini *deli gibi* yaptın ya. Bir git, Allah olsun.",
+   "ifade": "goz_devir",
+   "poz": "belde",
+   "kamera": "yakin",
+   "tepkiler": {
+    "patron": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    },
+    "genc": {
+     "ifade": "yan_bakis",
+     "poz": "dinlen"
+    }
+   },
+   "gizli": [
+    "genc",
+    "patron"
+   ]
+  },
+  {
+   "no": 7,
+   "konusan": "selim",
+   "metin": "*Şaplağı* bir koyacağım, anneni dağıtacağım bak.",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "kamera": "sarsinti",
+   "tepkiler": {
+    "patron": {
+     "ifade": "utanc",
+     "poz": "telefon_kulak"
+    },
+    "genc": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "gizli": [
+    "genc",
+    "patron"
+   ]
+  },
+  {
+   "no": 8,
+   "konusan": "patron",
+   "metin": "Ben bu sefer *harbiden iptal* oldum.",
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "kamera": "yakin",
+   "tepkiler": {
+    "selim": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    },
+    "genc": {
+     "ifade": "goz_devir",
+     "poz": "dinlen"
+    }
+   },
+   "gizli": [
+    "genc",
+    "selim"
+   ]
+  },
+  {
+   "no": 9,
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kapanis",
+   "tepkiler": {
+    "selim": {
+     "ifade": "goz_devir",
+     "poz": "kollar_bagli"
+    },
+    "patron": {
+     "ifade": "huzunlu",
+     "poz": "telefon_kulak"
+    },
+    "genc": {
+     "ifade": "sok",
+     "poz": "kafa_kasi"
+    }
+   }
+  }
+ ]
+}

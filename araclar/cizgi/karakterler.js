@@ -203,7 +203,7 @@ const KARAKTERLER = {
       <path ${CIZGI} d="M-80 84 Q-40 52 0 66 Q40 52 80 84 Q56 100 28 92 Q12 104 0 88 Q-12 104 -28 92 Q-56 100 -80 84Z" fill="#1d1612"/>`,
   },
   genc: {
-    x: 540, y: 900, olcek: 0.8, ayakta: { y: 900, olcek: 0.8 },
+    x: 540, y: 900, olcek: 0.8, ayakta: { y: 717, olcek: 0.8 },
     kalca: 760, uyluk: 240, baldir: 220, pantolon: "#121318", ayakkabi: "#0b0b0e",
     ten: "#eec3a4", tenKoyu: "#d3a283", gozR: 34, gozX: 58, gozY: -4, agizY: 104, agizOlcek: 0.95,
     kol: "#17181e", kolKoyu: "#101115",
@@ -222,6 +222,38 @@ const KARAKTERLER = {
       <path d="M-150 -20 Q-156 30 -148 60 L-136 50 Q-142 10 -138 -24Z M150 -20 Q156 30 148 60 L136 50 Q142 10 138 -24Z" fill="#0f0f12"/>
       <path d="M-70 -160 Q-20 -180 40 -164 M-110 -128 Q-80 -148 -50 -142" stroke="#3a3a44" stroke-width="6" fill="none" stroke-linecap="round"/>`,
     ekstra: `<g fill="#9c7a62" opacity=".28"><circle cx="-60" cy="128" r="4"/><circle cx="-40" cy="142" r="4"/><circle cx="-20" cy="150" r="4"/><circle cx="0" cy="154" r="4"/><circle cx="20" cy="150" r="4"/><circle cx="40" cy="142" r="4"/><circle cx="60" cy="128" r="4"/></g>`,
+  },
+  patron: {
+    x: 680, y: 640, olcek: 1.0, ayakta: { y: 901, olcek: 0.8 }, kafaRx: 162, kafaRy: 160, omuz: 158,
+    kalca: 700, uyluk: 150, baldir: 140, pantolon: "#262d44", ayakkabi: "#5a3320", corapSol: "#c0392b",
+    ten: "#eab38f", tenKoyu: "#d0946f", gozR: 29, gozX: 60, gozY: -6, agizY: 112, agizOlcek: 0.9,
+    kol: "#2c3450", kolKoyu: "#222a40",
+    govde: (k) => `
+      <clipPath id="patronGovde"><path d="M-150 212 Q-206 206 -236 286 Q-292 520 -226 724 L226 724 Q292 520 236 286 Q206 206 150 212 Q0 250 -150 212Z"/></clipPath>
+      <g clip-path="url(#patronGovde)">
+        <rect x="-300" y="190" width="600" height="560" fill="#2c3450"/>
+        <g stroke="#48527a" stroke-width="3" opacity=".7">${[-240,-200,-160,-120,-80,-40,40,80,120,160,200,240].map(x => `<line x1="${x}" y1="190" x2="${x}" y2="750"/>`).join("")}</g>
+      </g>
+      <path ${CIZGI} d="M-150 212 Q-206 206 -236 286 Q-292 520 -226 724 L226 724 Q292 520 236 286 Q206 206 150 212 Q0 250 -150 212Z" fill="none"/>
+      <path ${CIZGI} d="M-66 222 L0 470 L66 222 Q0 250 -66 222Z" fill="#f7f4ee"/>
+      <path ${INCE} d="M-14 250 L14 250 L22 268 L12 440 L0 462 L-12 440 L-22 268Z" fill="#b3202a"/>
+      <path ${INCE} d="M-14 250 L14 250 L18 272 L-18 272Z" fill="#8e1820"/>
+      <path ${CIZGI} d="M-66 222 L-118 214 L-150 330 L-96 352 L-120 400 L0 520 Z" fill="#232a42"/>
+      <path ${CIZGI} d="M66 222 L118 214 L150 330 L96 352 L120 400 L0 520 Z" fill="#232a42"/>
+      <circle cx="0" cy="560" r="10" fill="#151a2b"/><circle cx="0" cy="620" r="10" fill="#151a2b"/>
+      <path ${INCE} d="M120 330 L176 322 L180 342 L124 350Z" fill="#e8b923"/>
+      <path d="M-200 600 Q0 690 200 600" stroke="#1d2338" stroke-width="7" fill="none" opacity=".6"/>`,
+    sacArka: ``,
+    sacOn: `
+      <path ${CIZGI} d="M-160 10 Q-176 -70 -140 -110 Q-130 -60 -134 -10 Q-146 20 -160 10Z M160 10 Q176 -70 140 -110 Q130 -60 134 -10 Q146 20 160 10Z" fill="#1d1714"/>
+      <path d="M-120 -128 Q-40 -170 60 -150 Q110 -140 130 -116" stroke="#1d1714" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M-104 -142 Q-20 -172 80 -146" stroke="#1d1714" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="30" cy="-128" rx="44" ry="14" fill="#fff" opacity=".45" transform="rotate(-8 30 -128)"/>`,
+    ekstra: `
+      <path d="M-104 128 Q-60 186 0 192 Q60 186 104 128" stroke="#3a2416" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+      <path d="M-70 166 Q0 214 70 166" stroke="#3a2416" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>
+      <path ${CIZGI} d="M-96 92 Q-60 50 0 70 Q60 50 96 92 Q80 116 50 104 Q24 120 0 98 Q-24 120 -50 104 Q-80 116 -96 92Z" fill="#1d1714"/>
+      <rect ${INCE} x="-150" y="-50" width="20" height="20" rx="4" fill="none" opacity="0"/>`,
   },
   selim: {
     x: 540, y: 625, olcek: 1.05, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 134, kafaRy: 176,
@@ -286,6 +318,15 @@ const ESYA_SVG = `
       <g stroke="#9aa8c0" stroke-width="4"><line x1="-30" y1="-118" x2="30" y2="-118"/><line x1="-30" y1="-98" x2="30" y2="-98"/><line x1="-30" y1="-78" x2="20" y2="-78"/></g>
       <text x="0" y="-48" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="18" fill="#c0392b">CEZA</text>
       <path ${INCE} d="M30 -60 L70 -130 L80 -124 L40 -54Z" fill="#e8b923"/>
+    </g>
+    <g class="e-ayakkabi_kulak" opacity="0">
+      <rect x="-44" y="22" width="44" height="26" rx="4" fill="#1a0f08" stroke="#3a2416" stroke-width="4"/>
+      <path ${CIZGI} d="M-30 32 L-34 -40 Q-38 -134 -12 -166 Q14 -184 32 -156 Q44 -126 38 -64 L44 -10 Q48 22 32 32Z" fill="#5a3320"/>
+      <path d="M-38 36 L-42 -40 Q-46 -138 -16 -174" stroke="#1a0f08" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M-30 -112 Q0 -98 38 -118" stroke="#2e1a0e" stroke-width="5" fill="none"/>
+      <path d="M12 -58 Q32 -34 30 4 Q24 12 14 4 Q16 -28 4 -52Z" fill="#1a0f08"/>
+      <g stroke="#e8d2a8" stroke-width="4" stroke-linecap="round"><line x1="6" y1="-44" x2="30" y2="-40"/><line x1="10" y1="-28" x2="32" y2="-24"/><line x1="12" y1="-12" x2="32" y2="-8"/></g>
+      <path d="M-14 -150 Q4 -162 18 -146" stroke="#fff" stroke-width="6" fill="none" opacity=".45" stroke-linecap="round"/>
     </g>
     <g class="e-kulak_telefonu" opacity="0">
       <rect ${CIZGI} x="-20" y="-80" width="40" height="96" rx="10" fill="#1d1d24"/>
@@ -373,7 +414,7 @@ function goz(k, id, taraf) {
 function kol(k, taraf) {
   const ad = taraf < 0 ? "kolSol" : "kolSag";
   return `
-  <g class="${ad}" transform="translate(${taraf * 118} 245)${taraf > 0 ? ' scale(-1 1)' : ''}">
+  <g class="${ad}" transform="translate(${taraf * (k.omuz || 118)} 245)${taraf > 0 ? ' scale(-1 1)' : ''}">
     <g class="ust">
       <rect ${CIZGI} x="-40" y="-26" width="80" height="200" rx="38" fill="${k.kol}"/>
       <g class="alt" transform="translate(0 165)">
@@ -396,7 +437,7 @@ function bacak(k, taraf) {
       <rect ${CIZGI} x="-52" y="-30" width="104" height="${k.uyluk + 30}" rx="44" fill="${k.pantolon}"/>
       <g class="diz" transform="translate(0 ${k.uyluk})">
         <rect ${CIZGI} x="-46" y="-20" width="92" height="${k.baldir + 20}" rx="40" fill="${k.pantolon}"/>
-        <ellipse ${CIZGI} cx="${taraf * 18}" cy="${k.baldir + 8}" rx="70" ry="34" fill="${k.ayakkabi}"/>
+        ${taraf < 0 && k.corapSol ? `<ellipse ${CIZGI} cx="${taraf * 12}" cy="${k.baldir + 4}" rx="56" ry="28" fill="${k.corapSol}"/><path d="M${taraf * 12 - 30} ${k.baldir - 6} L${taraf * 12 + 30} ${k.baldir - 6}" stroke="#8e2219" stroke-width="5"/>` : `<ellipse ${CIZGI} cx="${taraf * 18}" cy="${k.baldir + 8}" rx="70" ry="34" fill="${k.ayakkabi}"/>`}
       </g>
     </g>
   </g>`;

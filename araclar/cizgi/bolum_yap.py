@@ -126,7 +126,7 @@ def main():
         ass_yaz([(r["bas"] / fps, r["bit"] / fps + 0.15, r["konusan"],
                   re.sub(r"\*(.+?)\*", VURGU_AC + r"\1" + VURGU_KAPA, altyazi_metni(r["metin"])))
                  for r in c["replikler"] if r["konusan"] and altyazi_metni(r["metin"])], ass, stil_haritasi(bolum),
-                **({"margin_v": 380} if c["sahne"] in ("ayakta", "yol")   # altta, Reels düğmelerinin üstünde
+                **({"margin_v": 380} if c["sahne"] in ("ayakta", "yol", "salon")   # altta, Reels düğmelerinin üstünde
                    else {"margin_v": 985} if c["sahne"] == "telefon"   # üst yarıda, masanın önünde
                    else {"margin_v": 230}))
         # repliğe bağlı ara yazılar: o repliğin süresince görünür (son replikte video sonuna kadar)

@@ -4,7 +4,9 @@ from pathlib import Path
 from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, EFEKTLER, KARAKTER_X, KAFA_Y, AYAKTA_KAFA_Y, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
 
 FPS = 30
-KONUMLU_SAHNELER = ("ayakta", "yol")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
+KONUMLU_SAHNELER = ("ayakta", "yol", "salon")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
+SAHNE_OLCEK = {"salon": 0.8}   # geniş salonda karakterler küçük çizilir (ayaklar yerde kalır)
+ZEMIN_Y = 1727                 # ayakta sahnelerde ayakların bastığı yükseklik
 BOSLUK_KARE = round(0.25 * FPS)  # replikler arası boşluk
 SON_KARE = 20                    # son replikten sonra tepki karesi
 
@@ -48,7 +50,7 @@ def bolum_dogrula(bolum: dict, klasor: Path) -> None:
 
 
 def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None, ayakta: bool = False, bolunmus: bool = False,
-            hepsi_x=None, odak=None, diz: bool = False) -> dict:
+            hepsi_x=None, odak=None, diz: bool = False, olcek=1.0) -> dict:
     """KANAL KAMERA KURALI (bütün videolar):
     - "yakin"/"sarsinti": sıkı yakın plan, kadrajda YALNIZCA konuşan (yüz + göğüs).
     - "genis": herkes görünür. "iki" (iki kişilik orta plan) kullanılmaz; geniş plana çevrilir.
@@ -58,12 +60,14 @@ def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None, ayakta: bool = False
     ekran_disi = konusan_x is not None and not (60 <= konusan_x <= 1020)
     if tur in ("genis", "iki") or ekran_disi or bolunmus:
         return {"zoom": round(1.03 * yaklas, 4), "x": 540, "y": 900, "sarsinti": 0}
-    z = 1.85 * yaklas
+    z = 1.85 * yaklas / olcek
     yari = 540 / z + 12
     hedef = konusan_x if konusan_x is not None else KARAKTER_X.get(odak or r["konusan"], 540)
     x = min(max(hedef, yari), 1080 - yari)
     kafa = (AYAKTA_KAFA_Y.get(odak, 733) if ayakta else KAFA_Y.get(odak, 700)) + (240 if diz else 0)
-    y = min(max(kafa + 170, 900 / z), 1920 - 1020 / z)
+    if ayakta and olcek != 1.0:
+        kafa = ZEMIN_Y - (ZEMIN_Y - kafa) * olcek
+    y = min(max(kafa + 170 * olcek, 900 / z), 1920 - 1020 / z)
     return {"zoom": round(z, 4), "x": round(x, 1), "y": round(y, 1), "sarsinti": 1 if tur == "sarsinti" else 0}
 
 
@@ -128,7 +132,8 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
             kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"], "efekt": efekt,
                             "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta, bolum.get("sahne") == "telefon",
                                               [q["x"] for q in konum.values()] if yy else None,
-                                              odak, bool(odak and dizler.get(odak))), "k": k})
+                                              odak, bool(odak and dizler.get(odak)),
+                                              SAHNE_OLCEK.get(bolum.get("sahne"), 1.0)), "k": k})
         t = bit + ek
     return {"fps": fps, "toplam_kare": len(kareler), "arka_plan": bolum.get("arka_plan", "salon"),
             "sahne": bolum.get("sahne", "masa"),
