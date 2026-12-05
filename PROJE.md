@@ -63,3 +63,12 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 ## Kalabalık sahneler
 - Başrol, kalabalıktaki diğer karakterlerle aynı boyda çizilir (kışlada `SAHNE_OLCEK` kisla 0.6).
 - Kalabalık içinde konuşurken kamera başrolü takip planında (`"takip"`) ya da yakın planda çeker, izleyici kimin konuştuğunu anlar.
+
+## Yedek stiller (denendi, şimdilik kullanılmıyor)
+Kanal sahibi örnekleri gördü, "yedekte dursun" dedi. Dosyalar: `araclar/yedek_stiller/`.
+- **Comic book** (`comic.py`): bölüm karelerinden çizgi roman sayfası üretir. Kalın mürekkep çizgisi, noktalı gölge, balon, Bangers fontu (Google Fonts, OFL; `font/` klasörüne indirilir).
+- **3D ve claymation** (`uc_boyut_clay.py`): Blender (pip `bpy` 5.2, Python 3.13) ile oda sahnesi.
+  - Çalıştırma: `python uc_boyut_clay.py [--yakin] [--clay] cikti.png`.
+  - CPU'da kare başına yaklaşık 1,5–2,5 dk sürer.
+  - Videoya geçmek için karakterlere iskelet eklemek ve ağız şekillerini (dudak senkronu) hazırlamak gerekir.
+- Anime denemesi beğenilmedi, kaldırıldı.
