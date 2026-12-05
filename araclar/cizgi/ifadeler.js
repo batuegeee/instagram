@@ -123,8 +123,12 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   }
 
   // Kafa: nefes, konuşma sallantısı, ifade hareketi
-  let egim = f.egim + Math.sin(t * 1.9 + kendiX) * 1.5 + d.m * 3 * Math.sin(t * 9);
-  let dy = Math.sin(t * 3) * 2 + d.m * 6;
+  // KANAL KONUŞMA HAREKETİ (bütün videolar): konuşan karakter gövdesini ritmik sağa sola sallar,
+  // kafa gövdeden biraz geç gelir ve hecelerle aşağı-yukarı sallanır, eller büyük jest yapar.
+  const kon = gecis.kon ?? (konusuyor ? 1 : 0);
+  const ritim = t * 3.3 + kendiX / 97;
+  let egim = f.egim + Math.sin(t * 1.9 + kendiX) * 1.5 + d.m * 4 * Math.sin(t * 9) + kon * 5 * Math.sin(ritim - 0.7);
+  let dy = Math.sin(t * 3) * 2 + d.m * 10 + kon * 4 * Math.abs(Math.sin(ritim * 2));
   if (d.ifade === "kizgin") egim += Math.sin(t * 30) * 2.5;
   if (gecis.k < 1 && f.zipla) dy -= Math.sin(gecis.k * Math.PI) * 40;
   const egik = d.egik || 0, don = d.don || 0;
@@ -158,7 +162,11 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
     case "soru":
       gr += 6 * Math.sin(Math.min(1, s * 3) * Math.PI / 2); break;
   }
-  if (konusuyor) { gy -= d.m * 14; gr += yon * 3 + d.m * 2 * Math.sin(t * 5); }
+  if (konusuyor) { gy -= d.m * 14; gr += yon * 2 + d.m * 2 * Math.sin(t * 5); }
+  if (kon > 0.01) {   // sallanarak konuşma
+    gr += kon * 4.5 * Math.sin(ritim); gx += kon * 12 * Math.sin(ritim);
+    gy -= kon * 8 * Math.abs(Math.sin(ritim));
+  }
   // Atar: tepinerek zıplama ve gövdeyi savurma
   if (d.poz === "atar") { gy -= Math.abs(Math.sin(t * 8)) * 55; gr += Math.sin(t * 8) * 9; }
   // Diz çökme: gövde aşağı iner, bacaklar kısalır (dizlerin üstünde)
@@ -190,14 +198,16 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
     k.alt.setAttribute("transform", `translate(0 165) rotate(${L(a0[1], a1[1], kp) + ek})`);
   };
   // Konuşurken elleri sırayla kaldırarak jest yapsın (dinlenme/belde pozunda)
-  const jestli = konusuyor && (d.poz === "dinlen" || d.poz === "kollar_bagli");
-  const jS = jestli ? Math.max(0, Math.sin(t * 2.3)) : 0, jG = jestli ? Math.max(0, -Math.sin(t * 2.3)) : 0;
-  kolUygula(r.kolSol, p0.sol, p1.sol, jit + sall(p1) + jS * 70);
-  kolUygula(r.kolSag, p0.sag, p1.sag, -jit + sall(p1) + (p1.sallaSag || 0) * Math.sin(t * 10) + jG * 70);
-  if (jestli) {
-    r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + jS * 25})`);
-    r.kolSag.ust.setAttribute("transform", `rotate(${L(p0.sag[0], p1.sag[0], kp) + jG * 25})`);
-  }
+  // Konuşurken elleri sırayla büyük kaldırarak jest yapsın (dinlenme/kollar bağlı pozunda);
+  // diğer pozlarda kol pozu korunur ama ritimle sallanır.
+  const jestli = d.poz === "dinlen" || d.poz === "kollar_bagli";
+  const jz = jestli ? kon : 0, jf = t * 2.1 + kendiX / 150;
+  const jS = jz * Math.max(0, Math.sin(jf)), jG = jz * Math.max(0, -Math.sin(jf));
+  const ritmik = jestli ? 0 : kon * 9 * Math.sin(ritim * 2);
+  kolUygula(r.kolSol, p0.sol, p1.sol, jit + sall(p1) + jS * 95 + ritmik);
+  kolUygula(r.kolSag, p0.sag, p1.sag, -jit + sall(p1) + (p1.sallaSag || 0) * Math.sin(t * 10) + jG * 95 - ritmik);
+  r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + jS * 40 + ritmik * .5})`);
+  r.kolSag.ust.setAttribute("transform", `rotate(${L(p0.sag[0], p1.sag[0], kp) + jG * 40 - ritmik * .5})`);
   if (yuruyor) {
     const sw = Math.sin(d.adim) * 20;
     r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + 10 + sw})`);

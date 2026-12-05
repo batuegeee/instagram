@@ -13,14 +13,17 @@ function gecisler(kareler) {
     const g = {};
     for (const [id, d] of Object.entries(kareler[i].k)) {
       const s = durum[id] ||= { ifade: d.ifade, onceIfade: d.ifade, iBas: -99, poz: d.poz, oncePoz: d.poz, pBas: -99,
-                                diz: !!d.diz, dBas: -99 };
+                                diz: !!d.diz, dBas: -99, kon: 0 };
+      // Konuşma zarfı: konuşunca hızla 1'e çıkar, kelime aralarında yavaş söner (sallantı kesik kesik olmasın)
+      const kn = d.agiz !== "X" || d.m > 0.05;
+      s.kon = kn ? s.kon + (1 - s.kon) * 0.25 : s.kon * 0.94;
       if (!!d.diz !== s.diz) { s.diz = !!d.diz; s.dBas = i; }
       if (d.ifade !== s.ifade) { s.onceIfade = s.ifade; s.ifade = d.ifade; s.iBas = i; }
       if (d.poz !== s.poz) { s.oncePoz = s.poz; s.poz = d.poz; s.pBas = i; }
       const k = Math.min(1, (i - s.iBas) / GECIS_KARE), kp = Math.min(1, (i - s.pBas) / POZ_GECIS_KARE);
       const yum = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
       const dk = Math.min(1, (i - s.dBas) / 12), kd = yum(s.diz ? dk : 1 - dk);
-      g[id] = { ifade: s.onceIfade, poz: s.oncePoz, k, kp: yum(kp), s: (i - s.iBas) / 30, kd };
+      g[id] = { ifade: s.onceIfade, poz: s.oncePoz, k, kp: yum(kp), s: (i - s.iBas) / 30, kd, kon: s.kon };
     }
     sonuc.push(g);
   }

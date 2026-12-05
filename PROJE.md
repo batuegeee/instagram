@@ -29,6 +29,22 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 - İki kişiyi birlikte gösterip yaklaşan orta plan (`"iki"`) kullanılmaz; yazılsa da geniş plana çevrilir.
 - Planlar arası doğrudan kesme; plan içinde en fazla %3 yavaş yaklaşma.
 
+## Konuşma hareketi (bütün videolar için, örnek videoya göre)
+- Konuşan karakter **sallanarak konuşur**: gövde ritmik olarak sağa sola sallanır ve hafifçe zıplar, kafa gövdeden biraz geç gelir ve hecelerle aşağı-yukarı sallanır.
+- Dinlenme ve kollar bağlı pozunda eller sırayla büyük jest yapar (kol omuz hizasının üstüne kalkar). Diğer pozlarda poz korunur, kollar ritimle sallanır.
+- Hareket bir "konuşma zarfı" ile yumuşatılır: konuşma başlayınca hızla gelir, kelime aralarında kesilmez, susunca yavaşça söner.
+- Kod: `araclar/cizgi/ifadeler.js` → `karakterUygula` (`kon`, `ritim`); zarf `render.js` → `gecisler`.
+
+## Hikâye anlatımı
+- Anlatıcı olarak ayrı bir sivil karakter kullanılmaz. Olayı yaşayan karakter, olayın geçtiği mekânda kameraya dönerek anlatır.
+- Sahnede yalnızca hikâyenin taraflarından konuşanlar konuşur; kalabalıktaki diğer karakterler sessiz kalır.
+
+## Açılış kancası ("Başa saralım")
+- Videonun en merak uyandıran kısa kesiti (yaklaşık 3–4 sn) **normal hızda** gösterilir, ama esprinin sonu verilmez.
+- Ardından yaklaşık 1,3 sn geri sarma gelir: kesit tersten ve hızlı oynar, renk soluklaşır, kumlanma eklenir.
+- Geri sarmanın üstünde koyu panel, içinde hardal sarısı dolu çift üçgen simgesi ve hardal sarısı **BAŞA SARALIM** yazısı.
+- Sonra bölüm baştan oynar.
+
 ## Yazı kuralı
 - Altyazılar beyaz, vurgulu kelimeler (`*kelime*`) hardal sarısı. Ara yazılar hardal sarısı.
 - Gözyaşı gibi güçlü ifadeler bir bölümde bir kez kullanılır; tekrarında etkisini kaybeder.

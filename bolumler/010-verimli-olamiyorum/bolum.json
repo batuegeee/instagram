@@ -1,11 +1,10 @@
 {
  "baslik": "Verimli Olamıyorum",
- "sahne": "anlatim",
+ "sahne": "kisla",
  "bosluk_kare": 0,
  "sinematik": true,
  "altyazi_rengi": "beyaz",
  "karakterler": [
-  "anlatici",
   "asker",
   "komutan"
  ],
@@ -20,7 +19,6 @@
    "ifade": "normal",
    "poz": "belde",
    "gizli": [
-    "anlatici",
     "asker"
    ],
    "konum": {
@@ -29,35 +27,13 @@
   },
   {
    "no": 2,
-   "sahne": "anlatim",
-   "konusan": "anlatici",
+   "sahne": "kisla",
+   "konusan": "asker",
    "metin": "Bak, *300 kişilik* bölük abi.",
-   "kamera": "yakin",
+   "kamera": "genis",
    "ifade": "mutlu",
    "poz": "isaret",
    "gizli": [
-    "asker",
-    "komutan"
-   ],
-   "konum": {
-    "anlatici": 470
-   }
-  },
-  {
-   "no": 3,
-   "sahne": "kisla",
-   "konusan": "anlatici",
-   "metin": "Ben ikinci sıradayım. Ben, başkaları da *el kaldırmıştır*...",
-   "kamera": "genis",
-   "kamera_odak": "asker",
-   "tepkiler": {
-    "asker": {
-     "ifade": "mutlu",
-     "poz": "isaret"
-    }
-   },
-   "gizli": [
-    "anlatici",
     "komutan"
    ],
    "konum": {
@@ -65,38 +41,40 @@
    }
   },
   {
+   "no": 3,
+   "sahne": "kisla",
+   "konusan": "asker",
+   "metin": "Ben ikinci sıradayım. Ben, başkaları da *el kaldırmıştır*...",
+   "kamera": "yakin",
+   "ifade": "mutlu",
+   "poz": "isaret",
+   "gizli": [
+    "komutan"
+   ]
+  },
+  {
    "no": 4,
    "sahne": "kisla",
-   "konusan": "anlatici",
+   "konusan": "asker",
    "metin": "Bir *tek ben* abi!",
-   "kamera": "yakin",
-   "kamera_odak": "asker",
-   "tepkiler": {
-    "asker": {
-     "ifade": "sok",
-     "poz": "isaret"
-    }
-   },
+   "kamera": "genis",
+   "ifade": "sok",
+   "poz": "eller_havada",
    "gizli": [
-    "anlatici",
     "komutan"
    ]
   },
   {
    "no": 5,
-   "sahne": "anlatim",
-   "konusan": "anlatici",
+   "sahne": "kisla",
+   "konusan": "asker",
    "metin": "Bölüğün *pembe götlüsü* belli.",
    "kamera": "yakin",
-   "ifade": "sinsi",
+   "ifade": "goz_devir",
    "poz": "belde",
    "gizli": [
-    "asker",
     "komutan"
-   ],
-   "konum": {
-    "anlatici": 470
-   }
+   ]
   },
   {
    "no": 6,
@@ -107,7 +85,6 @@
    "ifade": "soru",
    "poz": "belde",
    "gizli": [
-    "anlatici",
     "asker"
    ],
    "konum": {
@@ -123,7 +100,6 @@
    "ifade": "mutlu",
    "poz": "isaret",
    "gizli": [
-    "anlatici",
     "komutan"
    ],
    "konum": {
@@ -139,7 +115,6 @@
    "ifade": "sinsi",
    "poz": "isaret",
    "gizli": [
-    "anlatici",
     "asker"
    ],
    "konum": {
@@ -149,25 +124,21 @@
   {
    "no": 9,
    "sahne": "oda",
-   "konusan": "anlatici",
+   "konusan": "asker",
    "metin": "*Gittim.*",
    "kamera": "genis",
+   "ifade": "normal",
+   "poz": "dinlen",
    "yuru": {
     "asker": 360
    },
    "tepkiler": {
-    "asker": {
-     "ifade": "normal",
-     "poz": "dinlen"
-    },
     "komutan": {
      "ifade": "normal",
      "poz": "kollar_bagli"
     }
    },
-   "gizli": [
-    "anlatici"
-   ],
+   "gizli": [],
    "konum": {
     "asker": 130,
     "komutan": 810
@@ -181,38 +152,27 @@
    "kamera": "yakin",
    "ifade": "soru",
    "poz": "isaret",
-   "gizli": [
-    "anlatici"
-   ]
+   "gizli": []
   },
   {
    "no": 11,
-   "sahne": "anlatim",
-   "konusan": "anlatici",
+   "sahne": "oda",
+   "konusan": "asker",
    "metin": "Oğlum, tam *aksi* için oradaymışım gibi bak!",
    "kamera": "yakin",
    "ifade": "sok",
    "poz": "eller_havada",
-   "gizli": [
-    "asker",
-    "komutan"
-   ],
-   "konum": {
-    "anlatici": 470
-   }
+   "gizli": []
   },
   {
    "no": 12,
-   "sahne": "anlatim",
-   "konusan": "anlatici",
+   "sahne": "oda",
+   "konusan": "asker",
    "metin": "Yani diyalog hiç *beklemediğim* bir yerden başlıyor, tamam mı?",
-   "kamera": "genis",
+   "kamera": "yakin",
    "ifade": "goz_devir",
    "poz": "belde",
-   "gizli": [
-    "asker",
-    "komutan"
-   ]
+   "gizli": []
   },
   {
    "no": 13,
@@ -222,13 +182,7 @@
    "kamera": "yakin",
    "ifade": "utanc",
    "poz": "kafa_kasi",
-   "gizli": [
-    "anlatici"
-   ],
-   "konum": {
-    "asker": 360,
-    "komutan": 810
-   }
+   "gizli": []
   },
   {
    "no": 14,
@@ -238,25 +192,17 @@
    "kamera": "yakin",
    "ifade": "soru",
    "poz": "kollar_bagli",
-   "gizli": [
-    "anlatici"
-   ]
+   "gizli": []
   },
   {
    "no": 15,
-   "sahne": "anlatim",
-   "konusan": "anlatici",
+   "sahne": "oda",
+   "konusan": "asker",
    "metin": "Oğlum hiç *beklediğim gibi* gelişmiyor şu an.",
    "kamera": "yakin",
    "ifade": "utanc",
    "poz": "kafa_kasi",
-   "gizli": [
-    "asker",
-    "komutan"
-   ],
-   "konum": {
-    "anlatici": 470
-   }
+   "gizli": []
   },
   {
    "no": 16,
@@ -272,13 +218,7 @@
      "poz": "dinlen"
     }
    },
-   "gizli": [
-    "anlatici"
-   ],
-   "konum": {
-    "asker": 360,
-    "komutan": 810
-   }
+   "gizli": []
   },
   {
    "no": 17,
@@ -288,38 +228,27 @@
    "kamera": "yakin",
    "ifade": "mutlu",
    "poz": "dinlen",
-   "gizli": [
-    "anlatici"
-   ]
+   "gizli": []
   },
   {
    "no": 18,
-   "sahne": "anlatim",
-   "konusan": "anlatici",
+   "sahne": "oda",
+   "konusan": "asker",
    "metin": "Dediğim anda dedim ki: ne diyorum oğlum ben?",
    "kamera": "yakin",
    "ifade": "sok",
    "poz": "eller_havada",
-   "gizli": [
-    "asker",
-    "komutan"
-   ],
-   "konum": {
-    "anlatici": 470
-   }
+   "gizli": []
   },
   {
    "no": 19,
-   "sahne": "anlatim",
-   "konusan": "anlatici",
+   "sahne": "oda",
+   "konusan": "asker",
    "metin": "Ben şimdi komutana '*öyle alıştım*' mı? Komutan öyle alıştırdı!",
    "kamera": "sarsinti",
-   "ifade": "sok",
+   "ifade": "utanc",
    "poz": "kafa_kasi",
-   "gizli": [
-    "asker",
-    "komutan"
-   ]
+   "gizli": []
   },
   {
    "no": 20,
@@ -335,13 +264,7 @@
      "poz": "dinlen"
     }
    },
-   "gizli": [
-    "anlatici"
-   ],
-   "konum": {
-    "asker": 360,
-    "komutan": 810
-   }
+   "gizli": []
   },
   {
    "no": 21,
@@ -351,25 +274,17 @@
    "kamera": "yakin",
    "ifade": "kizgin",
    "poz": "eller_havada",
-   "gizli": [
-    "anlatici"
-   ]
+   "gizli": []
   },
   {
    "no": 22,
-   "sahne": "anlatim",
-   "konusan": "anlatici",
+   "sahne": "oda",
+   "konusan": "asker",
    "metin": "Ne dedim biliyor musun?",
    "kamera": "yakin",
    "ifade": "sinsi",
    "poz": "isaret",
-   "gizli": [
-    "asker",
-    "komutan"
-   ],
-   "konum": {
-    "anlatici": 470
-   }
+   "gizli": []
   },
   {
    "no": 23,
@@ -379,13 +294,7 @@
    "kamera": "yakin",
    "ifade": "normal",
    "poz": "dinlen",
-   "gizli": [
-    "anlatici"
-   ],
-   "konum": {
-    "asker": 360,
-    "komutan": 810
-   }
+   "gizli": []
   },
   {
    "no": 24,
@@ -404,9 +313,7 @@
      "poz": "dinlen"
     }
    },
-   "gizli": [
-    "anlatici"
-   ]
+   "gizli": []
   },
   {
    "no": 25,
@@ -425,9 +332,7 @@
      "poz": "dinlen"
     }
    },
-   "gizli": [
-    "anlatici"
-   ]
+   "gizli": []
   }
  ]
 }
