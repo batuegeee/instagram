@@ -479,6 +479,18 @@ function goz(k, id, taraf) {
   </g>`;
 }
 
+// İnsan eli: avuç, dört parmak (hafif kıvrık, rahat duruş) ve vücuda bakan başparmak. Yerel +y = parmak ucu yönü.
+function insanEli(k) {
+  const parmaklar = [[-21, 54, -4], [-7, 62, -1], [7, 59, 2], [20, 48, 5]]
+    .map(([x, boy, aci]) => `<rect ${INCE} x="${x - 7}" y="4" width="14" height="${boy}" rx="7" fill="${k.ten}" transform="rotate(${aci} ${x} 12)"/>`).join("");
+  return `<g transform="scale(.92)">
+            ${parmaklar}
+            <path ${INCE} d="M-29 -26 Q-33 4 -28 20 Q0 27 28 20 Q33 4 29 -26 Q0 -33 -29 -26Z" fill="${k.ten}"/>
+            <path ${INCE} d="M26 -14 Q46 -4 50 20 Q50 40 38 40 Q32 24 22 12Z" fill="${k.ten}"/>
+            <path d="M-20 12 Q-13 16 -6 12 M6 12 Q13 16 20 12" stroke="${k.tenKoyu}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+          </g>`;
+}
+
 function kol(k, taraf) {
   const ad = taraf < 0 ? "kolSol" : "kolSag";
   return `
@@ -489,9 +501,8 @@ function kol(k, taraf) {
         <rect ${CIZGI} x="-35" y="-20" width="70" height="175" rx="33" fill="${k.kol}"/>
         <g transform="translate(0 182)">
           ${taraf < 0 ? ESYA_SVG : ''}
-          <ellipse ${CIZGI} cx="0" cy="0" rx="40" ry="37" fill="${k.ten}"/>
-          <path ${CIZGI} d="M-35 -5 Q-56 -32 -38 -46 Q-24 -36 -21 -17" fill="${k.ten}"/>
-          <g class="parmak" opacity="0"><rect ${CIZGI} x="-10" y="16" width="20" height="58" rx="10" fill="${k.ten}"/></g>
+          ${insanEli(k)}
+          <g class="parmak" opacity="0"><rect ${CIZGI} x="-31" y="14" width="16" height="82" rx="8" fill="${k.ten}"/></g>
         </g>
       </g>
     </g>

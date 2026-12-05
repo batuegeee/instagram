@@ -16,21 +16,21 @@ const IFADE = {
 };
 // [üst kol, ön kol] açıları; pozitif = dışa/yukarı. sol / sag ayrı.
 const POZ = {
-  dinlen:       { sol: [12, -98],  sag: [12, -98] },
-  isaret:       { sol: [12, -98],  sag: [148, 30], sagParmak: 1, sallaSag: 6 },
+  dinlen:       { sol: [7, -6],  sag: [7, -6] },
+  isaret:       { sol: [7, -6],  sag: [148, 30], sagParmak: 1, sallaSag: 6 },
   eller_havada: { sol: [62, 84],   sag: [62, 84], salla: 5 },
   belde:        { sol: [42, -128], sag: [42, -128] },
   yuz_kapat:    { sol: [168, 112], sag: [168, 112] },
-  el_salla:     { sol: [12, -98],  sag: [150, 6], sallaSag: 22 },
-  kafa_kasi:    { sol: [12, -98],  sag: [172, 128], sallaSag: 8 },
+  el_salla:     { sol: [7, -6],  sag: [150, 6], sallaSag: 22 },
+  kafa_kasi:    { sol: [7, -6],  sag: [172, 128], sallaSag: 8 },
   kollar_bagli: { sol: [24, -118], sag: [30, -110] },
   atar:         { sol: [96, 70],   sag: [96, 70], salla: 34 },
-  omza_el:      { sol: [12, -98],  sag: [105, -27] },
+  omza_el:      { sol: [7, -6],  sag: [105, -27] },
   yalvar:       { sol: [34, -150], sag: [34, -150] },
-  dur_isareti:  { sol: [12, -98],  sag: [122, 62] },
+  dur_isareti:  { sol: [7, -6],  sag: [122, 62] },
   cep:          { sol: [3, -4],    sag: [3, -4] },
-  telefon_kulak: { sol: [129, 94], sag: [12, -98] },
-  telefona_bak: { sol: [6, -100], sag: [12, -98] },
+  telefon_kulak: { sol: [129, 94], sag: [7, -6] },
+  telefona_bak: { sol: [6, -100], sag: [7, -6] },
 };
 const AGIZ_SEKIL = ["X", "M", "A", "E", "O", "S"];
 const DINLEN_AGIZ = ["duz", "kizgin", "sok", "yamuk", "sirit", "titrek", "aglama", "gulumse"];
@@ -207,10 +207,12 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   const jS = jz * Math.max(0, Math.sin(jf)), jG = jz * Math.max(0, -Math.sin(jf));
   const ritmik = jestli ? 0 : kon * 3 * Math.sin(ritim * 2);
   const jit2 = jit * 0.5;
-  kolUygula(r.kolSol, p0.sol, p1.sol, jit2 + sall(p1) + jS * 55 + ritmik);
-  kolUygula(r.kolSag, p0.sag, p1.sag, -jit2 + sall(p1) + (p1.sallaSag || 0) * Math.sin(t * 10) + jG * 55 - ritmik);
-  r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + jS * 18})`);
-  r.kolSag.ust.setAttribute("transform", `rotate(${L(p0.sag[0], p1.sag[0], kp) + jG * 18})`);
+  // Kollar yanda sarkarken jest: ön kol öne/yukarı kalkar (dirsekten bükülür), sonra iner.
+  const jy = d.poz === "dinlen" ? -1.3 : 1, jo = d.poz === "dinlen" ? 8 : 18;
+  kolUygula(r.kolSol, p0.sol, p1.sol, jit2 + sall(p1) + jy * jS * 55 + ritmik);
+  kolUygula(r.kolSag, p0.sag, p1.sag, -jit2 + sall(p1) + (p1.sallaSag || 0) * Math.sin(t * 10) + jy * jG * 55 - ritmik);
+  r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + jS * jo})`);
+  r.kolSag.ust.setAttribute("transform", `rotate(${L(p0.sag[0], p1.sag[0], kp) + jG * jo})`);
   if (yuruyor) {
     const sw = Math.sin(d.adim) * 20;
     r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + 10 + sw})`);

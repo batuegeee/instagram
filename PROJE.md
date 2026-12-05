@@ -36,6 +36,11 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 - Hareket bir "konuşma zarfı" ile yumuşatılır: konuşma başlayınca hızla gelir, kelime aralarında kesilmez, susunca yavaşça söner.
 - Kod: `araclar/cizgi/ifadeler.js` → `karakterUygula` (`kon`, `ritim`); zarf `render.js` → `gecisler`.
 
+## Eller ve kollar (bütün videolar için)
+- Bütün karakterlerin elleri insan eli gibi çizilir: avuç, dört parmak, vücuda bakan başparmak (`karakterler.js` → `insanEli`).
+- Varsayılan duruşta (`dinlen`) kollar normal insan gibi iki yanda aşağı sarkar; eller göğse çekili durmaz.
+- Başka pozlarda boştaki kol da yanda sarkar. Konuşurken arada bir ön kol dirsekten kalkıp iner.
+
 ## Hikâye anlatımı
 - Anlatıcı olarak ayrı bir sivil karakter kullanılmaz. Olayı yaşayan karakter, olayın geçtiği mekânda kameraya dönerek anlatır.
 - Sahnede yalnızca hikâyenin taraflarından konuşanlar konuşur; kalabalıktaki diğer karakterler sessiz kalır.
