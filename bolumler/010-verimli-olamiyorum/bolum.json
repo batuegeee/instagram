@@ -30,7 +30,7 @@
    "sahne": "kisla",
    "konusan": "asker",
    "metin": "Bak, *300 kişilik* bölük abi.",
-   "kamera": "genis",
+   "kamera": "takip",
    "ifade": "mutlu",
    "poz": "isaret",
    "gizli": [
@@ -57,7 +57,7 @@
    "sahne": "kisla",
    "konusan": "asker",
    "metin": "Bir *tek ben* abi!",
-   "kamera": "genis",
+   "kamera": "takip",
    "ifade": "sok",
    "poz": "eller_havada",
    "gizli": [
@@ -82,7 +82,7 @@
    "konusan": "komutan",
    "metin": "*Maruzatı* olan var mı?",
    "kamera": "yakin",
-   "ifade": "soru",
+   "ifade": "normal",
    "poz": "belde",
    "gizli": [
     "asker"
@@ -150,7 +150,7 @@
    "konusan": "komutan",
    "metin": "Sen, dedi, nedir? Sen *duş mu almak istemiyorsun*? dedi.",
    "kamera": "yakin",
-   "ifade": "soru",
+   "ifade": "normal",
    "poz": "isaret",
    "gizli": []
   },
@@ -190,7 +190,7 @@
    "konusan": "komutan",
    "metin": "*Niye?* dedi.",
    "kamera": "yakin",
-   "ifade": "soru",
+   "ifade": "normal",
    "poz": "kollar_bagli",
    "gizli": []
   },

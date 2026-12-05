@@ -127,8 +127,8 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   // kafa gövdeden biraz geç gelir ve hecelerle aşağı-yukarı sallanır, eller büyük jest yapar.
   const kon = gecis.kon ?? (konusuyor ? 1 : 0);
   const ritim = t * 3.3 + kendiX / 97;
-  let egim = f.egim + Math.sin(t * 1.9 + kendiX) * 1.5 + d.m * 4 * Math.sin(t * 9) + kon * 5 * Math.sin(ritim - 0.7);
-  let dy = Math.sin(t * 3) * 2 + d.m * 10 + kon * 4 * Math.abs(Math.sin(ritim * 2));
+  let egim = f.egim + Math.sin(t * 1.9 + kendiX) * 1.5 + d.m * 2.5 * Math.sin(t * 9) + kon * 2 * Math.sin(ritim - 0.7);
+  let dy = Math.sin(t * 3) * 2 + d.m * 7 + kon * 1.5 * Math.abs(Math.sin(ritim * 2));
   if (d.ifade === "kizgin") egim += Math.sin(t * 30) * 2.5;
   if (gecis.k < 1 && f.zipla) dy -= Math.sin(gecis.k * Math.PI) * 40;
   const egik = d.egik || 0, don = d.don || 0;
@@ -164,8 +164,8 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   }
   if (konusuyor) { gy -= d.m * 14; gr += yon * 2 + d.m * 2 * Math.sin(t * 5); }
   if (kon > 0.01) {   // sallanarak konuşma
-    gr += kon * 4.5 * Math.sin(ritim); gx += kon * 12 * Math.sin(ritim);
-    gy -= kon * 8 * Math.abs(Math.sin(ritim));
+    gr += kon * 1.6 * Math.sin(ritim); gx += kon * 4 * Math.sin(ritim);
+    gy -= kon * 3 * Math.abs(Math.sin(ritim));
   }
   // Atar: tepinerek zıplama ve gövdeyi savurma
   if (d.poz === "atar") { gy -= Math.abs(Math.sin(t * 8)) * 55; gr += Math.sin(t * 8) * 9; }
@@ -201,13 +201,16 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   // Konuşurken elleri sırayla büyük kaldırarak jest yapsın (dinlenme/kollar bağlı pozunda);
   // diğer pozlarda kol pozu korunur ama ritimle sallanır.
   const jestli = d.poz === "dinlen" || d.poz === "kollar_bagli";
-  const jz = jestli ? kon : 0, jf = t * 2.1 + kendiX / 150;
+  // Jest arada bir gelir (sürekli değil): yavaş bir dalga açıkken tek el kalkar, sonra iner.
+  const jestAra = Math.max(0, Math.sin(t * 0.75 + kendiX / 70) - 0.35) / 0.65;
+  const jz = jestli ? kon * jestAra : 0, jf = t * 0.9 + kendiX / 150;
   const jS = jz * Math.max(0, Math.sin(jf)), jG = jz * Math.max(0, -Math.sin(jf));
-  const ritmik = jestli ? 0 : kon * 9 * Math.sin(ritim * 2);
-  kolUygula(r.kolSol, p0.sol, p1.sol, jit + sall(p1) + jS * 95 + ritmik);
-  kolUygula(r.kolSag, p0.sag, p1.sag, -jit + sall(p1) + (p1.sallaSag || 0) * Math.sin(t * 10) + jG * 95 - ritmik);
-  r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + jS * 40 + ritmik * .5})`);
-  r.kolSag.ust.setAttribute("transform", `rotate(${L(p0.sag[0], p1.sag[0], kp) + jG * 40 - ritmik * .5})`);
+  const ritmik = jestli ? 0 : kon * 3 * Math.sin(ritim * 2);
+  const jit2 = jit * 0.5;
+  kolUygula(r.kolSol, p0.sol, p1.sol, jit2 + sall(p1) + jS * 55 + ritmik);
+  kolUygula(r.kolSag, p0.sag, p1.sag, -jit2 + sall(p1) + (p1.sallaSag || 0) * Math.sin(t * 10) + jG * 55 - ritmik);
+  r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + jS * 18})`);
+  r.kolSag.ust.setAttribute("transform", `rotate(${L(p0.sag[0], p1.sag[0], kp) + jG * 18})`);
   if (yuruyor) {
     const sw = Math.sin(d.adim) * 20;
     r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + 10 + sw})`);

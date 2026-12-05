@@ -30,8 +30,9 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 - Planlar arası doğrudan kesme; plan içinde en fazla %3 yavaş yaklaşma.
 
 ## Konuşma hareketi (bütün videolar için, örnek videoya göre)
-- Konuşan karakter **sallanarak konuşur**: gövde ritmik olarak sağa sola sallanır ve hafifçe zıplar, kafa gövdeden biraz geç gelir ve hecelerle aşağı-yukarı sallanır.
-- Dinlenme ve kollar bağlı pozunda eller sırayla büyük jest yapar (kol omuz hizasının üstüne kalkar). Diğer pozlarda poz korunur, kollar ritimle sallanır.
+- Konuşan karakter **hafifçe sallanarak konuşur**: gövde sakin bir ritimle sağa sola sallanır, kafa hecelerle hafifçe oynar.
+- Hareketler normal insan ölçüsünde: gövde çok hafif sallanır, eller sürekli değil arada bir tek tek kalkıp iner. Diğer pozlarda poz korunur, kollar hafifçe ritim tutar.
+- Komutan vb. konuşurken kafada "?" (ifade `soru`) gereksiz yere kullanılmaz.
 - Hareket bir "konuşma zarfı" ile yumuşatılır: konuşma başlayınca hızla gelir, kelime aralarında kesilmez, susunca yavaşça söner.
 - Kod: `araclar/cizgi/ifadeler.js` → `karakterUygula` (`kon`, `ritim`); zarf `render.js` → `gecisler`.
 
@@ -58,3 +59,7 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 ## Yedek karakter: Selim
 - `selim` (fotoğraftan çizilen karakter): uzun yüz, kısa saç, bıyık-sakal, sağ yanakta ben, turuncu fermuarlı siyah mont.
 - Ara sıra skeçlerde kullanılır; kullanıcıya sormaya gerek yok.
+
+## Kalabalık sahneler
+- Başrol, kalabalıktaki diğer karakterlerle aynı boyda çizilir (kışlada `SAHNE_OLCEK` kisla 0.6).
+- Kalabalık içinde konuşurken kamera başrolü takip planında (`"takip"`) ya da yakın planda çeker, izleyici kimin konuştuğunu anlar.

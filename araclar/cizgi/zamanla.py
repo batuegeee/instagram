@@ -5,7 +5,7 @@ from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, EFEKTLER, KARAKTER_X
 
 FPS = 30
 KONUMLU_SAHNELER = ("ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
-SAHNE_OLCEK = {"salon": 0.8}   # geniş salonda karakterler küçük çizilir (ayaklar yerde kalır)
+SAHNE_OLCEK = {"salon": 0.8, "kisla": 0.6}   # geniş salon / kışla kalabalığında karakterler küçük çizilir (ayaklar yerde kalır); sahne.html ile aynı olmalı
 ZEMIN_Y = 1727                 # ayakta sahnelerde ayakların bastığı yükseklik
 BOSLUK_KARE = round(0.25 * FPS)  # replikler arası boşluk
 SON_KARE = 20                    # son replikten sonra tepki karesi
