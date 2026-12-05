@@ -38,10 +38,15 @@ function gecisler(kareler) {
   await p.evaluate(([ids, s]) => kur(ids, s), [c.karakterler, c.sahne || "masa"]);
   const secili = bayrak === "--tek" ? tekler.split(",").map(Number) : c.kareler.map((_, i) => i);
   const t0 = Date.now();
+  let aktif = c.sahne || "masa";
   for (let i = 0; i < c.kareler.length; i++) {
     const k = c.kareler[i];
     if (!secili.includes(i)) continue;
-    await p.evaluate(a => kare(a), { t: k.t, kamera: k.kamera, k: k.k, gecis: g[i], efekt: k.efekt || null });
+    if (k.sahne && k.sahne !== aktif) {   // repliğe göre sahne değişimi (sert kesme)
+      aktif = k.sahne;
+      await p.evaluate(([ids, s]) => kur(ids, s), [c.karakterler, aktif]);
+    }
+    await p.evaluate(a => kare(a), { t: k.t, kamera: k.kamera, k: k.k, gecis: g[i], efekt: k.efekt || null, replik: k.replik, sahne: k.sahne });
     await p.screenshot({ path: path.join(klasor, String(i).padStart(5, "0") + ".jpg"), type: "jpeg", quality: 90 });
   }
   await b.close();

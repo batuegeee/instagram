@@ -131,7 +131,7 @@ def main():
                     for i, (b0, b1, k, m) in enumerate(satirlar)]
         ass_yaz(satirlar, ass, stil_haritasi(bolum),
                 **({"margin_v": 250, "hizalama": 8} if c["sahne"] == "salon"   # üstte, boş duvarın önünde (uzak çekim)
-                   else {"margin_v": 380} if c["sahne"] in ("ayakta", "yol")   # altta, Reels düğmelerinin üstünde
+                   else {"margin_v": 380} if c["sahne"] in ("ayakta", "yol", "anlatim", "kisla", "kisla_on", "oda")   # altta, Reels düğmelerinin üstünde
                    else {"margin_v": 985} if c["sahne"] == "telefon"   # üst yarıda, masanın önünde
                    else {"margin_v": 230}))
         # repliğe bağlı ara yazılar: o repliğin süresince görünür (son replikte video sonuna kadar)

@@ -4,7 +4,7 @@ from pathlib import Path
 from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, EFEKTLER, KARAKTER_X, KAFA_Y, AYAKTA_KAFA_Y, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
 
 FPS = 30
-KONUMLU_SAHNELER = ("ayakta", "yol", "salon")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
+KONUMLU_SAHNELER = ("ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
 SAHNE_OLCEK = {"salon": 0.8}   # geniş salonda karakterler küçük çizilir (ayaklar yerde kalır)
 ZEMIN_Y = 1727                 # ayakta sahnelerde ayakların bastığı yükseklik
 BOSLUK_KARE = round(0.25 * FPS)  # replikler arası boşluk
@@ -88,6 +88,11 @@ class _Yuruyus:
         self.hedef = dict(self.x)
         self.yol = {k: 0.0 for k in self.x}
 
+    def konumla(self, konum: dict):
+        """Sahne değişiminde karakteri yürütmeden yerine koyar."""
+        for k, x in konum.items():
+            self.x[k] = self.hedef[k] = float(x)
+
     def komut(self, yuru: dict):
         for k, h in yuru.items():
             self.hedef[k] = float(h)
@@ -108,8 +113,9 @@ class _Yuruyus:
 
 def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
     replikler, kareler, t = [], [], 0
-    ayakta = bolum.get("sahne", "masa") in KONUMLU_SAHNELER
-    yy = _Yuruyus(bolum, fps) if ayakta else None
+    ana_sahne = bolum.get("sahne", "masa")
+    konumlu = any(r.get("sahne", ana_sahne) in KONUMLU_SAHNELER for r in bolum["replikler"]) or ana_sahne in KONUMLU_SAHNELER
+    yy = _Yuruyus(bolum, fps) if konumlu else None
     esyalar = {k: None for k in bolum["karakterler"]}   # eşya bırakılana kadar elde kalır
     dizler = {k: False for k in bolum["karakterler"]}    # diz çökme, kalkana kadar sürer
     son = len(bolum["replikler"]) - 1
@@ -120,7 +126,10 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
         ek = SON_KARE if i == son else bolum.get("bosluk_kare", BOSLUK_KARE)
         esyalar.update(r.get("esya", {}))
         dizler.update({k: bool(v_) for k, v_ in r.get("diz", {}).items()})
+        sahne_r = r.get("sahne", ana_sahne)   # replik kendi sahnesini seçebilir (sert kesme)
+        ayakta = sahne_r in KONUMLU_SAHNELER
         if yy:
+            yy.konumla(r.get("konum", {}))
             yy.komut(r.get("yuru", {}))
         for j in range(len(v) + ek):
             konum = yy.adimla() if yy else {}
@@ -138,11 +147,11 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
             odak = r.get("kamera_odak") or r["konusan"]
             kx = konum[odak]["x"] if yy and odak else None
             efekt = {"ad": r["efekt"], "t": round(j / fps, 4)} if r.get("efekt") else None
-            kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"], "efekt": efekt,
+            kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"], "efekt": efekt, "sahne": sahne_r,
                             "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta, bolum.get("sahne") == "telefon",
                                               [q["x"] for q in konum.values()] if yy else None,
                                               odak, bool(odak and dizler.get(odak)),
-                                              SAHNE_OLCEK.get(bolum.get("sahne"), 1.0)), "k": k})
+                                              SAHNE_OLCEK.get(sahne_r, 1.0)), "k": k})
         t = bit + ek
     return {"fps": fps, "toplam_kare": len(kareler), "arka_plan": bolum.get("arka_plan", "salon"),
             "sahne": bolum.get("sahne", "masa"),
