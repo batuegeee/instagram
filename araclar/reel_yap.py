@@ -47,11 +47,12 @@ def ass_kacis(metin: str) -> str:
     return metin.replace("\\", "\\\\").replace("{", "\\{").replace("}", "\\}").replace("\n", "\\N")
 
 
-def ass_yaz(satirlar, hedef: Path, stiller: dict | None = None, margin_v: int = 560, hizalama: int = 2):
+def ass_yaz(satirlar, hedef: Path, stiller: dict | None = None, margin_v: int = 560, hizalama: int = 2,
+            yazi_tipi: str = "DejaVu Sans", boyut: int = 64, kalin: int = -1, kenar: int = 6, golge: int = 2):
     """satirlar: [(başla_sn, bitir_sn, stil_adı, metin)]; stiller: {ad: ASS renk &HAABBGGRR}."""
     stiller = stiller or VARSAYILAN_STILLER
     stil_satirlari = "".join(
-        f"Style: {ad},DejaVu Sans,64,{renk},{renk},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,{hizalama},90,90,{margin_v},1\n"
+        f"Style: {ad},{yazi_tipi},{boyut},{renk},{renk},&H00000000,&H80000000,{kalin},0,0,0,100,100,0,0,1,{kenar},{golge},{hizalama},90,90,{margin_v},1\n"
         for ad, renk in stiller.items())
     # Reels arayüzü alt kısmı kapattığı için altyazı ortanın biraz altında.
     bas = f"""[Script Info]

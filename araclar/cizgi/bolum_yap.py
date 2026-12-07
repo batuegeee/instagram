@@ -25,7 +25,9 @@ STILLER = {"husnu": "&H00FFFFFF", "nermin": "&H00C58BFF", "mucahit": "&H0000E5FF
            "gorevli": "&H00C58BFF", "arayan": "&H0000E5FF"}
 
 
-ARA_RENK = "&H0001ADE1"   # hardal sarısı (#E1AD01) — ara yazılar
+ARA_RENK = "&H0001ADE1"   # hardal sarısı (#E1AD01) — ortadaki ara yazılar
+VURGU_RENK = "&H0044C7F2"  # altın sarısı (#F2C744) — altyazı ve üst başlıkta vurgulu kelimeler
+YUVARLAK = dict(yazi_tipi="Baloo 2 ExtraBold", boyut=80, kalin=0, kenar=7, golge=3)   # yuvarlak, kalın, siyah kenarlı altyazı (varliklar/font, OFL)
 
 
 def stil_haritasi(bolum: dict) -> dict:
@@ -43,13 +45,16 @@ def ara_yazi_ekle(ass: Path, ara_yazilar: list) -> None:
     from reel_yap import zaman, ass_kacis
     s = ass.read_text(encoding="utf-8")
     ust = any(y.get("ust") for y in ara_yazilar)   # üstte sabit başlık (ör. "Valilik kar tatili yapmayınca")
-    yazi_tipi = "Lobster" if ust else "DejaVu Sans"   # üst başlık: el yazısı havalı yazı tipi (varliklar/font, OFL)
-    stil = (f"Style: Ara,{yazi_tipi},{92 if ust else 86},{ARA_RENK},{ARA_RENK},&H00000000,&H90000000,{0 if ust else -1},0,0,0,100,100,2,0,1,7,3,"
-            f"{8 if ust else 5},70,70,{150 if ust else 0},1\n")
+    if ust:   # üst başlık: altyazıyla aynı yuvarlak yazı, beyaz + altın vurgu; Instagram arayüzünün altında kalsın diye aşağıda
+        stil = ("Style: Ara,Baloo 2 ExtraBold,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,8,3,"
+                "8,70,70,330,1\n")
+    else:
+        stil = (f"Style: Ara,DejaVu Sans,86,{ARA_RENK},{ARA_RENK},&H00000000,&H90000000,-1,0,0,0,100,100,2,0,1,7,3,"
+                "5,70,70,0,1\n")
     s = s.replace("\n[Events]", stil + "\n[Events]", 1)
     for y in ara_yazilar:
         s += (f"Dialogue: 1,{zaman(y['bas'])},{zaman(y['bit'])},Ara,,0,0,0,,"
-              f"{{\\fad(350,450)}}{ass_kacis(y['metin'])}\n")
+              f"{{\\fad(350,450)}}{ass_kacis(re.sub(r'\*(.+?)\*', VURGU_AC + r'\1' + VURGU_KAPA, y['metin']))}\n")
     ass.write_text(s, encoding="utf-8")
 
 
@@ -131,7 +136,7 @@ def main():
         # üst üste binmesin (çakışan altyazı bir öncekinin altına itilir)
         satirlar = [(b0, min(b1, satirlar[i + 1][0] - 0.01) if i + 1 < len(satirlar) else b1, k, m)
                     for i, (b0, b1, k, m) in enumerate(satirlar)]
-        ass_yaz(satirlar, ass, stil_haritasi(bolum),
+        ass_yaz(satirlar, ass, stil_haritasi(bolum), **YUVARLAK,
                 **({"margin_v": 250, "hizalama": 8} if c["sahne"] == "salon"   # üstte, boş duvarın önünde (uzak çekim)
                    else {"margin_v": 380} if c["sahne"] in ("cocuk_odasi", "ayakta", "yol", "anlatim", "kisla", "kisla_on", "oda")   # altta, Reels düğmelerinin üstünde
                    else {"margin_v": 985} if c["sahne"] == "telefon"   # üst yarıda, masanın önünde
@@ -145,7 +150,7 @@ def main():
                 ara.append({"bas": r["bas"] / fps + 0.15, "bit": son_k / fps, "metin": bilgi[r["no"]]["ara_yazi"]})
         ara_yazi_ekle(ass, ara)
         s = ass.read_text(encoding="utf-8")
-        ass.write_text(s.replace(VURGU_AC, "{\\c" + ARA_RENK + "&}").replace(VURGU_KAPA, "{\\c&H00FFFFFF&}"), encoding="utf-8")
+        ass.write_text(s.replace(VURGU_AC, "{\\c" + VURGU_RENK + "&}").replace(VURGU_KAPA, "{\\c&H00FFFFFF&}"), encoding="utf-8")
         vf = (vf + "," if vf != "null" else "") + f"ass={ass}:fontsdir={BURASI / 'varliklar' / 'font'}"
     if a.muzik:
         cmd += ["-stream_loop", "-1", "-i", str(a.muzik), "-filter_complex",
