@@ -30,8 +30,9 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 - Planlar arası doğrudan kesme; plan içinde en fazla %3 yavaş yaklaşma.
 
 ## Konuşma hareketi (bütün videolar için, örnek videoya göre)
-- Konuşan karakter **hafifçe sallanarak konuşur**: gövde sakin bir ritimle sağa sola sallanır, kafa hecelerle hafifçe oynar.
-- Hareketler normal insan ölçüsünde: gövde çok hafif sallanır, eller sürekli değil arada bir tek tek kalkıp iner. Diğer pozlarda poz korunur, kollar hafifçe ritim tutar.
+- Konuşurken **gövde sallanmaz** (2026-12-07 güncellemesi, kanal sahibinin isteği): gövde sabit, yalnızca çok hafif nefes alır; kafa hecelerle hafifçe oynar.
+- Ağlarken ve kızgınken de gövde titremez; duruş (çökme, yana eğilme) sabit kalır.
+- Eller sürekli değil, arada bir tek tek kalkıp iner. Diğer pozlarda poz korunur, kollar hafifçe ritim tutar.
 - Komutan vb. konuşurken kafada "?" (ifade `soru`) gereksiz yere kullanılmaz.
 - Hareket bir "konuşma zarfı" ile yumuşatılır: konuşma başlayınca hızla gelir, kelime aralarında kesilmez, susunca yavaşça söner.
 - Kod: `araclar/cizgi/ifadeler.js` → `karakterUygula` (`kon`, `ritim`); zarf `render.js` → `gecisler`.
@@ -82,4 +83,5 @@ Kanal sahibi örnekleri gördü, "yedekte dursun" dedi. Dosyalar: `araclar/yedek
 - Karakter `kerem`: tombul okul çocuğu, ponponlu bere, alnına itilmiş kayak gözlüğü, atkı, mavi şişme mont. Koltukta oturur.
 - Sahne `cocuk_odasi`: gece çocuk odası, pencerede lapa lapa kar, abajur. Sıcak lamba ve soğuk pencere ışığı katmanları; yaklaşınca arka plan bulanıklaşır (alan derinliği).
 - Kamera `dolly`: replik boyunca yavaşça yaklaşan sinematik plan, `"dolly": [başlangıç, bitiş]` zoom.
-- Ara yazıda `"ust": true` verilirse başlık videonun üstünde sabit durur.
+- Ara yazıda `"ust": true` verilirse başlık videonun üstünde sabit durur, **Lobster** yazı tipiyle (`araclar/cizgi/varliklar/font`, OFL lisanslı).
+- Çekim, pencere ve yağan kar görünsün diye orta mesafeden yapılır (dolly zoom 1,03–1,26); `"sarsinti": true` dolly planına sarsıntı ekler.

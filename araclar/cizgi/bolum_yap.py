@@ -43,7 +43,8 @@ def ara_yazi_ekle(ass: Path, ara_yazilar: list) -> None:
     from reel_yap import zaman, ass_kacis
     s = ass.read_text(encoding="utf-8")
     ust = any(y.get("ust") for y in ara_yazilar)   # üstte sabit başlık (ör. "Valilik kar tatili yapmayınca")
-    stil = (f"Style: Ara,DejaVu Sans,{64 if ust else 86},{ARA_RENK},{ARA_RENK},&H00000000,&H90000000,-1,0,0,0,100,100,2,0,1,7,3,"
+    yazi_tipi = "Lobster" if ust else "DejaVu Sans"   # üst başlık: el yazısı havalı yazı tipi (varliklar/font, OFL)
+    stil = (f"Style: Ara,{yazi_tipi},{92 if ust else 86},{ARA_RENK},{ARA_RENK},&H00000000,&H90000000,{0 if ust else -1},0,0,0,100,100,2,0,1,7,3,"
             f"{8 if ust else 5},70,70,{150 if ust else 0},1\n")
     s = s.replace("\n[Events]", stil + "\n[Events]", 1)
     for y in ara_yazilar:
@@ -145,7 +146,7 @@ def main():
         ara_yazi_ekle(ass, ara)
         s = ass.read_text(encoding="utf-8")
         ass.write_text(s.replace(VURGU_AC, "{\\c" + ARA_RENK + "&}").replace(VURGU_KAPA, "{\\c&H00FFFFFF&}"), encoding="utf-8")
-        vf = (vf + "," if vf != "null" else "") + f"ass={ass}"
+        vf = (vf + "," if vf != "null" else "") + f"ass={ass}:fontsdir={BURASI / 'varliklar' / 'font'}"
     if a.muzik:
         cmd += ["-stream_loop", "-1", "-i", str(a.muzik), "-filter_complex",
                 f"[0:v]{vf}[v];[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]",

@@ -67,7 +67,7 @@ def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None, ayakta: bool = False
         kafa = KAFA_Y.get(odak or r["konusan"], 700) + 170
         y = 900 + (kafa - 900) * min(1, (z - 1) / 0.85)
         y = min(max(y, 900 / z), 1920 - 1020 / z)
-        return {"zoom": round(z, 4), "x": round(x, 1), "y": round(y, 1), "sarsinti": 0}
+        return {"zoom": round(z, 4), "x": round(x, 1), "y": round(y, 1), "sarsinti": 1 if r.get("sarsinti") else 0}
     if tur in ("genis", "iki") or ekran_disi or bolunmus:
         return {"zoom": round(1.03 * yaklas, 4), "x": 540, "y": 900, "sarsinti": 0}
     if tur == "takip":   # yürüyen karakteri orta planda (boydan) takip eder

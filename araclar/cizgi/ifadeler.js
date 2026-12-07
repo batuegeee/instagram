@@ -141,20 +141,20 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   // Gövde hareketi: ifadeye göre zıplama, eğilme, çökme, sallanma
   const s = gecis.s ?? 9;                                  // ifade değişiminden beri geçen sn
   const yon = bakX == null ? Math.sign(540 - kendiX) : Math.sign(bakX - kendiX); // muhataba doğru
-  let gx = 0, gy = Math.sin(t * 1.6 + kendiX) * 5, gr = Math.sin(t * 1.1 + kendiX) * 1.5, olcY = 1;
+  let gx = 0, gy = Math.sin(t * 1.6 + kendiX) * 2, gr = 0, olcY = 1;   // yalnızca hafif nefes
   switch (d.ifade) {
     case "sok": case "unlem": {
       const z = Math.abs(Math.sin(s * Math.PI * 2.4)) * 80 * Math.exp(-s * 2.2);
       gy -= z; olcY = 1 + z / 500; gr -= yon * 5 * Math.exp(-s * 1.5); break;
     }
     case "kizgin":
-      gx += yon * 22 + Math.sin(t * 38) * 5; gr += yon * 7; gy -= Math.abs(Math.sin(t * 7)) * 10 * (konusuyor ? 1 : .3); break;
+      gx += yon * 22; gr += yon * 7; break;
     case "mutlu":
       gy -= Math.abs(Math.sin(t * 6.5)) * 22; gr += Math.sin(t * 3.2) * 4; break;
     case "sinsi":
       gx += yon * 14; gr += yon * 5 + Math.sin(t * 2.4) * 3; gy += 10; break;
     case "aglama":
-      gy += 38 + Math.sin(t * 22) * 5; gr += Math.sin(t * 2) * 2; break;
+      gy += 38; break;
     case "utanc":
       gy += 22; olcY = .96; gx -= yon * 8; break;
     case "goz_devir": case "yan_bakis":
@@ -162,11 +162,7 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
     case "soru":
       gr += 6 * Math.sin(Math.min(1, s * 3) * Math.PI / 2); break;
   }
-  if (konusuyor) { gy -= d.m * 14; gr += yon * 2 + d.m * 2 * Math.sin(t * 5); }
-  if (kon > 0.01) {   // sallanarak konuşma
-    gr += kon * 1.6 * Math.sin(ritim); gx += kon * 4 * Math.sin(ritim);
-    gy -= kon * 3 * Math.abs(Math.sin(ritim));
-  }
+  // Konuşurken gövde sallanmaz (kanal sahibinin isteği); yalnızca kafa hecelerle hafifçe oynar.
   // Atar: tepinerek zıplama ve gövdeyi savurma
   if (d.poz === "atar") { gy -= Math.abs(Math.sin(t * 8)) * 55; gr += Math.sin(t * 8) * 9; }
   // Diz çökme: gövde aşağı iner, bacaklar kısalır (dizlerin üstünde)
