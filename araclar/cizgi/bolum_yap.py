@@ -42,8 +42,9 @@ def ara_yazi_ekle(ass: Path, ara_yazilar: list) -> None:
         return
     from reel_yap import zaman, ass_kacis
     s = ass.read_text(encoding="utf-8")
-    stil = (f"Style: Ara,DejaVu Sans,86,{ARA_RENK},{ARA_RENK},&H00000000,&H90000000,-1,0,0,0,100,100,2,0,1,7,3,5,"
-            "70,70,0,1\n")
+    ust = any(y.get("ust") for y in ara_yazilar)   # üstte sabit başlık (ör. "Valilik kar tatili yapmayınca")
+    stil = (f"Style: Ara,DejaVu Sans,{64 if ust else 86},{ARA_RENK},{ARA_RENK},&H00000000,&H90000000,-1,0,0,0,100,100,2,0,1,7,3,"
+            f"{8 if ust else 5},70,70,{150 if ust else 0},1\n")
     s = s.replace("\n[Events]", stil + "\n[Events]", 1)
     for y in ara_yazilar:
         s += (f"Dialogue: 1,{zaman(y['bas'])},{zaman(y['bit'])},Ara,,0,0,0,,"
@@ -131,7 +132,7 @@ def main():
                     for i, (b0, b1, k, m) in enumerate(satirlar)]
         ass_yaz(satirlar, ass, stil_haritasi(bolum),
                 **({"margin_v": 250, "hizalama": 8} if c["sahne"] == "salon"   # üstte, boş duvarın önünde (uzak çekim)
-                   else {"margin_v": 380} if c["sahne"] in ("ayakta", "yol", "anlatim", "kisla", "kisla_on", "oda")   # altta, Reels düğmelerinin üstünde
+                   else {"margin_v": 380} if c["sahne"] in ("cocuk_odasi", "ayakta", "yol", "anlatim", "kisla", "kisla_on", "oda")   # altta, Reels düğmelerinin üstünde
                    else {"margin_v": 985} if c["sahne"] == "telefon"   # üst yarıda, masanın önünde
                    else {"margin_v": 230}))
         # repliğe bağlı ara yazılar: o repliğin süresince görünür (son replikte video sonuna kadar)

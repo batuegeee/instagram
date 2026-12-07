@@ -4,18 +4,18 @@ IFADELER = ["normal", "kizgin", "sok", "goz_devir", "yan_bakis", "sinsi", "utanc
             "aglama", "mutlu", "unlem", "soru", "huzunlu"]
 POZLAR = ["dinlen", "isaret", "eller_havada", "belde", "yuz_kapat", "el_salla",
           "kafa_kasi", "kollar_bagli", "telefona_bak", "telefon_kulak", "atar", "omza_el", "yalvar", "dur_isareti", "cep"]
-KAMERALAR = ["genis", "yakin", "sarsinti", "iki", "takip"]
+KAMERALAR = ["genis", "yakin", "sarsinti", "iki", "takip", "dolly"]
 EFEKTLER = ["kaza", "durdurma", "kapanis", "vurgu", "kar_yuruyus", "giris", "ayakkabi_vur", "tokat_kaldir"]  # konuşmasız özel sahneler
 ESYALAR = ["dondurma_kutusu", "fasulye_kutusu", "telefon", "telefon_mavi_tik", "telefon_emoji", "kulak_telefonu", "ceza_defteri", "telefon_arama", "ayakkabi_kulak"]  # sol elde tutulan eşyalar
 
 # Sahnedeki yatay konum (kamera yakınlaşması için)
-KARAKTER_X = {"husnu": 270, "mucahit": 540, "nermin": 810, "sofor": 330, "ozgur": 790, "gorevli": 420, "arayan": 540, "polis": 880, "koylu": 200, "genc": 540, "selim": 540, "patron": 680, "anlatici": 540, "asker": 540, "komutan": 540}
-GORUNEN_AD = {"husnu": "Hüsnü", "nermin": "Nermin", "mucahit": "Mücahit", "sofor": "Rıza", "ozgur": "Özgür Bey", "gorevli": "Görevli", "arayan": "Dayı", "polis": "Amir", "koylu": "Sürücü", "selim": "Selim", "patron": "Patron", "anlatici": "Anlatıcı", "asker": "Asker", "komutan": "Komutan"}
+KARAKTER_X = {"husnu": 270, "mucahit": 540, "nermin": 810, "sofor": 330, "ozgur": 790, "gorevli": 420, "arayan": 540, "polis": 880, "koylu": 200, "genc": 540, "selim": 540, "patron": 680, "anlatici": 540, "asker": 540, "komutan": 540, "kerem": 540}
+GORUNEN_AD = {"husnu": "Hüsnü", "nermin": "Nermin", "mucahit": "Mücahit", "sofor": "Rıza", "ozgur": "Özgür Bey", "gorevli": "Görevli", "arayan": "Dayı", "polis": "Amir", "koylu": "Sürücü", "selim": "Selim", "patron": "Patron", "anlatici": "Anlatıcı", "asker": "Asker", "komutan": "Komutan", "kerem": "Kerem"}
 
 # Kafa merkezinin ekrandaki yüksekliği (yakın planda kadrajı yüze oturtmak için)
 KAFA_Y = {"husnu": 625, "nermin": 640, "mucahit": 1010, "sofor": 830, "ozgur": 600,
-          "gorevli": 330, "arayan": 1290, "polis": 733, "koylu": 733, "selim": 625, "patron": 640, "anlatici": 625, "asker": 625, "komutan": 625}
-AYAKTA_KAFA_Y = {"mucahit": 986, "patron": 901}   # diğerleri 733
+          "gorevli": 330, "arayan": 1290, "polis": 733, "koylu": 733, "selim": 625, "patron": 640, "anlatici": 625, "asker": 625, "komutan": 625, "kerem": 930}
+AYAKTA_KAFA_Y = {"mucahit": 986, "kerem": 986, "patron": 901}   # diğerleri 733
 
 # Ayakta (tam boy) sahnede varsayılan konumlar ve yürüme ayarları
 AYAKTA_X = {"husnu": 235, "mucahit": 540, "nermin": 845, "polis": 880, "koylu": 200, "genc": 540, "selim": 540, "patron": 680, "anlatici": 540, "asker": 540, "komutan": 540}

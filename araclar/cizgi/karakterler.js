@@ -291,6 +291,41 @@ const KARAKTERLER = {
       <path d="M-92 26 Q-60 40 -30 28 M30 28 Q60 40 92 26" stroke="#b07a58" stroke-width="4" fill="none" stroke-linecap="round"/>
       <path d="M-128 70 Q-118 110 -98 130 M128 70 Q118 110 98 130" stroke="#b07a58" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`,
   },
+  kerem: {
+    x: 540, y: 930, olcek: 0.92, ayakta: { y: 986, olcek: 0.72 }, kafaRx: 164, kafaRy: 156, omuz: 150,
+    kalca: 680, uyluk: 175, baldir: 160, pantolon: "#2b3f6b", ayakkabi: "#8a3b1f",
+    ten: "#f6c6a0", tenKoyu: "#e0a079", gozR: 44, gozX: 62, gozY: 6, agizY: 104, agizOlcek: 0.88,
+    kol: "#2f86c9", kolKoyu: "#256fa8",
+    burun: `<ellipse stroke="#3a2416" stroke-width="6" cx="0" cy="58" rx="26" ry="20" fill="#e98f74"/><ellipse cx="-8" cy="51" rx="8" ry="5" fill="#fff" opacity=".5"/>`,
+    govde: (k) => `
+      <path ${CIZGI} d="M-140 212 Q-196 206 -212 290 Q-236 500 -200 700 L200 700 Q236 500 212 290 Q196 206 140 212 Q0 244 -140 212Z" fill="#2f86c9"/>
+      <g stroke="#256fa8" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9">
+        <path d="M-196 360 Q-100 384 -14 364 M14 364 Q100 384 196 360"/><path d="M-206 500 Q-100 526 -14 504 M14 504 Q100 526 206 500"/><path d="M-200 630 Q-100 654 -14 634 M14 634 Q100 654 200 630"/></g>
+      <path d="M0 250 L0 700" stroke="#1d4f7a" stroke-width="8"/>
+      <rect ${INCE} x="-9" y="282" width="18" height="34" rx="5" fill="#d9d9d9"/>
+      <path ${INCE} d="M-120 560 L-60 560 L-60 640 L-120 640Z M120 560 L60 560 L60 640 L120 640Z" fill="#256fa8"/>
+      <g transform="translate(0 -38)">
+      <!-- atkı: boyna dolanır, bir ucu öne sarkar -->
+      <path ${CIZGI} d="M-150 196 Q0 262 150 196 Q160 236 140 262 Q0 322 -140 262 Q-160 236 -150 196Z" fill="#e2a72e"/>
+      <g stroke="#c0392b" stroke-width="12" fill="none"><path d="M-110 226 Q-104 254 -100 280 M-40 244 Q-38 272 -36 300 M40 244 Q38 272 36 300 M110 226 Q104 254 100 280"/></g>
+      <path ${CIZGI} d="M54 270 L104 270 L112 470 L62 474Z" fill="#e2a72e"/>
+      <path d="M58 330 L108 328 M60 400 L110 398" stroke="#c0392b" stroke-width="12"/>
+      <path d="M64 474 L64 500 M78 474 L78 504 M92 472 L92 502 M106 470 L106 498" stroke="#e2a72e" stroke-width="6" stroke-linecap="round"/></g>`,
+    sacArka: ``,
+    sacOn: `<g transform="translate(0 -78)">
+      <!-- ponponlu bere -->
+      <path ${CIZGI} d="M-168 -30 Q-176 -190 0 -206 Q176 -190 168 -30 Q90 -54 0 -56 Q-90 -54 -168 -30Z" fill="#d6413a"/>
+      <g fill="#f4f1ea"><path d="M-160 -100 Q0 -126 160 -100 L156 -76 Q0 -100 -156 -76Z"/><path d="M-120 -160 Q0 -184 120 -160 L106 -142 Q0 -164 -106 -142Z"/></g>
+      <path ${CIZGI} d="M-178 -40 Q0 -76 178 -40 L184 6 Q0 -32 -184 6Z" fill="#f4f1ea"/>
+      <g stroke="#d9d2c4" stroke-width="5"><line x1="-140" y1="-40" x2="-142" y2="-2"/><line x1="-90" y1="-50" x2="-90" y2="-14"/><line x1="-40" y1="-56" x2="-40" y2="-20"/><line x1="10" y1="-56" x2="10" y2="-20"/><line x1="60" y1="-52" x2="60" y2="-16"/><line x1="110" y1="-46" x2="112" y2="-8"/></g>
+      <g fill="#f4f1ea" stroke="#3a2416" stroke-width="5"><circle cx="0" cy="-226" r="42"/><circle cx="-26" cy="-246" r="22"/><circle cx="24" cy="-250" r="24"/><circle cx="0" cy="-262" r="22"/></g>
+      <!-- kayak gözlüğü alına itilmiş -->
+      <path d="M-170 -62 Q0 -96 170 -62" stroke="#1e1e24" stroke-width="18" fill="none"/>
+      <path ${CIZGI} d="M-128 -110 Q-130 -54 -70 -50 Q-30 -48 -10 -70 Q0 -78 10 -70 Q30 -48 70 -50 Q130 -54 128 -110 Q0 -128 -128 -110Z" fill="#ff8a1e"/>
+      <path d="M-112 -104 Q0 -120 112 -104 Q110 -66 70 -64 Q30 -64 12 -84 Q0 -92 -12 -84 Q-30 -64 -70 -64 Q-110 -66 -112 -104Z" fill="#7c4dd1"/>
+      <path d="M-96 -100 Q-60 -108 -30 -104 L-40 -86 Q-70 -90 -92 -84Z" fill="#fff" opacity=".55"/></g>`,
+    ekstra: `<g fill="#e07a5f" opacity=".35"><ellipse cx="-104" cy="70" rx="40" ry="26"/><ellipse cx="104" cy="70" rx="40" ry="26"/></g>`,
+  },
   patron: {
     x: 680, y: 640, olcek: 1.0, ayakta: { y: 901, olcek: 0.8 }, kafaRx: 162, kafaRy: 160, omuz: 158,
     kalca: 700, uyluk: 150, baldir: 140, pantolon: "#262d44", ayakkabi: "#5a3320", corapSol: "#c0392b",

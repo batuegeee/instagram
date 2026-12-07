@@ -1,0 +1,19 @@
+{
+ "baslik": "Kar Tatili",
+ "sahne": "cocuk_odasi",
+ "bosluk_kare": 0,
+ "sinematik": true,
+ "altyazi_rengi": "beyaz",
+ "karakterler": ["kerem"],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı)",
+ "ara_yazilar": [{"bas": 0.2, "bit": 13.9, "metin": "Valilik kar tatili yapmayınca", "ust": true}],
+ "replikler": [
+  {"no": 1, "konusan": "kerem", "metin": "*Bakanıım...*", "kamera": "dolly", "dolly": [1.03, 1.22], "ifade": "huzunlu", "poz": "dinlen"},
+  {"no": 2, "konusan": "kerem", "metin": "Bakanım, ne yaptınız *siz bize?*", "kamera": "yakin", "ifade": "huzunlu", "poz": "yalvar"},
+  {"no": 3, "konusan": "kerem", "metin": "*Ne yaptınız?*", "kamera": "sarsinti", "ifade": "kizgin", "poz": "isaret"},
+  {"no": 4, "konusan": "kerem", "metin": "[ağlar]", "kamera": "dolly", "dolly": [1.4, 1.95], "ifade": "aglama", "poz": "dinlen"},
+  {"no": 5, "konusan": "kerem", "metin": "Ey *Yüzübillah!*", "kamera": "genis", "ifade": "kizgin", "poz": "eller_havada"},
+  {"no": 6, "konusan": "kerem", "metin": "[ağlar]", "kamera": "dolly", "dolly": [1.03, 1.3], "ifade": "aglama", "poz": "yuz_kapat"},
+  {"no": 7, "konusan": null, "metin": "", "kamera": "genis", "efekt": "kapanis", "tepkiler": {"kerem": {"ifade": "aglama", "poz": "yuz_kapat"}}}
+ ]
+}

@@ -77,3 +77,9 @@ Kanal sahibi örnekleri gördü, "yedekte dursun" dedi. Dosyalar: `araclar/yedek
   - CPU'da kare başına yaklaşık 1,5–2,5 dk sürer.
   - Videoya geçmek için karakterlere iskelet eklemek ve ağız şekillerini (dudak senkronu) hazırlamak gerekir.
 - Anime denemesi beğenilmedi, kaldırıldı.
+
+## Tek karakterli sinematik kısa (011 Kar Tatili)
+- Karakter `kerem`: tombul okul çocuğu, ponponlu bere, alnına itilmiş kayak gözlüğü, atkı, mavi şişme mont. Koltukta oturur.
+- Sahne `cocuk_odasi`: gece çocuk odası, pencerede lapa lapa kar, abajur. Sıcak lamba ve soğuk pencere ışığı katmanları; yaklaşınca arka plan bulanıklaşır (alan derinliği).
+- Kamera `dolly`: replik boyunca yavaşça yaklaşan sinematik plan, `"dolly": [başlangıç, bitiş]` zoom.
+- Ara yazıda `"ust": true` verilirse başlık videonun üstünde sabit durur.

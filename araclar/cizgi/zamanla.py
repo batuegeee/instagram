@@ -58,6 +58,16 @@ def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None, ayakta: bool = False
     tur = r.get("kamera", "genis")
     yaklas = 1 + 0.03 * ilerleme
     ekran_disi = konusan_x is not None and not (60 <= konusan_x <= 1020)
+    if tur == "dolly":   # sinematik kaydırmalı yaklaşma: "dolly": [başlangıç zoom, bitiş zoom]
+        z0, z1 = r.get("dolly", [1.03, 1.5])
+        u = ilerleme * ilerleme * (3 - 2 * ilerleme)
+        z = z0 + (z1 - z0) * u
+        hedef = konusan_x if konusan_x is not None else KARAKTER_X.get(odak or r["konusan"], 540)
+        x = min(max(540 + (hedef - 540) * u, 540 / z), 1080 - 540 / z)
+        kafa = KAFA_Y.get(odak or r["konusan"], 700) + 170
+        y = 900 + (kafa - 900) * min(1, (z - 1) / 0.85)
+        y = min(max(y, 900 / z), 1920 - 1020 / z)
+        return {"zoom": round(z, 4), "x": round(x, 1), "y": round(y, 1), "sarsinti": 0}
     if tur in ("genis", "iki") or ekran_disi or bolunmus:
         return {"zoom": round(1.03 * yaklas, 4), "x": 540, "y": 900, "sarsinti": 0}
     if tur == "takip":   # yürüyen karakteri orta planda (boydan) takip eder
