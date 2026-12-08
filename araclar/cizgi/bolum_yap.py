@@ -84,6 +84,9 @@ def main():
     a = p.parse_args()
 
     bolum = json.loads((a.bolum / "bolum.json").read_text(encoding="utf-8"))
+    # Kanal standartları (bütün videolar): sinematik görüntü ve beyaz altyazı varsayılan; bolum.json'da kapatılabilir
+    bolum.setdefault("sinematik", True)
+    bolum.setdefault("altyazi_rengi", "beyaz")
     try:
         bolum_dogrula(bolum, a.bolum)
     except ValueError as e:
@@ -164,6 +167,36 @@ def main():
             "-movflags", "+faststart", str(son)]
     calistir(cmd)
     print(f"Hazır: {son}")
+    if bolum.get("kanca", True) is not False:
+        kanca_yap(a.bolum, bolum, c, son)
+
+
+def kanca_yap(klasor: Path, bolum: dict, c: dict, reel: Path) -> None:
+    """Açılış kancası "Başa saralım" (bütün videolar): merak uyandıran kesit normal hızda → 1,35 sn geri sarma → bölüm.
+    bolum.json "kanca": replik no (yoksa konuşmalı ikinci replik). Çıktı: cikti/reel_kancali.mp4"""
+    fps, tmp, v = c["fps"], klasor / "cikti" / "parcalar", BURASI / "varliklar" / "kanca"
+    konusan = [r for r in c["replikler"] if r["konusan"]]
+    if not konusan:
+        return
+    no = bolum.get("kanca") if isinstance(bolum.get("kanca"), int) else konusan[min(1, len(konusan) - 1)]["no"]
+    r = next(x for x in c["replikler"] if x["no"] == no)
+    bas, bit = r["bas"] / fps, min(r["bit"] / fps + 0.1, r["bas"] / fps + 4.0)
+    ses = ["-c:a", "aac", "-ar", "48000", "-ac", "2"]
+    calistir(["ffmpeg", "-y", "-ss", f"{bas:.3f}", "-to", f"{bit:.3f}", "-i", str(reel),
+              "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p", *ses, str(tmp / "kanca.mp4")])
+    calistir(["ffmpeg", "-y", "-t", f"{bit:.3f}", "-i", str(reel), "-i", str(v / "geri_yazi.png"), "-i", str(v / "geri.wav"),
+              "-filter_complex",
+              "[0:v]reverse,setpts=PTS/2.6,eq=saturation=0.45:brightness=0.03,noise=alls=22:allf=t,trim=0:1.35,"
+              "setpts=PTS-STARTPTS[g];[g][1:v]overlay=(W-w)/2:(H-h)/2[v];"
+              "[2:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=1.35,atrim=0:1.35[a]",
+              "-map", "[v]", "-map", "[a]", "-r", str(fps), "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p",
+              *ses, str(tmp / "geri.mp4")])
+    son = klasor / "cikti" / "reel_kancali.mp4"
+    calistir(["ffmpeg", "-y", "-i", str(tmp / "kanca.mp4"), "-i", str(tmp / "geri.mp4"), "-i", str(reel), "-filter_complex",
+              "[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]",
+              "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+              "-movflags", "+faststart", str(son)])
+    print(f"Kancalı: {son} (kanca: replik {no})")
 
 
 if __name__ == "__main__":

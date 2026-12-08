@@ -23,8 +23,19 @@ Denenip bırakılan yollar (2026-12-01/02):
 
 Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kredi, ayda ~30 bölüm.
 
+## Standart ayarlar (bütün videolarda otomatik)
+`bolum_yap.py` bunları her bölümde kendiliğinden uygular:
+- Sinematik görüntü: renk ayarı, film greni, köşe kararması, üstte ve altta sinema bantları.
+- Altyazı: Baloo 2 ExtraBold, beyaz, kalın siyah kenar ve gölge; vurgular altın sarısı.
+- Üst başlık (`"ust": true` ara yazı): aynı stil, üstten 330 px aşağıda.
+- Konuşurken gövde sallanmaz; yalnızca hafif nefes ve kafa hareketi.
+- Yakın plan mekânı da gösterir; sinematik yaklaşma için `"dolly"` kamera kullanılabilir.
+- Açılış kancası "Başa saralım" otomatik üretilir: `cikti/reel_kancali.mp4` paylaşılacak dosyadır. Kancada kullanılacak replik `"kanca": <replik no>` ile seçilir (yoksa konuşmalı ikinci replik).
+- Kapanış kartı "Tipler Sahada 👀" 104 punto.
+- Eller insan eli, varsayılan duruşta kollar yanda sarkar.
+
 ## Kamera kuralı (bütün videolar için, kanal sahibinin isteği)
-- Konuşan karakter **sıkı yakın planda**, kadrajda **yalnızca konuşan** görünür (`"kamera": "yakin"` / `"sarsinti"`).
+- Konuşan karakter **yakın planda**, kadrajda **yalnızca konuşan** görünür; plan çok sıkı değil, arkadaki mekân (pencere, eşyalar) da seçilir (`"kamera": "yakin"` / `"sarsinti"`).
 - Belirli anlarda (açılış, büyük hareketler, iki karakterin etkileştiği anlar, kapanış) **geniş plan** ile herkes gösterilir (`"genis"`).
 - İki kişiyi birlikte gösterip yaklaşan orta plan (`"iki"`) kullanılmaz; yazılsa da geniş plana çevrilir.
 - Planlar arası doğrudan kesme; plan içinde en fazla %3 yavaş yaklaşma.

@@ -79,7 +79,7 @@ def _kamera(r: dict, ilerleme: float = 0.0, konusan_x=None, ayakta: bool = False
             kafa = ZEMIN_Y - (ZEMIN_Y - kafa) * olcek
         y = min(max(kafa + 330 * olcek, 900 / z), 1920 - 1020 / z)
         return {"zoom": round(z, 4), "x": round(x, 1), "y": round(y, 1), "sarsinti": 0}
-    z = 1.85 * yaklas / olcek
+    z = 1.5 * yaklas / olcek   # yakın plan ama mekân (pencere, eşyalar) da görünsün
     yari = 540 / z + 12
     hedef = konusan_x if konusan_x is not None else KARAKTER_X.get(odak or r["konusan"], 540)
     x = min(max(hedef, yari), 1080 - yari)
