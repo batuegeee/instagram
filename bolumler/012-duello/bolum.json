@@ -1,0 +1,295 @@
+{
+ "baslik": "Düello",
+ "sahne": "serif_ofisi",
+ "bosluk_kare": 0,
+ "karakterler": [
+  "serif",
+  "kovboy",
+  "osmanli"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; film sahnesi, telif sahibine ait)",
+ "kanca": 6,
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "serif_ofisi",
+   "konusan": "serif",
+   "metin": "Bak *Beri* senden şikâyetçi. Ben kanunun adamıyım, aramıza girmek olmaz.",
+   "kamera": "genis",
+   "ifade": "normal",
+   "poz": "dinlen",
+   "sirt": [
+    "osmanli"
+   ],
+   "konum": {
+    "osmanli": 200,
+    "serif": 540,
+    "kovboy": 880
+   },
+   "diz": {
+    "serif": true
+   },
+   "tepkiler": {
+    "osmanli": {
+     "ifade": "normal"
+    },
+    "kovboy": {
+     "ifade": "yan_bakis",
+     "poz": "kollar_bagli"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "serif_ofisi",
+   "konusan": "serif",
+   "metin": "Bak Beri seni *düelloya* davet ediyor.",
+   "kamera": "yakin",
+   "ifade": "normal",
+   "poz": "isaret",
+   "sirt": [
+    "osmanli"
+   ]
+  },
+  {
+   "no": 3,
+   "sahne": "serif_ofisi",
+   "konusan": "osmanli",
+   "metin": "Davetine *icabet ederiz*, geri çevirmeyiz.",
+   "kamera": "yakin",
+   "ifade": "yan_bakis",
+   "poz": "dinlen"
+  },
+  {
+   "no": 4,
+   "sahne": "serif_ofisi",
+   "konusan": "kovboy",
+   "metin": "Osmanlıymışsınız galiba, *Aziz bey*.",
+   "kamera": "yakin",
+   "ifade": "sinsi",
+   "poz": "dinlen"
+  },
+  {
+   "no": 5,
+   "sahne": "serif_ofisi",
+   "konusan": "osmanli",
+   "metin": "Evet, *İstanbulluyuz*.",
+   "kamera": "genis",
+   "ifade": "normal",
+   "poz": "dinlen",
+   "sirt": [
+    "osmanli"
+   ],
+   "tepkiler": {
+    "kovboy": {
+     "ifade": "mutlu"
+    },
+    "serif": {
+     "ifade": "yan_bakis"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "serif_ofisi",
+   "konusan": "kovboy",
+   "metin": "İstanbul'un hamamlarını çok duydum. *Türk hamamları...*",
+   "kamera": "yakin",
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 7,
+   "sahne": "serif_ofisi",
+   "konusan": "osmanli",
+   "metin": "Evet, gerçi biz *Samatyalıyız* ama Galata'da da arkadaşlarımız var. Teşrif edersiniz İstanbul'a.",
+   "kamera": "yakin",
+   "ifade": "normal",
+   "poz": "dinlen"
+  },
+  {
+   "no": 8,
+   "sahne": "serif_ofisi",
+   "konusan": "kovboy",
+   "metin": "Ayrılamıyoruz ki, hep böyle at üstünde. Aslında gidilse bir gün hamamlara... sıcacık, *bol köpüklü*.",
+   "kamera": "yakin",
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 9,
+   "sahne": "serif_ofisi",
+   "konusan": "osmanli",
+   "metin": "Hamama giren *terler* yalnız.",
+   "kamera": "yakin",
+   "ifade": "sinsi",
+   "poz": "dinlen"
+  },
+  {
+   "no": 10,
+   "sahne": "serif_ofisi",
+   "konusan": "kovboy",
+   "metin": "Anladım ne dediniz.",
+   "kamera": "yakin",
+   "ifade": "utanc",
+   "poz": "dinlen"
+  },
+  {
+   "no": 11,
+   "sahne": "serif_ofisi",
+   "konusan": "serif",
+   "metin": "Ben *anlayamadım*.",
+   "kamera": "yakin",
+   "ifade": "goz_devir",
+   "poz": "dinlen"
+  },
+  {
+   "no": 12,
+   "sahne": "serif_ofisi",
+   "konusan": "serif",
+   "metin": "*Düello* dedik düello, ne oldu?",
+   "kamera": "sarsinti",
+   "ifade": "kizgin",
+   "poz": "eller_havada"
+  },
+  {
+   "no": 13,
+   "sahne": "serif_ofisi",
+   "konusan": "kovboy",
+   "metin": "Böyle hassas bir beyefendiye *ateş edilmez*. Salonda bir şeyler içer miyiz Aziz bey?",
+   "kamera": "yakin",
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 14,
+   "sahne": "serif_ofisi",
+   "konusan": "osmanli",
+   "metin": "Siz için, biz daha sonra *iştirak ederiz*. Herkese saygımız vardır.",
+   "kamera": "genis",
+   "ifade": "normal",
+   "poz": "kafa_kasi",
+   "tepkiler": {
+    "kovboy": {
+     "ifade": "mutlu"
+    },
+    "serif": {
+     "ifade": "sok"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "serif_ofisi",
+   "konusan": "osmanli",
+   "metin": "Şerif, adımı yaz. Hadi *selametle*.",
+   "kamera": "yakin",
+   "ifade": "mutlu",
+   "poz": "el_salla"
+  },
+  {
+   "no": 16,
+   "sahne": "serif_ofisi",
+   "konusan": "kovboy",
+   "metin": "Görüşmek üzere. Bir gün bir kadeh *içkinizi içerim*.",
+   "kamera": "yakin",
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 17,
+   "sahne": "serif_ofisi",
+   "konusan": "osmanli",
+   "metin": "*Başımla beraber.*",
+   "kamera": "genis",
+   "ifade": "mutlu",
+   "poz": "el_salla",
+   "yuru": {
+    "osmanli": -260
+   },
+   "tepkiler": {
+    "kovboy": {
+     "ifade": "mutlu",
+     "poz": "el_salla"
+    },
+    "serif": {
+     "ifade": "sok"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "sahne": "serif_ofisi",
+   "konusan": "kovboy",
+   "metin": "Umarım...",
+   "kamera": "yakin",
+   "ifade": "huzunlu",
+   "poz": "dinlen",
+   "gizli": [
+    "osmanli"
+   ]
+  },
+  {
+   "no": 19,
+   "sahne": "serif_ofisi",
+   "konusan": "serif",
+   "metin": "Ne yapıyorsun lan! Biz sana *adamı vur* dedik, sen kendine vurduracaksın!",
+   "kamera": "sarsinti",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "gizli": [
+    "osmanli"
+   ]
+  },
+  {
+   "no": 20,
+   "sahne": "serif_ofisi",
+   "konusan": "kovboy",
+   "metin": "Şerif, seni var ya, buraya düşmeyelim. *Delirtme beni!*",
+   "kamera": "yakin",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "gizli": [
+    "osmanli"
+   ]
+  },
+  {
+   "no": 21,
+   "sahne": "serif_ofisi",
+   "konusan": "kovboy",
+   "metin": "",
+   "kamera": "genis",
+   "ifade": "kizgin",
+   "poz": "dinlen",
+   "gizli": [
+    "osmanli"
+   ],
+   "yuru": {
+    "kovboy": 1350
+   },
+   "tepkiler": {
+    "serif": {
+     "ifade": "sok"
+    }
+   }
+  },
+  {
+   "no": 22,
+   "sahne": "serif_ofisi",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kapanis",
+   "gizli": [
+    "osmanli",
+    "kovboy"
+   ],
+   "tepkiler": {
+    "serif": {
+     "ifade": "sok"
+    }
+   }
+  }
+ ],
+ "yakin_yalniz": true
+}

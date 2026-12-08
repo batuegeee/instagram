@@ -9,15 +9,15 @@ EFEKTLER = ["kaza", "durdurma", "kapanis", "vurgu", "kar_yuruyus", "giris", "aya
 ESYALAR = ["dondurma_kutusu", "fasulye_kutusu", "telefon", "telefon_mavi_tik", "telefon_emoji", "kulak_telefonu", "ceza_defteri", "telefon_arama", "ayakkabi_kulak"]  # sol elde tutulan eşyalar
 
 # Sahnedeki yatay konum (kamera yakınlaşması için)
-KARAKTER_X = {"husnu": 270, "mucahit": 540, "nermin": 810, "sofor": 330, "ozgur": 790, "gorevli": 420, "arayan": 540, "polis": 880, "koylu": 200, "genc": 540, "selim": 540, "patron": 680, "anlatici": 540, "asker": 540, "komutan": 540, "kerem": 540}
-GORUNEN_AD = {"husnu": "Hüsnü", "nermin": "Nermin", "mucahit": "Mücahit", "sofor": "Rıza", "ozgur": "Özgür Bey", "gorevli": "Görevli", "arayan": "Dayı", "polis": "Amir", "koylu": "Sürücü", "selim": "Selim", "patron": "Patron", "anlatici": "Anlatıcı", "asker": "Asker", "komutan": "Komutan", "kerem": "Kerem"}
+KARAKTER_X = {"husnu": 270, "mucahit": 540, "nermin": 810, "sofor": 330, "ozgur": 790, "gorevli": 420, "arayan": 540, "polis": 880, "koylu": 200, "genc": 540, "selim": 540, "patron": 680, "anlatici": 540, "asker": 540, "komutan": 540, "kerem": 540, "osmanli": 230, "serif": 540, "kovboy": 860}
+GORUNEN_AD = {"husnu": "Hüsnü", "nermin": "Nermin", "mucahit": "Mücahit", "sofor": "Rıza", "ozgur": "Özgür Bey", "gorevli": "Görevli", "arayan": "Dayı", "polis": "Amir", "koylu": "Sürücü", "selim": "Selim", "patron": "Patron", "anlatici": "Anlatıcı", "asker": "Asker", "komutan": "Komutan", "kerem": "Kerem", "osmanli": "Aziz", "serif": "Şerif", "kovboy": "Kovboy"}
 
 # Kafa merkezinin ekrandaki yüksekliği (yakın planda kadrajı yüze oturtmak için)
 KAFA_Y = {"husnu": 625, "nermin": 640, "mucahit": 1010, "sofor": 830, "ozgur": 600,
-          "gorevli": 330, "arayan": 1290, "polis": 733, "koylu": 733, "selim": 625, "patron": 640, "anlatici": 625, "asker": 625, "komutan": 625, "kerem": 930}
+          "gorevli": 330, "arayan": 1290, "polis": 733, "koylu": 733, "selim": 625, "patron": 640, "anlatici": 625, "asker": 625, "komutan": 625, "kerem": 930, "osmanli": 625, "serif": 625, "kovboy": 625}
 AYAKTA_KAFA_Y = {"mucahit": 986, "kerem": 986, "patron": 901}   # diğerleri 733
 
 # Ayakta (tam boy) sahnede varsayılan konumlar ve yürüme ayarları
-AYAKTA_X = {"husnu": 235, "mucahit": 540, "nermin": 845, "polis": 880, "koylu": 200, "genc": 540, "selim": 540, "patron": 680, "anlatici": 540, "asker": 540, "komutan": 540}
-YURUME_HIZI = {"husnu": 320, "nermin": 320, "mucahit": 470, "polis": 300, "koylu": 330, "selim": 330, "patron": 250, "anlatici": 320, "asker": 320, "komutan": 320}   # piksel/sn
-ADIM_BOYU = {"husnu": 85, "nermin": 80, "mucahit": 60, "polis": 85, "koylu": 85, "selim": 85, "patron": 62, "anlatici": 85, "asker": 85, "komutan": 85}        # yarım döngü başına piksel
+AYAKTA_X = {"husnu": 235, "mucahit": 540, "nermin": 845, "polis": 880, "koylu": 200, "genc": 540, "selim": 540, "patron": 680, "anlatici": 540, "asker": 540, "komutan": 540, "osmanli": 230, "serif": 540, "kovboy": 860}
+YURUME_HIZI = {"husnu": 320, "nermin": 320, "mucahit": 470, "polis": 300, "koylu": 330, "selim": 330, "patron": 250, "anlatici": 320, "asker": 320, "komutan": 320, "osmanli": 300, "serif": 300, "kovboy": 210}   # piksel/sn
+ADIM_BOYU = {"husnu": 85, "nermin": 80, "mucahit": 60, "polis": 85, "koylu": 85, "selim": 85, "patron": 62, "anlatici": 85, "asker": 85, "komutan": 85, "osmanli": 85, "serif": 85, "kovboy": 90}        # yarım döngü başına piksel

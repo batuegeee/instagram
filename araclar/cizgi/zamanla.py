@@ -4,8 +4,8 @@ from pathlib import Path
 from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, EFEKTLER, KARAKTER_X, KAFA_Y, AYAKTA_KAFA_Y, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
 
 FPS = 30
-KONUMLU_SAHNELER = ("ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
-SAHNE_OLCEK = {"salon": 0.8, "kisla": 0.6}   # geniş salon / kışla kalabalığında karakterler küçük çizilir (ayaklar yerde kalır); sahne.html ile aynı olmalı
+KONUMLU_SAHNELER = ("ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
+SAHNE_OLCEK = {"salon": 0.8, "kisla": 0.6, "serif_ofisi": 0.85}   # geniş salon / kışla kalabalığında karakterler küçük çizilir (ayaklar yerde kalır); sahne.html ile aynı olmalı
 ZEMIN_Y = 1727                 # ayakta sahnelerde ayakların bastığı yükseklik
 BOSLUK_KARE = round(0.25 * FPS)  # replikler arası boşluk
 SON_KARE = 20                    # son replikten sonra tepki karesi
@@ -152,12 +152,16 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
                     tp = r.get("tepkiler", {}).get(kid, {})
                     d = {"ifade": tp.get("ifade", "normal"), "poz": tp.get("poz", "dinlen"), "bak": r["konusan"]}
                     agiz = {"s": "X", "m": 0}
+                d["sirt"] = kid in r.get("sirt", [])
                 k[kid] = {"agiz": agiz["s"], "m": agiz["m"], **d, **konum.get(kid, {}), "esya": esyalar[kid],
-                           "diz": dizler[kid], "gizli": kid in r.get("gizli", [])}
+                           "diz": dizler[kid], "gizli": kid in r.get("gizli", []) or (
+                               bolum.get("yakin_yalniz") and r.get("kamera") in ("yakin", "sarsinti") and kid != (r.get("kamera_odak") or r["konusan"]))}
             odak = r.get("kamera_odak") or r["konusan"]
             kx = konum[odak]["x"] if yy and odak else None
             efekt = {"ad": r["efekt"], "t": round(j / fps, 4)} if r.get("efekt") else None
             kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"], "efekt": efekt, "sahne": sahne_r,
+                            "kesme": round(j / fps, 4) if (i > 0 and (r.get("kamera"), r.get("kamera_odak") or r["konusan"]) !=
+                                                           (bolum["replikler"][i - 1].get("kamera"), bolum["replikler"][i - 1].get("kamera_odak") or bolum["replikler"][i - 1]["konusan"])) else None,
                             "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta, bolum.get("sahne") == "telefon",
                                               [q["x"] for q in konum.values()] if yy else None,
                                               odak, bool(odak and dizler.get(odak)),

@@ -49,7 +49,7 @@ function gecisler(kareler) {
       aktif = k.sahne;
       await p.evaluate(([ids, s]) => kur(ids, s), [c.karakterler, aktif]);
     }
-    await p.evaluate(a => kare(a), { t: k.t, kamera: k.kamera, k: k.k, gecis: g[i], efekt: k.efekt || null, replik: k.replik, sahne: k.sahne });
+    await p.evaluate(a => kare(a), { t: k.t, kamera: k.kamera, k: k.k, gecis: g[i], efekt: k.efekt || null, replik: k.replik, sahne: k.sahne, kesme: k.kesme });
     await p.screenshot({ path: path.join(klasor, String(i).padStart(5, "0") + ".jpg"), type: "jpeg", quality: 90 });
   }
   await b.close();
