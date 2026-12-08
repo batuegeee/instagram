@@ -4,8 +4,8 @@ from pathlib import Path
 from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, EFEKTLER, KARAKTER_X, KAFA_Y, AYAKTA_KAFA_Y, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
 
 FPS = 30
-KONUMLU_SAHNELER = ("ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi", "saloon")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
-SAHNE_OLCEK = {"salon": 0.8, "kisla": 0.6, "serif_ofisi": 0.85, "saloon": 0.72}   # geniş salon / kışla kalabalığında karakterler küçük çizilir (ayaklar yerde kalır); sahne.html ile aynı olmalı
+KONUMLU_SAHNELER = ("ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi", "saloon", "standup", "park")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
+SAHNE_OLCEK = {"salon": 0.8, "kisla": 0.6, "serif_ofisi": 0.85, "saloon": 0.72, "standup": 0.95, "park": 0.8}   # geniş salon / kışla kalabalığında karakterler küçük çizilir (ayaklar yerde kalır); sahne.html ile aynı olmalı
 ZEMIN_Y = 1727                 # ayakta sahnelerde ayakların bastığı yükseklik
 BOSLUK_KARE = round(0.25 * FPS)  # replikler arası boşluk
 SON_KARE = 20                    # son replikten sonra tepki karesi
@@ -148,7 +148,7 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
             for kid in bolum["karakterler"]:
                 if kid == r["konusan"]:
                     d = {"ifade": r.get("ifade", "normal"), "poz": r.get("poz", "dinlen"), "bak": None}
-                    agiz = v[j] if j < len(v) else {"s": "X", "m": 0}
+                    agiz = v[j] if j < len(v) and not r.get("dis_ses") else {"s": "X", "m": 0}   # dış ses: anlatıcı konuşur, ağız kıpırdamaz
                 else:
                     tp = r.get("tepkiler", {}).get(kid, {})
                     d = {"ifade": tp.get("ifade", "normal"), "poz": tp.get("poz", "dinlen"), "bak": r["konusan"]}
@@ -162,7 +162,13 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
             odak = r.get("kamera_odak") or r["konusan"]
             kx = konum[odak]["x"] if yy and odak else None
             efekt = {"ad": r["efekt"], "t": round(j / fps, 4)} if r.get("efekt") else None
-            kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"], "efekt": efekt, "sahne": sahne_r,
+            gecis_s = None
+            if bolum.get("sahne_gecisi"):   # sahne değişiminde yumuşak geçiş: önceki sahne kararır, yenisi açılır
+                onceki = bolum["replikler"][i - 1].get("sahne", ana_sahne) if i > 0 else sahne_r
+                sonraki = bolum["replikler"][i + 1].get("sahne", ana_sahne) if i < son else sahne_r
+                gecis_s = {"giris": round(j / fps, 4) if onceki != sahne_r else None,
+                           "cikis": round((len(v) + ek - 1 - j) / fps, 4) if sonraki != sahne_r else None}
+            kareler.append({"t": round((t + j) / fps, 4), "replik": r["no"], "efekt": efekt, "sahne": sahne_r, "sahne_gecis": gecis_s,
                             "kesme": round(j / fps, 4) if (i > 0 and (r.get("kamera"), r.get("kamera_odak") or r["konusan"]) !=
                                                            (bolum["replikler"][i - 1].get("kamera"), bolum["replikler"][i - 1].get("kamera_odak") or bolum["replikler"][i - 1]["konusan"])) else None,
                             "kamera": _kamera(r, j / (len(v) + ek), kx, ayakta, bolum.get("sahne") == "telefon",

@@ -1,0 +1,340 @@
+{
+ "baslik": "Oğlan mı golden mı",
+ "sahne": "standup",
+ "bosluk_kare": 0,
+ "sahne_gecisi": true,
+ "karakterler": [
+  "komedyen",
+  "oglan",
+  "komsu"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; stand-up kesiti, telif sahibine ait)",
+ "baslangic": {
+  "komedyen": 540,
+  "oglan": 470,
+  "komsu": 1400
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 9.6,
+   "metin": "Oğlan mı, *golden* mı?",
+   "ust": true
+  }
+ ],
+ "kanca": 5,
+ "hiz": {
+  "oglan": 600
+ },
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "Erkek çocuğu büyütmeyi şöyle *tarif* edeyim.",
+   "kamera": "genis",
+   "poz": "mikrofon",
+   "gizli": [
+    "oglan",
+    "komsu"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "ifade": "sinsi",
+   "efekt": "tebessum"
+  },
+  {
+   "no": 2,
+   "sahne": "park",
+   "konusan": "komedyen",
+   "metin": "Ben parka götürüyorum,",
+   "kamera": "genis",
+   "esya": {
+    "komedyen": null
+   },
+   "dis_ses": true,
+   "efekt": "park_giris",
+   "konum": {
+    "komedyen": -150,
+    "oglan": -20,
+    "komsu": 1400
+   },
+   "yuru": {
+    "komedyen": 300,
+    "oglan": 470
+   },
+   "ifade": "mutlu",
+   "tepkiler": {
+    "oglan": {
+     "ifade": "mutlu"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "park",
+   "konusan": "komedyen",
+   "metin": "bir adam da *golden* köpeğini getirdi.",
+   "kamera": "genis",
+   "esya": {
+    "komedyen": null
+   },
+   "dis_ses": true,
+   "efekt": "kopek_gelir",
+   "yuru": {
+    "komsu": 780
+   },
+   "tepkiler": {
+    "oglan": {
+     "ifade": "sok"
+    },
+    "komsu": {
+     "ifade": "mutlu"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "İkimiz de *aynı* cümleleri kullandık.",
+   "kamera": "genis",
+   "poz": "mikrofon",
+   "gizli": [
+    "oglan",
+    "komsu"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "ifade": "normal",
+   "efekt": "tebessum"
+  },
+  {
+   "no": 5,
+   "sahne": "park",
+   "konusan": "komedyen",
+   "metin": "Dur oğlum, *yapma* oğlum,",
+   "kamera": "genis",
+   "esya": {
+    "komedyen": null
+   },
+   "konum": {
+    "komedyen": 300,
+    "oglan": 470,
+    "komsu": 780
+   },
+   "efekt": "kaz",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "tepkiler": {
+    "oglan": {
+     "ifade": "mutlu"
+    },
+    "komsu": {
+     "ifade": "sok"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "park",
+   "konusan": "komsu",
+   "metin": "*sakın* oğlum, hayır oğlum.",
+   "kamera": "genis",
+   "esya": {
+    "komedyen": null
+   },
+   "efekt": "kaz",
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "tepkiler": {
+    "oglan": {
+     "ifade": "mutlu"
+    },
+    "komedyen": {
+     "ifade": "sok"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "park",
+   "konusan": "komedyen",
+   "metin": "Bir ben diyorum, bir *o* diyor.",
+   "kamera": "genis",
+   "esya": {
+    "komedyen": null
+   },
+   "dis_ses": true,
+   "efekt": "kovala",
+   "ifade": "soru",
+   "tepkiler": {
+    "oglan": {
+     "ifade": "mutlu"
+    },
+    "komsu": {
+     "ifade": "soru"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "park",
+   "konusan": "komedyen",
+   "metin": "Abi, *benimkine* mi diyorsun?",
+   "kamera": "genis",
+   "esya": {
+    "komedyen": null
+   },
+   "ifade": "soru",
+   "poz": "isaret",
+   "efekt": "uzakta",
+   "ozel": {
+    "komedyen": {
+     "bak": "komsu"
+    }
+   },
+   "tepkiler": {
+    "oglan": {
+     "ifade": "mutlu"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "park",
+   "konusan": "komsu",
+   "metin": "Yok, ben *benimkine* diyorum.",
+   "kamera": "genis",
+   "esya": {
+    "komedyen": null
+   },
+   "ifade": "normal",
+   "efekt": "uzakta",
+   "tepkiler": {
+    "komedyen": {
+     "ifade": "sok"
+    },
+    "oglan": {
+     "ifade": "mutlu"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "İkimiz de *serbest* bıraktık.",
+   "kamera": "genis",
+   "poz": "mikrofon",
+   "gizli": [
+    "oglan",
+    "komsu"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "ifade": "mutlu",
+   "efekt": "tebessum"
+  },
+  {
+   "no": 11,
+   "sahne": "park",
+   "konusan": "komedyen",
+   "metin": "İkisi de *200 metre* gitti.",
+   "kamera": "genis",
+   "esya": {
+    "komedyen": null
+   },
+   "dis_ses": true,
+   "konum": {
+    "komedyen": 300,
+    "oglan": 470,
+    "komsu": 780
+   },
+   "efekt": "kac",
+   "tepkiler": {
+    "komsu": {
+     "ifade": "sok"
+    },
+    "oglan": {
+     "ifade": "mutlu"
+    }
+   },
+   "ifade": "sok"
+  },
+  {
+   "no": 12,
+   "sahne": "park",
+   "konusan": "komsu",
+   "metin": "Bu golden'a *gel* dedi, geldi.",
+   "kamera": "genis",
+   "esya": {
+    "komedyen": null
+   },
+   "dis_ses": true,
+   "efekt": "gel",
+   "ifade": "mutlu",
+   "tepkiler": {
+    "komedyen": {
+     "ifade": "soru"
+    },
+    "oglan": {
+     "ifade": "mutlu"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "park",
+   "konusan": "komedyen",
+   "metin": "Ben gel dedim,",
+   "kamera": "genis",
+   "esya": {
+    "komedyen": null
+   },
+   "efekt": "uzakta",
+   "ifade": "normal",
+   "poz": "isaret",
+   "tepkiler": {
+    "komsu": {
+     "ifade": "sinsi"
+    },
+    "oglan": {
+     "ifade": "mutlu"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "*Sen gel lan* dedim!",
+   "kamera": "genis",
+   "poz": "mikrofon",
+   "gizli": [
+    "oglan",
+    "komsu"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "ifade": "kizgin",
+   "efekt": "kahkaha"
+  }
+ ]
+}

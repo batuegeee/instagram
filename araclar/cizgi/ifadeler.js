@@ -27,7 +27,8 @@ const POZ = {
   atar:         { sol: [96, 70],   sag: [96, 70], salla: 34 },
   omza_el:      { sol: [7, -6],  sag: [105, -27] },
   yalvar:       { sol: [34, -150], sag: [34, -150] },
-  masaya_yaslan: { sol: [26, -6], sag: [26, -6] },   // arkası dönük, elleri masada, hafif öne eğik
+  masaya_yaslan: { sol: [26, -6], sag: [26, -6] },
+  mikrofon: { sol: [14, -150], sag: [7, -6] },   // sol elde mikrofon ağız hizasında; sağ el jest yapar   // arkası dönük, elleri masada, hafif öne eğik
   dur_isareti:  { sol: [7, -6],  sag: [122, 62] },
   cep:          { sol: [3, -4],    sag: [3, -4] },
   telefon_kulak: { sol: [129, 94], sag: [7, -6] },
@@ -198,15 +199,15 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   // Konuşurken elleri sırayla kaldırarak jest yapsın (dinlenme/belde pozunda)
   // Konuşurken elleri sırayla büyük kaldırarak jest yapsın (dinlenme/kollar bağlı pozunda);
   // diğer pozlarda kol pozu korunur ama ritimle sallanır.
-  const jestli = d.poz === "dinlen" || d.poz === "kollar_bagli";
+  const jestli = d.poz === "dinlen" || d.poz === "kollar_bagli" || d.poz === "mikrofon";
   // Jest arada bir gelir (sürekli değil): yavaş bir dalga açıkken tek el kalkar, sonra iner.
   const jestAra = Math.max(0, Math.sin(t * 0.75 + kendiX / 70) - 0.35) / 0.65;
   const jz = jestli ? kon * jestAra : 0, jf = t * 0.9 + kendiX / 150;
-  const jS = jz * Math.max(0, Math.sin(jf)), jG = jz * Math.max(0, -Math.sin(jf));
+  const jS = d.poz === "mikrofon" ? 0 : jz * Math.max(0, Math.sin(jf)), jG = d.poz === "mikrofon" ? jz * Math.abs(Math.sin(jf)) : jz * Math.max(0, -Math.sin(jf));
   const ritmik = jestli ? 0 : kon * 1.2 * Math.sin(ritim * 2);
   const jit2 = jit * 0.5;
   // Kollar yanda sarkarken jest: ön kol öne/yukarı kalkar (dirsekten bükülür), sonra iner.
-  const jy = d.poz === "dinlen" ? -1.3 : 1, jo = d.poz === "dinlen" ? 8 : 18;
+  const jy = d.poz === "dinlen" || d.poz === "mikrofon" ? -1.3 : 1, jo = d.poz === "dinlen" || d.poz === "mikrofon" ? 8 : 18;
   kolUygula(r.kolSol, p0.sol, p1.sol, jit2 + sall(p1) + jy * jS * 55 + ritmik);
   kolUygula(r.kolSag, p0.sag, p1.sag, -jit2 + sall(p1) + (p1.sallaSag || 0) * Math.sin(t * 10) + jy * jG * 55 - ritmik);
   r.kolSol.ust.setAttribute("transform", `rotate(${L(p0.sol[0], p1.sol[0], kp) + jS * jo})`);
