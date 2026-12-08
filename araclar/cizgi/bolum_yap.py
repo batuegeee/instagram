@@ -81,6 +81,7 @@ def main():
     p.add_argument("bolum", type=Path)
     p.add_argument("--muzik", type=Path)
     p.add_argument("--altyazisiz", action="store_true")
+    p.add_argument("--yalniz-kanca", action="store_true", help="bölümü yeniden çizmeden yalnızca açılış kancasını üret")
     a = p.parse_args()
 
     bolum = json.loads((a.bolum / "bolum.json").read_text(encoding="utf-8"))
@@ -93,6 +94,9 @@ def main():
         sys.exit(f"bolum.json hatası: {e}")
     tmp = a.bolum / "cikti" / "parcalar"
     tmp.mkdir(parents=True, exist_ok=True)
+    if a.yalniz_kanca:
+        kanca_yap(a.bolum, bolum, json.loads((tmp / "cizelge.json").read_text()), a.bolum / "cikti" / "reel.mp4")
+        return
 
     sesler = {r["no"]: visemler(str(a.bolum / f"ses_{r['no']}.mp3")) for r in bolum["replikler"]}
     c = cizelge(bolum, sesler)
@@ -172,15 +176,26 @@ def main():
 
 
 def kanca_yap(klasor: Path, bolum: dict, c: dict, reel: Path) -> None:
-    """Açılış kancası "Başa saralım" (bütün videolar): merak uyandıran kesit normal hızda → 1,35 sn geri sarma → bölüm.
-    bolum.json "kanca": replik no (yoksa konuşmalı ikinci replik). Çıktı: cikti/reel_kancali.mp4"""
+    """Açılış kancası "Başa saralım" (bütün videolar): videonun EN KOMİK / EN TUHAF anı normal hızda →
+    1,35 sn geri sarma → bölüm. bolum.json "kanca": replik no (bölümü hazırlarken en komik an seçilip yazılır).
+    Yoksa otomatik: güçlü ifadeli (kızgın, şok, ünlem, sarsıntılı plan) ve en yüksek sesli replik. Çıktı: cikti/reel_kancali.mp4"""
     fps, tmp, v = c["fps"], klasor / "cikti" / "parcalar", BURASI / "varliklar" / "kanca"
     konusan = [r for r in c["replikler"] if r["konusan"]]
     if not konusan:
         return
-    no = bolum.get("kanca") if isinstance(bolum.get("kanca"), int) else konusan[min(1, len(konusan) - 1)]["no"]
+    if isinstance(bolum.get("kanca"), int):
+        no = bolum["kanca"]
+    else:
+        bilgi = {r["no"]: r for r in bolum["replikler"]}
+        def puan(r):
+            kar = c["kareler"][r["bas"]:r["bit"]]
+            ses = sum(k["k"][r["konusan"]]["m"] for k in kar) / max(1, len(kar))
+            b_ = bilgi[r["no"]]
+            guclu = b_.get("ifade") in ("kizgin", "sok", "unlem") or b_.get("kamera") == "sarsinti"
+            return (guclu, ses)
+        no = max(konusan[:-1] or konusan, key=puan)["no"]
     r = next(x for x in c["replikler"] if x["no"] == no)
-    bas, bit = r["bas"] / fps, min(r["bit"] / fps + 0.1, r["bas"] / fps + 4.0)
+    bas, bit = r["bas"] / fps, min(r["bit"] / fps + 0.1, r["bas"] / fps + 5.0)
     ses = ["-c:a", "aac", "-ar", "48000", "-ac", "2"]
     calistir(["ffmpeg", "-y", "-ss", f"{bas:.3f}", "-to", f"{bit:.3f}", "-i", str(reel),
               "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p", *ses, str(tmp / "kanca.mp4")])

@@ -30,7 +30,7 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 - Üst başlık (`"ust": true` ara yazı): aynı stil, üstten 330 px aşağıda.
 - Konuşurken gövde sallanmaz; yalnızca hafif nefes ve kafa hareketi.
 - Yakın plan mekânı da gösterir; sinematik yaklaşma için `"dolly"` kamera kullanılabilir.
-- Açılış kancası "Başa saralım" otomatik üretilir: `cikti/reel_kancali.mp4` paylaşılacak dosyadır. Kancada kullanılacak replik `"kanca": <replik no>` ile seçilir (yoksa konuşmalı ikinci replik).
+- Açılış kancası "Başa saralım" otomatik üretilir: `cikti/reel_kancali.mp4` paylaşılacak dosyadır. Kancada videonun en komik / en tuhaf anı kullanılır: replik `"kanca": <replik no>` ile seçilir; yazılmazsa en güçlü ifadeli ve en yüksek sesli replik otomatik seçilir.
 - Kapanış kartı "Tipler Sahada 👀" 104 punto.
 - Eller insan eli, varsayılan duruşta kollar yanda sarkar.
 
@@ -58,7 +58,7 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 - Sahnede yalnızca hikâyenin taraflarından konuşanlar konuşur; kalabalıktaki diğer karakterler sessiz kalır.
 
 ## Açılış kancası ("Başa saralım")
-- Videonun en merak uyandıran kısa kesiti (yaklaşık 3–4 sn) **normal hızda** gösterilir, ama esprinin sonu verilmez.
+- Videonun **en komik / en tuhaf anı** (yaklaşık 2–5 sn) **normal hızda** gösterilir. Bu anı her bölümde Claude seçer, kanal sahibine sormadan (`"kanca": replik no`).
 - Ardından yaklaşık 1,3 sn geri sarma gelir: kesit tersten ve hızlı oynar, renk soluklaşır, kumlanma eklenir.
 - Geri sarmanın üstünde koyu panel, içinde hardal sarısı dolu çift üçgen simgesi ve hardal sarısı **BAŞA SARALIM** yazısı.
 - Sonra bölüm baştan oynar.
