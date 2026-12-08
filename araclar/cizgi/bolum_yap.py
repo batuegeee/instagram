@@ -199,10 +199,14 @@ def kanca_yap(klasor: Path, bolum: dict, c: dict, reel: Path) -> None:
     ses = ["-c:a", "aac", "-ar", "48000", "-ac", "2"]
     calistir(["ffmpeg", "-y", "-ss", f"{bas:.3f}", "-to", f"{bit:.3f}", "-i", str(reel),
               "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p", *ses, str(tmp / "kanca.mp4")])
-    calistir(["ffmpeg", "-y", "-t", f"{bit:.3f}", "-i", str(reel), "-i", str(v / "geri_yazi.png"), "-i", str(v / "geri.wav"),
+    # Geri sarma: titreşimsiz, yumuşak. Görüntü tersten akar (hareket izli), renk hafif soluklaşır, kenarlar kararır;
+    # üstte küçük "BAŞA SARALIM" etiketi (varliklar/kanca/etiket_yap.py) belirip kaybolur.
+    calistir(["ffmpeg", "-y", "-t", f"{bit:.3f}", "-i", str(reel), "-loop", "1", "-i", str(v / "etiket.png"), "-i", str(v / "geri.wav"),
               "-filter_complex",
-              "[0:v]reverse,setpts=PTS/2.6,eq=saturation=0.45:brightness=0.03,noise=alls=22:allf=t,trim=0:1.35,"
-              "setpts=PTS-STARTPTS[g];[g][1:v]overlay=(W-w)/2:(H-h)/2[v];"
+              "[0:v]reverse,setpts=PTS/2.6,fps=30,tmix=frames=4:weights=1 1 1 1,eq=saturation=0.6:brightness=-0.04,"
+              "vignette=PI/3.6,trim=0:1.35,setpts=PTS-STARTPTS[g];"
+              "[1:v]format=rgba,trim=0:1.35,setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.15:alpha=1,fade=t=out:st=1.2:d=0.15:alpha=1[e];"
+              "[g][e]overlay=0:0:shortest=1[v];"
               "[2:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=1.35,atrim=0:1.35[a]",
               "-map", "[v]", "-map", "[a]", "-r", str(fps), "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p",
               *ses, str(tmp / "geri.mp4")])

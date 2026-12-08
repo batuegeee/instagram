@@ -59,8 +59,8 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 
 ## Açılış kancası ("Başa saralım")
 - Videonun **en komik / en tuhaf anı** (yaklaşık 2–5 sn) **normal hızda** gösterilir. Bu anı her bölümde Claude seçer, kanal sahibine sormadan (`"kanca": replik no`).
-- Ardından yaklaşık 1,3 sn geri sarma gelir: kesit tersten ve hızlı oynar, renk soluklaşır, kumlanma eklenir.
-- Geri sarmanın üstünde koyu panel, içinde hardal sarısı dolu çift üçgen simgesi ve hardal sarısı **BAŞA SARALIM** yazısı.
+- Ardından yaklaşık 1,3 sn geri sarma gelir: kesit tersten ve hızlı, **titreşimsiz ve yumuşak** akar (hareket izli), renk hafif soluklaşır, kenarlar kararır. Kumlanma yok.
+- Üstte, Instagram düğmelerinin hemen altında **küçük** koyu hap etiket: hardal sarısı çift üçgen simgesi ve **BAŞA SARALIM** yazısı; belirip kaybolur (`varliklar/kanca/etiket_yap.py`).
 - Sonra bölüm baştan oynar.
 
 ## Yazı kuralı
