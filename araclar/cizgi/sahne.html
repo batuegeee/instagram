@@ -11,6 +11,7 @@
   <pattern id="ortu" width="90" height="90" patternUnits="userSpaceOnUse">
     <rect width="90" height="90" fill="#f4f1ea"/><rect width="45" height="45" fill="#e85d5d" opacity=".85"/><rect x="45" y="45" width="45" height="45" fill="#e85d5d" opacity=".85"/></pattern>
   <filter id="cBulanik" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="cBulanikG" stdDeviation="0"/></filter>
+  <filter id="cBulanik2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="cBulanikG2" stdDeviation="0"/></filter>
   <radialGradient id="vinyet" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a1608" stop-opacity=".4"/></radialGradient>
 </defs>
 <g id="kamera">
@@ -373,6 +374,7 @@
     <path d="M1052 440 Q1110 470 1160 450 L1160 640 Q1110 660 1052 630Z" fill="#e30a17"/>
   </g>
 
+  <g id="arkaSaloon" style="display:none"></g>
   <g id="arkaSerif" style="display:none" stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
     <defs>
       <linearGradient id="sDuvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5434"/><stop offset="1" stop-color="#5e3e24"/></linearGradient>
@@ -542,6 +544,22 @@
     <rect x="-400" y="-400" width="1880" height="2720" fill="url(#sSicak)" style="mix-blend-mode:multiply"/>
     <rect id="serifKesme" x="-400" y="-400" width="1880" height="2720" fill="#ffd9a0" opacity="0" style="mix-blend-mode:screen"/>
   </g>
+  <g id="isikSaloon" style="display:none;pointer-events:none">
+    <defs>
+      <radialGradient id="slSicak" cx="540" cy="300" r="1500" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ecc69a"/><stop offset="1" stop-color="#4a2a16"/></radialGradient>
+    </defs>
+    <rect x="-400" y="-400" width="1880" height="2720" fill="url(#slSicak)" style="mix-blend-mode:multiply"/>
+    <g id="saloonDamla" stroke="none"></g>
+    <g id="saloonCam"></g>
+    <g id="saloonYildiz1" opacity="0"><path d="M0 -22 L6 -7 22 -7 9 3 14 19 0 9 -14 19 -9 3 -22 -7 -6 -7Z" fill="#ffd400" stroke="#3a2416" stroke-width="4"/><path d="M0 -22 L6 -7 22 -7 9 3 14 19 0 9 -14 19 -9 3 -22 -7 -6 -7Z" fill="#ffd400" stroke="#3a2416" stroke-width="4"/><path d="M0 -22 L6 -7 22 -7 9 3 14 19 0 9 -14 19 -9 3 -22 -7 -6 -7Z" fill="#ffd400" stroke="#3a2416" stroke-width="4"/></g>
+    <g id="saloonYildiz2" opacity="0"><path d="M0 -22 L6 -7 22 -7 9 3 14 19 0 9 -14 19 -9 3 -22 -7 -6 -7Z" fill="#ffd400" stroke="#3a2416" stroke-width="4"/><path d="M0 -22 L6 -7 22 -7 9 3 14 19 0 9 -14 19 -9 3 -22 -7 -6 -7Z" fill="#ffd400" stroke="#3a2416" stroke-width="4"/><path d="M0 -22 L6 -7 22 -7 9 3 14 19 0 9 -14 19 -9 3 -22 -7 -6 -7Z" fill="#ffd400" stroke="#3a2416" stroke-width="4"/></g>
+    <g id="saloonPat" opacity="0">
+      <path d="M0 -150 L40 -64 L138 -98 L86 -18 L162 40 L64 52 L80 150 L0 82 L-80 150 L-64 52 L-162 40 L-86 -18 L-138 -98 L-40 -64Z" fill="#ffd400" stroke="#3a2416" stroke-width="9" stroke-linejoin="round"/>
+      <text x="0" y="26" text-anchor="middle" font-family="Baloo 2 ExtraBold, DejaVu Sans" font-weight="800" font-size="74" fill="#e3242b" stroke="#3a2416" stroke-width="7" paint-order="stroke"></text>
+    </g>
+    <rect id="saloonKesme" x="-400" y="-400" width="1880" height="2720" fill="#ffd9a0" opacity="0" style="mix-blend-mode:screen"/>
+    <rect id="saloonFlas" x="-400" y="-400" width="1880" height="2720" fill="#fff8e8" opacity="0"/>
+  </g>
   <g id="isikCocuk" style="display:none;pointer-events:none">
     <defs>
       <radialGradient id="cLamba" cx="930" cy="860" r="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb85c" stop-opacity=".55"/><stop offset=".45" stop-color="#ff9a3c" stop-opacity=".18"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
@@ -673,6 +691,7 @@
 </svg>
 <script src="karakterler.js"></script>
 <script src="ifadeler.js"></script>
+<script src="saloon.js"></script>
 <script>
 const KARE_REF = {};
 let SAHNE = "masa";
@@ -696,14 +715,15 @@ window.kur = (ids, sahne = "masa") => {
   document.getElementById("onKisla").style.display = sahne === "kisla" ? "" : "none";
   document.getElementById("arkaOda").style.display = sahne === "oda" ? "" : "none";
   document.getElementById("onOda").style.display = sahne === "oda" ? "" : "none";
+  for (const id of ["arkaSaloon", "isikSaloon"]) document.getElementById(id).style.display = sahne === "saloon" ? "" : "none";
   for (const id of ["arkaSerif", "isikSerif"]) document.getElementById(id).style.display = sahne === "serif_ofisi" ? "" : "none";
   for (const id of ["arkaCocuk", "onCocuk", "isikCocuk"]) document.getElementById(id).style.display = sahne === "cocuk_odasi" ? "" : "none";
   document.getElementById("onSalon").style.display = sahne === "salon" ? "" : "none";
   // Mücahit önde dursun diye en son çizilir
-  const sira = ["ozgur", "husnu", "nermin", "sofor", "mucahit", "gorevli", "arayan", "polis", "koylu", "genc", "selim", "patron", "anlatici", "asker", "komutan", "kerem", "serif", "kovboy", "osmanli"].filter(i => ids.includes(i));
+  const sira = ["ozgur", "husnu", "nermin", "sofor", "mucahit", "gorevli", "arayan", "polis", "koylu", "genc", "selim", "patron", "anlatici", "asker", "komutan", "kerem", "kumarbaz", "serif", "kovboy", "osmanli", "sarhos", "sakalli", "velet"].filter(i => ids.includes(i));
   document.getElementById("karakterler").innerHTML = sira.map(karakterSVG).join("");
   // Bacaklar yalnızca tam boy (ayakta) sahnede görünür
-  if (!["ayakta", "yol", "kar_gece", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi"].includes(sahne)) document.querySelectorAll(".bacakSol, .bacakSag").forEach(e => e.style.display = "none");
+  if (!["ayakta", "yol", "kar_gece", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi", "saloon"].includes(sahne)) document.querySelectorAll(".bacakSol, .bacakSag").forEach(e => e.style.display = "none");
   // şerif ofisi: masa, oturan şerifin önünde ama ayaktakilerin arkasında durur
   if (sahne === "serif_ofisi" && ids.includes("serif")) document.getElementById("serif").insertAdjacentHTML("afterend", `<g id="serifMasa" stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
       <rect x="230" y="1320" width="620" height="44" rx="6" fill="#7a4e2c"/>
@@ -714,6 +734,7 @@ window.kur = (ids, sahne = "masa") => {
       <rect x="640" y="1290" width="34" height="32" rx="6" fill="#1a1410"/><path d="M660 1292 L700 1220" stroke="#efe0bc" stroke-width="5"/>
       <g transform="translate(300 1320)"><path d="M-22 0 Q-30 -40 -14 -60 L14 -60 Q30 -40 22 0Z" fill="#c9a24a"/><path d="M-16 -60 Q-26 -110 0 -130 Q26 -110 16 -60Z" fill="#fff6dc" opacity=".55"/><path d="M0 -70 Q-8 -86 0 -100 Q8 -86 0 -70Z" fill="#ffb347" stroke="none"/></g>
     </g>`);
+  if (sahne === "saloon") saloonKur(ids);
   for (const id of sira) KARE_REF[id] = refAl(document.getElementById(id));
 };
 // a: {t, kamera:{zoom,x,sarsinti}, k:{id:{agiz,m,ifade,poz,bak}}, gecis:{id:{ifade,poz,k,kp}}}
@@ -783,9 +804,9 @@ window.kare = (a) => {
 
   }
   for (const [id, d] of Object.entries(a.k)) {
-    if (SAHNE === "kar_gece") {} else if (["ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi"].includes(SAHNE)) {
+    if (SAHNE === "kar_gece") {} else if (["ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi", "saloon"].includes(SAHNE)) {
       const k = KARAKTERLER[id];
-      const so = ({ salon: 0.8, kisla: 0.6, serif_ofisi: 0.85 })[SAHNE] || 1, ay = 1727 - (1727 - k.ayakta.y) * so;   // salonda küçük, ayaklar yerde
+      const so = ({ salon: 0.8, kisla: 0.6, serif_ofisi: 0.85, saloon: 0.72 })[SAHNE] || 1, ay = 1727 - (1727 - k.ayakta.y) * so;   // salonda küçük, ayaklar yerde
       KARE_REF[id].g.setAttribute("transform", `translate(${xi(id)} ${ay}) scale(${k.ayakta.olcek * so})`);
     }
     KARE_REF[id].g.style.opacity = d.gizli ? 0 : 1;
@@ -798,6 +819,7 @@ window.kare = (a) => {
       r.nefes.setAttribute("transform", r.nefes.getAttribute("transform") + ` translate(${d.yan * 10} 0) scale(.86 1)`);
     }
   }
+  const ekSars = SAHNE === "saloon" ? saloonKare(a, xi) : 0;
   if (SAHNE === "serif_ofisi") {
     // ışık hüzmesindeki toz taneleri yavaşça süzülür, hüzme hafifçe nefes alır
     [...document.getElementById("serifToz").children].forEach((c, i) => {
@@ -924,6 +946,7 @@ window.kare = (a) => {
   if (SAHNE === "salon" && a.kamera.zoom < 1.2)   // salonda geniş plan: daha uzaktan, yerdekiler de görünsün
     ozelKamera = { zoom: 0.82 * a.kamera.zoom / 1.03, x: 540, y: 1180, sarsinti: 0 };
   let c = ozelKamera || a.kamera, sx = c.sarsinti ? Math.sin(a.t * 47) * 9 : 0, sy = c.sarsinti ? Math.cos(a.t * 53) * 9 : 0;
+  if (ekSars) { sx += Math.sin(a.t * 61) * ekSars; sy += Math.cos(a.t * 57) * ekSars; }
   const e = a.efekt, ke = document.getElementById("kazaEfekt");
   ke.style.display = e && e.ad === "kaza" ? "" : "none";
   if (!(e && e.ad === "kaza")) { document.getElementById("kazaArabaKap").setAttribute("opacity", 0); document.getElementById("farIsik").setAttribute("opacity", 0); }

@@ -1,0 +1,389 @@
+{
+ "baslik": "Saloon",
+ "sahne": "saloon",
+ "bosluk_kare": 0,
+ "karakterler": [
+  "kumarbaz",
+  "serif",
+  "sarhos",
+  "sakalli",
+  "velet"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; film sahnesi, telif sahibine ait)",
+ "baslangic": {
+  "serif": 820,
+  "sarhos": 250,
+  "kumarbaz": -400,
+  "sakalli": -400,
+  "velet": 900
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 11.0,
+   "metin": "Salonun bir *kuralı* var",
+   "ust": true
+  }
+ ],
+ "kanca": 11,
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "saloon",
+   "konusan": null,
+   "metin": "",
+   "efekt": "sise_vur",
+   "kamera": "dolly",
+   "dolly": [
+    1.03,
+    1.45
+   ],
+   "kamera_odak": "sarhos",
+   "yuru": {
+    "serif": 560
+   },
+   "diz": {
+    "sarhos": true
+   },
+   "esya": {
+    "serif": "sise"
+   },
+   "tepkiler": {
+    "serif": {
+     "ifade": "sinsi"
+    },
+    "sarhos": {
+     "ifade": "mutlu"
+    },
+    "velet": {
+     "ifade": "mutlu"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "saloon",
+   "konusan": "serif",
+   "metin": "Bak ulan, o masada koca götlü… O masa senin *harcın* değil!",
+   "efekt": "sarhos_kalk",
+   "kamera": "dolly",
+   "dolly": [
+    1.15,
+    1.35
+   ],
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "esya": {
+    "serif": "sise_kirik"
+   },
+   "yuru": {
+    "sakalli": 110
+   },
+   "tepkiler": {
+    "sarhos": {
+     "ifade": "huzunlu",
+     "poz": "kafa_kasi"
+    },
+    "velet": {
+     "ifade": "sok"
+    }
+   },
+   "ozel": {
+    "serif": {
+     "bak": "sarhos"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "saloon",
+   "konusan": "sarhos",
+   "metin": "Oraya?",
+   "efekt": "oraya",
+   "kamera": "yakin",
+   "ifade": "soru",
+   "poz": "kafa_kasi",
+   "diz": {
+    "sarhos": false
+   },
+   "esya": {
+    "serif": null
+   },
+   "tepkiler": {
+    "serif": {
+     "ifade": "kizgin"
+    },
+    "sakalli": {
+     "ifade": "kizgin"
+    }
+   },
+   "gizli": [
+    "sakalli"
+   ]
+  },
+  {
+   "no": 4,
+   "sahne": "saloon",
+   "konusan": "serif",
+   "metin": "Misafirim burada oturacak, *buyurun*.",
+   "efekt": "kov",
+   "kamera": "genis",
+   "ifade": "normal",
+   "poz": "isaret",
+   "yuru": {
+    "sarhos": 1450,
+    "sakalli": 1310,
+    "kumarbaz": 250
+   },
+   "tepkiler": {
+    "sarhos": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "sakalli": {
+     "ifade": "kizgin"
+    },
+    "kumarbaz": {
+     "ifade": "sinsi"
+    }
+   },
+   "ozel": {
+    "serif": {
+     "bak": "kumarbaz"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "saloon",
+   "konusan": "serif",
+   "metin": "Bol şanslar.",
+   "efekt": "yuru",
+   "kamera": "dolly",
+   "dolly": [
+    1.2,
+    1.4
+   ],
+   "ifade": "mutlu",
+   "poz": "dinlen",
+   "tepkiler": {
+    "kumarbaz": {
+     "ifade": "sinsi"
+    }
+   },
+   "ozel": {
+    "serif": {
+     "bak": "kumarbaz"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "saloon",
+   "konusan": "serif",
+   "metin": "Benim malım, sevgili *meslektaşım*. Hoş geldiniz.",
+   "efekt": "yuru",
+   "kamera": "yakin",
+   "ifade": "mutlu",
+   "poz": "dinlen",
+   "diz": {
+    "kumarbaz": true
+   },
+   "tepkiler": {
+    "kumarbaz": {
+     "ifade": "sinsi"
+    }
+   },
+   "ozel": {
+    "serif": {
+     "bak": "kumarbaz"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "saloon",
+   "konusan": "serif",
+   "metin": "Bak oraya, *viski* ver. Bol şanslar, birazdan gelirim yine.",
+   "efekt": "yuru",
+   "kamera": "genis",
+   "ifade": "normal",
+   "poz": "isaret",
+   "tepkiler": {
+    "kumarbaz": {
+     "ifade": "mutlu"
+    },
+    "velet": {
+     "ifade": "mutlu"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "saloon",
+   "konusan": null,
+   "metin": "",
+   "efekt": "yuru",
+   "kamera": "takip",
+   "kamera_odak": "serif",
+   "yuru": {
+    "serif": 680
+   },
+   "tepkiler": {
+    "serif": {
+     "ifade": "kizgin"
+    },
+    "velet": {
+     "ifade": "sok"
+    },
+    "kumarbaz": {
+     "ifade": "normal"
+    }
+   },
+   "ozel": {
+    "serif": {
+     "bak": "velet"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "saloon",
+   "konusan": "serif",
+   "metin": "Ulan ben sana *on sekiz yaşından* küçükler buraya giremez demedim mi? He?",
+   "efekt": "yuru",
+   "kamera": "dolly",
+   "dolly": [
+    1.25,
+    1.5
+   ],
+   "ifade": "kizgin",
+   "poz": "isaret",
+   "tepkiler": {
+    "velet": {
+     "ifade": "utanc"
+    }
+   },
+   "ozel": {
+    "serif": {
+     "bak": "velet"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "saloon",
+   "konusan": "serif",
+   "metin": "*F****** s******!*",
+   "efekt": "fotr",
+   "kamera": "dolly",
+   "dolly": [
+    1.5,
+    1.55
+   ],
+   "ifade": "kizgin",
+   "poz": "dinlen",
+   "tepkiler": {
+    "velet": {
+     "ifade": "sok"
+    }
+   },
+   "ozel": {
+    "serif": {
+     "bak": "velet"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "saloon",
+   "konusan": null,
+   "metin": "",
+   "efekt": "yumruk",
+   "kamera": "dolly",
+   "dolly": [
+    1.15,
+    1.25
+   ],
+   "kamera_odak": "velet",
+   "tepkiler": {
+    "serif": {
+     "ifade": "kizgin"
+    },
+    "velet": {
+     "ifade": "sok"
+    },
+    "kumarbaz": {
+     "ifade": "sok"
+    }
+   },
+   "ozel": {
+    "serif": {
+     "bak": "velet"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "saloon",
+   "konusan": "serif",
+   "metin": "*Uşak!* Atın şunu dışarı.",
+   "efekt": "at1",
+   "kamera": "dolly",
+   "dolly": [
+    1.45,
+    1.2
+   ],
+   "ifade": "kizgin",
+   "poz": "dinlen",
+   "yuru": {
+    "sakalli": 1035
+   },
+   "tepkiler": {
+    "sakalli": {
+     "ifade": "kizgin"
+    },
+    "velet": {
+     "ifade": "aglama"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "saloon",
+   "konusan": "serif",
+   "metin": "Kavga çıkmasın, daha *zamanı* değil.",
+   "efekt": "at2",
+   "kamera": "genis",
+   "ifade": "sinsi",
+   "poz": "kollar_bagli",
+   "yuru": {
+    "sakalli": 1650
+   },
+   "tepkiler": {
+    "sakalli": {
+     "ifade": "kizgin"
+    },
+    "velet": {
+     "ifade": "aglama"
+    },
+    "kumarbaz": {
+     "ifade": "mutlu"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "saloon",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "tepkiler": {
+    "serif": {
+     "ifade": "sinsi"
+    }
+   }
+  }
+ ]
+}
