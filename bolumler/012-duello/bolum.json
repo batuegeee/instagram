@@ -244,6 +244,18 @@
    "no": 18,
    "sahne": "serif_ofisi",
    "konusan": "kovboy",
+   "metin": "[iç çeker]",
+   "kamera": "yakin",
+   "ifade": "sok",
+   "poz": "dinlen",
+   "gizli": [
+    "osmanli"
+   ]
+  },
+  {
+   "no": 19,
+   "sahne": "serif_ofisi",
+   "konusan": "kovboy",
    "metin": "Umarım...",
    "kamera": "yakin",
    "ifade": "huzunlu",
@@ -253,7 +265,7 @@
    ]
   },
   {
-   "no": 19,
+   "no": 20,
    "sahne": "serif_ofisi",
    "konusan": "serif",
    "metin": "Ne yapıyorsun lan! Biz sana *adamı vur* dedik, sen kendine vurduracaksın!",
@@ -265,7 +277,7 @@
    ]
   },
   {
-   "no": 20,
+   "no": 21,
    "sahne": "serif_ofisi",
    "konusan": "kovboy",
    "metin": "Şerif, seni var ya, buraya *çivilerim!* Delirtme beni!",
@@ -277,7 +289,7 @@
    ]
   },
   {
-   "no": 21,
+   "no": 22,
    "sahne": "serif_ofisi",
    "konusan": "kovboy",
    "metin": "",
@@ -300,7 +312,7 @@
    }
   },
   {
-   "no": 22,
+   "no": 23,
    "sahne": "serif_ofisi",
    "konusan": null,
    "metin": "",
