@@ -42,7 +42,7 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 
 ## Konuşma hareketi (bütün videolar için, örnek videoya göre)
 - Konuşurken **gövde sallanmaz** (2026-12-07 güncellemesi, kanal sahibinin isteği): gövde sabit, yalnızca çok hafif nefes alır; kafa hecelerle hafifçe oynar.
-- Ağlarken ve kızgınken de gövde titremez; duruş (çökme, yana eğilme) sabit kalır.
+- Ağlarken, kızgınken, mutluyken de gövde titremez, zıplamaz; duruş (çökme, yana eğilme) sabit kalır. Karakterler normal insan gibi durur: kafa yalnızca hecelerle çok hafif onaylar, mimik yüzden verilir. El sallama, baş kaşıma gibi bilinçli hareketler korunur.
 - Eller sürekli değil, arada bir tek tek kalkıp iner. Diğer pozlarda poz korunur, kollar hafifçe ritim tutar.
 - Komutan vb. konuşurken kafada "?" (ifade `soru`) gereksiz yere kullanılmaz.
 - Hareket bir "konuşma zarfı" ile yumuşatılır: konuşma başlayınca hızla gelir, kelime aralarında kesilmez, susunca yavaşça söner.

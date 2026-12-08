@@ -128,8 +128,8 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   // kafa gövdeden biraz geç gelir ve hecelerle aşağı-yukarı sallanır, eller büyük jest yapar.
   const kon = gecis.kon ?? (konusuyor ? 1 : 0);
   const ritim = t * 3.3 + kendiX / 97;
-  let egim = f.egim + Math.sin(t * 1.9 + kendiX) * 1.5 + d.m * 2.5 * Math.sin(t * 9) + kon * 2 * Math.sin(ritim - 0.7);
-  let dy = Math.sin(t * 3) * 2 + d.m * 7 + kon * 1.5 * Math.abs(Math.sin(ritim * 2));
+  let egim = f.egim + Math.sin(t * 1.9 + kendiX) * 0.6 + kon * 0.8 * Math.sin(ritim - 0.7);   // kafa sabit, konuşurken çok hafif
+  let dy = Math.sin(t * 3) * 0.8 + d.m * 5;   // hecelerle hafif baş onayı
   if (d.ifade === "kizgin") egim += Math.sin(t * 30) * 2.5;
   if (gecis.k < 1 && f.zipla) dy -= Math.sin(gecis.k * Math.PI) * 40;
   const egik = d.egik || 0, don = d.don || 0;
@@ -151,9 +151,9 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
     case "kizgin":
       gx += yon * 22; gr += yon * 7; break;
     case "mutlu":
-      gy -= Math.abs(Math.sin(t * 6.5)) * 22; gr += Math.sin(t * 3.2) * 4; break;
+      gy -= 6; break;   // mutlu: sabit, hafif dik duruş
     case "sinsi":
-      gx += yon * 14; gr += yon * 5 + Math.sin(t * 2.4) * 3; gy += 10; break;
+      gx += yon * 14; gr += yon * 5; gy += 10; break;
     case "aglama":
       gy += 38; break;
     case "utanc":
@@ -189,7 +189,7 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
     `translate(${gx} ${gy}) rotate(${gr} 0 700) translate(0 700) scale(1 ${olcY}) translate(0 -700)`);
 
   // Kollar (poz geçişi + konuşurken el oynatma)
-  const jit = d.m * 7 * Math.sin(t * 7);
+  const jit = d.m * 2 * Math.sin(t * 7);
   const sall = (p) => (p.salla || 0) * Math.sin(t * 9);
   const kolUygula = (k, a0, a1, ek) => {
     k.ust.setAttribute("transform", `rotate(${L(a0[0], a1[0], kp)})`);
@@ -203,7 +203,7 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   const jestAra = Math.max(0, Math.sin(t * 0.75 + kendiX / 70) - 0.35) / 0.65;
   const jz = jestli ? kon * jestAra : 0, jf = t * 0.9 + kendiX / 150;
   const jS = jz * Math.max(0, Math.sin(jf)), jG = jz * Math.max(0, -Math.sin(jf));
-  const ritmik = jestli ? 0 : kon * 3 * Math.sin(ritim * 2);
+  const ritmik = jestli ? 0 : kon * 1.2 * Math.sin(ritim * 2);
   const jit2 = jit * 0.5;
   // Kollar yanda sarkarken jest: ön kol öne/yukarı kalkar (dirsekten bükülür), sonra iner.
   const jy = d.poz === "dinlen" ? -1.3 : 1, jo = d.poz === "dinlen" ? 8 : 18;
