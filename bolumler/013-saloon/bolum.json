@@ -12,7 +12,7 @@
  "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; film sahnesi, telif sahibine ait)",
  "baslangic": {
   "serif": 820,
-  "sarhos": 250,
+  "sarhos": 330,
   "kumarbaz": -400,
   "sakalli": -400,
   "velet": 900
@@ -33,14 +33,9 @@
    "konusan": null,
    "metin": "",
    "efekt": "sise_vur",
-   "kamera": "dolly",
-   "dolly": [
-    1.03,
-    1.45
-   ],
-   "kamera_odak": "sarhos",
+   "kamera": "genis",
    "yuru": {
-    "serif": 560
+    "serif": 640
    },
    "diz": {
     "sarhos": true
@@ -66,18 +61,14 @@
    "konusan": "serif",
    "metin": "Bak ulan, o masada koca götlü… O masa senin *harcın* değil!",
    "efekt": "sarhos_kalk",
-   "kamera": "dolly",
-   "dolly": [
-    1.15,
-    1.35
-   ],
+   "kamera": "genis",
    "ifade": "kizgin",
    "poz": "isaret",
    "esya": {
     "serif": "sise_kirik"
    },
    "yuru": {
-    "sakalli": 110
+    "sakalli": 190
    },
    "tepkiler": {
     "sarhos": {
@@ -100,7 +91,7 @@
    "konusan": "sarhos",
    "metin": "Oraya?",
    "efekt": "oraya",
-   "kamera": "yakin",
+   "kamera": "genis",
    "ifade": "soru",
    "poz": "kafa_kasi",
    "diz": {
@@ -116,10 +107,7 @@
     "sakalli": {
      "ifade": "kizgin"
     }
-   },
-   "gizli": [
-    "sakalli"
-   ]
+   }
   },
   {
    "no": 4,
@@ -133,7 +121,7 @@
    "yuru": {
     "sarhos": 1450,
     "sakalli": 1310,
-    "kumarbaz": 250
+    "kumarbaz": 330
    },
    "tepkiler": {
     "sarhos": {
@@ -159,11 +147,7 @@
    "konusan": "serif",
    "metin": "Bol şanslar.",
    "efekt": "yuru",
-   "kamera": "dolly",
-   "dolly": [
-    1.2,
-    1.4
-   ],
+   "kamera": "genis",
    "ifade": "mutlu",
    "poz": "dinlen",
    "tepkiler": {
@@ -183,7 +167,7 @@
    "konusan": "serif",
    "metin": "Benim malım, sevgili *meslektaşım*. Hoş geldiniz.",
    "efekt": "yuru",
-   "kamera": "yakin",
+   "kamera": "genis",
    "ifade": "mutlu",
    "poz": "dinlen",
    "diz": {
@@ -224,8 +208,7 @@
    "konusan": null,
    "metin": "",
    "efekt": "yuru",
-   "kamera": "takip",
-   "kamera_odak": "serif",
+   "kamera": "genis",
    "yuru": {
     "serif": 680
    },
@@ -252,11 +235,7 @@
    "konusan": "serif",
    "metin": "Ulan ben sana *on sekiz yaşından* küçükler buraya giremez demedim mi? He?",
    "efekt": "yuru",
-   "kamera": "dolly",
-   "dolly": [
-    1.25,
-    1.5
-   ],
+   "kamera": "genis",
    "ifade": "kizgin",
    "poz": "isaret",
    "tepkiler": {
@@ -276,11 +255,7 @@
    "konusan": "serif",
    "metin": "*F****** s******!*",
    "efekt": "fotr",
-   "kamera": "dolly",
-   "dolly": [
-    1.5,
-    1.55
-   ],
+   "kamera": "genis",
    "ifade": "kizgin",
    "poz": "dinlen",
    "tepkiler": {
@@ -300,12 +275,7 @@
    "konusan": null,
    "metin": "",
    "efekt": "yumruk",
-   "kamera": "dolly",
-   "dolly": [
-    1.15,
-    1.25
-   ],
-   "kamera_odak": "velet",
+   "kamera": "genis",
    "tepkiler": {
     "serif": {
      "ifade": "kizgin"
@@ -329,11 +299,7 @@
    "konusan": "serif",
    "metin": "*Uşak!* Atın şunu dışarı.",
    "efekt": "at1",
-   "kamera": "dolly",
-   "dolly": [
-    1.45,
-    1.2
-   ],
+   "kamera": "genis",
    "ifade": "kizgin",
    "poz": "dinlen",
    "yuru": {

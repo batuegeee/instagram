@@ -126,7 +126,7 @@
     </g>
     <g id="saloonKalabalik"></g>
     <!-- oturan sarhoşun / kumarbazın sandalye arkalığı -->
-    <g transform="translate(250 0)" stroke="#24160c" stroke-width="6"><rect x="-118" y="1210" width="22" height="520" fill="#5a3a22"/><rect x="96" y="1210" width="22" height="520" fill="#5a3a22"/>
+    <g transform="translate(330 0)" stroke="#24160c" stroke-width="6"><rect x="-118" y="1210" width="22" height="520" fill="#5a3a22"/><rect x="96" y="1210" width="22" height="520" fill="#5a3a22"/>
       <rect x="-118" y="1220" width="236" height="26" fill="#6e4628"/><rect x="-118" y="1300" width="236" height="26" fill="#6e4628"/></g>
     <g id="saloonIsik" style="mix-blend-mode:screen" stroke="none">
       <circle cx="160" cy="180" r="420" fill="url(#slParilti)"/><circle cx="560" cy="130" r="520" fill="url(#slParilti)"/><circle cx="960" cy="180" r="420" fill="url(#slParilti)"/>
@@ -164,14 +164,26 @@
       g("arkaSaloon").dataset.hazir = 1;
     }
     // ön masa: oturan sarhoşun (sonra kumarbazın) önünde, ayaktakilerin arkasında
-    if (ids.includes("sarhos")) g("sarhos").insertAdjacentHTML("afterend", `<g id="saloonOnMasa" stroke="#24160c" stroke-width="6" stroke-linejoin="round">
-      <rect x="236" y="1440" width="28" height="290" fill="#4a2e18"/><path d="M150 1732 L350 1732 L320 1712 L180 1712Z" fill="#4a2e18"/>
-      <ellipse cx="250" cy="1430" rx="230" ry="40" fill="#7a4e2c"/><path d="M20 1430 L20 1452 Q250 1500 480 1452 L480 1430" fill="#5a3a22"/>
-      <path d="M380 1424 L380 1340 Q380 1318 392 1306 L392 1268 L410 1268 L410 1306 Q422 1318 422 1340 L422 1424Z" fill="#6a3a1a" opacity=".95"/>
-      <path d="M90 1422 L126 1422 L122 1380 L94 1380Z" fill="#e8b860" opacity=".85"/>
-      <g fill="#f4ede0" stroke-width="3"><rect x="160" y="1412" width="34" height="18" transform="rotate(-10 177 1421)"/><rect x="300" y="1414" width="34" height="18" transform="rotate(14 317 1423)"/></g>
-      <g stroke-width="3"><ellipse cx="220" cy="1430" rx="15" ry="6" fill="#c0392b"/><ellipse cx="220" cy="1422" rx="15" ry="6" fill="#2a6ac0"/><ellipse cx="250" cy="1436" rx="15" ry="6" fill="#e1ad01"/></g>
+    // ön masa: büyük yuvarlak masa, 6 kişi. Arkadaki iki komşu ana karakterlerin arkasında,
+    // önde sırtı dönük üç kişi (ortadaki kadrajın altında, büyük şapkalı ön plan silueti).
+    if (ids.includes("sarhos")) {
+      const ilk = g(ids.find(i => g(i)));
+      ilk.insertAdjacentHTML("beforebegin", `<g id="saloonMasaArka">
+        <g transform="translate(110 1450) scale(1.45)">${kisiOn(90, 110)}</g>
+        <g transform="translate(555 1450) scale(1.45)">${kisiOn(93, 555)}</g></g>`);
+      g("sarhos").insertAdjacentHTML("afterend", `<g id="saloonOnMasa" stroke="#24160c" stroke-width="6" stroke-linejoin="round">
+      <rect x="316" y="1460" width="28" height="270" fill="#4a2e18"/><path d="M220 1732 L440 1732 L410 1712 L250 1712Z" fill="#4a2e18"/>
+      <ellipse cx="330" cy="1440" rx="335" ry="62" fill="#7a4e2c"/><path d="M-5 1440 L-5 1464 Q330 1540 665 1464 L665 1440" fill="#5a3a22"/>
+      <ellipse cx="330" cy="1440" rx="300" ry="48" fill="none" stroke="#5a3a22" stroke-width="4" opacity=".6"/>
+      <path d="M470 1434 L470 1350 Q470 1328 482 1316 L482 1278 L500 1278 L500 1316 Q512 1328 512 1350 L512 1434Z" fill="#6a3a1a" opacity=".95"/>
+      <path d="M150 1432 L186 1432 L182 1390 L154 1390Z" fill="#e8b860" opacity=".85"/><path d="M590 1440 L620 1440 L617 1404 L593 1404Z" fill="#e8b860" opacity=".85"/>
+      <g fill="#f4ede0" stroke-width="3"><rect x="230" y="1422" width="34" height="18" transform="rotate(-10 247 1431)"/><rect x="400" y="1430" width="34" height="18" transform="rotate(14 417 1439)"/><rect x="90" y="1446" width="34" height="18" transform="rotate(6 107 1455)"/></g>
+      <g stroke-width="3"><ellipse cx="300" cy="1440" rx="15" ry="6" fill="#c0392b"/><ellipse cx="300" cy="1432" rx="15" ry="6" fill="#2a6ac0"/><ellipse cx="340" cy="1448" rx="15" ry="6" fill="#e1ad01"/><ellipse cx="560" cy="1452" rx="15" ry="6" fill="#c0392b"/></g>
+      <g transform="translate(150 1700) scale(1.5)">${kisiArka(91, 150)}</g>
+      <g transform="translate(520 1700) scale(1.5)">${kisiArka(94, 520)}</g>
+      <g transform="translate(360 1835) scale(1.6)">${kisiArka(92, 360)}</g>
     </g>`);
+    }
   };
 
   // ---- kare kare koreografi ----
@@ -240,12 +252,12 @@
     });
 
     // --- olaylar: şişe darbesi, şapka tokadı, yumruk ---
-    if (ad === "sise_vur") olay = { x: 250, t: s - SISE_AN };
-    if (["sarhos_kalk", "oraya"].includes(ad)) olay = { x: 250, t: 3 };
+    if (ad === "sise_vur") olay = { x: 330, t: s - SISE_AN };
+    if (["sarhos_kalk", "oraya"].includes(ad)) olay = { x: 330, t: 3 };
     if (ad === "yumruk") olay = { x: 900, t: s - YUMRUK_AN };
     if (["at1", "at2"].includes(ad)) olay = { x: 900, t: 3 };
     if (ad === "fotr") olay = { x: 900, t: s - FOTR_AN };
-    document.querySelectorAll("#saloonKalabalik .kisi, #balkonKalabalik .kisi, #barmen .kisi").forEach(k => {
+    document.querySelectorAll("#saloonKalabalik .kisi, #balkonKalabalik .kisi, #barmen .kisi, #saloonMasaArka .kisi").forEach(k => {
       const i = +k.dataset.i, x = +k.dataset.x, kafa = k.querySelector(".kKafa"), kol = k.querySelector(".kKol");
       let dx = Math.sin(a.t * 0.6 + i * 1.7) * 3, dy = Math.sin(a.t * 1.3 + i) * 1.5, gz = Math.sin(a.t * 0.4 + i) * 3;
       if (olay && olay.t > 0) { const u = Math.min(1, olay.t / 0.25), y = Math.sign(olay.x - x) || 1; dx = y * 9 * u; gz = y * 6 * u; dy -= u * 6 * Math.exp(-olay.t * 3) * Math.abs(Math.sin(olay.t * 20)); }
@@ -254,7 +266,7 @@
       const ic = Math.max(0, Math.sin(a.t * 0.5 + i * 2.3) - 0.8) / 0.2;   // arada bir kadeh kalkar
       kol.setAttribute("transform", `translate(0 ${(-ic * 60).toFixed(1)})`);
     });
-    document.querySelectorAll("#saloonKalabalik .kisiA").forEach(k => {
+    document.querySelectorAll("#saloonKalabalik .kisiA, #saloonOnMasa .kisiA").forEach(k => {
       const i = +k.dataset.i, x = +k.dataset.x;
       let dx = Math.sin(a.t * 0.5 + i) * 3;
       if (olay && olay.t > 0) dx = (Math.sign(olay.x - x) || 1) * 10 * Math.min(1, olay.t / 0.25);
