@@ -347,7 +347,8 @@ const KARAKTERLER = {
       <path d="M-140 300 Q-80 290 -60 380 Q-100 420 -150 400 M140 300 Q80 290 60 380 Q100 420 150 400" stroke="#b07a50" stroke-width="6" fill="none" stroke-linecap="round"/>
       <path d="M-210 560 Q-170 600 -120 590 M210 560 Q170 600 120 590" stroke="#b07a50" stroke-width="6" fill="none" stroke-linecap="round"/>
       <path d="M-70 220 Q0 250 70 220" stroke="#2a1a10" stroke-width="5" fill="none"/>
-      <path ${CIZGI} d="M-212 640 Q0 668 212 640 L208 780 L-208 780Z" fill="#3b2f2a"/>
+      <path ${CIZGI} d="M-212 640 Q0 668 212 640 L214 790 Q110 850 0 800 Q-110 850 -214 790Z" fill="#3b2f2a"/>
+      <path d="M0 668 L0 800 M-170 760 Q-90 800 -14 772 M170 760 Q90 800 14 772" stroke="#24201c" stroke-width="6" fill="none" stroke-linecap="round"/>
       <rect ${INCE} x="-214" y="628" width="428" height="34" fill="#5a3a22"/>`,
     sirtKafa: `<ellipse ${CIZGI} cx="-148" cy="10" rx="30" ry="44" fill="#b87e55"/><ellipse ${CIZGI} cx="148" cy="10" rx="30" ry="44" fill="#b87e55"/>
       <ellipse ${CIZGI} cx="0" cy="0" rx="150" ry="166" fill="#d4996c"/>

@@ -27,6 +27,7 @@ const POZ = {
   atar:         { sol: [96, 70],   sag: [96, 70], salla: 34 },
   omza_el:      { sol: [7, -6],  sag: [105, -27] },
   yalvar:       { sol: [34, -150], sag: [34, -150] },
+  masaya_yaslan: { sol: [26, -6], sag: [26, -6] },   // arkası dönük, elleri masada, hafif öne eğik
   dur_isareti:  { sol: [7, -6],  sag: [122, 62] },
   cep:          { sol: [3, -4],    sag: [3, -4] },
   telefon_kulak: { sol: [129, 94], sag: [7, -6] },
@@ -163,6 +164,7 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
       gr += 6 * Math.sin(Math.min(1, s * 3) * Math.PI / 2); break;
   }
   // Konuşurken gövde sallanmaz (kanal sahibinin isteği); yalnızca kafa hecelerle hafifçe oynar.
+  if (d.poz === "masaya_yaslan") { gy += 60; olcY = .9; }
   // Atar: tepinerek zıplama ve gövdeyi savurma
   if (d.poz === "atar") { gy -= Math.abs(Math.sin(t * 8)) * 55; gr += Math.sin(t * 8) * 9; }
   // Diz çökme: gövde aşağı iner, bacaklar kısalır (dizlerin üstünde)

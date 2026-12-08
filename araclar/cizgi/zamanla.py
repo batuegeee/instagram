@@ -153,6 +153,8 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
                     d = {"ifade": tp.get("ifade", "normal"), "poz": tp.get("poz", "dinlen"), "bak": r["konusan"]}
                     agiz = {"s": "X", "m": 0}
                 d["sirt"] = kid in r.get("sirt", [])
+                d.update(bolum.get("ozel_hep", {}).get(kid, {}))   # bölüm boyu sabit duruş (ör. "yan": -1)
+                d.update(r.get("ozel", {}).get(kid, {}))           # repliğe özel: "bak", "egik", "don", "yan"
                 k[kid] = {"agiz": agiz["s"], "m": agiz["m"], **d, **konum.get(kid, {}), "esya": esyalar[kid],
                            "diz": dizler[kid], "gizli": kid in r.get("gizli", []) or (
                                bolum.get("yakin_yalniz") and r.get("kamera") in ("yakin", "sarsinti") and kid != (r.get("kamera_odak") or r["konusan"]))}

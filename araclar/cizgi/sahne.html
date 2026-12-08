@@ -386,22 +386,40 @@
       <rect x="-300" y="1190" width="1680" height="1000" fill="#6a4628" stroke="none"/>
       <g stroke="#4e321c" stroke-width="5"><line x1="-300" y1="1330" x2="1380" y2="1330"/><line x1="-300" y1="1500" x2="1380" y2="1500"/><line x1="-300" y1="1700" x2="1380" y2="1700"/></g>
       <!-- çok bölmeli pencere: içeri sıcak gün ışığı dolar -->
-      <rect x="150" y="250" width="440" height="470" rx="6" fill="#4a2f1a"/>
-      <rect x="170" y="270" width="400" height="430" fill="url(#sCam)" stroke="none"/>
-      <g stroke="#4a2f1a" stroke-width="10"><line x1="270" y1="270" x2="270" y2="700"/><line x1="370" y1="270" x2="370" y2="700"/><line x1="470" y1="270" x2="470" y2="700"/><line x1="170" y1="413" x2="570" y2="413"/><line x1="170" y1="556" x2="570" y2="556"/></g>
-      <path d="M170 640 Q260 600 330 640 Q420 610 570 650 L570 700 L170 700Z" fill="#d9b277" stroke="none" opacity=".7"/>
-      <rect x="140" y="716" width="460" height="22" rx="4" fill="#3e2816"/>
-      <!-- ARANIYOR afişleri, belge çerçeveleri -->
-      <g transform="rotate(-3 730 380)"><rect x="650" y="270" width="160" height="220" fill="#efe0bc"/><text x="730" y="312" text-anchor="middle" font-family="DejaVu Serif" font-weight="700" font-size="26" fill="#3a2416" stroke="none">ARANIYOR</text>
-        <rect x="690" y="326" width="80" height="90" fill="#c9b48a" stroke-width="3"/><path d="M700 410 Q730 340 760 410" fill="#8a7454" stroke="none"/><circle cx="730" cy="360" r="20" fill="#8a7454" stroke="none"/>
-        <text x="730" y="456" text-anchor="middle" font-family="DejaVu Serif" font-weight="700" font-size="22" fill="#7a1a10" stroke="none">$ 500</text></g>
-      <g transform="rotate(2 920 400)"><rect x="840" y="300" width="160" height="220" fill="#ead9b2"/><text x="920" y="342" text-anchor="middle" font-family="DejaVu Serif" font-weight="700" font-size="26" fill="#3a2416" stroke="none">ARANIYOR</text>
-        <rect x="880" y="356" width="80" height="90" fill="#c9b48a" stroke-width="3"/><path d="M890 440 Q920 370 950 440" fill="#8a7454" stroke="none"/><circle cx="920" cy="390" r="20" fill="#8a7454" stroke="none"/>
-        <text x="920" y="486" text-anchor="middle" font-family="DejaVu Serif" font-weight="700" font-size="22" fill="#7a1a10" stroke="none">$ 1000</text></g>
-      <rect x="690" y="560" width="120" height="90" fill="#3e2816"/><rect x="702" y="572" width="96" height="66" fill="#e8dcc0" stroke="none"/>
-      <rect x="860" y="580" width="140" height="100" fill="#3e2816"/><rect x="872" y="592" width="116" height="76" fill="#e8dcc0" stroke="none"/>
-      <!-- tüfek askısı -->
-      <g transform="translate(1030 300) rotate(80)"><rect x="0" y="-8" width="300" height="16" rx="6" fill="#5a3a22"/><rect x="200" y="-14" width="110" height="28" rx="8" fill="#7a5030"/></g>
+      <rect x="110" y="240" width="340" height="470" rx="6" fill="#4a2f1a"/>
+      <rect x="130" y="260" width="300" height="430" fill="url(#sCam)" stroke="none"/>
+      <g stroke="#4a2f1a" stroke-width="10"><line x1="230" y1="260" x2="230" y2="690"/><line x1="330" y1="260" x2="330" y2="690"/><line x1="130" y1="403" x2="430" y2="403"/><line x1="130" y1="546" x2="430" y2="546"/></g>
+      <path d="M130 630 Q210 596 280 630 Q360 600 430 640 L430 690 L130 690Z" fill="#d9b277" stroke="none" opacity=".7"/>
+      <rect x="100" y="706" width="360" height="22" rx="4" fill="#3e2816"/>
+      <!-- şerif amblemi: duvarda, şerifin tam arkasında -->
+      <g transform="translate(560 560)">
+        <circle r="118" fill="#3e2816"/>
+        <circle r="104" fill="#c9a24a"/>
+        <path d="M0 -92 L22 -32 86 -30 36 10 54 72 0 36 -54 72 -36 10 -86 -30 -22 -32Z" fill="#e8c766" stroke-width="5"/>
+        <circle r="34" fill="#c9a24a" stroke-width="4"/>
+        <path id="amblemYay" d="M-80 6 A80 80 0 0 1 80 6" fill="none" stroke="none"/>
+        <text font-family="DejaVu Serif" font-weight="700" font-size="22" fill="#3a2416" stroke="none" letter-spacing="3"><textPath href="#amblemYay" startOffset="50%" text-anchor="middle">SHERIFF</textPath></text>
+        <text y="10" text-anchor="middle" font-family="DejaVu Serif" font-weight="700" font-size="26" fill="#3a2416" stroke="none">★</text>
+      </g>
+      <!-- ABD bayrağı: direkte, şerifin arkasında -->
+      <rect x="742" y="380" width="12" height="810" fill="#c9a24a"/><circle cx="748" cy="372" r="14" fill="#e1ad01"/>
+      <g transform="translate(754 400)">
+        <g stroke="#2a1a10" stroke-width="2"><path d="M0 0 Q75 12 150 0 L150 20 Q75 32 0 20Z" fill="#b22234"/><path d="M0 20 Q75 32 150 20 L150 40 Q75 52 0 40Z" fill="#f4f1ea"/><path d="M0 40 Q75 52 150 40 L150 60 Q75 72 0 60Z" fill="#b22234"/><path d="M0 60 Q75 72 150 60 L150 80 Q75 92 0 80Z" fill="#f4f1ea"/><path d="M0 80 Q75 92 150 80 L150 100 Q75 112 0 100Z" fill="#b22234"/><path d="M0 100 Q75 112 150 100 L150 120 Q75 132 0 120Z" fill="#f4f1ea"/><path d="M0 120 Q75 132 150 120 L150 140 Q75 152 0 140Z" fill="#b22234"/><path d="M0 140 Q75 152 150 140 L150 160 Q75 172 0 160Z" fill="#f4f1ea"/><path d="M0 160 Q75 172 150 160 L150 180 Q75 192 0 180Z" fill="#b22234"/><path d="M0 180 Q75 192 150 180 L150 200 Q75 212 0 200Z" fill="#f4f1ea"/><path d="M0 200 Q75 212 150 200 L150 220 Q75 232 0 220Z" fill="#b22234"/><path d="M0 220 Q75 232 150 220 L150 240 Q75 252 0 240Z" fill="#f4f1ea"/><path d="M0 240 Q75 252 150 240 L150 260 Q75 272 0 260Z" fill="#b22234"/></g>
+        <rect x="0" y="0" width="70" height="140" fill="#3c3b6e" stroke="#2a1a10" stroke-width="2"/>
+        <g stroke="none"><circle cx="10" cy="10" r="3.2" fill="#fff"/><circle cx="23" cy="10" r="3.2" fill="#fff"/><circle cx="36" cy="10" r="3.2" fill="#fff"/><circle cx="49" cy="10" r="3.2" fill="#fff"/><circle cx="62" cy="10" r="3.2" fill="#fff"/><circle cx="16" cy="24" r="3.2" fill="#fff"/><circle cx="29" cy="24" r="3.2" fill="#fff"/><circle cx="42" cy="24" r="3.2" fill="#fff"/><circle cx="55" cy="24" r="3.2" fill="#fff"/><circle cx="10" cy="38" r="3.2" fill="#fff"/><circle cx="23" cy="38" r="3.2" fill="#fff"/><circle cx="36" cy="38" r="3.2" fill="#fff"/><circle cx="49" cy="38" r="3.2" fill="#fff"/><circle cx="62" cy="38" r="3.2" fill="#fff"/><circle cx="16" cy="52" r="3.2" fill="#fff"/><circle cx="29" cy="52" r="3.2" fill="#fff"/><circle cx="42" cy="52" r="3.2" fill="#fff"/><circle cx="55" cy="52" r="3.2" fill="#fff"/><circle cx="10" cy="66" r="3.2" fill="#fff"/><circle cx="23" cy="66" r="3.2" fill="#fff"/><circle cx="36" cy="66" r="3.2" fill="#fff"/><circle cx="49" cy="66" r="3.2" fill="#fff"/><circle cx="62" cy="66" r="3.2" fill="#fff"/><circle cx="16" cy="80" r="3.2" fill="#fff"/><circle cx="29" cy="80" r="3.2" fill="#fff"/><circle cx="42" cy="80" r="3.2" fill="#fff"/><circle cx="55" cy="80" r="3.2" fill="#fff"/><circle cx="10" cy="94" r="3.2" fill="#fff"/><circle cx="23" cy="94" r="3.2" fill="#fff"/><circle cx="36" cy="94" r="3.2" fill="#fff"/><circle cx="49" cy="94" r="3.2" fill="#fff"/><circle cx="62" cy="94" r="3.2" fill="#fff"/><circle cx="16" cy="108" r="3.2" fill="#fff"/><circle cx="29" cy="108" r="3.2" fill="#fff"/><circle cx="42" cy="108" r="3.2" fill="#fff"/><circle cx="55" cy="108" r="3.2" fill="#fff"/><circle cx="10" cy="122" r="3.2" fill="#fff"/><circle cx="23" cy="122" r="3.2" fill="#fff"/><circle cx="36" cy="122" r="3.2" fill="#fff"/><circle cx="49" cy="122" r="3.2" fill="#fff"/><circle cx="62" cy="122" r="3.2" fill="#fff"/></g>
+        <path d="M0 0 Q75 12 150 0 L150 260 Q75 272 0 260Z" fill="none" stroke="#2a1a10" stroke-width="5"/>
+        <path d="M40 0 Q50 130 40 260 M110 4 Q118 130 110 264" stroke="#000" stroke-width="10" opacity=".12" fill="none"/>
+      </g>
+      <!-- WANTED afişleri -->
+      <g transform="rotate(-3 990 360)"><rect x="920" y="250" width="150" height="210" fill="#efe0bc"/><text x="995" y="292" text-anchor="middle" font-family="DejaVu Serif" font-weight="700" font-size="30" fill="#3a2416" stroke="none">WANTED</text>
+        <rect x="955" y="304" width="80" height="90" fill="#c9b48a" stroke-width="3"/><path d="M965 388 Q995 318 1025 388" fill="#8a7454" stroke="none"/><circle cx="995" cy="338" r="20" fill="#8a7454" stroke="none"/>
+        <text x="995" y="434" text-anchor="middle" font-family="DejaVu Serif" font-weight="700" font-size="22" fill="#7a1a10" stroke="none">$ 500</text></g>
+      <g transform="rotate(2 990 620)"><rect x="920" y="510" width="150" height="210" fill="#ead9b2"/><text x="995" y="552" text-anchor="middle" font-family="DejaVu Serif" font-weight="700" font-size="30" fill="#3a2416" stroke="none">WANTED</text>
+        <rect x="955" y="564" width="80" height="90" fill="#c9b48a" stroke-width="3"/><path d="M965 648 Q995 578 1025 648" fill="#8a7454" stroke="none"/><circle cx="995" cy="598" r="20" fill="#8a7454" stroke="none"/>
+        <text x="995" y="694" text-anchor="middle" font-family="DejaVu Serif" font-weight="700" font-size="22" fill="#7a1a10" stroke="none">$ 1000</text></g>
+      <!-- kovboyun sandalyesi (arkalık): oturan kovboyun omuz hizasından yere -->
+      <g transform="translate(890 0)"><rect x="-120" y="1230" width="22" height="497" fill="#5a3a22"/><rect x="98" y="1230" width="22" height="497" fill="#5a3a22"/>
+        <rect x="-120" y="1240" width="240" height="28" fill="#6e4628"/><rect x="-120" y="1320" width="240" height="28" fill="#6e4628"/></g>
       <!-- solda nezarethane parmaklıkları -->
       <rect x="-60" y="160" width="150" height="1030" fill="#2a1a10" opacity=".6" stroke="none"/>
       <g stroke="#1a1410" stroke-width="16"><line x1="-20" y1="160" x2="-20" y2="1190"/><line x1="30" y1="160" x2="30" y2="1190"/><line x1="80" y1="160" x2="80" y2="1190"/></g>
@@ -409,9 +427,9 @@
     </g>
     <!-- pencereden giren ışık hüzmeleri ve havada uçuşan toz -->
     <g id="serifIsik" style="mix-blend-mode:screen" stroke="none">
-      <path d="M170 270 L570 270 L1180 1500 L520 1720Z" fill="url(#sIsin)" opacity=".55"/>
-      <path d="M270 270 L370 270 L760 1600 L560 1650Z" fill="url(#sIsin)" opacity=".5"/>
-      <path d="M470 270 L570 270 L1100 1350 L960 1420Z" fill="url(#sIsin)" opacity=".45"/>
+      <path d="M130 260 L430 260 L1080 1500 L420 1720Z" fill="url(#sIsin)" opacity=".55"/>
+      <path d="M230 260 L330 260 L700 1600 L500 1650Z" fill="url(#sIsin)" opacity=".5"/>
+      <path d="M330 260 L430 260 L1000 1350 L860 1420Z" fill="url(#sIsin)" opacity=".45"/>
       <g id="serifToz" fill="#fff3d0" opacity=".8"><circle r="2.4"/><circle r="2.6"/><circle r="3.3"/><circle r="2.4"/><circle r="2.5"/><circle r="2.7"/><circle r="1.9"/><circle r="2.5"/><circle r="2.8"/><circle r="3.1"/><circle r="1.7"/><circle r="2.1"/><circle r="1.7"/><circle r="3.1"/><circle r="2.9"/><circle r="1.6"/><circle r="3.5"/><circle r="3.4"/><circle r="2.8"/><circle r="2.7"/><circle r="1.8"/><circle r="1.5"/><circle r="2.6"/><circle r="1.6"/><circle r="1.9"/><circle r="2.0"/><circle r="1.6"/><circle r="2.4"/><circle r="2.4"/><circle r="3.2"/><circle r="2.5"/><circle r="2.8"/><circle r="2.5"/><circle r="2.8"/><circle r="2.4"/><circle r="2.1"/><circle r="3.5"/><circle r="3.5"/><circle r="3.2"/><circle r="2.9"/><circle r="2.1"/><circle r="2.0"/><circle r="2.1"/><circle r="1.6"/><circle r="3.0"/><circle r="2.3"/></g>
     </g>
   </g>
@@ -506,8 +524,13 @@
     <ellipse cx="190" cy="1150" rx="64" ry="36" fill="#38a296"/><ellipse cx="890" cy="1150" rx="64" ry="36" fill="#38a296"/>
   </g>
   <g id="isikSerif" style="display:none;pointer-events:none">
+    <!-- sandalyenin oturağı ve ön ayakları: kovboyun kalçasını örter, oturduğu anlaşılır -->
+    <g transform="translate(890 0)" stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
+      <rect x="-150" y="1585" width="300" height="40" rx="8" fill="#7a4e2c"/>
+      <rect x="-140" y="1622" width="24" height="110" fill="#5a3a22"/><rect x="116" y="1622" width="24" height="110" fill="#5a3a22"/>
+    </g>
     <defs>
-      <radialGradient id="sSicak" cx="380" cy="480" r="1300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e8c9a0"/><stop offset="1" stop-color="#5a3a22"/></radialGradient>
+      <radialGradient id="sSicak" cx="300" cy="480" r="1300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e8c9a0"/><stop offset="1" stop-color="#5a3a22"/></radialGradient>
     </defs>
     <rect x="-400" y="-400" width="1880" height="2720" fill="url(#sSicak)" style="mix-blend-mode:multiply"/>
     <rect id="serifKesme" x="-400" y="-400" width="1880" height="2720" fill="#ffd9a0" opacity="0" style="mix-blend-mode:screen"/>
@@ -762,13 +785,18 @@ window.kare = (a) => {
     KARE_REF[id].g.querySelectorAll(".sirt").forEach(e => e.setAttribute("opacity", d.sirt ? 1 : 0));   // arkası dönük
     const bakX = d.bak ? xi(d.bak) : null;
     karakterUygula(KARE_REF[id], d, a.t, a.gecis[id], bakX, xi(id));
+    if (d.yan) {
+      const r = KARE_REF[id];
+      r.kafa.setAttribute("transform", r.kafa.getAttribute("transform") + ` translate(${d.yan * 34} 0) scale(.8 1)`);
+      r.nefes.setAttribute("transform", r.nefes.getAttribute("transform") + ` translate(${d.yan * 10} 0) scale(.86 1)`);
+    }
   }
   if (SAHNE === "serif_ofisi") {
     // ışık hüzmesindeki toz taneleri yavaşça süzülür, hüzme hafifçe nefes alır
     [...document.getElementById("serifToz").children].forEach((c, i) => {
       const r = (i * 9301 + 49297) % 233280 / 233280, r2 = (i * 4271 + 1237) % 1000 / 1000;
       const u0 = (r + a.t * (0.012 + r2 * 0.02)) % 1;
-      c.setAttribute("cx", (250 + u0 * 700 + Math.sin(a.t * 0.7 + i) * 30).toFixed(1));
+      c.setAttribute("cx", (200 + u0 * 700 + Math.sin(a.t * 0.7 + i) * 30).toFixed(1));
       c.setAttribute("cy", (320 + u0 * 1200 + Math.cos(a.t * 0.5 + i * 2) * 40).toFixed(1));
     });
     document.getElementById("serifIsik").setAttribute("opacity", (0.85 + 0.15 * Math.sin(a.t * 0.8)).toFixed(3));

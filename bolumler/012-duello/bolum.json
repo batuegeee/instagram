@@ -22,20 +22,28 @@
     "osmanli"
    ],
    "konum": {
-    "osmanli": 200,
+    "osmanli": 270,
     "serif": 540,
-    "kovboy": 880
+    "kovboy": 890
    },
    "diz": {
-    "serif": true
+    "serif": true,
+    "kovboy": true
    },
    "tepkiler": {
     "osmanli": {
-     "ifade": "normal"
+     "ifade": "normal",
+     "poz": "masaya_yaslan"
     },
     "kovboy": {
      "ifade": "yan_bakis",
      "poz": "kollar_bagli"
+    }
+   },
+   "ozel": {
+    "kovboy": {
+     "bak": "osmanli",
+     "egik": 1.3
     }
    }
   },
@@ -44,12 +52,27 @@
    "sahne": "serif_ofisi",
    "konusan": "serif",
    "metin": "Bak Beri seni *düelloya* davet ediyor.",
-   "kamera": "yakin",
+   "kamera": "genis",
    "ifade": "normal",
    "poz": "isaret",
    "sirt": [
     "osmanli"
-   ]
+   ],
+   "tepkiler": {
+    "osmanli": {
+     "poz": "masaya_yaslan"
+    },
+    "kovboy": {
+     "ifade": "yan_bakis",
+     "poz": "kollar_bagli"
+    }
+   },
+   "ozel": {
+    "kovboy": {
+     "bak": "osmanli",
+     "egik": 1.3
+    }
+   }
   },
   {
    "no": 3,
@@ -271,6 +294,9 @@
     "serif": {
      "ifade": "sok"
     }
+   },
+   "diz": {
+    "kovboy": false
    }
   },
   {
@@ -291,5 +317,10 @@
    }
   }
  ],
- "yakin_yalniz": true
+ "yakin_yalniz": true,
+ "ozel_hep": {
+  "kovboy": {
+   "yan": -1
+  }
+ }
 }
