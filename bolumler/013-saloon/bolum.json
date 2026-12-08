@@ -38,7 +38,8 @@
     "serif": 640
    },
    "diz": {
-    "sarhos": true
+    "sarhos": true,
+    "velet": true
    },
    "esya": {
     "serif": "sise"
@@ -106,6 +107,9 @@
     },
     "sakalli": {
      "ifade": "kizgin"
+    },
+    "velet": {
+     "ifade": "mutlu"
     }
    }
   },
@@ -133,6 +137,9 @@
     },
     "kumarbaz": {
      "ifade": "sinsi"
+    },
+    "velet": {
+     "ifade": "mutlu"
     }
    },
    "ozel": {
@@ -153,6 +160,9 @@
    "tepkiler": {
     "kumarbaz": {
      "ifade": "sinsi"
+    },
+    "velet": {
+     "ifade": "mutlu"
     }
    },
    "ozel": {
@@ -176,6 +186,9 @@
    "tepkiler": {
     "kumarbaz": {
      "ifade": "sinsi"
+    },
+    "velet": {
+     "ifade": "mutlu"
     }
    },
    "ozel": {
@@ -188,7 +201,7 @@
    "no": 7,
    "sahne": "saloon",
    "konusan": "serif",
-   "metin": "Bak oraya, *viski* ver. Bol şanslar, birazdan gelirim yine.",
+   "metin": "Bak oraya, *Vis\\*\\*\\** ver. Bol şanslar, birazdan gelirim yine.",
    "efekt": "yuru",
    "kamera": "genis",
    "ifade": "normal",
@@ -200,6 +213,9 @@
     "velet": {
      "ifade": "mutlu"
     }
+   },
+   "yuru": {
+    "serif": 450
    }
   },
   {
@@ -210,7 +226,7 @@
    "efekt": "yuru",
    "kamera": "genis",
    "yuru": {
-    "serif": 680
+    "serif": 700
    },
    "tepkiler": {
     "serif": {
@@ -247,13 +263,16 @@
     "serif": {
      "bak": "velet"
     }
+   },
+   "diz": {
+    "velet": false
    }
   },
   {
    "no": 10,
    "sahne": "saloon",
    "konusan": "serif",
-   "metin": "*F****** s******!*",
+   "metin": "*F\\*\\*\\*\\*\\*\\* s\\*\\*\\*\\*\\*\\*!*",
    "efekt": "fotr",
    "kamera": "genis",
    "ifade": "kizgin",
@@ -303,7 +322,7 @@
    "ifade": "kizgin",
    "poz": "dinlen",
    "yuru": {
-    "sakalli": 1035
+    "sakalli": 1070
    },
    "tepkiler": {
     "sakalli": {
@@ -351,5 +370,8 @@
     }
    }
   }
- ]
+ ],
+ "hiz": {
+  "serif": 220
+ }
 }

@@ -66,8 +66,11 @@ def vurgula(metin: str) -> str:
     return re.sub(r"\*(.+?)\*", lambda m: "{\\c" + ARA_RENK + "&}" + m.group(1) + "{\\c&H00FFFFFF&}", metin)
 
 
+MASKE = "\x03"   # maskeleme yıldızı: bolum.json'da "\\*" yazılır (vurgu işaretiyle karışmasın)
+
+
 def altyazi_metni(metin: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", "", metin)).strip()
+    return re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", "", metin.replace("\\*", MASKE))).strip()
 
 
 def calistir(cmd):
@@ -157,7 +160,7 @@ def main():
                 ara.append({"bas": r["bas"] / fps + 0.15, "bit": son_k / fps, "metin": bilgi[r["no"]]["ara_yazi"]})
         ara_yazi_ekle(ass, ara)
         s = ass.read_text(encoding="utf-8")
-        ass.write_text(s.replace(VURGU_AC, "{\\c" + VURGU_RENK + "&}").replace(VURGU_KAPA, "{\\c&H00FFFFFF&}"), encoding="utf-8")
+        ass.write_text(s.replace(VURGU_AC, "{\\c" + VURGU_RENK + "&}").replace(VURGU_KAPA, "{\\c&H00FFFFFF&}").replace(MASKE, "*"), encoding="utf-8")
         vf = (vf + "," if vf != "null" else "") + f"ass={ass}:fontsdir={BURASI / 'varliklar' / 'font'}"
     if a.muzik:
         cmd += ["-stream_loop", "-1", "-i", str(a.muzik), "-filter_complex",

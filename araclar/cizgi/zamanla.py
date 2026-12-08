@@ -94,6 +94,7 @@ class _Yuruyus:
     """Ayakta sahnede karakterlerin konumu: yürüme komutu gelene kadar yerinde, sonra hedefe sabit hızla."""
     def __init__(self, bolum, fps):
         self.fps = fps
+        self.hiz = {**YURUME_HIZI, **bolum.get("hiz", {})}   # bölüme özel yürüme hızı (ör. ağır adımlarla yürüyen şerif)
         self.x = {k: float(bolum.get("baslangic", {}).get(k, AYAKTA_X.get(k, 540))) for k in bolum["karakterler"]}
         self.hedef = dict(self.x)
         self.yol = {k: 0.0 for k in self.x}
@@ -111,7 +112,7 @@ class _Yuruyus:
         durum = {}
         for k in self.x:
             fark = self.hedef[k] - self.x[k]
-            adim = YURUME_HIZI.get(k, 320) / self.fps
+            adim = self.hiz.get(k, 320) / self.fps
             faz = self.yol[k] / ADIM_BOYU.get(k, 80) * 3.14159265 if abs(fark) > 1e-6 else None
             durum[k] = {"x": round(self.x[k], 1), "adim": None if faz is None else round(faz, 3)}
             if faz is not None:  # bu kare gösterildikten sonra ilerle

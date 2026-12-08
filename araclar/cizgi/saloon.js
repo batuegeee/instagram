@@ -71,7 +71,7 @@
   }
   function avize(x, y, s) {
     const mum = [-120, -60, 0, 60, 120].map(dx => `<rect x="${dx - 6}" y="-30" width="12" height="30" fill="#f4ede0"/><path class="alev" d="M${dx} -46 Q${dx - 8} -36 ${dx} -30 Q${dx + 8} -36 ${dx} -46Z" fill="#ffcf5a" stroke="none"/>`).join("");
-    return `<g transform="translate(${x} ${y}) scale(${s})"><line x1="0" y1="-500" x2="0" y2="-60" stroke="#24160c" stroke-width="6"/>
+    return `<g class="avize" data-baz="translate(${x} ${y}) scale(${s})" transform="translate(${x} ${y}) scale(${s})"><line x1="0" y1="-500" x2="0" y2="-60" stroke="#24160c" stroke-width="6"/>
       <ellipse cx="0" cy="0" rx="150" ry="22" fill="none" stroke="#8a6a2a" stroke-width="12"/><path d="M-150 0 Q0 60 150 0" stroke="#8a6a2a" stroke-width="8" fill="none"/>
       <path d="M0 -60 L-150 0 M0 -60 L150 0 M0 -60 L-60 6 M0 -60 L60 6" stroke="#8a6a2a" stroke-width="5"/>${mum}</g>`;
   }
@@ -125,6 +125,10 @@
       <g stroke="#432814" stroke-width="5">${[1260, 1380, 1530, 1720, 1900].map(y => `<line x1="-300" y1="${y}" x2="1380" y2="${y}"/>`).join("")}</g>
     </g>
     <g id="saloonKalabalik"></g>
+    <g id="saloonDuman" fill="#e8e0d0" stroke="none">${[[90, 1050], [360, 1060], [620, 1040], [890, 1070], [500, 1230], [840, 1240], [150, 1300]].map(([x, y]) => `<g data-x="${x}" data-y="${y}"><ellipse rx="26" ry="16"/><ellipse cx="18" cy="-14" rx="18" ry="12"/><ellipse cx="-14" cy="-22" rx="14" ry="10"/></g>`).join("")}</g>
+    <!-- veletin sandalyesi -->
+    <g transform="translate(900 0)" stroke="#24160c" stroke-width="5"><rect x="-90" y="1340" width="18" height="390" fill="#5a3a22"/><rect x="72" y="1340" width="18" height="390" fill="#5a3a22"/>
+      <rect x="-90" y="1350" width="180" height="22" fill="#6e4628"/><rect x="-90" y="1410" width="180" height="22" fill="#6e4628"/></g>
     <!-- oturan sarhoşun / kumarbazın sandalye arkalığı -->
     <g transform="translate(330 0)" stroke="#24160c" stroke-width="6"><rect x="-118" y="1210" width="22" height="520" fill="#5a3a22"/><rect x="96" y="1210" width="22" height="520" fill="#5a3a22"/>
       <rect x="-118" y="1220" width="236" height="26" fill="#6e4628"/><rect x="-118" y="1300" width="236" height="26" fill="#6e4628"/></g>
@@ -166,6 +170,20 @@
     // ön masa: oturan sarhoşun (sonra kumarbazın) önünde, ayaktakilerin arkasında
     // ön masa: büyük yuvarlak masa, 6 kişi. Arkadaki iki komşu ana karakterlerin arkasında,
     // önde sırtı dönük üç kişi (ortadaki kadrajın altında, büyük şapkalı ön plan silueti).
+    if (ids.includes("velet")) g("velet").insertAdjacentHTML("afterend", `<g id="saloonVeletMasa" stroke="#24160c" stroke-width="6" stroke-linejoin="round">
+      <rect x="746" y="1520" width="28" height="210" fill="#4a2e18"/><path d="M670 1732 L850 1732 L826 1714 L694 1714Z" fill="#4a2e18"/>
+      <ellipse cx="760" cy="1505" rx="185" ry="36" fill="#7a4e2c"/><path d="M575 1505 L575 1524 Q760 1570 945 1524 L945 1505" fill="#5a3a22"/>
+      <path d="M820 1500 L820 1424 Q820 1404 831 1393 L831 1360 L847 1360 L847 1393 Q858 1404 858 1424 L858 1500Z" fill="#6a3a1a" opacity=".95"/>
+      <path d="M868 1502 L898 1502 L895 1468 L871 1468Z" fill="#e8b860" opacity=".85"/>
+      <g fill="#f4ede0" stroke-width="3"><rect x="680" y="1490" width="30" height="16" transform="rotate(-12 695 1498)"/></g>
+    </g>`);
+    if (!g("ucanSapka")) g("saloonCam").insertAdjacentHTML("beforebegin", `
+      <g id="tozBulutu" fill="#b8a07c" stroke="none">${Array.from({ length: 8 }, () => `<ellipse rx="46" ry="26" opacity="0"/>`).join("")}</g>
+      <g id="sapkaCizgi" opacity="0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"><path d="M-80 -60 L-120 -90 M0 -80 L0 -130 M80 -60 L120 -90 M-100 10 L-150 10 M100 10 L150 10"/></g>
+      <g id="ucanSapka" opacity="0" stroke="#3a2416" stroke-width="6" stroke-linejoin="round"><g transform="translate(0 40)">
+        <path d="M-196 0 Q0 -50 196 0 Q226 -6 248 -34 Q236 26 166 40 Q0 64 -166 40 Q-236 26 -248 -34 Q-226 -6 -196 0Z" fill="#8a5a30"/>
+        <path d="M-126 -8 Q-140 -110 -104 -156 Q-56 -138 0 -170 Q56 -138 104 -156 Q140 -110 126 -8 Q0 -30 -126 -8Z" fill="#8a5a30"/>
+        <path stroke-width="4" d="M-128 -22 Q0 -44 128 -22 L126 -2 Q0 -24 -126 -2Z" fill="#4a2e16"/></g></g>`);
     if (ids.includes("sarhos")) {
       const ilk = g(ids.find(i => g(i)));
       ilk.insertAdjacentHTML("beforebegin", `<g id="saloonMasaArka">
@@ -197,7 +215,8 @@
     const svg = document.getElementById("s"), p = svg.createSVGPoint(); p.x = x; p.y = y;
     return p.matrixTransform(document.getElementById("kamera").getCTM().inverse().multiply(el.getCTM()));
   }
-  const SISE_AN = 2.68, YUMRUK_AN = 0.62, FOTR_AN = 0.95;
+  const SISE_AN = 2.95, YUMRUK_AN = 0.60, FOTR_AN = 0.95, DUSUS = 3.40;   // kaynak sesteki şangırtı / yumruk / yere düşüş anları
+  const L1_SON = 3.2, L10_SURE = 1.3;   // 1. ve 10. repliklerin süresi (sahneler arası kesintisiz hareket için)
   const YILDIZ = "M0 -22 L6 -7 22 -7 9 3 14 19 0 9 -14 19 -9 3 -22 -7 -6 -7Z";
 
   function parcalar(id, n, t, x0, y0, guc, renkler) {
@@ -213,10 +232,10 @@
       c.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(t * 900 * (rnd(j + 70) - .5)).toFixed(0)})`);
     });
   }
-  function patlama(id, metin, t, x, y, aci) {
+  function patlama(id, metin, t, x, y, aci, buyukluk = 1) {
     const g = document.getElementById(id);
     if (t < 0 || t > 0.95) { g.setAttribute("opacity", 0); return; }
-    const p = Math.min(1, t / 0.1), olc = (0.35 + 0.75 * p) * (1 + Math.sin(Math.min(1, t / 0.25) * Math.PI) * 0.12);
+    const p = Math.min(1, t / 0.1), olc = buyukluk * (0.35 + 0.75 * p) * (1 + Math.sin(Math.min(1, t / 0.25) * Math.PI) * 0.12);
     g.setAttribute("opacity", t > 0.75 ? (1 - (t - 0.75) / 0.2).toFixed(2) : 1);
     g.setAttribute("transform", `translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${olc.toFixed(3)}) rotate(${aci})`);
     g.querySelector("text").textContent = metin;
@@ -242,6 +261,16 @@
       c.setAttribute("cx", (-60 + u0 * 900 + Math.sin(a.t * 0.7 + i) * 30).toFixed(1));
       c.setAttribute("cy", (60 + u0 * 1500 + Math.cos(a.t * 0.5 + i * 2) * 40).toFixed(1));
     });
+    const sallan = ad === "sise_vur" && s > SISE_AN ? s - SISE_AN : ad === "sarhos_kalk" ? s + L1_SON - SISE_AN : -1;
+    document.querySelectorAll("#arkaSaloon .avize").forEach((v, i) => {
+      const aci = 0.4 * Math.sin(a.t * 0.9 + i) + (sallan >= 0 ? 3.5 * Math.exp(-sallan * 0.7) * Math.sin(sallan * 4.2 + i * 0.6) : 0);
+      v.setAttribute("transform", v.dataset.baz + ` rotate(${aci.toFixed(2)} 0 -500)`);
+    });
+    [...el("saloonDuman").children].forEach((d, i) => {   // puro dumanı: masalardan kıvrılarak yükselir
+      const u = (a.t * 0.18 + rnd(i + 3)) % 1, x0 = +d.dataset.x, y0 = +d.dataset.y;
+      d.setAttribute("transform", `translate(${(x0 + Math.sin(u * 6 + i) * 30).toFixed(1)} ${(y0 - u * 340).toFixed(1)}) scale(${(0.5 + u * 1.6).toFixed(2)})`);
+      d.setAttribute("opacity", (0.32 * Math.sin(u * Math.PI)).toFixed(3));
+    });
     document.querySelectorAll("#arkaSaloon .alev").forEach((f, i) => f.setAttribute("transform", `translate(0 ${(Math.sin(a.t * 13 + i * 1.7) * 1.5).toFixed(2)})`));
     document.querySelectorAll(".dansci").forEach((d, i) => {
       const f = a.t * 5.2 + i * 1.3, tek = Math.sin(f);
@@ -255,16 +284,20 @@
     if (ad === "sise_vur") olay = { x: 330, t: s - SISE_AN };
     if (["sarhos_kalk", "oraya"].includes(ad)) olay = { x: 330, t: 3 };
     if (ad === "yumruk") olay = { x: 900, t: s - YUMRUK_AN };
-    if (["at1", "at2"].includes(ad)) olay = { x: 900, t: 3 };
+    if (["at1", "at2"].includes(ad)) olay = { x: 1000, t: 3 };
+    if (ad === "sarhos_kalk") olay = { x: 330, t: s + L1_SON - SISE_AN };
+    // velet yere yapışınca salon kahkahaya boğulur
+    const gul = (ad === "yumruk" && s > DUSUS) || ["at1", "at2"].includes(ad);
     if (ad === "fotr") olay = { x: 900, t: s - FOTR_AN };
     document.querySelectorAll("#saloonKalabalik .kisi, #balkonKalabalik .kisi, #barmen .kisi, #saloonMasaArka .kisi").forEach(k => {
       const i = +k.dataset.i, x = +k.dataset.x, kafa = k.querySelector(".kKafa"), kol = k.querySelector(".kKol");
       let dx = Math.sin(a.t * 0.6 + i * 1.7) * 3, dy = Math.sin(a.t * 1.3 + i) * 1.5, gz = Math.sin(a.t * 0.4 + i) * 3;
       if (olay && olay.t > 0) { const u = Math.min(1, olay.t / 0.25), y = Math.sign(olay.x - x) || 1; dx = y * 9 * u; gz = y * 6 * u; dy -= u * 6 * Math.exp(-olay.t * 3) * Math.abs(Math.sin(olay.t * 20)); }
+      if (gul) dy -= Math.abs(Math.sin(a.t * 13 + i)) * 8;
       kafa.setAttribute("transform", `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
       k.querySelector(".kGoz").setAttribute("transform", `translate(${gz.toFixed(1)} 0)`);
       const ic = Math.max(0, Math.sin(a.t * 0.5 + i * 2.3) - 0.8) / 0.2;   // arada bir kadeh kalkar
-      kol.setAttribute("transform", `translate(0 ${(-ic * 60).toFixed(1)})`);
+      kol.setAttribute("transform", `translate(0 ${(-(gul ? Math.max(ic, 0.6 + 0.4 * Math.sin(a.t * 9 + i)) : ic) * 60).toFixed(1)})`);
     });
     document.querySelectorAll("#saloonKalabalik .kisiA, #saloonOnMasa .kisiA").forEach(k => {
       const i = +k.dataset.i, x = +k.dataset.x;
@@ -275,10 +308,11 @@
 
     // --- sarhoş: oturur, şişeyi yer, masaya kapaklanır, sersem kalkar ---
     const sh = R.sarhos;
+    const sekme = d => d > 0.22 ? Math.abs(Math.sin((d - 0.22) * 14)) * 18 * Math.exp(-(d - 0.22) * 6) : 0;   // kafa masada seker
     if (sh) {
-      let kapan = 0, sersem = false;
-      if (ad === "sise_vur") kapan = s < SISE_AN ? 0 : yum((s - SISE_AN) / 0.22);
-      if (ad === "sarhos_kalk") kapan = 1 - ar(1.9, 2.7, s);
+      let kapan = 0, sersem = false, dd = -1;
+      if (ad === "sise_vur") { kapan = s < SISE_AN ? 0 : yum((s - SISE_AN) / 0.22); dd = s - SISE_AN; }
+      if (ad === "sarhos_kalk") { kapan = 1 - ar(1.9, 2.7, s); dd = s + L1_SON - SISE_AN; }
       if (ad === "sise_vur" && s >= SISE_AN) sersem = true;
       if (["sarhos_kalk", "oraya", "kov"].includes(ad)) sersem = true;
       if (ad === "sise_vur" && s < SISE_AN) {   // darbeden önce: kafayı bulmuş, hafif sallanır
@@ -287,8 +321,7 @@
       }
       if (ad === "sise_vur" && s >= SISE_AN && s < SISE_AN + 0.12) kafaEk(sh, `translate(0 ${(-30 * Math.sin((s - SISE_AN) / 0.12 * Math.PI)).toFixed(1)})`);
       if (kapan > 0) {
-        const z = ad === "sise_vur" ? Math.abs(Math.sin((s - SISE_AN - 0.22) * 14)) * 18 * Math.exp(-(s - SISE_AN - 0.22) * 6) * (s > SISE_AN + 0.22 ? 1 : 0) : 0;
-        kafaEk(sh, `translate(${(-10 * kapan).toFixed(1)} ${(250 * kapan - z).toFixed(1)}) rotate(${(-14 * kapan).toFixed(1)})`);
+        kafaEk(sh, `translate(${(-10 * kapan).toFixed(1)} ${(250 * kapan - sekme(dd)).toFixed(1)}) rotate(${(-14 * kapan).toFixed(1)})`);
         if (kapan > 0.5) gozKapa(sh);
         kolKoy(sh.kolSol, L2(14, 40, kapan), L2(-40, -95, kapan)); kolKoy(sh.kolSag, L2(14, 40, kapan), L2(-40, -95, kapan));
       } else if (sersem) kafaEk(sh, `rotate(${(Math.sin(a.t * 3.1) * 7).toFixed(2)} 0 160)`);
@@ -297,87 +330,131 @@
         kolKoy(sh.kolSol, 150, -40);
       }
       const kp = nokta(sh.kafa, 0, -150);
-      yildizlar("saloonYildiz1", sersem && kapan < 0.9 || (ad === "sise_vur" && s > SISE_AN + 0.3), a.t, kp);
+      yildizlar("saloonYildiz1", sersem && !(ad === "sise_vur" && s < SISE_AN + 0.15), a.t, kp);
       if (ad === "sise_vur") {
         const dt = s - SISE_AN;
         parcalar("saloonCam", 26, dt, kp.x + 20, kp.y - 10, 900, ["#4e7a34", "#6a9a44", "#9ccf7a", "#3e5a2a"]);
         parcalar("saloonDamla", 16, dt, kp.x + 20, kp.y - 10, 650, ["#d9a040", "#f0c060"]);
         patlama("saloonPat", "ŞANGIR!", dt, kp.x + 150, kp.y - 150, -10);
         if (dt >= 0) { sars = 34 * Math.exp(-dt * 5); flas = Math.max(0, 0.85 * (1 - dt / 0.12)); }
+      } else if (ad === "sarhos_kalk") {   // kırıklar sahne geçişinde kesilmesin: düşmeye devam eder
+        const dt = s + L1_SON - SISE_AN, kp0 = nokta(sh.kafa, 0, -150);
+        parcalar("saloonCam", 26, dt, 270, 1090, 900, ["#4e7a34", "#6a9a44", "#9ccf7a", "#3e5a2a"]);
+        parcalar("saloonDamla", 16, dt, 270, 1090, 650, ["#d9a040", "#f0c060"]);
+        patlama("saloonPat", "ŞANGIR!", dt, 420, 940, -10);
+        sars = 34 * Math.exp(-dt * 5);
       } else { parcalar("saloonCam", 26, -1, 0, 0, 0, ["#4e7a34"]); parcalar("saloonDamla", 16, -1, 0, 0, 0, ["#d9a040"]); }
     }
 
-    // --- şerif: şişeyi kaldırır, sertçe indirir; şapka tokadı; yumruk; "Uşak!" ---
+    // --- şerif: şişeyi kaldırır, kısa bir nişan alıp sertçe indirir ---
     const sr = R.serif;
     if (sr && ad === "sise_vur") {
       let ust = 10, alt = -6;
       if (s < 1.0) { ust = 10; alt = -6; }
-      else if (s < 2.3) { const u = ar(1.0, 2.3, s); ust = L2(10, 205, u); alt = L2(-6, -35, u); }
-      else if (s < 2.56) { ust = 205 + Math.sin(s * 40) * 2; alt = -35; }
-      else if (s < SISE_AN) { const u = Math.pow((s - 2.56) / (SISE_AN - 2.56), 2); ust = L2(205, 112, u); alt = L2(-35, -8, u); }
-      else if (s < 2.9) { const u = ar(SISE_AN, 2.9, s); ust = L2(112, 100, u); alt = L2(-8, 0, u); }
-      else { const u = ar(2.9, 3.2, s); ust = L2(100, 30, u); alt = L2(0, -10, u); }
-      if (s >= 1.0) { kolKoy(sr.kolSol, ust, alt); sr.esya.setAttribute("transform", s < 2.9 ? "rotate(0)" : `rotate(${(-(ust + alt) * ar(2.9, 3.2, s)).toFixed(1)})`); }
+      else if (s < 2.55) { const u = ar(1.0, 2.55, s); ust = L2(10, 205, u); alt = L2(-6, -35, u); }
+      else if (s < 2.8) { const u = ar(2.55, 2.8, s); ust = L2(205, 216, u); alt = L2(-35, -46, u); }          // geriye doğru son gerilme
+      else if (s < SISE_AN) { const u = Math.pow((s - 2.8) / (SISE_AN - 2.8), 2); ust = L2(216, 112, u); alt = L2(-46, -8, u); }
+      else if (s < 3.05) { const u = ar(SISE_AN, 3.05, s); ust = L2(112, 100, u); alt = L2(-8, 0, u); }
+      else { const u = ar(3.05, L1_SON, s); ust = L2(100, 20, u); alt = L2(0, -8, u); }
+      if (s >= 1.0) { kolKoy(sr.kolSol, ust, alt); sr.esya.setAttribute("transform", s < 3.05 ? "rotate(0)" : `rotate(${(-(ust + alt) * ar(3.05, L1_SON, s)).toFixed(1)})`); }
       const tam = s < SISE_AN;
       sr.esyaTurleri.sise.setAttribute("opacity", tam ? 1 : 0); sr.esyaTurleri.sise_kirik.setAttribute("opacity", tam ? 0 : 1);
     }
-    const vt = R.velet;
-    if (sr && vt && ad === "fotr") {   // sağ elle şapkaya şaplak
-      let ust = 8, alt = -6;
-      if (s < 0.6) { const u = ar(0.15, 0.6, s); ust = L2(8, 40, u); alt = L2(-6, -60, u); }
-      else if (s < FOTR_AN) { const u = Math.pow((s - 0.6) / (FOTR_AN - 0.6), 2); ust = L2(40, 112, u); alt = L2(-60, 10, u); }
-      else { const u = ar(1.2, 1.6, s); ust = L2(112, 10, u); alt = L2(10, -6, u); }
-      kolKoy(sr.kolSag, ust, alt);
-      const dt = s - FOTR_AN, sp = vt.g.querySelector(".sapka");
-      if (dt > 0) {   // şapka uçar, döner, yere düşer
-        const S = 0.62 * 0.72, u = Math.min(1, dt / 0.75);
-        const x = 330 * u / S, y = (-160 * u + 640 * u * u) / S;
-        sp.setAttribute("transform", `translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(u * 260).toFixed(0)} 0 -160)`);
-      } else sp.setAttribute("transform", "");
-      patlama("saloonPat", "ŞAP!", dt, xi("velet") + 120, 1010, 8);
-      if (dt >= 0) sars = 14 * Math.exp(-dt * 6);
-    } else if (vt) vt.g.querySelector(".sapka").setAttribute("transform", "");
-    if (vt && ["yumruk", "at1", "at2"].includes(ad)) vt.g.querySelector(".sapka").setAttribute("opacity", 0);
-    else if (vt) vt.g.querySelector(".sapka").setAttribute("opacity", 1);
 
+    // --- velet: kendi masasında oturur; azar, şapkasına şaplak, yumruk, sendeleme, düşüş ---
+    const vt = R.velet, VS = 0.62 * 0.72, vay = 1727 - (1727 - 1110) * 0.72;
+    const vm = el("saloonVeletMasa");
+    if (vt && vm) {
+      // şapka zamanı (şaplaktan beri geçen sn): şaplak ile yumruk sahneleri arasında kesintisiz sürer
+      const hatT = ad === "fotr" ? s - FOTR_AN : ad === "yumruk" ? s + L10_SURE - FOTR_AN : ["at1", "at2"].includes(ad) ? 9 : -1;
+      const sp = vt.g.querySelector(".sapka"), us = el("ucanSapka");
+      if (hatT >= 0 && hatT < 0.1) {   // darbe: şapka ezilir
+        const q = Math.sin(hatT / 0.1 * Math.PI);
+        sp.setAttribute("transform", `translate(0 -40) scale(${(1 + 0.25 * q).toFixed(3)} ${(1 - 0.5 * q).toFixed(3)}) translate(0 40)`);
+        sp.setAttribute("opacity", 1);
+      } else { sp.setAttribute("transform", ""); sp.setAttribute("opacity", hatT >= 0.1 ? 0 : 1); }
+      if (hatT >= 0.1) {
+        const yer = { x: 1020, y: 1712 };
+        let x, y, r;
+        if (hatT < 0.95) {
+          const p0 = ad === "fotr" || ad === "yumruk" ? nokta(vt.kafa, 0, -130) : yer, u = (hatT - 0.1) / 0.85;
+          x = L2(p0.x, yer.x, u); y = p0.y - 300 * u + (yer.y - p0.y + 300) * u * u; r = 620 * u;
+        } else { const d = hatT - 0.95; x = yer.x; y = yer.y; r = 620 + 14 * Math.exp(-d * 4) * Math.sin(d * 16); }
+        us.setAttribute("opacity", 1);
+        us.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${VS})`);
+      } else us.setAttribute("opacity", 0);
+      // hız çizgileri şapkanın etrafında
+      el("sapkaCizgi").setAttribute("opacity", hatT >= 0 && hatT < 0.3 ? (1 - hatT / 0.3).toFixed(2) : 0);
+      if (hatT >= 0 && hatT < 0.3) { const p = nokta(vt.kafa, 0, -150); el("sapkaCizgi").setAttribute("transform", `translate(${p.x.toFixed(0)} ${p.y.toFixed(0)}) scale(${(1 + hatT * 2).toFixed(2)})`); }
+    }
+    if (sr && vt && ad === "fotr") {   // sağ el yükselir, bir an durur, şapkaya yukarıdan iner
+      let ust = 8, alt = -6;
+      if (s < 0.6) { const u = ar(0.12, 0.6, s); ust = L2(8, 165, u); alt = L2(-6, -40, u); }
+      else if (s < 0.75) { const u = ar(0.6, 0.75, s); ust = L2(165, 174, u); alt = L2(-40, -46, u); }
+      else if (s < FOTR_AN) { const u = Math.pow((s - 0.75) / (FOTR_AN - 0.75), 2); ust = L2(174, 100, u); alt = L2(-46, 14, u); }
+      else { const u = ar(FOTR_AN + 0.1, L10_SURE, s); ust = L2(100, 8, u); alt = L2(14, -6, u); }
+      kolKoy(sr.kolSag, ust, alt);
+      const dt = s - FOTR_AN;
+      patlama("saloonPat", "ŞAP!", dt, xi("velet") + 30, 985, 8, 0.6);
+      if (dt >= 0) sars = 18 * Math.exp(-dt * 6);
+      if (dt >= 0 && dt < 0.25) kafaEk(vt, `translate(0 ${(40 * Math.sin(dt / 0.25 * Math.PI)).toFixed(1)})`);   // kafası darbeyle çöker
+    }
     if (sr && vt && ad === "yumruk") {
       let ust = 8, alt = -6;
       if (s < 0.45) { const u = ar(0.05, 0.45, s); ust = L2(8, 30, u); alt = L2(-6, -120, u); }        // geri çekip kurar
       else if (s < YUMRUK_AN) { const u = Math.pow((s - 0.45) / (YUMRUK_AN - 0.45), 2); ust = L2(30, 78, u); alt = L2(-120, -6, u); }
-      else if (s < 1.1) { ust = 78; alt = -6; }
-      else { const u = ar(1.1, 1.6, s); ust = L2(78, 8, u); alt = L2(-6, -6, u); }
+      else if (s < 1.0) { ust = 78; alt = -6; }
+      else { const u = ar(1.0, 1.5, s); ust = L2(78, 8, u); alt = L2(-6, -6, u); }
       kolKoy(sr.kolSag, ust, alt);
       const dt = s - YUMRUK_AN;
-      if (dt >= 0) {
-        sars = 30 * Math.exp(-dt * 5); flas = Math.max(0, 0.6 * (1 - dt / 0.1));
-        const kp = nokta(vt.kafa, 0, 0);
-        if (dt < 0.05) patlama("saloonPat", "PAT!", 0.001, kp.x, kp.y - 120, 6);
-      }
+      if (dt >= 0) { sars = 30 * Math.exp(-dt * 5); flas = Math.max(0, 0.6 * (1 - dt / 0.1)); }
     }
-    if (vt) {   // velet uçar, sırt üstü düşer; sakallı yakasından sürükler
-      const S = 0.62 * 0.72, ay = 1727 - (1727 - 1110) * 0.72, x0 = xi("velet");
-      let ucus = -1, yatX = 960;
-      if (ad === "yumruk") ucus = (s - YUMRUK_AN) / 0.62;
-      if (["at1", "at2"].includes(ad)) ucus = 9;
-      if (ad === "at2") yatX = Math.max(960, xi("sakalli") - 75);
-      if (ucus >= 0) {
-        const u = Math.min(1, ucus), zip = ucus > 1 ? Math.abs(Math.sin((ucus - 1) * 9)) * 26 * Math.exp(-(ucus - 1) * 5) : 0;
-        const x = L2(x0, yatX, u), y = L2(ay, 1575, u) - Math.sin(u * Math.PI) * 230 - zip, rot = 90 * yum(u) + Math.sin(u * Math.PI) * 30;
-        vt.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${S})`);
-        if (u >= 1) gozKapa(vt);
-        kolKoy(vt.kolSol, L2(8, 150, u), L2(-6, -20, u)); kolKoy(vt.kolSag, L2(8, 150, u), L2(-6, -20, u));
-        if (ucus > 1) yildizlar("saloonYildiz2", true, a.t, nokta(vt.kafa, -170, 0));
-        else yildizlar("saloonYildiz2", false, a.t, { x: 0, y: 0 });
-        if (ad === "yumruk" && ucus < 0.12) patlama("saloonPat", "PAT!", s - YUMRUK_AN, x0 + 20, ay - 150, 6);
-        if (ad === "yumruk" && ucus >= 0.12) patlama("saloonPat", "PAT!", s - YUMRUK_AN, x0 + 20, ay - 150, 6);
-        if (ad === "yumruk" && Math.abs(ucus - 1) < 0.12) sars = Math.max(sars, 16);
-      } else yildizlar("saloonYildiz2", false, a.t, { x: 0, y: 0 });
+    if (vt) {   // yumruk → geri savrulur → sendeleyerek geri geri gider → sırt üstü yere yapışır
+      const x0 = xi("velet"), YAT = 1000, dusus = DUSUS - YUMRUK_AN;
+      let d = -1;
+      if (ad === "yumruk") d = s - YUMRUK_AN;
+      if (["at1", "at2"].includes(ad)) d = 9;
+      let yatX = YAT;
+      if (ad === "at2") yatX = Math.max(YAT, xi("sakalli") - 70);
+      const onde = d >= dusus;
+      if (vm) { if (onde && vm.nextSibling !== vt.g) vm.after(vt.g); else if (!onde && vt.g.nextSibling !== vm) vt.g.after(vm); }
+      if (d >= 0) {
+        let x, y, rot;
+        if (d < 0.3) { const u = yum(d / 0.3); x = x0 + 70 * u; y = vay - 30 * Math.sin(u * Math.PI); rot = 25 * u; }
+        else if (d < dusus - 0.15) {
+          const u = (d - 0.3) / (dusus - 0.45);
+          x = x0 + 70 + 30 * u + 22 * Math.sin((d - 0.3) * 5); y = vay - Math.abs(Math.sin((d - 0.3) * 7)) * 14; rot = 25 * (1 - Math.min(1, (d - 0.3) * 3)) + 16 * Math.sin((d - 0.3) * 4.3);
+          kolKoy(vt.kolSol, 150 + 30 * Math.sin(d * 9), -20); kolKoy(vt.kolSag, 120 + 30 * Math.cos(d * 9), -30);
+        } else if (d < dusus) {
+          const u = Math.pow((d - (dusus - 0.15)) / 0.15, 2), xs = x0 + 100 + 22 * Math.sin((dusus - 0.45) * 5);
+          x = L2(xs, yatX, u); y = L2(vay, 1575, u); rot = L2(16 * Math.sin((dusus - 0.45) * 4.3), 90, u);
+          kolKoy(vt.kolSol, 160, -20); kolKoy(vt.kolSag, 160, -20);
+        } else {
+          const k = d - dusus, zip = Math.abs(Math.sin(k * 12)) * 20 * Math.exp(-k * 6);
+          x = yatX; y = 1575 - zip; rot = 90;
+          gozKapa(vt); kolKoy(vt.kolSol, 150, -20); kolKoy(vt.kolSag, 150, -20);
+          if (ad === "yumruk") sars = Math.max(sars, 22 * Math.exp(-k * 6));
+        }
+        vt.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${VS})`);
+        yildizlar("saloonYildiz2", d > 0.15, a.t, nokta(vt.kafa, d >= dusus ? -170 : 0, d >= dusus ? 0 : -170));
+        patlama("saloonPat", "PAT!", d, x0 + 30, vay - 170, 6);
+        // yere çarpınca toz bulutu
+        const tk = d - dusus;
+        [...el("tozBulutu").children].forEach((c, j) => {
+          const g = tk >= 0 && tk < 0.8 && ad === "yumruk";
+          c.setAttribute("opacity", g ? (0.5 * (1 - tk / 0.8) * (0.6 + 0.4 * rnd(j + 9))).toFixed(2) : 0);
+          if (g) c.setAttribute("transform", `translate(${(yatX - 400 + j * 55 + (rnd(j + 2) - 0.5) * 50 + (j - 3.5) * tk * 70).toFixed(0)} ${(1625 + (rnd(j + 7) - 0.5) * 40 - tk * (40 + 60 * rnd(j + 5))).toFixed(0)}) scale(${((0.5 + rnd(j + 1) * 0.6) * (0.7 + tk * 1.8)).toFixed(2)})`);
+        });
+      } else {
+        yildizlar("saloonYildiz2", false, a.t, { x: 0, y: 0 });
+        [...el("tozBulutu").children].forEach(c => c.setAttribute("opacity", 0));
+      }
     }
     const sk = R.sakalli;
     if (sk && ad === "kov") { kolKoy(sk.kolSag, 72, -28); }
     if (sk && ad === "at2") { kolKoy(sk.kolSol, 40, -50); }
     if (sr && ad === "at1" && s < 0.6) { const u = Math.sin(Math.min(1, s / 0.5) * Math.PI); kolKoy(sr.kolSag, 8 + 140 * u, -6 - 60 * u); }   // "Uşak!" el çırpar gibi çağırır
-    if (!["sise_vur", "fotr", "yumruk"].includes(ad)) patlama("saloonPat", "", -1, 0, 0, 0);
+    if (!["sise_vur", "sarhos_kalk", "fotr", "yumruk"].includes(ad)) patlama("saloonPat", "", -1, 0, 0, 0);
 
     // alan derinliği + plan geçişi parlaması
     const bul = Math.max(0, (a.kamera.zoom - 1.1) * 4);
@@ -385,7 +462,7 @@
     el("saloonKalabalik").setAttribute("filter", bul > 0.3 ? "url(#cBulanik2)" : "");
     el("cBulanikG").setAttribute("stdDeviation", bul.toFixed(2));
     el("cBulanikG2").setAttribute("stdDeviation", (bul * 0.5).toFixed(2));
-    el("saloonKesme").setAttribute("opacity", a.kesme != null ? Math.max(0, 0.55 * (1 - a.kesme / 0.3)).toFixed(3) : 0);
+    el("saloonKesme").setAttribute("opacity", 0);   // tek geniş plan: konuşmacı değişiminde parlama yok (kesik hissi vermesin)
     el("saloonFlas").setAttribute("opacity", flas.toFixed(3));
     return sars;
   };

@@ -67,6 +67,8 @@ Model `eleven_v3`, ≈ 1 kredi/karakter → 1,5 dk bölüm ≈ 1.000–1.300 kre
 - Altyazılar (2026-12-07'den itibaren): yuvarlak kalın **Baloo 2 ExtraBold** yazı tipi, beyaz, kalın siyah kenar ve hafif gölge; vurgulu kelimeler (`*kelime*`) altın sarısı #F2C744. Yazı tipi `araclar/cizgi/varliklar/font` (OFL).
 - Üst başlık (`"ust": true`) altyazıyla aynı stilde, Instagram arayüzünün altında görünsün diye üstten 330 px aşağıda.
 - Ortadaki ara yazılar hardal sarısı.
+- Küfür / argo maskeleme: ilk harf kalır, gerisi yıldız (ör. "F****** s******!", "Vis***"). bolum.json'da maske yıldızı `\\*` yazılır (vurgu işaretiyle karışmasın).
+- Kalabalık, tek mekânda geçen sahnelerde (ör. Saloon) kamera baştan sona geniş plan; konuşmacı değişiminde parlama/kesme yok. Darbe anları (şişe, yumruk, düşüş) kaynak sesteki gürültü anına kare kare oturtulur.
 - Kapanış kartı "Tipler Sahada" yazısı 104 punto (Instagram'da ekrana sığsın).
 - Gözyaşı gibi güçlü ifadeler bir bölümde bir kez kullanılır; tekrarında etkisini kaybeder.
 
