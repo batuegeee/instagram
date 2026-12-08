@@ -33,11 +33,6 @@
     </defs>
     <g id="sahneUzak" stroke="#2a1a10" stroke-width="5" stroke-linejoin="round">
       <rect x="-300" y="-300" width="1680" height="1820" fill="url(#tugla2)" stroke="none"/>
-      <!-- neon tabela -->
-      <g filter="url(#neonIsik)" fill="none" stroke-linecap="round">
-        <text id="neonYazi" x="540" y="430" text-anchor="middle" font-family="Baloo 2 ExtraBold, DejaVu Sans" font-weight="800" font-size="138" fill="none" stroke="#ff4fa3" stroke-width="7" letter-spacing="6">STAND UP</text>
-        <path d="M250 470 Q540 500 830 470" stroke="#4fd8ff" stroke-width="7"/>
-      </g>
       <!-- yanlarda kadife perde -->
       <path d="M-300 -300 L60 -300 Q30 300 80 900 Q40 1300 70 1520 L-300 1520Z" fill="url(#suPerde)"/>
       <path d="M1380 -300 L1020 -300 Q1050 300 1000 900 Q1040 1300 1010 1520 L1380 1520Z" fill="url(#suPerde)"/>
@@ -217,7 +212,6 @@
         c.setAttribute("cx", (440 + u * 200 + Math.sin(a.t * 0.8 + i) * 60 + (rnd(i + 3) - 0.5) * 260 * u).toFixed(1));
         c.setAttribute("cy", (-100 + u * 1800).toFixed(1));
       });
-      el("neonYazi").setAttribute("opacity", (0.9 + 0.1 * Math.sin(a.t * 37) * (Math.sin(a.t * 1.3) > 0.97 ? 3 : 0.2)).toFixed(2));
       document.querySelectorAll("#arkaStandup .ampul").forEach((b, i) => b.setAttribute("opacity", (0.75 + 0.25 * Math.sin(a.t * 2 + i)).toFixed(2)));
       // izleyiciler: dinlerken hafif kıpırdar, espride güler (omuzlar sarsılır, kafa geri gider)
       const gul = ad === "kahkaha" ? Math.min(1, s / 0.15) * (s < 2.2 ? 1 : Math.max(0, 1 - (s - 2.2) / 0.6)) : ad === "tebessum" ? Math.max(0, Math.sin(Math.min(1, s / 1.4) * Math.PI)) * 0.55 : 0;
