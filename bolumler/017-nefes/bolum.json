@@ -1,0 +1,590 @@
+{
+ "baslik": "Böyle nefes alıp verme",
+ "sahne": "standup",
+ "bosluk_kare": 0,
+ "sahne_gecisi": true,
+ "dogal": true,
+ "kanca": false,
+ "karakterler": [
+  "komedyen",
+  "koca",
+  "esi"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; stand-up kesiti, telif sahibine ait)",
+ "baslangic": {
+  "komedyen": 540,
+  "koca": 840,
+  "esi": 620
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 2.7,
+   "metin": "Böyle nefes *alıp verme*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "Kadına bazen *sebepsiz* gelen bir sinir var.",
+   "kamera": "genis",
+   "poz": "mikrofon",
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "ifade": "sinsi",
+   "gizli": [
+    "koca",
+    "esi"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "efekt": "tebessum"
+  },
+  {
+   "no": 2,
+   "sahne": "ev_cocuk",
+   "konusan": "komedyen",
+   "metin": "Abi bizim küçük oda var, çocuğu *yatırıyoruz*,",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": null
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   },
+   "konum": {
+    "esi": 620,
+    "koca": 840
+   },
+   "efekt": "cocuk_yatir"
+  },
+  {
+   "no": 3,
+   "sahne": "ev_cocuk",
+   "konusan": "komedyen",
+   "metin": "sonra mutfağa geçiyoruz.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": null
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "konum": {
+    "esi": 620,
+    "koca": 840
+   },
+   "yuru": {
+    "esi": 1450,
+    "koca": 1600
+   },
+   "efekt": "cocuk_yatir"
+  },
+  {
+   "no": 4,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "Her evli çiftin yapması gerektiği gibi,",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": "telefon",
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "normal",
+     "poz": "telefona_bak"
+    },
+    "esi": {
+     "ifade": "normal",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "telefon_bak"
+  },
+  {
+   "no": 5,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "birbirimize Instagram'dan *komik video* gönderiyoruz.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": "telefon",
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "mutlu",
+     "poz": "telefona_bak"
+    },
+    "esi": {
+     "ifade": "mutlu",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "video_gonder"
+  },
+  {
+   "no": 6,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "Ben de mutfağa geçince hanıma,",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": "telefon",
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "sinsi",
+     "poz": "telefona_bak"
+    },
+    "esi": {
+     "ifade": "normal",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "telefon_bak"
+  },
+  {
+   "no": 7,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "daha önceden güldüğüne referans bir video gönderirim,",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": "telefon",
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "sinsi",
+     "poz": "telefona_bak"
+    },
+    "esi": {
+     "ifade": "normal",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "video_gonder"
+  },
+  {
+   "no": 8,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "ki *sinir skalasını* ölçeyim.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": "telefon",
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "sinsi",
+     "poz": "telefona_bak"
+    },
+    "esi": {
+     "ifade": "normal",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "skala_gir"
+  },
+  {
+   "no": 9,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "O gün gönderdim, *gülmedi*.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": "telefon",
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "soru",
+     "poz": "telefona_bak"
+    },
+    "esi": {
+     "ifade": "normal",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "gulmedi"
+  },
+  {
+   "no": 10,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "Badem yiyorum, o da kuvvetli bir ihtimalle.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "yan_bakis",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "badem"
+  },
+  {
+   "no": 11,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "\"*Katır kutur* ses çıkararak yeme şunu\" dedi.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "kizgin",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "katir"
+  },
+  {
+   "no": 12,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "Ben *sinyali* aldım.",
+   "kamera": "genis",
+   "poz": "mikrofon",
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "ifade": "sinsi",
+   "gizli": [
+    "koca",
+    "esi"
+   ],
+   "konum": {
+    "komedyen": 540
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "Ağzımdaki bitsin diye su içiyordum.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "yan_bakis",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "su_ic"
+  },
+  {
+   "no": 14,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "Üç ses geldi.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "yan_bakis",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "uc_ses"
+  },
+  {
+   "no": 15,
+   "sahne": "ev_mutfak",
+   "konusan": "komedyen",
+   "metin": "\"Ses çıkararak *içme* demiyor muyum?\"",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": "telefon"
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "kizgin",
+     "poz": "telefona_bak"
+    }
+   },
+   "efekt": "icme"
+  },
+  {
+   "no": 16,
+   "sahne": "ev_yatak",
+   "konusan": "komedyen",
+   "metin": "Abi ben geçtim, içeriye yattım.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": null
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "efekt": "yatak_tek"
+  },
+  {
+   "no": 17,
+   "sahne": "ev_yatak",
+   "konusan": "komedyen",
+   "metin": "Bir on dakika geçti, geldi. Yattı.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": null
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "yan_bakis",
+     "poz": "dinlen"
+    }
+   },
+   "efekt": "esi_gel"
+  },
+  {
+   "no": 18,
+   "sahne": "ev_yatak",
+   "konusan": "komedyen",
+   "metin": "\"*Yapma*\" dedi.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": null
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    }
+   },
+   "efekt": "yapma"
+  },
+  {
+   "no": 19,
+   "sahne": "ev_yatak",
+   "konusan": "komedyen",
+   "metin": "Dayanamadım. \"Neyi?\" dedim.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": null
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    }
+   },
+   "efekt": "neyi"
+  },
+  {
+   "no": 20,
+   "sahne": "ev_yatak",
+   "konusan": "komedyen",
+   "metin": "\"Böyle *nefes alıp verme*\" dedi.",
+   "kamera": "genis",
+   "dis_ses": true,
+   "gizli": [
+    "komedyen"
+   ],
+   "esya": {
+    "komedyen": null,
+    "koca": null,
+    "esi": null
+   },
+   "tepkiler": {
+    "koca": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "esi": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    }
+   },
+   "efekt": "nefes"
+  },
+  {
+   "no": 21,
+   "sahne": "standup",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kahkaha",
+   "gizli": [
+    "koca",
+    "esi"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "tepkiler": {
+    "komedyen": {
+     "ifade": "mutlu",
+     "poz": "mikrofon"
+    }
+   }
+  }
+ ]
+}

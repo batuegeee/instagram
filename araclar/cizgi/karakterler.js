@@ -628,6 +628,37 @@ const KARAKTERLER = {
     ekstra: `<path d="M-120 60 Q-110 170 0 186 Q110 170 120 60 Q100 130 0 140 Q-100 130 -120 60Z" fill="#3a2418" opacity=".22"/>
       <path ${INCE} d="M-62 92 Q-30 76 0 84 Q30 76 62 92 Q40 100 0 94 Q-40 100 -62 92Z" fill="#3a2418"/>`,
   },
+  koca: {
+    x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 148, kafaRy: 160, omuz: 144,
+    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#6a6e78", ayakkabi: "#3a3a44",
+    ten: "#f0c09a", tenKoyu: "#d8a07a", gozR: 30, gozX: 56, gozY: -6, agizY: 106, agizOlcek: 0.9, kasRenk: "#2a1a12",
+    kol: "#e0a83a", kolKoyu: "#c89030",
+    govde: (k) => `
+      <path ${CIZGI} d="M-128 212 Q-186 206 -208 286 Q-254 540 -210 780 L210 780 Q254 540 208 286 Q186 206 128 212 Q0 248 -128 212Z" fill="#e0a83a"/>
+      <path d="M-56 220 Q0 262 56 220" stroke="#3a2416" stroke-width="6" fill="none"/>
+      <path ${INCE} d="M-60 400 L60 400 L50 470 L-50 470Z" fill="#c89030" opacity=".7"/>
+      <text x="0" y="455" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="42" fill="#fff3d0">☕</text>`,
+    sacArka: ``,
+    sacOn: `<path ${CIZGI} d="M-150 20 Q-168 -130 -50 -166 Q60 -190 130 -140 Q166 -100 152 20 Q140 -60 100 -90 Q20 -110 -40 -96 Q-110 -80 -136 -20 Q-146 0 -150 20Z" fill="#4a2e1e"/>
+      <path d="M-50 -150 Q40 -176 110 -130" stroke="#6a4430" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    ekstra: `<path d="M-118 50 Q-108 170 0 184 Q108 170 118 50 Q96 126 0 138 Q-96 126 -118 50Z" fill="#4a2e1e" opacity=".18"/>`,
+  },
+  esi: {
+    x: 540, y: 640, olcek: 1.0, ayakta: { y: 757, olcek: 0.78 },
+    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#3a3e5a", ayakkabi: "#e8a0b0", etek: false,
+    ten: "#f2c6a2", tenKoyu: "#daa682", gozR: 32, gozX: 58, gozY: -6, agizY: 100, agizOlcek: 0.86, kirpik: true, ruj: true, kasRenk: "#3a2014",
+    kol: "#3a9a8e", kolKoyu: "#2e8278",
+    govde: (k) => `
+      <path ${CIZGI} d="M-118 215 Q-154 210 -174 264 Q-204 520 -206 780 L206 780 Q204 520 174 264 Q154 210 118 215 Q0 245 -118 215Z" fill="#3a9a8e"/>
+      <g stroke="#2e8278" stroke-width="6" opacity=".7">${[300, 380, 460, 540, 620, 700].map(y => `<path d="M-180 ${y} Q-160 ${y + 14} -140 ${y} M140 ${y} Q160 ${y + 14} 180 ${y}" fill="none"/>`).join("")}</g>
+      <path ${CIZGI} d="M-60 218 Q0 262 60 218 L40 214 Q0 240 -40 214Z" fill="#2e8278"/>
+      <path d="M-40 240 L-40 780 M40 240 L40 780" stroke="#2e8278" stroke-width="6"/>`,
+    sacArka: `<path ${CIZGI} d="M-160 -40 Q-196 120 -170 250 Q-150 290 -110 270 Q-140 150 -126 20Z M160 -40 Q196 120 170 250 Q150 290 110 270 Q140 150 126 20Z" fill="#3a2418"/>`,
+    sacOn: `<path ${CIZGI} d="M-162 30 Q-178 -150 -10 -180 Q160 -182 168 -30 Q170 10 160 40 Q140 -60 60 -110 Q0 -80 -80 -100 Q-140 -50 -162 30Z" fill="#3a2418"/>
+      <path d="M-70 -140 Q20 -170 100 -130" stroke="#5a3a28" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path ${INCE} d="M84 -148 L150 -118 L140 -98 L78 -128Z" fill="#f2c744"/>`,
+    ekstra: ``,
+  },
   huseyin: {
     x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 156, kafaRy: 160, omuz: 146,
     kalca: 760, uyluk: 230, baldir: 210, pantolon: "#6e7078", ayakkabi: "#7a4a2a",
