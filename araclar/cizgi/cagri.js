@@ -6,7 +6,7 @@
   const yum = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const ar = (u0, u1, v) => yum((v - u0) / (u1 - u0));
   const el = id => document.getElementById(id);
-  const SAHNELER = ["cagri_ofis", "ev_oda", "ev_gece", "ev_dosek"];
+  const SAHNELER = ["cagri_ofis", "cagri_bol", "ev_oda", "ev_gece", "ev_dosek"];
 
   // ---------------- OFİS ----------------
   function ofisArka() {
@@ -129,11 +129,81 @@
     </g>`;
   }
 
+
+  // ---------------- BÖLÜNMÜŞ EKRAN: üstte ofis (Merve oturur), altta salon (Hüseyin koltukta) ----------------
+  // ofis sandalyesi: oturan Merve'nin omuzlarının arkasında görünen arkalık
+  function ofisSandalye() {
+    return `<g stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
+      <rect x="350" y="975" width="380" height="330" rx="60" fill="#3a3f4a"/>
+      <rect x="380" y="1000" width="320" height="120" rx="40" fill="#4a505c" stroke="none"/>
+    </g>`;
+  }
+  // salon duvarı, pencere, tablo, lambader, çay sehpası (panel içi yerel koordinat: 1080 x 960)
+  function salonArka() {
+    return `<g stroke="#2a1a10" stroke-width="5" stroke-linejoin="round">
+      <rect x="-400" y="-400" width="1880" height="1100" fill="#e9d3b2" stroke="none"/>
+      <g stroke="none" fill="#e0c7a2">${Array.from({ length: 26 }, (_, i) => `<rect x="${-400 + i * 74}" y="-400" width="30" height="1100"/>`).join("")}</g>
+      <rect x="-400" y="640" width="1880" height="24" fill="#a77a4e"/>
+      <rect x="-400" y="664" width="1880" height="700" fill="#b98a5a"/>
+      <g stroke="#a4774a" stroke-width="4">${[730, 810, 900, 1000].map(y => `<line x1="-400" y1="${y}" x2="1480" y2="${y}"/>`).join("")}</g>
+      <ellipse cx="540" cy="800" rx="470" ry="70" fill="#c25a4a" opacity=".9"/>
+      <ellipse cx="540" cy="800" rx="400" ry="50" fill="none" stroke="#e8c07a" stroke-width="6"/>
+      <!-- pencere -->
+      <rect x="40" y="120" width="250" height="330" fill="#bfe6fb"/>
+      <circle cx="210" cy="200" r="34" fill="#fff6c8" stroke="none"/>
+      <path d="M40 380 Q120 340 190 360 Q240 340 290 360 L290 450 L40 450Z" fill="#7cc864" stroke="none"/>
+      <path d="M165 120 L165 450 M40 290 L290 290" stroke-width="7"/>
+      <rect x="22" y="100" width="286" height="22" rx="8" fill="#8a5a34"/>
+      <path d="M8 92 Q40 280 18 470 L70 470 Q56 280 80 92Z M322 92 Q290 280 312 470 L260 470 Q274 280 250 92Z" fill="#c9503a"/>
+      <!-- tablo -->
+      <rect x="760" y="110" width="200" height="150" fill="#f4f1ea"/><rect x="774" y="124" width="172" height="122" fill="#9ad0e8"/>
+      <path d="M774 246 L836 176 L884 222 L912 196 L946 246Z" fill="#5aa05a"/>
+      <!-- lambader -->
+      <line x1="980" y1="300" x2="980" y2="700" stroke-width="10"/><ellipse cx="980" cy="704" rx="56" ry="14" fill="#4a3a2a"/>
+      <path d="M920 300 L1040 300 L1010 210 L950 210Z" fill="#f2c744"/>
+      <!-- çay sehpası ve ince belli çay bardağı -->
+      <g transform="translate(150 0)">
+        <rect x="-80" y="560" width="160" height="22" rx="6" fill="#8a5a34"/><path d="M-60 582 L-70 700 M60 582 L70 700" stroke-width="10"/>
+        <path d="M-18 504 Q-8 530 -16 556 L16 556 Q8 530 18 504Z" fill="#b8401e" opacity=".9"/>
+        <ellipse cx="0" cy="560" rx="34" ry="8" fill="#f4f1ea"/>
+      </g>
+    </g>`;
+  }
+  // koltuk (hafif yandan): arkalık ve sağ kolçak karakterin arkasında, bacaklar kolçağın üstünden sarkar
+  function koltukArka() {
+    return `<g stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
+      <path d="M300 660 L290 330 Q290 250 380 240 L660 230 Q740 236 744 320 L740 660Z" fill="#5d7f4a"/>
+      <g fill="#4a6a3a" stroke="none">${[[400, 330], [520, 320], [640, 330], [460, 420], [580, 420]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10"/>`).join("")}</g>
+      <path d="M250 600 L250 500 Q250 450 300 450 Q350 450 350 500 L350 700 L250 700Z" fill="#6a8f54"/>
+      <path d="M690 590 Q690 540 750 536 L800 536 Q850 540 850 590 L850 720 L690 720Z" fill="#6a8f54"/>
+      <ellipse cx="770" cy="552" rx="80" ry="22" fill="#7aa362"/>
+      <path d="M250 640 L850 640 L850 720 L250 720Z" fill="#5d7f4a"/>
+      <path d="M270 720 L262 770 M830 720 L838 770" stroke-width="12"/>
+    </g>`;
+  }
+  function koltukOn() {   // sol kolçağın önü: gövdenin altını örter, oturduğu anlaşılır
+    return `<g stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
+      <path d="M240 720 L240 610 Q240 560 300 560 Q360 560 360 610 L360 720Z" fill="#6a8f54"/>
+      <ellipse cx="300" cy="580" rx="62" ry="20" fill="#7aa362"/>
+    </g>`;
+  }
+
   window.cagriKur = (ids, sahne) => {
     const goster = (id, v) => { const e = el(id); if (e) e.style.display = v ? "" : "none"; };
     goster("arkaCagri", SAHNELER.includes(sahne)); goster("onCagri", SAHNELER.includes(sahne));
-    if (!SAHNELER.includes(sahne)) return;
     const arka = el("arkaCagri"), on = el("onCagri");
+    arka.innerHTML = ""; on.innerHTML = "";   // önceki sahneden taşınmış karakter kopyası kalmasın
+    if (!SAHNELER.includes(sahne)) return;
+    if (sahne === "cagri_bol") {
+      arka.innerHTML = `<clipPath id="bolUstKes"><rect x="0" y="0" width="1080" height="954"/></clipPath>
+        <clipPath id="bolAltKes"><rect x="0" y="966" width="1080" height="954"/></clipPath>
+        <g clip-path="url(#bolUstKes)"><g id="bolUst">${ofisArka()}${ofisSandalye()}<g id="bolUstK"></g>${ofisOn()}</g></g>
+        <g clip-path="url(#bolAltKes)"><g id="bolAlt">${salonArka()}${koltukArka()}<g id="bolAltK"></g>${koltukOn()}</g></g>
+        <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>`;
+      if (el("operator")) el("bolUstK").appendChild(el("operator"));
+      if (el("huseyin")) el("bolAltK").appendChild(el("huseyin"));
+      return;
+    }
     if (sahne === "cagri_ofis") { arka.innerHTML = ofisArka(); on.innerHTML = ofisOn(); }
     if (sahne === "ev_oda") { arka.innerHTML = odaArka(false) + odaYatak(false); on.innerHTML = ""; }
     if (sahne === "ev_gece") { arka.innerHTML = odaArka(true) + geceBaslik(); on.innerHTML = geceOn(); }
@@ -169,6 +239,37 @@
       el("ofBitki").setAttribute("transform", `rotate(${Math.sin(a.t * 0.8) * 2})`);
       el("ofBuhar").setAttribute("transform", `translate(0 ${-(a.t * 20) % 20})`);
       el("ofBuhar").setAttribute("opacity", (0.5 + 0.3 * Math.sin(a.t * 2)).toFixed(2));
+      return 0;
+    }
+
+    if (S === "cagri_bol") {
+      const sa = a.t * 0.05;
+      el("ofSaatY").setAttribute("transform", `rotate(${(sa * 360 / 12) % 360} 960 120)`);
+      el("ofSaatK").setAttribute("transform", `rotate(${(sa * 360) % 360} 960 120)`);
+      el("ofBitki").setAttribute("transform", `rotate(${Math.sin(a.t * 0.8) * 2})`);
+      el("ofBuhar").setAttribute("transform", `translate(0 ${-(a.t * 20) % 20})`);
+      // yakın plan isteği: konuşanın paneli kendi içinde hafifçe yaklaşır
+      const z = Math.max(1, Math.min(1.25, 1 + (a.kamera.zoom - 1) * 0.5));
+      const konusan = a.k.huseyin && (a.k.huseyin.agiz !== "X" || a.k.huseyin.m > 0.05) ? "H" : "O";
+      const zU = konusan === "O" ? z : 1, zA = konusan === "H" ? z : 1;
+      el("bolUst").setAttribute("transform", `translate(540 520) scale(${(0.8 * zU).toFixed(4)}) translate(-540 -880)`);
+      el("bolAlt").setAttribute("transform", `translate(500 ${960 + 250}) scale(${zA.toFixed(4)}) translate(-500 -250)`);
+      if (R.operator) {   // Merve masada oturur: bacaklar masanın altında
+        R.operator.g.setAttribute("transform", "translate(540 880) scale(.74)");
+        R.operator.bacakKok.forEach(b => b && (b.style.display = "none"));
+      }
+      if (R.huseyin) {   // Hüseyin koltukta yan yatar, bacak bacak üstüne atmış, üstteki ayağını sallar
+        const r = R.huseyin;
+        r.g.setAttribute("transform", "translate(490 252) rotate(-8) scale(.52)");
+        r.bacakKok.forEach(b => b && (b.style.display = ""));
+        const sallaA = Math.sin(a.t * 4.2) * 9;
+        r.bacakKok[0].setAttribute("transform", "translate(120 700)");
+        r.bacakSol.uyluk.setAttribute("transform", "rotate(-80)");
+        r.bacakSol.diz.setAttribute("transform", "translate(0 230) rotate(78)");
+        r.bacakKok[1].setAttribute("transform", "translate(150 660)");
+        r.bacakSag.uyluk.setAttribute("transform", "rotate(-96)");
+        r.bacakSag.diz.setAttribute("transform", `translate(0 230) rotate(${(62 + sallaA).toFixed(1)})`);
+      }
       return 0;
     }
     if (S === "ev_gece") {

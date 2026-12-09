@@ -34,6 +34,7 @@ const POZ = {
   cep:          { sol: [3, -4],    sag: [3, -4] },
   telefon_kulak: { sol: [129, 94], sag: [7, -6] },
   telefona_bak: { sol: [6, -100], sag: [7, -6] },
+  masada: { sol: [32, 30], sag: [32, 30] },   // masada oturan: kollar dışa açık, eller masada (göğüs boş kalır)
 };
 const AGIZ_SEKIL = ["X", "M", "A", "E", "O", "S"];
 const DINLEN_AGIZ = ["duz", "kizgin", "sok", "yamuk", "sirit", "titrek", "aglama", "gulumse"];

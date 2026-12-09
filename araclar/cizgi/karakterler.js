@@ -577,7 +577,8 @@ const KARAKTERLER = {
     govde: (k) => `
       <path ${CIZGI} d="M-118 215 Q-152 210 -172 264 Q-200 520 -200 780 L200 780 Q200 520 172 264 Q152 210 118 215 Q0 245 -118 215Z" fill="#7d62c4"/>
       <path ${CIZGI} d="M-70 216 L0 280 L70 216 L40 214 L0 250 L-40 214Z" fill="#f4f1ea"/>
-      <rect ${INCE} x="70" y="330" width="80" height="54" rx="8" fill="#f4f1ea"/><rect x="82" y="344" width="56" height="8" rx="4" fill="#7d62c4"/><rect x="82" y="360" width="40" height="6" rx="3" fill="#b8b0c8"/>`,
+      <rect ${INCE} x="-24" y="318" width="150" height="66" rx="10" fill="#f4f1ea"/><rect x="-24" y="318" width="150" height="14" rx="6" fill="#e07a2a"/>
+      <text x="51" y="370" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="36" fill="#4a3a8a">MERVE</text>`,
     sacArka: `<path ${CIZGI} d="M-158 -10 Q-176 110 -140 170 Q-118 80 -126 20Z M158 -10 Q176 110 140 170 Q118 80 126 20Z" fill="#2a1a14"/>`,
     sacOn: `<circle ${CIZGI} cx="0" cy="-200" r="62" fill="#2a1a14"/>
       <path ${CIZGI} d="M-158 20 Q-176 -150 -30 -176 Q100 -186 154 -100 Q170 -40 158 20 Q140 -70 70 -104 Q10 -96 -40 -124 Q-120 -80 -158 20Z" fill="#2a1a14"/>

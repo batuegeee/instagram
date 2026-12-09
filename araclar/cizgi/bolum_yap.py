@@ -66,6 +66,8 @@ def vurgula(metin: str) -> str:
     return re.sub(r"\*(.+?)\*", lambda m: "{\\c" + ARA_RENK + "&}" + m.group(1) + "{\\c&H00FFFFFF&}", metin)
 
 
+ORTA = "\x04"   # bölünmüş ekran altyazısı: ekranın ortasına (panellerin birleşimine) yerleşir
+BOLUNMUS = ("cagri_bol",)
 MASKE = "\x03"   # maskeleme yıldızı: bolum.json'da "\\*" yazılır (vurgu işaretiyle karışmasın)
 
 
@@ -140,7 +142,9 @@ def main():
               "drawbox=x=0:y=0:w=iw:h=84:color=black:t=fill,drawbox=x=0:y=ih-84:w=iw:h=84:color=black:t=fill")
     if not a.altyazisiz:
         ass = tmp / "altyazi.ass"
+        r_sahne = {r["no"]: r.get("sahne", bolum.get("sahne")) for r in bolum["replikler"]}
         satirlar = [(r["bas"] / fps, r["bit"] / fps + 0.15, r["konusan"],
+                     (ORTA if r_sahne.get(r["no"]) in BOLUNMUS else "") +   # bölünmüş ekranda iki panelin birleşim çizgisinde
                      re.sub(r"\*(.+?)\*", VURGU_AC + r"\1" + VURGU_KAPA, altyazi_metni(r["metin"])))
                     for r in c["replikler"] if r["konusan"] and altyazi_metni(r["metin"])]
         # üst üste binmesin (çakışan altyazı bir öncekinin altına itilir)
@@ -148,7 +152,7 @@ def main():
                     for i, (b0, b1, k, m) in enumerate(satirlar)]
         ass_yaz(satirlar, ass, stil_haritasi(bolum), **YUVARLAK,
                 **({"margin_v": 250, "hizalama": 8} if c["sahne"] == "salon"   # üstte, boş duvarın önünde (uzak çekim)
-                   else {"margin_v": 380} if c["sahne"] in ("cocuk_odasi", "serif_ofisi", "saloon", "standup", "park", "cagri_ofis", "ev_oda", "ev_gece", "ev_dosek", "ayakta", "yol", "anlatim", "kisla", "kisla_on", "oda")   # altta, Reels düğmelerinin üstünde
+                   else {"margin_v": 380} if c["sahne"] in ("cocuk_odasi", "serif_ofisi", "saloon", "standup", "park", "cagri_ofis", "cagri_bol", "ev_oda", "ev_gece", "ev_dosek", "ayakta", "yol", "anlatim", "kisla", "kisla_on", "oda")   # altta, Reels düğmelerinin üstünde
                    else {"margin_v": 985} if c["sahne"] == "telefon"   # üst yarıda, masanın önünde
                    else {"margin_v": 230}))
         # repliğe bağlı ara yazılar: o repliğin süresince görünür (son replikte video sonuna kadar)
@@ -160,7 +164,7 @@ def main():
                 ara.append({"bas": r["bas"] / fps + 0.15, "bit": son_k / fps, "metin": bilgi[r["no"]]["ara_yazi"]})
         ara_yazi_ekle(ass, ara)
         s = ass.read_text(encoding="utf-8")
-        ass.write_text(s.replace(VURGU_AC, "{\\c" + VURGU_RENK + "&}").replace(VURGU_KAPA, "{\\c&H00FFFFFF&}").replace(MASKE, "*"), encoding="utf-8")
+        ass.write_text(s.replace(VURGU_AC, "{\\c" + VURGU_RENK + "&}").replace(VURGU_KAPA, "{\\c&H00FFFFFF&}").replace(MASKE, "*").replace(ORTA, "{\\an5\\pos(540,962)}"), encoding="utf-8")
         vf = (vf + "," if vf != "null" else "") + f"ass={ass}:fontsdir={BURASI / 'varliklar' / 'font'}"
     if a.muzik:
         cmd += ["-stream_loop", "-1", "-i", str(a.muzik), "-filter_complex",
