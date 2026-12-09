@@ -6,6 +6,7 @@
   const yum = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const ar = (u0, u1, v) => yum((v - u0) / (u1 - u0));
   const el = id => document.getElementById(id);
+  const UST = ["operator", "gamze"], ALT = ["huseyin", "hasan"];   // bölünmüş ekran: üstte çağrı merkezi, altta müşteri
   const SAHNELER = ["cagri_ofis", "cagri_bol", "ev_oda", "ev_gece", "ev_dosek"];
 
   // ---------------- OFİS ----------------
@@ -200,8 +201,8 @@
         <g clip-path="url(#bolUstKes)"><g id="bolUst">${ofisArka()}${ofisSandalye()}<g id="bolUstK"></g>${ofisOn()}</g></g>
         <g clip-path="url(#bolAltKes)"><g id="bolAlt">${salonArka()}${koltukArka()}<g id="bolAltK"></g>${koltukOn()}</g></g>
         <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>`;
-      if (el("operator")) el("bolUstK").appendChild(el("operator"));
-      if (el("huseyin")) el("bolAltK").appendChild(el("huseyin"));
+      for (const id of UST) if (el(id)) el("bolUstK").appendChild(el(id));
+      for (const id of ALT) if (el(id)) el("bolAltK").appendChild(el(id));
       return;
     }
     if (sahne === "cagri_ofis") { arka.innerHTML = ofisArka(); on.innerHTML = ofisOn(); }
@@ -250,16 +251,17 @@
       el("ofBuhar").setAttribute("transform", `translate(0 ${-(a.t * 20) % 20})`);
       // yakın plan isteği: konuşanın paneli kendi içinde hafifçe yaklaşır
       const z = Math.max(1, Math.min(1.25, 1 + (a.kamera.zoom - 1) * 0.5));
-      const konusan = a.k.huseyin && (a.k.huseyin.agiz !== "X" || a.k.huseyin.m > 0.05) ? "H" : "O";
+      const altId = ALT.find(id => R[id]), ustId = UST.find(id => R[id]);
+      const ak = altId && a.k[altId], konusan = ak && (ak.agiz !== "X" || ak.m > 0.05) ? "H" : "O";
       const zU = konusan === "O" ? z : 1, zA = konusan === "H" ? z : 1;
       el("bolUst").setAttribute("transform", `translate(540 520) scale(${(0.8 * zU).toFixed(4)}) translate(-540 -880)`);
       el("bolAlt").setAttribute("transform", `translate(500 ${960 + 250}) scale(${zA.toFixed(4)}) translate(-500 -250)`);
-      if (R.operator) {   // Merve masada oturur: bacaklar masanın altında
-        R.operator.g.setAttribute("transform", "translate(540 880) scale(.74)");
-        R.operator.bacakKok.forEach(b => b && (b.style.display = "none"));
+      if (ustId) {   // operatör masada oturur: bacaklar masanın altında
+        R[ustId].g.setAttribute("transform", "translate(540 880) scale(.74)");
+        R[ustId].bacakKok.forEach(b => b && (b.style.display = "none"));
       }
-      if (R.huseyin) {   // Hüseyin koltukta yan yatar, bacak bacak üstüne atmış, üstteki ayağını sallar
-        const r = R.huseyin;
+      if (altId) {   // müşteri koltukta yan yatar, bacak bacak üstüne atmış, üstteki ayağını sallar
+        const r = R[altId];
         r.g.setAttribute("transform", "translate(490 252) rotate(-8) scale(.52)");
         r.bacakKok.forEach(b => b && (b.style.display = ""));
         const sallaA = Math.sin(a.t * 4.2) * 9;

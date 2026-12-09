@@ -729,7 +729,7 @@ window.kur = (ids, sahne = "masa") => {
   for (const id of ["arkaCocuk", "onCocuk", "isikCocuk"]) document.getElementById(id).style.display = sahne === "cocuk_odasi" ? "" : "none";
   document.getElementById("onSalon").style.display = sahne === "salon" ? "" : "none";
   // Mücahit önde dursun diye en son çizilir
-  const sira = ["ozgur", "husnu", "nermin", "sofor", "mucahit", "gorevli", "arayan", "polis", "koylu", "genc", "selim", "patron", "anlatici", "asker", "komutan", "kerem", "kumarbaz", "serif", "kovboy", "osmanli", "sakalli", "sarhos", "velet", "komsu", "baba", "komedyen", "oglan", "servisci", "karisi", "huseyin", "operator"].filter(i => ids.includes(i));
+  const sira = ["ozgur", "husnu", "nermin", "sofor", "mucahit", "gorevli", "arayan", "polis", "koylu", "genc", "selim", "patron", "anlatici", "asker", "komutan", "kerem", "kumarbaz", "serif", "kovboy", "osmanli", "sakalli", "sarhos", "velet", "komsu", "baba", "komedyen", "oglan", "servisci", "karisi", "huseyin", "hasan", "operator", "gamze"].filter(i => ids.includes(i));
   document.getElementById("karakterler").innerHTML = sira.map(karakterSVG).join("");
   // Bacaklar yalnızca tam boy (ayakta) sahnede görünür
   if (!["ayakta", "yol", "kar_gece", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi", "saloon", "standup", "park", "cagri_ofis", "cagri_bol", "ev_oda", "ev_gece", "ev_dosek"].includes(sahne)) document.querySelectorAll(".bacakSol, .bacakSag").forEach(e => e.style.display = "none");

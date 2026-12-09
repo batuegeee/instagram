@@ -1,0 +1,799 @@
+{
+ "baslik": "Anne Adı Baba Adı",
+ "sahne": "cagri_bol",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "karakterler": [
+  "gamze",
+  "hasan"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait). Küfürler sesten kesildi.",
+ "baslangic": {
+  "gamze": 540,
+  "hasan": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 6.5,
+   "metin": "Güvenlik *sorusu*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Alo, merhabalar.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Merhaba.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Gelecek Varl\\*\\*'tan Gamze ben.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Hasan Ceylan'la mı görüşüyorum?",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Buyurun Gamze Hanım,",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "benim Hasan Ceylan.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Hasan Bey, öncelikle güvenlik açısından",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "*anne adı, baba adı* öğrenebilir miyim?",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Kişisel bilgilerimi *paylaşmıyorum*.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "yan_bakis",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Ne söyleyecekseniz sizi dinliyorum.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "yan_bakis",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Banka dosyanız hakkında bilgi vereceğim Hasan Bey,",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "o yüzden soruyorum. Akb\\*\\*\\*.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Buyurun, verin efendim.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Öğrenebilir miyim anne adı, baba adı?",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Ben nasıl *vereyim* hanımefendi?",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Anne adı, baba adı soruyorum Hasan Bey.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 17,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Yani TC kimliğinizi sormuyorum,",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "anne kızlık soyadı sormuyorum,",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "seri numaranızı sormuyorum…",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 20,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Ben nasıl paylaşayım *kişisel bilgilerimi* hanımefendi?!",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 21,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Kişisel bilgi derken anne babadan bahsediyoruz.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 22,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Benim anamın adını ne *yapacaksınız*",
+   "kamera": "yakin",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 23,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "hanımefendi?!",
+   "kamera": "yakin",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 24,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Niye vereyim *annemin adını*?!",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 25,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Beyefendi, konuşmayın, konuşmayın,",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 26,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "beni *sinirlendirmeyin*!",
+   "kamera": "yakin",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 27,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Anamı ne *yapacaksın*?!",
+   "kamera": "yakin",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 28,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Anamı ne yapacaksın?!",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 29,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Ha?!",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "sok",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 30,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Anamın adını niye *soruyorsun* bana?",
+   "kamera": "yakin",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 31,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "Anamı ne yapacaksın?!",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 32,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Siz böyle devam edin, olur mu?",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 33,
+   "sahne": "cagri_bol",
+   "konusan": "gamze",
+   "metin": "Devam edin.",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 34,
+   "sahne": "cagri_bol",
+   "konusan": "hasan",
+   "metin": "…anamın adını soruyor *benim* ya!",
+   "kamera": "yakin",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gamze": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 35,
+   "sahne": "cagri_bol",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "gamze": 540,
+    "hasan": 540
+   },
+   "esya": {
+    "hasan": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "hasan": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    },
+    "gamze": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  }
+ ]
+}
