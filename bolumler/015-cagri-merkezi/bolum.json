@@ -1,0 +1,1521 @@
+{
+ "baslik": "Memnuniyet Anketi",
+ "sahne": "cagri_ofis",
+ "bosluk_kare": 0,
+ "sahne_gecisi": true,
+ "dogal": true,
+ "kanca": 20,
+ "karakterler": [
+  "operator",
+  "huseyin",
+  "karisi",
+  "servisci"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "operator": 540,
+  "huseyin": 540,
+  "karisi": 700,
+  "servisci": 1350
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 7.0,
+   "metin": "Memnuniyet *anketi*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "İyi günler efendim.",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 2,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "İyi günler.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "İstikb\\*\\* Mobilya servisten arıyorum.",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 4,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Servisten ve elemanlardan *memnun* kaldınız mı?",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 5,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Yok, *kalmadım*.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "ev_oda",
+   "konusan": "operator",
+   "metin": "Evrak bırakıldı mı?",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "dis_ses": true,
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Bak şimdi, ben bir *yatak* aldım oradan, tamam?",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "ev_oda",
+   "konusan": "operator",
+   "metin": "Evet.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "dis_ses": true,
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "ev_gece",
+   "konusan": "huseyin",
+   "metin": "Karıyla beraber yatıyoruz üstünde.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "yatak_yat",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "normal"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "ev_gece",
+   "konusan": "huseyin",
+   "metin": "Vallahi yatak yere *yapışıyor*.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "yatak_cok",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "ev_gece",
+   "konusan": "huseyin",
+   "metin": "Öyle *dandik* bir yatak.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "dandik",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Ben servis çağırmışım.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi"
+   ],
+   "konum": {
+    "huseyin": 290,
+    "servisci": 1350
+   },
+   "dis_ses": true,
+   "efekt": "servis_gel",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "kizgin",
+     "poz": "kollar_bagli"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   },
+   "yuru": {
+    "servisci": 780
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Servis bana diyor ki,",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi"
+   ],
+   "konum": {
+    "huseyin": 290,
+    "servisci": 780
+   },
+   "dis_ses": true,
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "kizgin",
+     "poz": "kollar_bagli"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "sen diyor bunu *yan koymuşsun*.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi"
+   ],
+   "konum": {
+    "huseyin": 290,
+    "servisci": 780
+   },
+   "dis_ses": true,
+   "efekt": "yan_koymus",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "kizgin",
+     "poz": "kollar_bagli"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "isaret"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Ula sen koydun, ben koydum *yatağı*?",
+   "kamera": "yakin",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "ev_oda",
+   "konusan": "operator",
+   "metin": "Anladım.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "dis_ses": true,
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 17,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Allah senin *belanı* versin.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 18,
+   "sahne": "ev_gece",
+   "konusan": "huseyin",
+   "metin": "Karı yatakta *düşüyor*, ben düşüyorum.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "dus_iki",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "sahne": "ev_gece",
+   "konusan": "huseyin",
+   "metin": "Ula az bir şey kımıldadık mı ya,",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "kimilda",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 20,
+   "sahne": "ev_gece",
+   "konusan": "huseyin",
+   "metin": "o yanı düşüyor ya, ben bu yanı *düşüyorum*.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "dus_sirayla",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 21,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Anladım.",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "poz": "dinlen"
+  },
+  {
+   "no": 22,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Evrak bıraktılar mı servisten *gelenler*?",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "poz": "dinlen"
+  },
+  {
+   "no": 23,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Evrak *mevrak* bırakmadı kardeşim.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 24,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Ben telefonu açtım, *şikâyette* de bulundum.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 25,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Bana diyor ki, yok sen *yan koymuşsun* bazayı.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi"
+   ],
+   "konum": {
+    "huseyin": 290,
+    "servisci": 780
+   },
+   "dis_ses": true,
+   "efekt": "yan_koymus",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "kizgin",
+     "poz": "kollar_bagli"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "isaret"
+    }
+   }
+  },
+  {
+   "no": 26,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Ula ben dedim, *kıbleye* mi koyayım bazayı?",
+   "kamera": "yakin",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 27,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Düz koyayım, böyle koyuluyor da.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 28,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Anladım. Peki ben notunu…",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "poz": "dinlen"
+  },
+  {
+   "no": 29,
+   "sahne": "ev_gece",
+   "konusan": "huseyin",
+   "metin": "Vallahi ne karı yatakta *duruyor*, ne ben duruyorum.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "duruyor",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 30,
+   "sahne": "ev_gece",
+   "konusan": "huseyin",
+   "metin": "Hele ikimiz birden *sarsılıp* düşüyoruz.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "sarsil_dus",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 31,
+   "sahne": "ev_dosek",
+   "konusan": "huseyin",
+   "metin": "Yanda yere bir *döşek* sermişiz,",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "dosek",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "huzunlu"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 32,
+   "sahne": "ev_dosek",
+   "konusan": "huseyin",
+   "metin": "onun üstünde yatıyoruz.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "dosek",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "huzunlu"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 33,
+   "sahne": "ev_dosek",
+   "konusan": "huseyin",
+   "metin": "Baza da *sandıklı*, baza da orada duruyor.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "servisci"
+   ],
+   "konum": {},
+   "dis_ses": true,
+   "efekt": "dosek",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "karisi": {
+     "ifade": "huzunlu"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 34,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Allah o İstikb\\*\\*'in *belasını* da versin.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 35,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Bunların başı *yalan* da,",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 36,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "iki bin küsur lira benden para aldı, inşallah *yemez*.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 37,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Peki ben notunuzu alıyorum efendim.",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "poz": "dinlen"
+  },
+  {
+   "no": 38,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Teşekkür ederim, iyi günler.",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 39,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Tamam.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 40,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Vallahi ne ya, karı *randıman* aldı, ne ben aldım.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 41,
+   "sahne": "ev_oda",
+   "konusan": "operator",
+   "metin": "Peki şu an…",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "dis_ses": true,
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 42,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "O döşeği aldıktan sonra benim *çocuğum* da olmadı.",
+   "kamera": "yakin",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 43,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Allah o döşeğin belasını versin.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 44,
+   "sahne": "ev_oda",
+   "konusan": "operator",
+   "metin": "Şu an yap…",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "dis_ses": true,
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 45,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Hadi iyi günler.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 46,
+   "sahne": "ev_oda",
+   "konusan": "operator",
+   "metin": "Sağ ol abi, sağ ol abi.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "dis_ses": true,
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 47,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Vallahi ben hiç *randıman* alamıyorum vallahi ya.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 48,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Anketten *memnun* kaldınız mı?",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 49,
+   "sahne": "cagri_ofis",
+   "konusan": "huseyin",
+   "metin": "Neden?",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "dis_ses": true,
+   "tepkiler": {
+    "operator": {
+     "ifade": "soru"
+    }
+   },
+   "poz": "dinlen"
+  },
+  {
+   "no": 50,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Şu anki yapılan *anketten*.",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "poz": "dinlen"
+  },
+  {
+   "no": 51,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Yok yok yok.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 52,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Şu andaki, Allah razı olsun, soruyorsun.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 53,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "İşte şikâyetimizi dile getiriyorsun.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 54,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Onları Allah *kahretsin*.",
+   "kamera": "yakin",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 55,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Hiç geldi, *yalandan* yatağa bakmış,",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi"
+   ],
+   "konum": {
+    "huseyin": 290,
+    "servisci": 780
+   },
+   "dis_ses": true,
+   "efekt": "yalandan",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "kizgin",
+     "poz": "kollar_bagli"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 56,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "diyor senin bazada *problem* var.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi"
+   ],
+   "konum": {
+    "huseyin": 290,
+    "servisci": 780
+   },
+   "dis_ses": true,
+   "efekt": "yan_koymus",
+   "esya": {
+    "huseyin": null
+   },
+   "tepkiler": {
+    "huseyin": {
+     "ifade": "kizgin",
+     "poz": "kollar_bagli"
+    },
+    "karisi": {
+     "ifade": "sok"
+    },
+    "servisci": {
+     "ifade": "sinsi",
+     "poz": "isaret"
+    }
+   }
+  },
+  {
+   "no": 57,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Ula problem varsa niye *koydun* onu onun üstüne?",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 58,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Anladım. Ben notunuzu alıyorum efendim.",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "poz": "dinlen"
+  },
+  {
+   "no": 59,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Teşekkür ederim.",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "poz": "dinlen"
+  },
+  {
+   "no": 60,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Vallahi hiç… Allah o…",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 61,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Ben çocuğum *olmadı*.",
+   "kamera": "yakin",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 62,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "Ondan sonra iki yıldır, bir buçuk yıldır",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 63,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "hiç çocuk uğraşıyorum, *olmuyor*.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  },
+  {
+   "no": 64,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Peki Hüseyin Bey.",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "poz": "dinlen"
+  },
+  {
+   "no": 65,
+   "sahne": "cagri_ofis",
+   "konusan": "operator",
+   "metin": "Teşekkür ederim, iyi günler, hoşça kalın.",
+   "kamera": "genis",
+   "gizli": [
+    "huseyin",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "operator": 540
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 66,
+   "sahne": "ev_oda",
+   "konusan": "huseyin",
+   "metin": "İyi günler, iyi günler.",
+   "kamera": "genis",
+   "gizli": [
+    "operator",
+    "karisi",
+    "servisci"
+   ],
+   "konum": {
+    "huseyin": 540
+   },
+   "poz": "telefon_kulak",
+   "esya": {
+    "huseyin": "kulak_telefonu"
+   }
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+// Çağrı merkezi bölümü: operatör ofisi, Hüseyin Bey'in odası (gündüz), gece yatak, yer döşeği.
+// sahne.html: kur() → cagriKur(ids, sahne), kare() → cagriKare(a, xi)
+(function () {
+  const C = 'stroke="#2a1a10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
+  const rnd = i => ((i * 9301 + 49297) % 233280) / 233280;
+  const yum = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
+  const ar = (u0, u1, v) => yum((v - u0) / (u1 - u0));
+  const el = id => document.getElementById(id);
+  const SAHNELER = ["cagri_ofis", "ev_oda", "ev_gece", "ev_dosek"];
+
+  // ---------------- OFİS ----------------
+  function ofisArka() {
+    const pencere = Array.from({ length: 4 }, (_, c) => Array.from({ length: 3 }, (_, r) =>
+      `<rect x="${110 + c * 210}" y="${250 + r * 190}" width="190" height="170" fill="url(#ofGok)"/>`).join("")).join("");
+    const binalar = [[120, 120, 380], [260, 150, 300], [430, 110, 420], [560, 170, 260], [760, 130, 360], [900, 110, 300]]
+      .map(([x, w, h]) => `<rect x="${x}" y="${820 - h}" width="${w}" height="${h}" fill="#b9cde0" opacity=".9"/>` +
+        Array.from({ length: Math.floor(h / 60) }, (_, r) => Array.from({ length: Math.floor(w / 40) }, (_, c) => `<rect x="${x + 10 + c * 40}" y="${830 - h + r * 60}" width="20" height="30" fill="#e8f2fa"/>`).join("")).join("")).join("");
+    return `<defs><linearGradient id="ofGok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8f4"/><stop offset="1" stop-color="#e2f3fc"/></linearGradient>
+      <linearGradient id="ofDuvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ee"/><stop offset="1" stop-color="#c9d6de"/></linearGradient></defs>
+    <g stroke="#2a1a10" stroke-width="5" stroke-linejoin="round">
+      <rect x="-300" y="-300" width="1680" height="2400" fill="url(#ofDuvar)" stroke="none"/>
+      <rect x="90" y="230" width="880" height="610" fill="#2a3a4a"/>
+      <g stroke="none">${pencere}</g>
+      <g stroke="none" clip-path="url(#ofPencereKes)">${binalar}</g>
+      <clipPath id="ofPencereKes"><rect x="100" y="240" width="860" height="590"/></clipPath>
+      <rect x="90" y="830" width="880" height="26" fill="#9aa8b4"/>
+      <!-- tabela -->
+      <rect x="300" y="60" width="480" height="120" rx="18" fill="#f4f1ea"/>
+      <text x="540" y="118" text-anchor="middle" font-family="Baloo 2 ExtraBold, DejaVu Sans" font-weight="800" font-size="50" fill="#e07a2a" stroke="none">MOBİLYA</text>
+      <text x="540" y="160" text-anchor="middle" font-family="Baloo 2 ExtraBold, DejaVu Sans" font-weight="700" font-size="28" fill="#4a5a6a" stroke="none">Müşteri Hizmetleri</text>
+      <!-- saat -->
+      <circle cx="960" cy="120" r="56" fill="#fff"/><line id="ofSaatY" x1="960" y1="120" x2="960" y2="84"/><line id="ofSaatK" x1="960" y1="120" x2="986" y2="130"/>
+      <!-- bölme panoları ve bitki -->
+      <rect x="-300" y="1040" width="1680" height="40" fill="#8a9aa8"/>
+      <rect x="-300" y="1080" width="1680" height="900" fill="#b4c2cc" stroke="none"/>
+      <g transform="translate(110 1040)"><path d="M-50 0 L50 0 L40 120 L-40 120Z" fill="#c9661e"/>
+        <g id="ofBitki"><path d="M0 0 Q-60 -120 -110 -150 Q-50 -90 0 -10 M0 0 Q10 -150 -10 -230 Q30 -140 6 -4 M0 0 Q70 -110 130 -140 Q60 -70 4 -2" stroke="#2a6a30" stroke-width="5" fill="#4f9a3e"/></g></g>
+      <!-- pano: memnuniyet çizelgesi -->
+      <g transform="translate(860 960)"><rect x="-90" y="-150" width="180" height="150" rx="8" fill="#fff"/>
+        <path d="M-70 -30 L-30 -70 L10 -50 L60 -120" stroke="#3aa65a" stroke-width="8" fill="none"/>
+        <g stroke="none" fill="#f2c744">${[-60, -30, 0, 30, 60].map(x => `<path transform="translate(${x} -130) scale(.5)" d="M0 -22 L6 -7 22 -7 9 3 14 19 0 9 -14 19 -9 3 -22 -7 -6 -7Z"/>`).join("")}</g></g>
+    </g>`;
+  }
+  function ofisOn() {
+    return `<g stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
+      <!-- masa -->
+      <rect x="-300" y="1290" width="1680" height="50" fill="#d8b888"/>
+      <rect x="-300" y="1340" width="1680" height="700" fill="#c4a272"/>
+      <rect x="640" y="1400" width="300" height="160" rx="10" fill="#b8956a"/><circle cx="790" cy="1480" r="10" fill="#6a4a2a"/>
+      <!-- bilgisayar -->
+      <g transform="translate(250 0)"><rect x="-150" y="1010" width="300" height="200" rx="14" fill="#2c2c34"/><rect x="-134" y="1026" width="268" height="168" rx="6" fill="#4fa0d8"/>
+        <g stroke="none" fill="#fff" opacity=".85"><rect x="-110" y="1046" width="140" height="14" rx="7"/><rect x="-110" y="1072" width="200" height="10" rx="5"/><rect x="-110" y="1092" width="170" height="10" rx="5"/>
+          <g fill="#f2c744">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${-90 + i * 40} 1140) scale(.7)" d="M0 -22 L6 -7 22 -7 9 3 14 19 0 9 -14 19 -9 3 -22 -7 -6 -7Z"/>`).join("")}</g></g>
+        <rect x="-20" y="1210" width="40" height="60" fill="#2c2c34"/><rect x="-80" y="1266" width="160" height="26" rx="8" fill="#2c2c34"/></g>
+      <rect x="380" y="1262" width="260" height="34" rx="8" fill="#e8e8ec"/>
+      <!-- anket panosu, kalem, kupa -->
+      <g transform="translate(830 1180) rotate(-6)"><rect x="-80" y="-100" width="160" height="210" rx="10" fill="#8a5a34"/><rect x="-64" y="-80" width="128" height="176" fill="#fff"/>
+        <rect x="-26" y="-112" width="52" height="26" rx="6" fill="#9aa8b4"/>
+        <g stroke-width="4">${[-50, -10, 30, 70].map(y => `<rect x="-50" y="${y - 14}" width="20" height="20" fill="#fff"/><line x1="-20" y1="${y - 4}" x2="50" y2="${y - 4}"/>`).join("")}</g>
+        <path id="ofTik" d="M-48 -54 L-40 -44 L-26 -66" stroke="#3aa65a" stroke-width="7" fill="none"/></g>
+      <g transform="translate(990 1220)"><rect x="-40" y="-60" width="80" height="90" rx="10" fill="#e85a4a"/><path d="M40 -40 Q70 -30 60 0 Q54 14 40 10" fill="none"/>
+        <path id="ofBuhar" d="M-10 -80 Q-24 -100 -8 -120 M14 -80 Q0 -104 18 -128" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/></g>
+    </g>`;
+  }
+
+  // ---------------- EV (oda, gece, döşek) ----------------
+  function odaArka(gece) {
+    const duvar = gece ? "#4a4870" : "#f0dcc0", serit = gece ? "#3e3c62" : "#e6cca8";
+    return `<g stroke="#2a1a10" stroke-width="5" stroke-linejoin="round">
+      <rect x="-300" y="-300" width="1680" height="1700" fill="${duvar}" stroke="none"/>
+      <g stroke="none" fill="${serit}">${Array.from({ length: 22 }, (_, i) => `<rect x="${-300 + i * 80}" y="-300" width="34" height="1700"/>`).join("")}</g>
+      <!-- pencere -->
+      <rect x="60" y="230" width="300" height="380" fill="${gece ? "#1c2448" : "#bfe6fb"}"/>
+      ${gece ? `<circle cx="270" cy="320" r="44" fill="#fff4c8" stroke="none"/><circle cx="252" cy="306" r="40" fill="#1c2448" stroke="none"/>${Array.from({ length: 9 }, (_, i) => `<circle cx="${90 + rnd(i) * 240}" cy="${260 + rnd(i + 5) * 300}" r="3" fill="#fff" stroke="none"/>`).join("")}` :
+        `<circle cx="300" cy="300" r="40" fill="#fff6c8" stroke="none"/><path d="M60 520 Q160 470 240 500 Q300 470 360 500 L360 610 L60 610Z" fill="#7cc864" stroke="none"/>`}
+      <path d="M210 230 L210 610 M60 420 L360 420" stroke-width="8"/>
+      <rect x="40" y="210" width="340" height="24" rx="8" fill="#8a5a34"/>
+      <path d="M20 200 Q60 420 30 640 L90 640 Q70 420 100 200Z M400 200 Q360 420 390 640 L330 640 Q350 420 320 200Z" fill="${gece ? "#6a4a6a" : "#e8a24a"}"/>
+      <!-- tablo -->
+      <rect x="560" y="260" width="200" height="160" fill="#f4f1ea"/><rect x="574" y="274" width="172" height="132" fill="${gece ? "#5a6a8a" : "#9ad0e8"}"/>
+      <path d="M574 406 L640 330 L690 380 L720 350 L746 406Z" fill="${gece ? "#3a5a4a" : "#5aa05a"}"/>
+      <!-- tavan lambası -->
+      <line x1="540" y1="-300" x2="540" y2="90"/><path d="M460 150 Q540 70 620 150Z" fill="${gece ? "#8a8aa0" : "#f2c744"}"/>
+      <!-- zemin -->
+      <rect x="-300" y="1400" width="1680" height="700" fill="${gece ? "#5a4636" : "#c9a070"}"/>
+      <g stroke="${gece ? "#4a3828" : "#b08a5e"}" stroke-width="4">${Array.from({ length: 6 }, (_, i) => `<line x1="-300" y1="${1460 + i * 80}" x2="1380" y2="${1460 + i * 80}"/>`).join("")}</g>
+      <ellipse cx="540" cy="1700" rx="460" ry="70" fill="${gece ? "#6a4a6a" : "#d86a5a"}" opacity=".9"/>
+    </g>`;
+  }
+  // gündüz odası: arkada yatak (bazalı), komodin
+  function odaYatak(gece, cokme = 0) {
+    return `<g id="odaYatak" stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
+      <path d="M180 1400 L180 1020 Q180 960 240 960 L840 960 Q900 960 900 1020 L900 1400Z" fill="#8a5a34"/>
+      <path d="M220 1360 L220 1040 Q220 1000 260 1000 L820 1000 Q860 1000 860 1040 L860 1360Z" fill="#a06a40"/>
+      <rect x="150" y="1300" width="780" height="140" rx="16" fill="#7a4a2a"/>
+      <g stroke-width="4"><rect x="190" y="1330" width="330" height="80" rx="8" fill="#8e5a34"/><rect x="560" y="1330" width="330" height="80" rx="8" fill="#8e5a34"/></g>
+      <path d="M150 1300 Q540 ${1250 + cokme * 120} 930 1300 L930 1240 Q540 ${1180 + cokme * 120} 150 1240Z" fill="#f4f1ea"/>
+      <rect x="230" y="1170" width="250" height="90" rx="40" fill="#fff"/><rect x="600" y="1170" width="250" height="90" rx="40" fill="#fff"/>
+      <path d="M150 1260 Q540 ${1210 + cokme * 120} 930 1260 L930 1320 Q540 ${1290 + cokme * 120} 150 1320Z" fill="${gece ? "#9a6aa8" : "#d86a7a"}"/>
+    </g>
+    <g transform="translate(1000 1400)" stroke="#2a1a10" stroke-width="5"><rect x="-80" y="-200" width="160" height="200" fill="#8a5a34"/><rect x="-64" y="-180" width="128" height="70" rx="6" fill="#a06a40"/>
+      <path d="M-20 -200 L-30 -260 L30 -260 L20 -200Z M-50 -300 L50 -300 L30 -260 L-30 -260Z" fill="${gece ? "#c9b060" : "#f2c744"}"/></g>`;
+  }
+  // gece yatağı (önden, büyük): yorgan ve ayakucu karakterlerin önünde, başlık arkada
+  function geceBaslik() {
+    return `<g stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
+      <path d="M120 1300 L120 860 Q120 780 200 780 L880 780 Q960 780 960 860 L960 1300Z" fill="#7a4a2a"/>
+      <path d="M170 1260 L170 880 Q170 830 220 830 L860 830 Q910 830 910 880 L910 1260Z" fill="#9a6238"/>
+      <g id="geceYastik"><rect x="230" y="1010" width="270" height="110" rx="50" fill="#f4f1ea"/><rect x="580" y="1010" width="270" height="110" rx="50" fill="#f4f1ea"/></g>
+    </g>`;
+  }
+  function geceOn() {
+    return `<g stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
+      <path id="geceYorgan" fill="#9a6aa8"/>
+      <g id="geceYorganDesen" fill="#c9a0d8" stroke="none"></g>
+      <path id="geceAyakucu" fill="#7a4a2a"/>
+      <g id="geceBacak" fill="#5a3a22"><rect id="geceBacakS" x="140" width="40" height="80"/><rect id="geceBacakG" x="900" width="40" height="80"/></g>
+      <g id="geceToz" fill="#e8d8b0" stroke="none" opacity="0"></g>
+      <g id="geceGicirti" opacity="0" font-family="Baloo 2 ExtraBold, DejaVu Sans" font-weight="800" font-size="56" fill="#fff" stroke="#2a1a10" stroke-width="8" paint-order="stroke">
+        <text x="110" y="1240" transform="rotate(-12 110 1240)">gıcırt</text><text x="820" y="1220" transform="rotate(10 820 1220)">gıcırt</text></g>
+    </g>`;
+  }
+  // yer döşeği sahnesi: arkada boş baza, önde yerde döşek
+  function dosekOn() {
+    return `<g stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
+      <path d="M40 1700 Q540 1680 1040 1700 L1060 1880 Q540 1910 20 1880Z" fill="#e8d8b0"/>
+      <path id="dosekYorgan" d="M70 1640 Q300 1590 540 1612 Q780 1590 1010 1640 L1040 1830 Q540 1860 40 1830Z" fill="#d8784a"/>
+      <g fill="#f2b080" stroke="none">${Array.from({ length: 14 }, (_, i) => `<circle cx="${120 + (i % 7) * 130}" cy="${1680 + Math.floor(i / 7) * 70}" r="16"/>`).join("")}</g>
+    </g>`;
+  }
+
+  window.cagriKur = (ids, sahne) => {
+    const goster = (id, v) => { const e = el(id); if (e) e.style.display = v ? "" : "none"; };
+    goster("arkaCagri", SAHNELER.includes(sahne)); goster("onCagri", SAHNELER.includes(sahne));
+    if (!SAHNELER.includes(sahne)) return;
+    const arka = el("arkaCagri"), on = el("onCagri");
+    if (sahne === "cagri_ofis") { arka.innerHTML = ofisArka(); on.innerHTML = ofisOn(); }
+    if (sahne === "ev_oda") { arka.innerHTML = odaArka(false) + odaYatak(false); on.innerHTML = ""; }
+    if (sahne === "ev_gece") { arka.innerHTML = odaArka(true) + geceBaslik(); on.innerHTML = geceOn(); }
+    if (sahne === "ev_dosek") {
+      arka.innerHTML = odaArka(true) + `<g transform="translate(560 1318) scale(.62) translate(-540 -1300)">${odaYatak(true)}</g>` +
+        `<rect x="-300" y="-300" width="1680" height="2400" fill="#0a0a30" opacity=".18" stroke="none"/>`;
+      on.innerHTML = dosekOn();
+      arka.insertAdjacentHTML("beforeend", `<g stroke="#2a1a10" stroke-width="6"><rect x="200" y="1590" width="680" height="64" rx="30" fill="#fff"/></g>`);
+    }
+  };
+
+  // yataktaki kişi: baş yastıkta, gövde yorganın altında; dus: 0..1 kenardan yere düşme (yon -1 sol, 1 sağ)
+  function yataktaKoy(id, x, y, S, egim, dus, yon) {
+    const r = KARE_REF[id]; if (!r) return;
+    let tx = x, ty = y, rot = egim;
+    if (dus > 0) {   // kenardan kayar, yere yan yatar (gövde dışa doğru uzanır)
+      const u = yum(dus);
+      tx = x + yon * (190 * u + 50 * Math.sin(u * Math.PI));
+      ty = y + 600 * u * u - 110 * Math.sin(u * Math.PI);
+      rot = egim - yon * 80 * u;
+    }
+    r.bacakKok.forEach(b => b && (b.style.display = dus > 0.3 ? "" : "none"));   // yorganın altındayken bacaklar gizli
+    r.g.setAttribute("transform", `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${S})`);
+    r.g.style.opacity = 1;
+  }
+
+  window.cagriKare = (a, xi) => {
+    const S = a.sahne, e = a.efekt || {}, s = e.t ?? 0, ad = e.ad, R = KARE_REF;
+    if (S === "cagri_ofis") {
+      const sa = a.t * 0.05;
+      el("ofSaatY").setAttribute("transform", `rotate(${(sa * 360 / 12) % 360} 960 120)`);
+      el("ofSaatK").setAttribute("transform", `rotate(${(sa * 360) % 360} 960 120)`);
+      el("ofBitki").setAttribute("transform", `rotate(${Math.sin(a.t * 0.8) * 2})`);
+      el("ofBuhar").setAttribute("transform", `translate(0 ${-(a.t * 20) % 20})`);
+      el("ofBuhar").setAttribute("opacity", (0.5 + 0.3 * Math.sin(a.t * 2)).toFixed(2));
+      return 0;
+    }
+    if (S === "ev_gece") {
+      // yatak çökmesi: orta kısım yere doğru iner
+      const cok = ad === "yatak_cok" ? ar(0.35, 1.6, s) : ad === "dandik" ? 1 : 0;
+      const gicir = ad === "yatak_cok" && s > 0.3 && s < 1.7 || ad === "kimilda" || ad === "duruyor" || (ad === "sarsil_dus" && s < 1.7);
+      let sallan = 0;
+      if (ad === "kimilda") sallan = Math.sin(a.t * 7) * 5;
+      if (ad === "duruyor") sallan = Math.sin(a.t * 3.2) * 9;
+      if (ad === "sarsil_dus") sallan = Math.sin(a.t * 26) * 7 * (s < 1.68 ? 1 : 0);
+      const sag = cok * 230;
+      const ust = (x0, x1, y, cy) => `M${x0} ${y} Q540 ${cy} ${x1} ${y}`;
+      el("geceYorgan").setAttribute("d", `${ust(150, 930, 1180, 1150 + sag * 1.6)} L960 1460 Q540 ${1500 + sag * 0.4} 120 1460Z`);
+      el("geceAyakucu").setAttribute("d", `M100 1420 Q540 ${1390 + sag} 980 1420 L980 1640 Q540 ${1640 + sag * 0.3} 100 1640Z`);
+      el("geceBacakS").setAttribute("y", 1640); el("geceBacakG").setAttribute("y", 1640);
+      el("geceBacak").setAttribute("transform", `translate(0 ${-cok * 60}) scale(1 ${1 - cok * 0.6})`);
+      el("geceGicirti").setAttribute("opacity", gicir ? (0.6 + 0.4 * Math.abs(Math.sin(a.t * 9))).toFixed(2) : 0);
+      const yatakG = el("onCagri").firstElementChild;
+      yatakG.setAttribute("transform", `rotate(${sallan.toFixed(2)} 540 1640)`);
+      // kişiler: Hüseyin solda, hanım sağda
+      let dH = 0, dK = 0;
+      if (ad === "dus_iki") { dK = ar(0.35, 1.0, s); dH = ar(1.45, 2.1, s); }
+      if (ad === "dus_sirayla") { dK = ar(0.45, 1.05, s); dH = ar(1.65, 2.25, s); }
+      if (ad === "sarsil_dus") { dK = dH = ar(1.55, 2.1, s); }
+      const kayH = ad === "duruyor" ? Math.sin(a.t * 3.2) * 30 : ad === "kimilda" ? Math.sin(a.t * 7) * 10 : 0;
+      yataktaKoy("huseyin", 380 + kayH + cok * 70, 1065 + sag * 0.9 + (ad === "sarsil_dus" ? Math.abs(Math.sin(a.t * 26)) * -14 : 0), 0.5, sallan + cok * 14, dH, -1);
+      yataktaKoy("karisi", 700 - kayH - cok * 70, 1075 + sag * 0.9 + (ad === "sarsil_dus" ? Math.abs(Math.sin(a.t * 26 + 1)) * -14 : 0), 0.5, sallan - cok * 14, dK, 1);
+      // düşenler yorganın arkasından değil önünden görünür: düşerken karakter katmanını öne al
+      const kat = el("karakterler");
+      const onK = el("onCagri");
+      if ((dH > 0.25 || dK > 0.25) && onK.nextSibling !== null) {
+        // düşmeye başlayan kişiyi yorganın önüne taşı (kopya üretmeden): karakter katmanını on katmanın arkasına koy
+        el("geceDusus") || onK.insertAdjacentHTML("beforeend", `<g id="geceDusus"></g>`);
+      }
+      const dg = el("geceDusus");
+      if (dg) [["huseyin", dH], ["karisi", dK]].forEach(([id, d]) => {
+        const g = document.getElementById(id); if (!g) return;
+        if (d > 0.25 && g.parentNode !== dg) dg.appendChild(g);
+        if (d <= 0.25 && g.parentNode === dg) kat.appendChild(g);
+      });
+      // düşüşte toz
+      const toz = el("geceToz");
+      if (toz.children.length !== 16) toz.innerHTML = Array.from({ length: 16 }, () => `<ellipse rx="30" ry="16"/>`).join("");
+      const vurus = [];
+      if (ad === "dus_iki") vurus.push([1.0, 1], [2.1, -1]);
+      if (ad === "dus_sirayla") vurus.push([1.05, 1], [2.25, -1]);
+      if (ad === "sarsil_dus") vurus.push([2.1, 1], [2.1, -1]);
+      let tg = 0;
+      [...toz.children].forEach((c, j) => {
+        const v = vurus[j % Math.max(1, vurus.length)];
+        if (!v || s < v[0]) { c.setAttribute("opacity", 0); return; }
+        const u = Math.min(1, (s - v[0]) / 0.8), k = j / 16;
+        c.setAttribute("opacity", ((1 - u) * 0.8).toFixed(2));
+        c.setAttribute("cx", (540 + v[1] * 560 + (k - 0.5) * 300 * u).toFixed(1));
+        c.setAttribute("cy", (1720 - u * 60 * rnd(j)).toFixed(1));
+        if (s - v[0] < 0.25) tg = Math.max(tg, 14 * (1 - (s - v[0]) / 0.25));
+      });
+      toz.setAttribute("opacity", 1);
+      return tg;
+    }
+    if (S === "ev_dosek") {
+      const nefes = Math.sin(a.t * 1.2) * 4;
+      yataktaKoy("huseyin", 390, 1560 + nefes, 0.42, -4, 0, -1);
+      yataktaKoy("karisi", 690, 1566 - nefes, 0.42, 4, 0, 1);
+      return 0;
+    }
+    if (S === "ev_oda") {
+      // servisçi: "yalandan" yatağa bir göz atar, eğilip hemen doğrulur
+      if (ad === "yalandan" && R.servisci) {
+        const e2 = Math.sin(ar(0.1, 0.7, s) * Math.PI) * (s < 0.8 ? 1 : 0);
+        R.servisci.g.setAttribute("transform", R.servisci.g.getAttribute("transform") + ` rotate(${(-e2 * 12).toFixed(1)} 0 1200)`);
+      }
+      return 0;
+    }
+    return 0;
+  };
+})();
