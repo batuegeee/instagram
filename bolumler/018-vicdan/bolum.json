@@ -1,5 +1,5 @@
 {
- "baslik": "Vicdanımdan dolayı Gülşah'la birlikteyim",
+ "baslik": "Vicdanımdan dolayı G*****'la birlikteyim",
  "sahne": "studyo",
  "bosluk_kare": 0,
  "sahne_gecisi": false,
@@ -22,7 +22,7 @@
   {
    "bas": 0.2,
    "bit": 2.9,
-   "metin": "Vicdanımdan dolayı *Gülşah'la* birlikteyim!",
+   "metin": "Vicdanımdan dolayı G\\*\\*\\*\\*\\*'la *birlikteyim!*",
    "ust": true
   }
  ],
@@ -31,7 +31,7 @@
    "no": 1,
    "sahne": "studyo",
    "konusan": "sunucu",
-   "metin": "Ben sana sorsam, desem ki bir tarafta *Gülşah*, diğer tarafta *ailen*.",
+   "metin": "Ben sana sorsam, desem ki bir tarafta G\\*\\*\\*\\*\\*, diğer tarafta *ailen*.",
    "kamera": "genis",
    "efekt": "st_genc",
    "konum": {
@@ -194,6 +194,9 @@
    "ozel": {
     "gulsah": {
      "bak": "delikanli"
+    },
+    "delikanli": {
+     "bak": "sunucu"
     }
    }
   },

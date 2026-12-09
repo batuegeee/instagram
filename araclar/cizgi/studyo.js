@@ -81,7 +81,7 @@
   const katman = (r, on) => { const k = el(on ? "stKarOn" : "stKar"); if (r.g.parentNode !== k) k.appendChild(r.g); };
   function otur(r, x, ac = 34, egim = 0, sy = 0.5, yuk = 0) {
     katman(r, false);
-    r.g.setAttribute("transform", `translate(${x.toFixed(1)} ${(OTUR_Y + yuk).toFixed(1)}) rotate(${egim.toFixed(2)}) scale(${S})`);
+    r.g.setAttribute("transform", `translate(${x.toFixed(1)} ${(OTUR_Y + yuk).toFixed(1)}) rotate(${egim.toFixed(2)} 0 ${760 * S}) scale(${S})`);
     r.bacakKok.forEach(b => b && (b.style.display = ""));
     r.bacakKok[0].setAttribute("transform", `translate(-70 720)`); r.bacakKok[1].setAttribute("transform", `translate(70 720)`);
     r.bacakSol.uyluk.setAttribute("transform", `rotate(${ac}) scale(1 ${sy.toFixed(3)})`);
@@ -117,11 +117,16 @@
     // ---- varsayılan yerleşim ----
     const dX = ikinci ? 1700 : 1760, gX = ikinci ? 2260 : 2010;
     if (A) { otur(A, 750, 30); kucak(A, t, 0); }
-    if (H) { ayakta(H, ikinci ? 1060 : 1180); kolKoy(H.kolSol, -16, -70); kolS(H, 10, 20); }
+    if (H) { ayakta(H, ikinci ? 1060 : 380); kolKoy(H.kolSol, -16, -70); kolS(H, 10, 20); }
     if (D) { otur(D, dX, 40); kucak(D, t, 0); }
     if (G) { otur(G, gX, 30); kucak(G, t, 0.15); }
 
     // ---- hikâye hareketleri ----
+    if (ad === "st_dortlu" && G) {          // "Ne?": gövdesini ona doğru eğip yüzüne dikkatle bakar
+      const u = ar(0.0, 0.4, s), tit = Math.sin(t * 30) * 1.2 * u;
+      otur(G, gX - 40 * u, 30, -26 * u + tit, 0.5, 0);
+      kolKoy(G.kolSol, L2(-8, 20, u), L2(-44, -20, u)); kolS(G, L2(8, -6, u), L2(44, 30, u));
+    }
     if (ad === "st_oylemi" && G) {           // "Öyle mi?" → ayağa fırlar
       const u = ar(0.3, 0.75, s);
       if (u > 0) { ayakta(G, L2(gX, 1990, u), -6 * Math.sin(u * Math.PI)); kolKoy(G.kolSol, L2(-18, 40, u), L2(-62, 10, u)); kolS(G, L2(18, -10, u), L2(62, -10, u)); }
@@ -147,14 +152,14 @@
         sars = bog ? 5 : 0;
       } else {
         const u = ar(1.55, 1.85, s), kos = ar(1.8, 2.1, s);
-        ayakta(G, L2(dX + 110, 2140, u) + (s - 1.85 > 0 ? (s - 1.85) * 500 : 0), L2(-58, 10, u), t * 14, kos);
+        ayakta(G, L2(dX + 110, 1880, u) - (s - 1.85 > 0 ? (s - 1.85) * 500 : 0), L2(-58, -10, u), t * 14, kos);
         kolKoy(G.kolSol, L2(110, 30, u) + Math.sin(t * 14) * 30 * kos, 20); kolS(G, L2(120, -30, u) - Math.sin(t * 14) * 30 * kos, -20);
         otur(D, dX - 20, 40, L2(-14, -4, u), 0.5, -10); kolKoy(D.kolSol, L2(140, 30, u), 30); kolS(D, -60, -30);
       }
     }
     if (ad === "st_kac" && G && D) {         // stüdyoda koşarak kaçar, kameraların arasından
-      const x = 2265 + s * 560;
-      ayakta(G, x, 10, t * 14, 1);
+      const x = 1600 - s * 640;
+      ayakta(G, x, -10, t * 14, 1);
       kolKoy(G.kolSol, 30 + Math.sin(t * 14) * 34, 30); kolS(G, -30 - Math.sin(t * 14) * 34, -30);
       otur(D, dX - 20, 40, -4, 0.5, -10); kolKoy(D.kolSol, 30, 30); kolS(D, -40, -30);
     }
@@ -171,7 +176,7 @@
     const dort = (tepeX = 1885) => [
       { r: [0, 0, 1080, 1096], k: [tepeX, OTUR_Y + 120, 1.55] },
       { r: [0, 1108, 534, 812], k: [750, OTUR_Y + 160, 1.35] },
-      { r: [546, 1108, 534, 812], k: [ikinci ? 1060 : 1180, AYAK_Y + 160, 1.35] },
+      { r: [546, 1108, 534, 812], k: [ikinci ? 1060 : 380, AYAK_Y + 160, 1.35] },
     ];
     let P = [{ r: TAM, k: yakin(dX, OTUR_Y, 2.5, 40) }];
     if (ad === "st_genc") P = [{ r: TAM, k: yakin(dX, OTUR_Y, 2.5, 40) }];
@@ -179,8 +184,8 @@
     if (ad === "st_dortlu") P = dort();
     if (ad === "st_oylemi") P = s < 0.25 ? dort() : [{ r: TAM, k: [1890, 1120, 1.45] }];
     if (ad === "st_cek") P = [{ r: TAM, k: [1890, 1120, 1.45] }];
-    if (ad === "st_atil") P = [{ r: TAM, k: [L2(1890, 2060, ar(1.7, 2.4, s)), 1120, 1.45] }];
-    if (ad === "st_kac") P = [{ r: TAM, k: [Math.min(2950, 2060 + s * 560), 1120, 1.3] }];
+    if (ad === "st_atil") P = [{ r: TAM, k: [L2(1890, 1720, ar(1.7, 2.4, s)), 1120, 1.45] }];
+    if (ad === "st_kac") P = [{ r: TAM, k: [Math.max(1260, 1720 - s * 560), 1120, 1.3] }];
     if (ad === "st_anne") P = [{ r: TAM, k: yakin(750, OTUR_Y, 2.0) }];
     if (ad === "st_agla") P = [{ r: TAM, k: yakin(gGor, OTUR_Y, 2.0, -40) }];
     const genis = { r: TAM, k: [1520, 1060, 0.72] };
