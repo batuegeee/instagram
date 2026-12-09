@@ -54,7 +54,7 @@
     <rect x="-300" y="-300" width="1680" height="2400" fill="url(#suSpot)" stroke="none"/>
     <g style="mix-blend-mode:screen" stroke="none">
       <path id="spotKoni" d="M470 -300 L610 -300 L840 1740 L240 1740Z" fill="url(#suKoni)"/>
-      <ellipse cx="540" cy="1735" rx="330" ry="60" fill="url(#suHavuz)"/>
+      <ellipse id="spotHavuz" cx="540" cy="1735" rx="330" ry="60" fill="url(#suHavuz)"/>
       <g id="sahneToz" fill="#fff6dc" opacity=".7">${Array.from({ length: 30 }, (_, j) => `<circle r="${(1.4 + rnd(j) * 1.8).toFixed(1)}"/>`).join("")}</g>
     </g>`;
   }
@@ -209,6 +209,10 @@
   window.standupKare = (a, xi) => {
     const R = KARE_REF, e = a.efekt || {}, s = e.t ?? 0, ad = e.ad;
     if (a.sahne === "standup") {
+      // spot ışığı anlatıcıyı takip eder (ışık kaynağı tavanda sabit, koni ona doğru eğilir)
+      if (R.komedyen) { const dx = (xi("komedyen") - 540).toFixed(1);
+        el("spotKoni").setAttribute("d", `M470 -300 L610 -300 L${840 + +dx} 1740 L${240 + +dx} 1740Z`);
+        el("spotHavuz").setAttribute("transform", `translate(${dx} 0)`); }
       [...el("sahneToz").children].forEach((c, i) => {
         const u = (rnd(i) + a.t * (0.012 + rnd(i + 40) * 0.02)) % 1;
         c.setAttribute("cx", (440 + u * 200 + Math.sin(a.t * 0.8 + i) * 60 + (rnd(i + 3) - 0.5) * 260 * u).toFixed(1));

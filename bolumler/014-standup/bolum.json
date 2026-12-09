@@ -41,14 +41,14 @@
     "oglan",
     "komsu"
    ],
-   "konum": {
-    "komedyen": 540
-   },
    "esya": {
     "komedyen": "mikrofon"
    },
    "ifade": "sinsi",
-   "efekt": "tebessum"
+   "efekt": "tebessum",
+   "konum": {
+    "komedyen": 540
+   }
   },
   {
    "no": 2,
@@ -120,14 +120,14 @@
     "oglan",
     "komsu"
    ],
-   "konum": {
-    "komedyen": 540
-   },
    "esya": {
     "komedyen": "mikrofon"
    },
    "ifade": "normal",
-   "efekt": "tebessum"
+   "efekt": "tebessum",
+   "yuru": {
+    "komedyen": 380
+   }
   },
   {
    "no": 5,
@@ -184,9 +184,30 @@
   },
   {
    "no": 7,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "Bir *ben* diyorum,",
+   "kamera": "genis",
+   "poz": "mikrofon",
+   "gizli": [
+    "baba",
+    "oglan",
+    "komsu"
+   ],
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "ifade": "sinsi",
+   "efekt": "tebessum",
+   "yuru": {
+    "komedyen": 730
+   }
+  },
+  {
+   "no": 8,
    "sahne": "park",
    "konusan": "komedyen",
-   "metin": "Bir ben diyorum, bir *o* diyor.",
+   "metin": "bir *o* diyor.",
    "kamera": "genis",
    "esya": {
     "komedyen": null
@@ -209,7 +230,7 @@
    ]
   },
   {
-   "no": 8,
+   "no": 9,
    "sahne": "park",
    "konusan": "baba",
    "metin": "Abi, *benimkine* mi diyorsun?",
@@ -235,7 +256,7 @@
    ]
   },
   {
-   "no": 9,
+   "no": 10,
    "sahne": "park",
    "konusan": "komsu",
    "metin": "Yok, ben *benimkine* diyorum.",
@@ -258,7 +279,7 @@
    ]
   },
   {
-   "no": 10,
+   "no": 11,
    "sahne": "standup",
    "konusan": "komedyen",
    "metin": "İkimiz de *serbest* bıraktık.",
@@ -269,17 +290,17 @@
     "oglan",
     "komsu"
    ],
-   "konum": {
-    "komedyen": 540
-   },
    "esya": {
     "komedyen": "mikrofon"
    },
    "ifade": "mutlu",
-   "efekt": "tebessum"
+   "efekt": "tebessum",
+   "yuru": {
+    "komedyen": 470
+   }
   },
   {
-   "no": 11,
+   "no": 12,
    "sahne": "park",
    "konusan": "komedyen",
    "metin": "İkisi de *200 metre* gitti.",
@@ -310,7 +331,7 @@
    ]
   },
   {
-   "no": 12,
+   "no": 13,
    "sahne": "park",
    "konusan": "komedyen",
    "metin": "Bu golden'a *gel* dedi, geldi.",
@@ -336,7 +357,7 @@
    ]
   },
   {
-   "no": 13,
+   "no": 14,
    "sahne": "park",
    "konusan": "baba",
    "metin": "Ben gel dedim,",
@@ -360,7 +381,7 @@
    ]
   },
   {
-   "no": 14,
+   "no": 15,
    "sahne": "standup",
    "konusan": "komedyen",
    "metin": "*Sen gel lan* dedi!",
@@ -371,14 +392,14 @@
     "oglan",
     "komsu"
    ],
-   "konum": {
-    "komedyen": 540
-   },
    "esya": {
     "komedyen": "mikrofon"
    },
    "ifade": "kizgin",
-   "efekt": "kahkaha"
+   "efekt": "kahkaha",
+   "yuru": {
+    "komedyen": 640
+   }
   }
  ],
  "dogal": true
