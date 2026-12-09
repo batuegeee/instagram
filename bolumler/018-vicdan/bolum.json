@@ -1,0 +1,584 @@
+{
+ "baslik": "Vicdanımdan dolayı Gülşah'la birlikteyim",
+ "sahne": "studyo",
+ "bosluk_kare": 0,
+ "sahne_gecisi": false,
+ "dogal": true,
+ "kanca": false,
+ "karakterler": [
+  "anne",
+  "delikanli",
+  "gulsah",
+  "sunucu"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; TV programı kesiti, telif sahibine ait)",
+ "baslangic": {
+  "anne": 150,
+  "delikanli": 470,
+  "gulsah": 700,
+  "sunucu": 950
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 2.9,
+   "metin": "Vicdanımdan dolayı *Gülşah'la* birlikteyim!",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "studyo",
+   "konusan": "sunucu",
+   "metin": "Ben sana sorsam, desem ki bir tarafta *Gülşah*, diğer tarafta *ailen*.",
+   "kamera": "genis",
+   "efekt": "st_genc",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "delikanli": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "gulsah": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "ozel": {}
+  },
+  {
+   "no": 2,
+   "sahne": "studyo",
+   "konusan": "delikanli",
+   "metin": "Evet.",
+   "kamera": "genis",
+   "efekt": "st_genc",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "gulsah": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "ozel": {
+    "delikanli": {
+     "bak": "sunucu"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "studyo",
+   "konusan": "sunucu",
+   "metin": "*Kimi* seçersin?",
+   "kamera": "genis",
+   "efekt": "st_genc",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "delikanli": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "gulsah": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "ozel": {}
+  },
+  {
+   "no": 4,
+   "sahne": "studyo",
+   "konusan": "delikanli",
+   "metin": "*Ailemi.*",
+   "kamera": "genis",
+   "efekt": "st_ailemi",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "gulsah": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "ozel": {
+    "delikanli": {
+     "bak": "sunucu"
+    },
+    "gulsah": {
+     "bak": "delikanli"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "studyo",
+   "konusan": "gulsah",
+   "metin": "*Ne?*",
+   "kamera": "genis",
+   "efekt": "st_dortlu",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "delikanli": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "sok",
+   "poz": "dinlen",
+   "ozel": {
+    "gulsah": {
+     "bak": "delikanli"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "studyo",
+   "konusan": "gulsah",
+   "metin": "Öyle mi?",
+   "kamera": "genis",
+   "efekt": "st_oylemi",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "delikanli": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "dinlen",
+   "ozel": {
+    "gulsah": {
+     "bak": "delikanli"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "studyo",
+   "konusan": "delikanli",
+   "metin": "Evet.",
+   "kamera": "genis",
+   "efekt": "st_cek",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "gulsah": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "utanc",
+   "poz": "dinlen",
+   "ozel": {
+    "delikanli": {
+     "bak": "gulsah"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "studyo",
+   "konusan": "delikanli",
+   "metin": "*Bırak.*",
+   "kamera": "genis",
+   "efekt": "st_cek",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "gulsah": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "sok",
+   "poz": "dinlen",
+   "ozel": {
+    "delikanli": {
+     "bak": "gulsah"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "studyo",
+   "konusan": "gulsah",
+   "metin": "Gel buraya! Öyle be! *Buraya gel* buraya!",
+   "kamera": "genis",
+   "efekt": "st_atil",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "delikanli": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "dinlen",
+   "ozel": {
+    "gulsah": {
+     "bak": "delikanli"
+    },
+    "delikanli": {
+     "bak": "gulsah"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "studyo",
+   "konusan": "gulsah",
+   "metin": "Benden *ayrılıyorsun!*",
+   "kamera": "genis",
+   "efekt": "st_kac",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "delikanli": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "aglama",
+   "poz": "dinlen",
+   "ozel": {
+    "delikanli": {
+     "bak": "gulsah"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "studyo",
+   "konusan": "anne",
+   "metin": "Yazayım, arasın.",
+   "kamera": "genis",
+   "efekt": "st_anne",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "delikanli": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "gulsah": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "huzunlu",
+   "poz": "dinlen",
+   "ozel": {
+    "anne": {
+     "bak": "sunucu"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "studyo",
+   "konusan": "sunucu",
+   "metin": "Koştun, ayıldın, *bayıldın.*",
+   "kamera": "genis",
+   "efekt": "st_agla",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "delikanli": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "gulsah": {
+     "ifade": "aglama",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "ozel": {
+    "gulsah": {
+     "bak": "sunucu"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "studyo",
+   "konusan": "sunucu",
+   "metin": "Niye bu kadar *tepki* verdin?",
+   "kamera": "genis",
+   "efekt": "st_genis",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "delikanli": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "gulsah": {
+     "ifade": "aglama",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "ozel": {
+    "gulsah": {
+     "bak": "sunucu"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "studyo",
+   "konusan": "gulsah",
+   "metin": "E\\*\\*\\* abla, ben sevdiğim bir insanı bu kadar çok severken, onun için her şeyi göze alırken, onun böyle bir şey demesi beni *yıktı.*",
+   "kamera": "genis",
+   "efekt": "st_konus",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "delikanli": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "aglama",
+   "poz": "dinlen",
+   "ozel": {
+    "gulsah": {
+     "bak": "sunucu"
+    },
+    "delikanli": {
+     "bak": "gulsah"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "studyo",
+   "konusan": "delikanli",
+   "metin": "Ben senin *iyiliğin* için dedim.",
+   "kamera": "genis",
+   "efekt": "st_ikili",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "anne": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "gulsah": {
+     "ifade": "aglama",
+     "poz": "dinlen"
+    },
+    "sunucu": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "huzunlu",
+   "poz": "dinlen",
+   "ozel": {
+    "delikanli": {
+     "bak": "gulsah"
+    },
+    "gulsah": {
+     "bak": "delikanli"
+    }
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "studyo",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kapanis",
+   "konum": {
+    "anne": 150,
+    "delikanli": 470,
+    "gulsah": 700,
+    "sunucu": 950
+   },
+   "tepkiler": {
+    "gulsah": {
+     "ifade": "aglama",
+     "poz": "dinlen"
+    },
+    "delikanli": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   }
+  }
+ ]
+}

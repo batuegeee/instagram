@@ -4,8 +4,8 @@ from pathlib import Path
 from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, EFEKTLER, KARAKTER_X, KAFA_Y, AYAKTA_KAFA_Y, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
 
 FPS = 30
-KONUMLU_SAHNELER = ("ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi", "saloon", "standup", "park", "cagri_ofis", "cagri_bol", "ev_cocuk", "ev_mutfak", "ev_yatak", "ev_oda", "ev_gece", "ev_dosek")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
-SAHNE_OLCEK = {"salon": 0.8, "kisla": 0.6, "serif_ofisi": 0.85, "saloon": 0.72, "standup": 0.95, "park": 0.8, "cagri_ofis": 0.95, "cagri_bol": 1.0, "ev_cocuk": 0.8, "ev_mutfak": 0.8, "ev_yatak": 0.8, "ev_oda": 0.8, "ev_gece": 0.8, "ev_dosek": 0.8}   # geniş salon / kışla kalabalığında karakterler küçük çizilir (ayaklar yerde kalır); sahne.html ile aynı olmalı
+KONUMLU_SAHNELER = ("ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi", "saloon", "standup", "park", "cagri_ofis", "cagri_bol", "ev_cocuk", "ev_mutfak", "ev_yatak", "studyo", "ev_oda", "ev_gece", "ev_dosek")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
+SAHNE_OLCEK = {"salon": 0.8, "kisla": 0.6, "serif_ofisi": 0.85, "saloon": 0.72, "standup": 0.95, "park": 0.8, "cagri_ofis": 0.95, "cagri_bol": 1.0, "ev_cocuk": 0.8, "ev_mutfak": 0.8, "ev_yatak": 0.8, "studyo": 1.0, "ev_oda": 0.8, "ev_gece": 0.8, "ev_dosek": 0.8}   # geniş salon / kışla kalabalığında karakterler küçük çizilir (ayaklar yerde kalır); sahne.html ile aynı olmalı
 ZEMIN_Y = 1727                 # ayakta sahnelerde ayakların bastığı yükseklik
 BOSLUK_KARE = round(0.25 * FPS)  # replikler arası boşluk
 SON_KARE = 20                    # son replikten sonra tepki karesi
