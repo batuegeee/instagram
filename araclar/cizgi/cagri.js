@@ -50,8 +50,14 @@
       <rect x="640" y="1400" width="300" height="160" rx="10" fill="#b8956a"/><circle cx="790" cy="1480" r="10" fill="#6a4a2a"/>
       <!-- bilgisayar -->
       <g transform="translate(250 0)"><rect x="-150" y="1010" width="300" height="200" rx="14" fill="#2c2c34"/><rect x="-134" y="1026" width="268" height="168" rx="6" fill="#4fa0d8"/>
-        <g stroke="none" fill="#fff" opacity=".85"><rect x="-110" y="1046" width="140" height="14" rx="7"/><rect x="-110" y="1072" width="200" height="10" rx="5"/><rect x="-110" y="1092" width="170" height="10" rx="5"/>
+        <g id="ofEkranNormal" stroke="none" fill="#fff" opacity=".85"><rect x="-110" y="1046" width="140" height="14" rx="7"/><rect x="-110" y="1072" width="200" height="10" rx="5"/><rect x="-110" y="1092" width="170" height="10" rx="5"/>
           <g fill="#f2c744">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${-90 + i * 40} 1140) scale(.7)" d="M0 -22 L6 -7 22 -7 9 3 14 19 0 9 -14 19 -9 3 -22 -7 -6 -7Z"/>`).join("")}</g></g>
+        <g id="ofEkranUzgun" opacity="0"><rect x="-134" y="1026" width="268" height="168" rx="6" fill="#3a6a9a" stroke="none"/>
+          <g id="ofUzgunYuz"><circle cx="0" cy="1110" r="66" fill="#f2c744" stroke-width="5"/>
+          <path d="M-36 1086 L-14 1096 M36 1086 L14 1096" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="-24" cy="1106" r="8" fill="#2a1a10"/><circle cx="24" cy="1106" r="8" fill="#2a1a10"/>
+          <path d="M-30 1150 Q0 1124 30 1150" fill="none" stroke-width="7" stroke-linecap="round"/>
+          <path d="M-24 1118 Q-30 1134 -24 1140 Q-18 1134 -24 1118Z" fill="#7cc8f4" stroke-width="3"/></g></g>
         <rect x="-20" y="1210" width="40" height="60" fill="#2c2c34"/><rect x="-80" y="1266" width="160" height="26" rx="8" fill="#2c2c34"/></g>
       <rect x="380" y="1262" width="260" height="34" rx="8" fill="#e8e8ec"/>
       <!-- anket panosu, kalem, kupa -->
@@ -133,6 +139,13 @@
 
   // ---------------- BÖLÜNMÜŞ EKRAN: üstte ofis (Merve oturur), altta salon (Hüseyin koltukta) ----------------
   // ofis sandalyesi: oturan Merve'nin omuzlarının arkasında görünen arkalık
+  function bolSaat() {   // duvar saati: pencerenin sağındaki boş duvarda
+    return `<g transform="translate(1100 420)" stroke="#2a1a10" stroke-linecap="round">
+      <circle r="78" fill="#2c2c34" stroke-width="6"/><circle r="64" fill="#fbfaf6" stroke-width="3"/>
+      <g stroke-width="5">${Array.from({ length: 12 }, (_, i) => `<line x1="0" y1="-52" x2="0" y2="${i % 3 ? -46 : -40}" transform="rotate(${i * 30})"/>`).join("")}</g>
+      <line id="bolSaatY" x1="0" y1="6" x2="0" y2="-30" stroke-width="8"/><line id="bolSaatK" x1="0" y1="8" x2="0" y2="-46" stroke-width="5"/>
+      <line id="bolSaatS" x1="0" y1="12" x2="0" y2="-50" stroke="#d8403a" stroke-width="3"/><circle r="6" fill="#2a1a10"/></g>`;
+  }
   function ofisSandalye() {
     return `<g stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
       <rect x="350" y="975" width="380" height="330" rx="60" fill="#3a3f4a"/>
@@ -198,7 +211,7 @@
     if (sahne === "cagri_bol") {
       arka.innerHTML = `<clipPath id="bolUstKes"><rect x="0" y="0" width="1080" height="954"/></clipPath>
         <clipPath id="bolAltKes"><rect x="0" y="966" width="1080" height="954"/></clipPath>
-        <g clip-path="url(#bolUstKes)"><g id="bolUst">${ofisArka()}${ofisSandalye()}<g id="bolUstK"></g>${ofisOn()}</g></g>
+        <g clip-path="url(#bolUstKes)"><g id="bolUst">${ofisArka()}${bolSaat()}${ofisSandalye()}<g id="bolUstK"></g>${ofisOn()}</g></g>
         <g clip-path="url(#bolAltKes)"><g id="bolAlt">${salonArka()}${koltukArka()}<g id="bolAltK"></g>${koltukOn()}</g></g>
         <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>`;
       for (const id of UST) if (el(id)) el("bolUstK").appendChild(el(id));
@@ -260,17 +273,31 @@
         R[ustId].g.setAttribute("transform", "translate(540 880) scale(.74)");
         R[ustId].bacakKok.forEach(b => b && (b.style.display = "none"));
       }
-      if (altId) {   // müşteri koltukta yan yatar, bacak bacak üstüne atmış, üstteki ayağını sallar
+      // duvar saati: saniye ibresi tık tık ilerler
+      el("bolSaatS").setAttribute("transform", `rotate(${(Math.floor(a.t) * 6 + 120) % 360})`);
+      el("bolSaatK").setAttribute("transform", `rotate(${(a.t * 0.1 + 48) % 360})`);
+      el("bolSaatY").setAttribute("transform", `rotate(${(a.t / 120 + 305) % 360})`);
+      // müşteri kızınca operatörün ekranında üzgün surat belirir
+      const kiz = ak && ak.ifade === "kizgin" ? 1 : 0;
+      el("ofEkranUzgun").setAttribute("opacity", kiz); el("ofEkranNormal").setAttribute("opacity", kiz ? 0 : 0.85);
+      el("ofUzgunYuz").setAttribute("transform", `translate(0 ${(Math.sin(a.t * 3) * 3).toFixed(1)})`);
+      if (altId) {
+        // müşteri: önce koltukta bacak bacak üstüne atmış rahat oturur; "bacak_indir" ile bacağını indirip
+        // dik, gergin oturuşa geçer ("kizgin_otur" ve kapanışta bu oturuş sürer)
         const r = R[altId];
-        r.g.setAttribute("transform", "translate(490 252) rotate(-8) scale(.52)");
+        const u = ad === "bacak_indir" ? ar(0.1, 0.55, s) : (ad === "kizgin_otur" || ad === "kapanis") ? 1 : 0;
+        const L = (p, q) => p + (q - p) * u, sy = L(1, 0.5);   // oturuşta uyluk kameraya doğru: kısalır
+        const zip = ad === "bacak_indir" ? Math.sin(ar(0.1, 0.55, s) * Math.PI) * -18 : 0;   // indirirken hafifçe sıçrar
+        r.g.setAttribute("transform", `translate(${L(490, 500).toFixed(1)} ${(L(252, 262) + zip).toFixed(1)}) rotate(${L(-8, 1).toFixed(2)}) scale(.52)`);
         r.bacakKok.forEach(b => b && (b.style.display = ""));
-        const sallaA = Math.sin(a.t * 4.2) * 9;
-        r.bacakKok[0].setAttribute("transform", "translate(120 700)");
-        r.bacakSol.uyluk.setAttribute("transform", "rotate(-80)");
-        r.bacakSol.diz.setAttribute("transform", "translate(0 230) rotate(78)");
-        r.bacakKok[1].setAttribute("transform", "translate(150 660)");
-        r.bacakSag.uyluk.setAttribute("transform", "rotate(-96)");
-        r.bacakSag.diz.setAttribute("transform", `translate(0 230) rotate(${(62 + sallaA).toFixed(1)})`);
+        const sallaA = Math.sin(a.t * 4.2) * 9 * (1 - u);
+        const tik = u >= 1 ? Math.max(0, Math.sin(a.t * 9)) * 7 : 0;   // gergin oturuşta ayak sinirli sinirli yere vurur
+        r.bacakKok[0].setAttribute("transform", `translate(${L(120, -70).toFixed(1)} ${L(700, 720).toFixed(1)})`);
+        r.bacakSol.uyluk.setAttribute("transform", `rotate(${L(-80, 48).toFixed(1)}) scale(1 ${sy.toFixed(3)})`);
+        r.bacakSol.diz.setAttribute("transform", `translate(0 230) scale(1 ${(1 / sy).toFixed(3)}) rotate(${L(78, -48).toFixed(1)})`);
+        r.bacakKok[1].setAttribute("transform", `translate(${L(150, 70).toFixed(1)} ${L(660, 720).toFixed(1)})`);
+        r.bacakSag.uyluk.setAttribute("transform", `rotate(${L(-96, -48).toFixed(1)}) scale(1 ${sy.toFixed(3)})`);
+        r.bacakSag.diz.setAttribute("transform", `translate(0 230) scale(1 ${(1 / sy).toFixed(3)}) rotate(${(L(62, 48) + sallaA - tik).toFixed(1)})`);
       }
       return 0;
     }

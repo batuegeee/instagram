@@ -48,7 +48,7 @@ function refAl(g) {
       r: +e.querySelector("ellipse").getAttribute("rx") })),
     agiz: {}, dinlen: {}, acik: qa(".acik"), kizillik: q(".kizillik"), yanak: qa(".yanak"), ter: q(".ter"),
     gozyasi: q(".gozyasi"), damla: q(".damla"), buhar: q(".buhar"), puf1: q(".puf1"), puf2: q(".puf2"),
-    isaret: q(".isaret"), isaretYazi: q(".isaretYazi"),
+    isaret: q(".isaret"), isaretYazi: q(".isaretYazi"), ofke: q(".ofke"),
     kolSol: { ust: q(".kolSol .ust"), alt: q(".kolSol .alt"), parmak: q(".kolSol .parmak") },
     kolSag: { ust: q(".kolSag .ust"), alt: q(".kolSag .alt"), parmak: q(".kolSag .parmak") },
     baz: g.getAttribute("transform"),
@@ -79,6 +79,10 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   const f = ara(IFADE[gecis.ifade] || IFADE.normal, IFADE[d.ifade], gecis.k);
   const DG = typeof window !== "undefined" && window.DOGAL;   // gerçekçi mod: kızarma/buhar/işaret/zıplama yok, hareketler ölçülü
   if (DG) { f.kizil = 0; f.buhar = 0; f.isaret = 0; f.ter = 0; f.zipla = 0; f.salla = 0; f.gozOlcek = 1 + (f.gozOlcek - 1) * 0.35; f.egim *= 0.4; }
+  // gerçekçi öfke (doğal mod): kaş arası çatılır, alın ve burun kırışır, gözler kısılır, yüz hafif kızarır
+  const ofke = DG ? (d.ifade === "kizgin" ? (gecis.ifade === "kizgin" ? 1 : gecis.k) : gecis.ifade === "kizgin" ? 1 - gecis.k : 0) : 0;
+  if (r.ofke) r.ofke.setAttribute("opacity", ofke.toFixed(3));
+  if (ofke) { f.kapak = L(f.kapak, 0.16, ofke); f.altkapak = Math.max(f.altkapak, 0.12 * ofke); f.bebek = [f.bebek[0], f.bebek[1], L(f.bebek[2], 0.62, ofke)]; f.kas = [f.kas[0] + 4 * ofke, f.kas[1] + 4 * ofke]; }   // gözler açık ama sert bakar
   const pozAd = n => DG && n === "isaret" ? "anlat" : n;
   const p0 = POZ[pozAd(gecis.poz)] || POZ.dinlen, p1 = POZ[pozAd(d.poz)], kp = gecis.kp;
   const konusuyor = d.agiz !== "X" || d.m > 0.05;

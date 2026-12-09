@@ -610,24 +610,23 @@ const KARAKTERLER = {
     ekstra: `<path d="M-150 66 L-150 96 M150 66 L150 96" stroke="#c9c9d4" stroke-width="5"/><circle cx="-150" cy="102" r="9" fill="#e8e8f0" ${INCE}/><circle cx="150" cy="102" r="9" fill="#e8e8f0" ${INCE}/>`,
   },
   hasan: {
-    x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 160, kafaRy: 158, omuz: 150,
+    x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 150, kafaRy: 160, omuz: 146,
     kalca: 760, uyluk: 230, baldir: 210, pantolon: "#8fb0d4", ayakkabi: "#5a3424",
-    ten: "#e2a57c", tenKoyu: "#c8875e", gozR: 24, gozX: 60, gozY: -4, agizY: 114, agizOlcek: 0.9, kasRenk: "#b8b4b0",
+    ten: "#e2a57c", tenKoyu: "#c8875e", gozR: 28, gozX: 58, gozY: -6, agizY: 108, agizOlcek: 0.9, kasRenk: "#2a1a10",
     kol: "#9cbde0", kolKoyu: "#82a4c8",
     govde: (k) => `
-      <path ${CIZGI} d="M-134 212 Q-194 206 -216 286 Q-266 540 -218 780 L218 780 Q266 540 216 286 Q194 206 134 212 Q0 248 -134 212Z" fill="#9cbde0"/>
+      <path ${CIZGI} d="M-130 212 Q-190 206 -212 286 Q-260 540 -214 780 L214 780 Q260 540 212 286 Q190 206 130 212 Q0 248 -130 212Z" fill="#9cbde0"/>
       <g stroke="#3e5f8c" stroke-width="10" opacity=".55">${[-170, -110, -50, 50, 110, 170].map(x => `<line x1="${x}" y1="240" x2="${x * 1.04}" y2="776"/>`).join("")}</g>
       <path ${CIZGI} d="M-80 214 L-20 300 L0 236 L20 300 L80 214 Q0 246 -80 214Z" fill="#c8dcf0"/>
       <path d="M0 240 L0 780" stroke="#3e5f8c" stroke-width="5"/>
       <g fill="#f4f1ea" stroke="#3a2416" stroke-width="3"><circle cx="0" cy="360" r="9"/><circle cx="0" cy="470" r="9"/><circle cx="0" cy="580" r="9"/><circle cx="0" cy="690" r="9"/></g>
       <path ${INCE} d="M60 330 L150 330 L146 420 L64 420Z" fill="#b4cde8"/>`,
     sacArka: ``,
-    sacOn: `<path ${CIZGI} d="M-164 40 Q-176 -30 -150 -70 Q-136 -20 -140 40Z M164 40 Q176 -30 150 -70 Q136 -20 140 40Z" fill="#c4c0ba"/>
-      <path d="M-150 -60 Q-160 -10 -152 30 M150 -60 Q160 -10 152 30" stroke="#9a968f" stroke-width="5" fill="none"/>
-      <path d="M-60 -130 Q0 -150 60 -130" stroke="#fff" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round"/>
-      <g transform="translate(0 -6)"><circle ${INCE} cx="-60" cy="-4" r="44" fill="#ffffff" fill-opacity=".12"/><circle ${INCE} cx="60" cy="-4" r="44" fill="#ffffff" fill-opacity=".12"/><path d="M-16 -8 Q0 -16 16 -8" stroke="#3a2416" stroke-width="5" fill="none"/></g>`,
-    ekstra: `<path ${CIZGI} d="M-110 96 Q-60 60 0 76 Q60 60 110 96 Q118 126 80 120 Q40 132 0 106 Q-40 132 -80 120 Q-118 126 -110 96Z" fill="#8a847c"/>
-      <path d="M-70 92 Q-40 80 -10 88 M10 88 Q40 80 70 92" stroke="#b8b2aa" stroke-width="5" fill="none"/>`,
+    sacOn: `<path ${CIZGI} d="M-152 30 Q-170 -120 -70 -168 Q20 -200 110 -160 Q170 -120 154 30 Q146 -40 124 -70 Q100 -40 60 -96 Q30 -60 -20 -100 Q-60 -60 -110 -90 Q-140 -50 -152 30Z" fill="#3a2418"/>
+      <path d="M-40 -170 Q10 -196 70 -176" stroke="#5a3a28" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path ${INCE} d="M-152 30 L-150 80 Q-140 60 -138 30Z M152 30 L150 80 Q140 60 138 30Z" fill="#3a2418"/>`,
+    ekstra: `<path d="M-120 60 Q-110 170 0 186 Q110 170 120 60 Q100 130 0 140 Q-100 130 -120 60Z" fill="#3a2418" opacity=".22"/>
+      <path ${INCE} d="M-62 92 Q-30 76 0 84 Q30 76 62 92 Q40 100 0 94 Q-40 100 -62 92Z" fill="#3a2418"/>`,
   },
   huseyin: {
     x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 156, kafaRy: 160, omuz: 146,
@@ -947,6 +946,13 @@ function karakterSVG(id) {
       ${k.burun || `<path ${CIZGI} d="M0 10 Q-30 60 -22 78 Q0 92 22 78 Q30 60 0 10Z" fill="${k.tenKoyu}"/>`}
       <g class="agiz" transform="translate(0 ${k.agizY}) scale(${k.agizOlcek})">${agizlar(k)}</g>
       ${k.ekstra}
+      <g class="ofke" opacity="0" fill="none" stroke-linecap="round">
+        <path d="M-16 -88 Q-10 -66 -14 -44 M16 -88 Q10 -66 14 -44" stroke="${k.tenKoyu}" stroke-width="7"/>
+        <path d="M-60 -116 Q0 -128 60 -116 M-46 -134 Q0 -144 46 -134" stroke="${k.tenKoyu}" stroke-width="5" opacity=".8"/>
+        <path d="M-30 34 Q-22 26 -12 32 M30 34 Q22 26 12 32" stroke="${k.tenKoyu}" stroke-width="5"/>
+        <path d="M-52 56 Q-74 92 -70 ${k.agizY + 14} M52 56 Q74 92 70 ${k.agizY + 14}" stroke="${k.tenKoyu}" stroke-width="6" opacity=".85"/>
+        <ellipse cx="0" cy="20" rx="${(k.kafaRx || 152) - 10}" ry="${(k.kafaRy || 168) - 20}" fill="#d8403a" stroke="none" opacity=".12"/>
+      </g>
       ${k.sacOn}
       <g class="ter" opacity="0"><path ${INCE} d="M118 -110 Q100 -80 108 -66 Q120 -58 130 -68 Q136 -82 118 -110Z" fill="#8fd6ff"/></g>
       <g class="gozyasi" opacity="0">

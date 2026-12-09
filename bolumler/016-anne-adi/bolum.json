@@ -196,7 +196,8 @@
      "ifade": "soru",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "bacak_indir"
   },
   {
    "no": 9,
@@ -218,7 +219,8 @@
      "ifade": "normal",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 10,
@@ -240,7 +242,8 @@
      "ifade": "normal",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 11,
@@ -262,7 +265,8 @@
      "ifade": "soru",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 12,
@@ -284,7 +288,8 @@
      "ifade": "soru",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 13,
@@ -306,7 +311,8 @@
      "ifade": "normal",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 14,
@@ -328,7 +334,8 @@
      "ifade": "soru",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 15,
@@ -350,7 +357,8 @@
      "ifade": "normal",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 16,
@@ -372,7 +380,8 @@
      "ifade": "soru",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 17,
@@ -394,7 +403,8 @@
      "ifade": "soru",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 18,
@@ -416,7 +426,8 @@
      "ifade": "soru",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 19,
@@ -438,7 +449,8 @@
      "ifade": "soru",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 20,
@@ -460,7 +472,8 @@
      "ifade": "normal",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 21,
@@ -482,7 +495,8 @@
      "ifade": "kizgin",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 22,
@@ -504,7 +518,8 @@
      "ifade": "sok",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 23,
@@ -526,7 +541,8 @@
      "ifade": "sok",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 24,
@@ -548,7 +564,8 @@
      "ifade": "sok",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 25,
@@ -570,7 +587,8 @@
      "ifade": "kizgin",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 26,
@@ -592,7 +610,8 @@
      "ifade": "kizgin",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 27,
@@ -614,7 +633,8 @@
      "ifade": "sok",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 28,
@@ -636,7 +656,8 @@
      "ifade": "sok",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 29,
@@ -658,7 +679,8 @@
      "ifade": "sok",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 30,
@@ -680,7 +702,8 @@
      "ifade": "sok",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 31,
@@ -702,7 +725,8 @@
      "ifade": "sok",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 32,
@@ -724,7 +748,8 @@
      "ifade": "kizgin",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 33,
@@ -746,7 +771,8 @@
      "ifade": "kizgin",
      "poz": "telefon_kulak"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 34,
@@ -768,7 +794,8 @@
      "ifade": "sok",
      "poz": "masada"
     }
-   }
+   },
+   "efekt": "kizgin_otur"
   },
   {
    "no": 35,
