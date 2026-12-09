@@ -110,23 +110,36 @@
   },
   {
    "no": 4,
-   "sahne": "standup",
+   "sahne": "park",
    "konusan": "komedyen",
    "metin": "İkimiz de *aynı* cümleleri kullandık.",
    "kamera": "genis",
-   "poz": "mikrofon",
    "gizli": [
-    "baba",
-    "oglan",
-    "komsu"
+    "komedyen"
    ],
    "esya": {
-    "komedyen": "mikrofon"
+    "komedyen": null
    },
-   "ifade": "normal",
-   "efekt": "tebessum",
-   "yuru": {
-    "komedyen": 380
+   "efekt": "kopek_gelir",
+   "dis_ses": true,
+   "tepkiler": {
+    "baba": {
+     "ifade": "mutlu"
+    },
+    "komsu": {
+     "ifade": "mutlu"
+    },
+    "oglan": {
+     "ifade": "mutlu"
+    }
+   },
+   "ozel": {
+    "baba": {
+     "bak": "komsu"
+    },
+    "komsu": {
+     "bak": "baba"
+    }
    }
   },
   {
@@ -197,10 +210,10 @@
    "esya": {
     "komedyen": "mikrofon"
    },
-   "ifade": "sinsi",
-   "efekt": "tebessum",
-   "yuru": {
-    "komedyen": 730
+   "ifade": "mutlu",
+   "efekt": "kikir",
+   "konum": {
+    "komedyen": 540
    }
   },
   {
@@ -280,23 +293,33 @@
   },
   {
    "no": 11,
-   "sahne": "standup",
+   "sahne": "park",
    "konusan": "komedyen",
    "metin": "İkimiz de *serbest* bıraktık.",
    "kamera": "genis",
-   "poz": "mikrofon",
    "gizli": [
-    "baba",
-    "oglan",
-    "komsu"
+    "komedyen"
    ],
    "esya": {
-    "komedyen": "mikrofon"
+    "komedyen": null
    },
-   "ifade": "mutlu",
-   "efekt": "tebessum",
-   "yuru": {
-    "komedyen": 470
+   "efekt": "birak",
+   "dis_ses": true,
+   "tepkiler": {
+    "baba": {
+     "ifade": "sinsi"
+    },
+    "komsu": {
+     "ifade": "sinsi"
+    },
+    "oglan": {
+     "ifade": "mutlu"
+    }
+   },
+   "konum": {
+    "baba": 300,
+    "oglan": 470,
+    "komsu": 780
    }
   },
   {
@@ -309,11 +332,6 @@
     "komedyen": null
    },
    "dis_ses": true,
-   "konum": {
-    "baba": 300,
-    "oglan": 470,
-    "komsu": 780
-   },
    "efekt": "kac",
    "tepkiler": {
     "komsu": {
@@ -396,9 +414,30 @@
     "komedyen": "mikrofon"
    },
    "ifade": "kizgin",
+   "konum": {
+    "komedyen": 540
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "standup",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
    "efekt": "kahkaha",
-   "yuru": {
-    "komedyen": 640
+   "gizli": [
+    "baba",
+    "oglan",
+    "komsu"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "tepkiler": {
+    "komedyen": {
+     "ifade": "mutlu",
+     "poz": "mikrofon"
+    }
    }
   }
  ],

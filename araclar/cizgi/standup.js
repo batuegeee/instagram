@@ -25,8 +25,8 @@
       <pattern id="tugla2" width="150" height="70" patternUnits="userSpaceOnUse">
         <rect width="150" height="70" fill="#5c2c26"/><g stroke="#3a1a16" stroke-width="5" fill="none"><path d="M0 35 L150 35 M0 70 L150 70 M75 0 L75 35 M0 35 L0 70 M150 35 L150 70"/></g>
         <rect x="6" y="6" width="60" height="22" fill="#6a3430" opacity=".5"/><rect x="84" y="42" width="58" height="22" fill="#4e2420" opacity=".6"/></pattern>
-      <radialGradient id="suSpot" cx="540" cy="980" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
-      <linearGradient id="suKoni" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff2cf" stop-opacity=".05"/></linearGradient>
+      <radialGradient id="suSpot" cx="540" cy="980" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+      <linearGradient id="suKoni" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2cf" stop-opacity=".7"/><stop offset="1" stop-color="#fff2cf" stop-opacity=".05"/></linearGradient>
       <radialGradient id="suHavuz"><stop offset="0" stop-color="#fff0c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient>
       <filter id="neonIsik" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <linearGradient id="suPerde" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a0a12"/><stop offset=".5" stop-color="#7a1626"/><stop offset="1" stop-color="#3a0a12"/></linearGradient>
@@ -53,6 +53,12 @@
     </g>
     <rect x="-300" y="-300" width="1680" height="2400" fill="url(#suSpot)" stroke="none"/>
     <g style="mix-blend-mode:screen" stroke="none">
+      <defs><radialGradient id="suPembe"><stop offset="0" stop-color="#ff5fa8" stop-opacity=".38"/><stop offset="1" stop-color="#ff5fa8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="suMavi"><stop offset="0" stop-color="#4fb8ff" stop-opacity=".34"/><stop offset="1" stop-color="#4fb8ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="suSicak"><stop offset="0" stop-color="#ffb860" stop-opacity=".22"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient></defs>
+      <ellipse id="renkPembe" cx="40" cy="700" rx="520" ry="760" fill="url(#suPembe)"/>
+      <ellipse id="renkMavi" cx="1040" cy="760" rx="520" ry="760" fill="url(#suMavi)"/>
+      <ellipse cx="540" cy="1100" rx="700" ry="520" fill="url(#suSicak)"/>
       <path id="spotKoni" d="M470 -300 L610 -300 L840 1740 L240 1740Z" fill="url(#suKoni)"/>
       <ellipse id="spotHavuz" cx="540" cy="1735" rx="330" ry="60" fill="url(#suHavuz)"/>
       <g id="sahneToz" fill="#fff6dc" opacity=".7">${Array.from({ length: 30 }, (_, j) => `<circle r="${(1.4 + rnd(j) * 1.8).toFixed(1)}"/>`).join("")}</g>
@@ -73,7 +79,7 @@
       ${kisi(890, "#7a2034", `<g class="atkuyrugu"><path ${C} d="M-20 -150 Q-60 -220 -10 -250 Q40 -240 30 -150Z" fill="#e8c068"/></g>`,
         `<path ${C} d="M-92 10 Q-98 -160 0 -164 Q98 -160 92 10 Q60 40 0 40 Q-60 40 -92 10Z" fill="#e8c068"/><path d="M-50 -120 Q-20 -40 -30 20 M30 -130 Q50 -50 40 24" stroke="#c99a40" stroke-width="5" fill="none"/><circle cx="4" cy="-150" r="16" fill="#c0304a" stroke="#2a1a10" stroke-width="4"/>`)}
     </g>
-    <defs><filter id="izKarart"><feColorMatrix type="matrix" values=".55 0 0 0 0  0 .5 0 0 0  0 0 .5 0 0  0 0 0 1 0"/></filter></defs>`;
+    <defs><filter id="izKarart"><feColorMatrix type="matrix" values=".74 0 0 0 0  0 .7 0 0 0  0 0 .72 0 0  0 0 0 1 0"/></filter></defs>`;
   }
 
   // ---------------- PARK ----------------
@@ -218,7 +224,7 @@
         c.setAttribute("cx", (440 + u * 200 + Math.sin(a.t * 0.8 + i) * 60 + (rnd(i + 3) - 0.5) * 260 * u).toFixed(1));
         c.setAttribute("cy", (-100 + u * 1800).toFixed(1));
       });
-      document.querySelectorAll("#arkaStandup .ampul").forEach((b, i) => b.setAttribute("opacity", (0.75 + 0.25 * Math.sin(a.t * 2 + i)).toFixed(2)));
+      document.querySelectorAll("#arkaStandup .ampul").forEach((b, i) => b.setAttribute("opacity", (0.85 + 0.15 * Math.sin(a.t * 2 + i)).toFixed(2)));
       // izleyiciler: dinlerken hafif kıpırdar, espride güler (omuzlar sarsılır, kafa geri gider)
       const gul = ad === "kahkaha" ? Math.min(1, s / 0.15) * (s < 2.2 ? 1 : Math.max(0, 1 - (s - 2.2) / 0.6)) : ad === "tebessum" ? Math.max(0, Math.sin(Math.min(1, s / 1.4) * Math.PI)) * 0.55 : 0;
       document.querySelectorAll("#izleyiciler .izleyici").forEach((z, i) => {
@@ -228,6 +234,19 @@
         z.querySelector(".izKafa").setAttribute("transform", `translate(0 ${(-sars).toFixed(1)}) rotate(${kafaAci.toFixed(1)} 0 30)`);
         const at = z.querySelector(".atkuyrugu"); if (at) at.setAttribute("transform", `rotate(${(Math.sin(a.t * 3) * 4 + sars * 0.8).toFixed(1)} 0 -150)`);
       });
+      el("renkPembe").setAttribute("opacity", (0.8 + 0.2 * Math.sin(a.t * 0.9)).toFixed(2));
+      el("renkMavi").setAttribute("opacity", (0.8 + 0.2 * Math.sin(a.t * 0.9 + 2)).toFixed(2));
+      const kd = R.komedyen;
+      const kGul = ad === "kahkaha" ? Math.min(1, s / 0.2) : ad === "kikir" ? ar(0.9, 1.1, s) : 0;
+      if (kd && kGul > 0) {   // anlatıcı da güler: ağız açık kahkaha, gözler kısılır, kafa hafif geri ve sarsılır
+        for (const [ad2, e2] of Object.entries(kd.agiz)) e2.setAttribute("opacity", ad2 === "A" ? 1 : 0);
+        for (const e2 of Object.values(kd.dinlen)) e2.setAttribute("opacity", 0);
+        const ac = 0.6 + 0.5 * Math.abs(Math.sin(a.t * 13));
+        for (const e2 of kd.acik) e2.setAttribute("transform", `scale(1 ${(0.55 + 0.65 * ac * kGul).toFixed(3)})`);
+        for (const gz of kd.gozler) gz.kapak.setAttribute("height", (gz.r * 2 * 0.55 * kGul + 4).toFixed(1));
+        const tr = kd.kafa.getAttribute("transform") || "";
+        kd.kafa.setAttribute("transform", tr + ` rotate(${(-5 * kGul).toFixed(1)} 0 160) translate(0 ${(-Math.abs(Math.sin(a.t * 13)) * 7 * kGul).toFixed(1)})`);
+      }
       return 0;
     }
     if (a.sahne !== "park") return 0;
@@ -265,6 +284,10 @@
       oglanYerlestir({ x: ox, y: zemin, s: 1 }, a.t * 14, Math.abs(Math.sin(a.t * 14)) * 6);
       kosKol(og, a.t * 14);
       kopek = { x: ox - yon * 260, y: zemin, olc: 0.62, yon, durum: "kos" };
+    }
+    if (ad === "birak") {
+      kopek = { x: 650, y: zemin, olc: 0.62, yon: 1, durum: "dur" };
+      if (og) oglanYerlestir({ x: 470, y: zemin, s: 1 }, null, Math.abs(Math.sin(a.t * 6)) * 8);
     }
     if ((ad === "kac" || ad === "gel" || ad === "uzakta") && og) {
       const u = ad === "kac" ? ar(0.1, 1.7, s) : 1;

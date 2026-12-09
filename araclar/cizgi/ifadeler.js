@@ -112,7 +112,7 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
 
   // Efektler
   r.kizillik.setAttribute("opacity", f.kizil * (0.85 + 0.15 * Math.sin(t * 8)));
-  for (const y of r.yanak) y.setAttribute("opacity", f.yanak);
+  for (const y of r.yanak) y.setAttribute("opacity", f.yanak * 0.5);   // yanak kızarıklığı hafif
   r.ter.setAttribute("opacity", f.ter ? 1 : 0);
   r.ter.setAttribute("transform", `translate(0 ${(t * 40) % 30})`);
   r.gozyasi.setAttribute("opacity", f.gozyasi ? 1 : 0);

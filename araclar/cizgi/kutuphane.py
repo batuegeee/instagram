@@ -5,7 +5,7 @@ IFADELER = ["normal", "kizgin", "sok", "goz_devir", "yan_bakis", "sinsi", "utanc
 POZLAR = ["dinlen", "isaret", "eller_havada", "belde", "yuz_kapat", "el_salla",
           "kafa_kasi", "kollar_bagli", "telefona_bak", "telefon_kulak", "atar", "omza_el", "yalvar", "dur_isareti", "cep", "masaya_yaslan", "mikrofon"]
 KAMERALAR = ["genis", "yakin", "sarsinti", "iki", "takip", "dolly"]
-EFEKTLER = ["kaza", "durdurma", "kapanis", "vurgu", "kar_yuruyus", "giris", "ayakkabi_vur", "tokat_kaldir", "sise_vur", "sarhos_kalk", "oraya", "kov", "yuru", "fotr", "yumruk", "at1", "at2", "park_giris", "kopek_gelir", "kaz", "kovala", "kac", "gel", "uzakta", "kahkaha", "tebessum"]  # konuşmasız özel sahneler
+EFEKTLER = ["kaza", "durdurma", "kapanis", "vurgu", "kar_yuruyus", "giris", "ayakkabi_vur", "tokat_kaldir", "sise_vur", "sarhos_kalk", "oraya", "kov", "yuru", "fotr", "yumruk", "at1", "at2", "park_giris", "kopek_gelir", "kaz", "kovala", "kac", "gel", "uzakta", "kahkaha", "tebessum", "kikir", "birak"]  # konuşmasız özel sahneler
 ESYALAR = ["dondurma_kutusu", "fasulye_kutusu", "telefon", "telefon_mavi_tik", "telefon_emoji", "kulak_telefonu", "ceza_defteri", "telefon_arama", "ayakkabi_kulak", "sise", "sise_kirik", "mikrofon"]  # sol elde tutulan eşyalar
 
 # Sahnedeki yatay konum (kamera yakınlaşması için)
