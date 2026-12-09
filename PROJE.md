@@ -102,3 +102,10 @@ Kanal sahibi örnekleri gördü, "yedekte dursun" dedi. Dosyalar: `araclar/yedek
 - Ara yazıda `"ust": true` verilirse başlık videonun üstünde sabit durur.
 - Odada duvarda asılı BİM poşeti (poşet içinde poşet) var.
 - Çekim, pencere ve yağan kar görünsün diye orta mesafeden yapılır (dolly zoom 1,03–1,26); `"sarsinti": true` dolly planına sarsıntı ekler.
+
+## Stand-up formatı (014 ve sonrası)
+- **Anlatıcı (komedyen) sabit karakterdir**, sonraki stand-up videolarında da aynı kalır: orta yaşlı, tombul yanaklı, tepesi kel, yanlarda kırlaşmış saç, kısa bıyık ve kısa (uzun olmayan) sakal, tuğla rengi kazak. Kıyafeti istenirse değişebilir.
+- Anlatıcı sahnede yürümez, ortada sabit durur; videoda en fazla 2–3 kez görünür ve araya izleyiciye gülme anları girer.
+- **Hikâyedeki karakterler her videoda hikâyeye göre değişir**; her zaman sakallı olmaları gerekmez, anlatıcıya benzememeleri yeterli.
+- Gerçekçi hareket (`"dogal": true`): kızarma/buhar/işaret/zıplama yok, hareketler ölçülü.
+- Sahne geçişleri yumuşak (`"sahne_gecisi": true`); stand-up'ta "Başa saralım" kancası yok, "STAND UP" yazısı yok.
