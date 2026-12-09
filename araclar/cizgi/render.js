@@ -38,6 +38,7 @@ function gecisler(kareler) {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto("file://" + path.join(__dirname, "sahne.html"));
+  await p.evaluate(() => document.fonts.load("40px Baloo2EB"));
   await p.evaluate(d => { window.DOGAL = d; }, !!c.dogal);   // gerçekçi hareket modu (abartısız)
   await p.evaluate(([ids, s]) => kur(ids, s), [c.karakterler, c.sahne || "masa"]);
   const secili = bayrak === "--tek" ? tekler.split(",").map(Number) : c.kareler.map((_, i) => i);

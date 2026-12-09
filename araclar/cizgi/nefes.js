@@ -10,7 +10,7 @@
   const kolKoy = (k, ust, alt) => { k.ust.setAttribute("transform", `rotate(${ust.toFixed(1)})`); k.alt.setAttribute("transform", `translate(0 165) rotate(${alt.toFixed(1)})`); };
   const SAHNELER = ["ev_cocuk", "ev_mutfak", "ev_yatak"];
   const yazi = (id, x, y, metin, boy, renk, aci) => `<g id="${id}" opacity="0" transform="translate(${x} ${y})"><text x="0" y="0" text-anchor="middle" transform="rotate(${aci})"
-      font-family="Baloo 2 ExtraBold, DejaVu Sans" font-weight="800" font-size="${boy}" fill="${renk}" stroke="#2a1a10" stroke-width="10" paint-order="stroke">${metin}</text></g>`;
+      font-family="Baloo2EB, DejaVu Sans" font-weight="800" font-size="${boy}" fill="${renk}" stroke="#2a1a10" stroke-width="10" paint-order="stroke">${metin}</text></g>`;
 
   // ---------------- ortak: gece duvarı, pencere ----------------
   function geceOda(duvar, serit, zemin) {
@@ -52,7 +52,7 @@
         <g transform="translate(160 1180)"><circle cx="0" cy="40" r="46" fill="#b07a4a"/><circle cx="0" cy="-20" r="36" fill="#b07a4a"/><circle cx="-28" cy="-48" r="14" fill="#b07a4a"/><circle cx="28" cy="-48" r="14" fill="#b07a4a"/>
           <circle cx="-12" cy="-24" r="4" fill="#2a1a10"/><circle cx="12" cy="-24" r="4" fill="#2a1a10"/><ellipse cx="0" cy="-10" rx="10" ry="7" fill="#e8c8a0"/></g>
       </g>
-      <g id="cocukZ" font-family="Baloo 2 ExtraBold, DejaVu Sans" font-weight="800" fill="#cfe0ff" stroke="none">
+      <g id="cocukZ" font-family="Baloo2EB, DejaVu Sans" font-weight="800" fill="#cfe0ff" stroke="none">
         <text class="z" x="0" y="0" font-size="44">z</text><text class="z" x="0" y="0" font-size="56">z</text><text class="z" x="0" y="0" font-size="70">Z</text></g>
     </g>`;
   }
@@ -82,9 +82,9 @@
   function skalaSVG() {
     return `<!-- sinir skalası -->
       <g id="skala" opacity="0" transform="translate(300 600)">
-        <path d="M-200 60 Q-230 -40 -140 -110 Q-60 -190 60 -170 Q200 -150 214 -30 Q226 70 120 90 Q0 110 -120 96 Q-190 90 -200 60Z" fill="#fff"/>
+        <path d="M-222 60 Q-252 -90 -160 -176 Q-60 -246 60 -232 Q226 -212 240 -60 Q250 70 130 100 Q0 118 -130 104 Q-212 96 -222 60Z" fill="#fff"/>
         <circle cx="-150" cy="130" r="20" fill="#fff"/><circle cx="-120" cy="176" r="12" fill="#fff"/>
-        <text x="0" y="-110" text-anchor="middle" font-family="Baloo 2 ExtraBold, DejaVu Sans" font-weight="800" font-size="34" fill="#2a1a10" stroke="none">SİNİR SKALASI</text>
+        <text x="0" y="-136" text-anchor="middle" font-family="Baloo2EB, DejaVu Sans" font-weight="800" font-size="34" textLength="236" lengthAdjust="spacingAndGlyphs" fill="#2a1a10" stroke="none">SİNİR SKALASI</text>
         <g fill="none" stroke-width="36" stroke-linecap="butt">
           <path d="M-130 40 A130 130 0 0 1 -92 -52" stroke="#4fb04a"/><path d="M-92 -52 A130 130 0 0 1 0 -90" stroke="#f2c744"/>
           <path d="M0 -90 A130 130 0 0 1 92 -52" stroke="#f08a2a"/><path d="M92 -52 A130 130 0 0 1 130 40" stroke="#e0302a"/></g>
@@ -105,7 +105,7 @@
       <!-- su bardağı -->
       <g id="mutfakBardak" transform="translate(900 1290)"><path d="M-34 -110 L-28 0 L28 0 L34 -110Z" fill="#cfeaf8" opacity=".9"/><path id="mutfakSu" d="M-31 -70 L-28 0 L28 0 L31 -70Z" fill="#7cc8f4" opacity=".8" stroke="none"/></g>
       <!-- uçan video simgeleri -->
-      <g id="mutfakVideo" opacity="0"><rect x="-40" y="-28" width="80" height="56" rx="14" fill="#e8403a"/><path d="M-12 -14 L18 0 L-12 14Z" fill="#fff" stroke="none"/></g>
+      <g id="mutfakVideo" opacity="0"><rect x="-44" y="-44" width="88" height="88" rx="24" fill="#e8406a"/><path d="M-14 -20 L22 0 L-14 20Z" fill="#fff" stroke="none"/><text x="0" y="98" text-anchor="middle" font-family="Baloo2EB, DejaVu Sans" font-weight="800" font-size="50" fill="#fff" stroke="#2a1a10" stroke-width="9" paint-order="stroke">Reels</text></g>
       ${skalaSVG()}
       ${yazi("kitir1", 860, 820, "KITIR!", 64, "#f2c744", -10)}${yazi("kitir2", 900, 940, "KUTUR!", 58, "#f2c744", 8)}
       ${yazi("gluk1", 880, 800, "GLUK", 60, "#7cc8f4", -8)}${yazi("gluk2", 950, 900, "GLUK", 56, "#7cc8f4", 6)}${yazi("gluk3", 860, 700, "GLUK!", 68, "#7cc8f4", -4)}
