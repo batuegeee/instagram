@@ -5,12 +5,14 @@
  "sahne_gecisi": true,
  "karakterler": [
   "komedyen",
+  "baba",
   "oglan",
   "komsu"
  ],
  "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; stand-up kesiti, telif sahibine ait)",
  "baslangic": {
   "komedyen": 540,
+  "baba": 300,
   "oglan": 470,
   "komsu": 1400
  },
@@ -35,6 +37,7 @@
    "kamera": "genis",
    "poz": "mikrofon",
    "gizli": [
+    "baba",
     "oglan",
     "komsu"
    ],
@@ -59,20 +62,25 @@
    "dis_ses": true,
    "efekt": "park_giris",
    "konum": {
-    "komedyen": -150,
+    "baba": -150,
     "oglan": -20,
     "komsu": 1400
    },
    "yuru": {
-    "komedyen": 300,
+    "baba": 300,
     "oglan": 470
    },
-   "ifade": "mutlu",
    "tepkiler": {
     "oglan": {
      "ifade": "mutlu"
+    },
+    "baba": {
+     "ifade": "mutlu"
     }
-   }
+   },
+   "gizli": [
+    "komedyen"
+   ]
   },
   {
    "no": 3,
@@ -95,7 +103,10 @@
     "komsu": {
      "ifade": "mutlu"
     }
-   }
+   },
+   "gizli": [
+    "komedyen"
+   ]
   },
   {
    "no": 4,
@@ -105,6 +116,7 @@
    "kamera": "genis",
    "poz": "mikrofon",
    "gizli": [
+    "baba",
     "oglan",
     "komsu"
    ],
@@ -120,14 +132,14 @@
   {
    "no": 5,
    "sahne": "park",
-   "konusan": "komedyen",
+   "konusan": "baba",
    "metin": "Dur oğlum, *yapma* oğlum,",
    "kamera": "genis",
    "esya": {
     "komedyen": null
    },
    "konum": {
-    "komedyen": 300,
+    "baba": 300,
     "oglan": 470,
     "komsu": 780
    },
@@ -141,7 +153,10 @@
     "komsu": {
      "ifade": "sok"
     }
-   }
+   },
+   "gizli": [
+    "komedyen"
+   ]
   },
   {
    "no": 6,
@@ -159,10 +174,13 @@
     "oglan": {
      "ifade": "mutlu"
     },
-    "komedyen": {
+    "baba": {
      "ifade": "sok"
     }
-   }
+   },
+   "gizli": [
+    "komedyen"
+   ]
   },
   {
    "no": 7,
@@ -175,20 +193,25 @@
    },
    "dis_ses": true,
    "efekt": "kovala",
-   "ifade": "soru",
    "tepkiler": {
     "oglan": {
      "ifade": "mutlu"
     },
     "komsu": {
      "ifade": "soru"
+    },
+    "baba": {
+     "ifade": "soru"
     }
-   }
+   },
+   "gizli": [
+    "komedyen"
+   ]
   },
   {
    "no": 8,
    "sahne": "park",
-   "konusan": "komedyen",
+   "konusan": "baba",
    "metin": "Abi, *benimkine* mi diyorsun?",
    "kamera": "genis",
    "esya": {
@@ -198,7 +221,7 @@
    "poz": "isaret",
    "efekt": "uzakta",
    "ozel": {
-    "komedyen": {
+    "baba": {
      "bak": "komsu"
     }
    },
@@ -206,7 +229,10 @@
     "oglan": {
      "ifade": "mutlu"
     }
-   }
+   },
+   "gizli": [
+    "komedyen"
+   ]
   },
   {
    "no": 9,
@@ -220,13 +246,16 @@
    "ifade": "normal",
    "efekt": "uzakta",
    "tepkiler": {
-    "komedyen": {
+    "baba": {
      "ifade": "sok"
     },
     "oglan": {
      "ifade": "mutlu"
     }
-   }
+   },
+   "gizli": [
+    "komedyen"
+   ]
   },
   {
    "no": 10,
@@ -236,6 +265,7 @@
    "kamera": "genis",
    "poz": "mikrofon",
    "gizli": [
+    "baba",
     "oglan",
     "komsu"
    ],
@@ -259,7 +289,7 @@
    },
    "dis_ses": true,
    "konum": {
-    "komedyen": 300,
+    "baba": 300,
     "oglan": 470,
     "komsu": 780
    },
@@ -270,14 +300,19 @@
     },
     "oglan": {
      "ifade": "mutlu"
+    },
+    "baba": {
+     "ifade": "sok"
     }
    },
-   "ifade": "sok"
+   "gizli": [
+    "komedyen"
+   ]
   },
   {
    "no": 12,
    "sahne": "park",
-   "konusan": "komsu",
+   "konusan": "komedyen",
    "metin": "Bu golden'a *gel* dedi, geldi.",
    "kamera": "genis",
    "esya": {
@@ -285,20 +320,25 @@
    },
    "dis_ses": true,
    "efekt": "gel",
-   "ifade": "mutlu",
    "tepkiler": {
-    "komedyen": {
+    "baba": {
      "ifade": "soru"
     },
     "oglan": {
      "ifade": "mutlu"
+    },
+    "komsu": {
+     "ifade": "mutlu"
     }
-   }
+   },
+   "gizli": [
+    "komedyen"
+   ]
   },
   {
    "no": 13,
    "sahne": "park",
-   "konusan": "komedyen",
+   "konusan": "baba",
    "metin": "Ben gel dedim,",
    "kamera": "genis",
    "esya": {
@@ -314,7 +354,10 @@
     "oglan": {
      "ifade": "mutlu"
     }
-   }
+   },
+   "gizli": [
+    "komedyen"
+   ]
   },
   {
    "no": 14,
@@ -324,6 +367,7 @@
    "kamera": "genis",
    "poz": "mikrofon",
    "gizli": [
+    "baba",
     "oglan",
     "komsu"
    ],

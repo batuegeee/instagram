@@ -528,6 +528,26 @@ const KARAKTERLER = {
     sacOn: `<path ${CIZGI} d="M-150 0 Q-170 -80 -120 -130 Q-140 -170 -90 -160 Q-70 -200 -20 -176 Q10 -214 50 -178 Q100 -196 110 -150 Q160 -150 150 -90 Q176 -50 150 0 Q130 -60 100 -76 Q100 -40 70 -40 Q60 -80 20 -86 Q10 -50 -30 -54 Q-30 -90 -70 -86 Q-90 -50 -120 -40 Q-130 -20 -150 0Z" fill="#6a3a1a"/>`,
     ekstra: `<path d="M-24 150 Q0 160 24 150" stroke="#dba882" stroke-width="4" fill="none" opacity=".6"/>`,
   },
+  baba: {
+    x: 300, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 160, kafaRy: 156, omuz: 150,
+    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#6b6f78", ayakkabi: "#2a2a30",
+    ten: "#d9a07a", tenKoyu: "#bf845e", gozR: 24, gozX: 60, gozY: 0, agizY: 110, agizOlcek: 0.9, kasRenk: "#14100e",
+    kol: "#d89a2a", kolKoyu: "#b97f1c",
+    govde: (k) => `
+      <path ${CIZGI} d="M-142 212 Q-200 206 -222 290 Q-258 530 -212 780 L212 780 Q258 530 222 290 Q200 206 142 212 Q0 250 -142 212Z" fill="#d89a2a"/>
+      <path ${CIZGI} d="M-120 210 Q-150 250 -110 280 Q0 320 110 280 Q150 250 120 210 Q0 262 -120 210Z" fill="#b97f1c"/>
+      <path d="M-34 286 L-40 400 M34 286 L40 400" stroke="#f4f1ea" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="-40" cy="404" r="9" fill="#f4f1ea" stroke="#3a2416" stroke-width="3"/><circle cx="40" cy="404" r="9" fill="#f4f1ea" stroke="#3a2416" stroke-width="3"/>
+      <path ${CIZGI} d="M-130 560 L130 560 L150 700 L-150 700Z" fill="#c98c22"/>
+      <rect ${INCE} x="-214" y="740" width="428" height="40" rx="10" fill="#b97f1c"/>`,
+    sacArka: ``,
+    sacOn: `<g fill="#17120f" stroke="#3a2416" stroke-width="5">${[[-140, -40, 42], [-120, -100, 46], [-70, -140, 48], [-10, -158, 50], [50, -150, 48], [104, -120, 46], [140, -60, 42], [-40, -112, 40], [30, -116, 40]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>
+      <g fill="#2c241f" stroke="none">${[[-100, -120], [-20, -160], [60, -140], [120, -90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="14"/>`).join("")}</g>`,
+    ekstra: `<path d="M-156 20 Q-160 150 -70 200 Q0 226 70 200 Q160 150 156 20 Q140 110 96 150 Q60 176 0 178 Q-60 176 -96 150 Q-140 110 -156 20Z" fill="#17120f" opacity=".9"/>
+      <path d="M-60 88 Q-30 76 0 84 Q30 76 60 88 Q40 98 0 94 Q-40 98 -60 88Z" fill="#17120f"/>
+      <g fill="#fff" fill-opacity=".12" stroke="#1a1a1e" stroke-width="9"><circle cx="-60" cy="0" r="46"/><circle cx="60" cy="0" r="46"/></g>
+      <path d="M-14 -4 Q0 -14 14 -4 M-106 -6 L-154 -16 M106 -6 L154 -16" stroke="#1a1a1e" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+  },
   komsu: {
     x: 780, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 150, kafaRy: 162, omuz: 146,
     kalca: 760, uyluk: 230, baldir: 210, pantolon: "#4a6a9a", ayakkabi: "#5a3a22",

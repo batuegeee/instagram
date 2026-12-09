@@ -281,7 +281,7 @@
     }
     const kat = el("karakterler"), olcekAl = e => { const m = /scale\(([-\d.]+)/.exec(e.getAttribute("transform") || ""); return m ? Math.abs(+m[1]) : 1; };
     const uzak = id => id === "golden" ? (kopek && kopek.olc < 0.45) : id === "oglan" && og && olcekAl(og.g) < 0.3;
-    const sira = ["komsu", "komedyen", "oglan", "golden"].map(i => el(i)).filter(Boolean);
+    const sira = ["komsu", "baba", "oglan", "golden"].map(i => el(i)).filter(Boolean);
     [...sira.filter(e => uzak(e.id)), ...sira.filter(e => !uzak(e.id))].forEach(e => kat.appendChild(e));
     if (kopek) kopekCiz(kopek.x, kopek.y, kopek.olc, kopek.yon, kopek.durum, a.t); else el("golden").setAttribute("opacity", 0);
     tozIzi(toz.length ? toz : [null, null], toz.length ? s : -1);
