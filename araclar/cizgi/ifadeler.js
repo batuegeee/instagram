@@ -18,6 +18,7 @@ const IFADE = {
 const POZ = {
   dinlen:       { sol: [7, -6],  sag: [7, -6] },
   isaret:       { sol: [7, -6],  sag: [148, 30], sagParmak: 1, sallaSag: 6 },
+  anlat:        { sol: [7, -6],  sag: [34, 78], sallaSag: 2 },   // gerçekçi modda "isaret" yerine: el karşıya doğru açık
   eller_havada: { sol: [62, 84],   sag: [62, 84], salla: 5 },
   belde:        { sol: [42, -128], sag: [42, -128] },
   yuz_kapat:    { sol: [168, 112], sag: [168, 112] },
@@ -75,7 +76,10 @@ const ara = (a, b, k) => ({   // iki ifade arası yumuşak geçiş (sayısal ala
 // d: {agiz, m, ifade, poz, bak}, onceki: bir önceki ifade/poz adı ve geçiş oranı k (0..1)
 function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   const f = ara(IFADE[gecis.ifade] || IFADE.normal, IFADE[d.ifade], gecis.k);
-  const p0 = POZ[gecis.poz] || POZ.dinlen, p1 = POZ[d.poz], kp = gecis.kp;
+  const DG = typeof window !== "undefined" && window.DOGAL;   // gerçekçi mod: kızarma/buhar/işaret/zıplama yok, hareketler ölçülü
+  if (DG) { f.kizil = 0; f.buhar = 0; f.isaret = 0; f.ter = 0; f.zipla = 0; f.salla = 0; f.gozOlcek = 1 + (f.gozOlcek - 1) * 0.35; f.egim *= 0.4; }
+  const pozAd = n => DG && n === "isaret" ? "anlat" : n;
+  const p0 = POZ[pozAd(gecis.poz)] || POZ.dinlen, p1 = POZ[pozAd(d.poz)], kp = gecis.kp;
   const konusuyor = d.agiz !== "X" || d.m > 0.05;
 
   // Gözler: kırpma (karaktere göre faz kaydır), bakış yönü
@@ -96,7 +100,7 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   // Kaşlar
   const kx = r.kas1.getAttribute("transform").match(/translate\(([-\d.]+) ([-\d.]+)\)/);
   const k1x = r.kas1._x ?? (r.kas1._x = +kx[1]), ky = r.kas1._y ?? (r.kas1._y = +kx[2]);
-  const titre = d.ifade === "kizgin" ? Math.sin(t * 40) * 1.5 : 0;
+  const titre = d.ifade === "kizgin" && !DG ? Math.sin(t * 40) * 1.5 : 0;
   r.kas1.setAttribute("transform", `translate(${k1x} ${ky + f.kas[1] + titre}) rotate(${f.kas[0]})`);
   r.kas2.setAttribute("transform", `translate(${-k1x} ${ky + f.kas[1] + f.kas2Ek + titre}) scale(-1 1) rotate(${f.kas[0] + (f.kas2Ek ? -8 : 0)})`);
 
@@ -131,7 +135,7 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   const ritim = t * 3.3 + kendiX / 97;
   let egim = f.egim + Math.sin(t * 1.9 + kendiX) * 0.6 + kon * 0.8 * Math.sin(ritim - 0.7);   // kafa sabit, konuşurken çok hafif
   let dy = Math.sin(t * 3) * 0.8 + d.m * 5;   // hecelerle hafif baş onayı
-  if (d.ifade === "kizgin") egim += Math.sin(t * 30) * 2.5;
+  if (d.ifade === "kizgin" && !DG) egim += Math.sin(t * 30) * 2.5;
   if (gecis.k < 1 && f.zipla) dy -= Math.sin(gecis.k * Math.PI) * 40;
   const egik = d.egik || 0, don = d.don || 0;
   if (egik || don) {
@@ -144,6 +148,7 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   const s = gecis.s ?? 9;                                  // ifade değişiminden beri geçen sn
   const yon = bakX == null ? Math.sign(540 - kendiX) : Math.sign(bakX - kendiX); // muhataba doğru
   let gx = 0, gy = Math.sin(t * 1.6 + kendiX) * 2, gr = 0, olcY = 1;   // yalnızca hafif nefes
+  const gy0 = gy;
   switch (d.ifade) {
     case "sok": case "unlem": {
       const z = Math.abs(Math.sin(s * Math.PI * 2.4)) * 80 * Math.exp(-s * 2.2);
@@ -164,6 +169,7 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
     case "soru":
       gr += 6 * Math.sin(Math.min(1, s * 3) * Math.PI / 2); break;
   }
+  if (DG) { gx *= 0.25; gr *= 0.25; gy = gy0 + (gy - gy0) * 0.2; olcY = 1 + (olcY - 1) * 0.2; }   // ifade gövdeyi yalnızca hafifçe etkiler
   // Konuşurken gövde sallanmaz (kanal sahibinin isteği); yalnızca kafa hecelerle hafifçe oynar.
   if (d.poz === "masaya_yaslan") { gy += 60; olcY = .9; }
   // Atar: tepinerek zıplama ve gövdeyi savurma
@@ -177,7 +183,7 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
     b.setAttribute("transform", kd > 0 ? `${baz} scale(1 ${(1 - 0.63 * kd).toFixed(3)})` : baz);
   }
   const yuruyor = d.adim != null;
-  if (yuruyor) { gy -= Math.abs(Math.sin(d.adim)) * 16; gr += Math.sin(d.adim) * 3.5; }
+  if (yuruyor) { gy -= Math.abs(Math.sin(d.adim)) * (DG ? 7 : 16); gr += Math.sin(d.adim) * (DG ? 1 : 3.5); }
   // Bacaklar: yürürken sırayla kalkar (ön görünüşte adım), dururken düz
   const kaldir = (b, l) => {
     b.uyluk.setAttribute("transform", `translate(0 ${-l * 46}) scale(1 ${1 - l * 0.28})`);

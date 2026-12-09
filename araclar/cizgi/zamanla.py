@@ -177,5 +177,5 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
                                               SAHNE_OLCEK.get(sahne_r, 1.0)), "k": k})
         t = bit + ek
     return {"fps": fps, "toplam_kare": len(kareler), "arka_plan": bolum.get("arka_plan", "salon"),
-            "sahne": bolum.get("sahne", "masa"),
+            "sahne": bolum.get("sahne", "masa"), "dogal": bool(bolum.get("dogal")),
             "karakterler": bolum["karakterler"], "replikler": replikler, "kareler": kareler}

@@ -179,7 +179,7 @@
       const p = noktalar[j % 2], k = Math.floor(j / 2), gecikme = k * 0.07;
       if (!p || t - gecikme < 0) { c.setAttribute("opacity", 0); return; }
       const q = p.iz(t - gecikme), yas = Math.min(1, gecikme / 0.84);
-      c.setAttribute("opacity", ((1 - yas) * 0.75).toFixed(2));
+      c.setAttribute("opacity", k % 2 ? 0 : ((1 - yas) * 0.35).toFixed(2));
       c.setAttribute("cx", q.x.toFixed(1)); c.setAttribute("cy", (q.y - 10 - yas * 30).toFixed(1));
       c.setAttribute("transform", "");
       c.setAttribute("rx", (q.s * (40 + yas * 50)).toFixed(1)); c.setAttribute("ry", (q.s * (24 + yas * 26)).toFixed(1));
@@ -203,6 +203,8 @@
     }
   };
 
+  // koşan çocuğun kolları: dirsekten bükük, adımla ters sallanır
+  const kosKol = (og, f) => { kolKoy(og.kolSol, 18 + Math.sin(f) * 22, -70 + Math.sin(f) * 15); kolKoy(og.kolSag, 18 - Math.sin(f) * 22, -70 - Math.sin(f) * 15); };
   // ---------------- KARE KARE ----------------
   window.standupKare = (a, xi) => {
     const R = KARE_REF, e = a.efekt || {}, s = e.t ?? 0, ad = e.ad;
@@ -239,12 +241,11 @@
     };
 
     if (ad === "park_giris" && og) {   // oğlan heyecanla önden koşar, kollar havada
-      kolKoy(og.kolSol, 150 + Math.sin(a.t * 12) * 15, -20); kolKoy(og.kolSag, 150 + Math.cos(a.t * 12) * 15, -20);
     }
     if (ad === "kopek_gelir" && ks) {
       kopek = { x: xi("komsu") - 230, y: zemin, olc: 0.62, yon: -1, durum: xi("komsu") > 790 ? "yuru" : "dur" };
       tasma = true;
-      if (og) { const z = Math.abs(Math.sin(a.t * 9)) * 30; og.g.setAttribute("transform", og.g.getAttribute("transform").replace(/translate\(([-\d.]+) ([-\d.]+)\)/, (m, x, y) => `translate(${x} ${(+y - z).toFixed(1)})`)); kolKoy(og.kolSag, 95, -10); }
+      if (og) { const z = Math.abs(Math.sin(a.t * 5)) * 6; og.g.setAttribute("transform", og.g.getAttribute("transform").replace(/translate\(([-\d.]+) ([-\d.]+)\)/, (m, x, y) => `translate(${x} ${(+y - z).toFixed(1)})`)); kolKoy(og.kolSag, 95, -10); }
     }
     if (ad === "kaz") {   // oğlan da köpek de çimeni kazar, toprak fışkırır
       kopek = { x: 650, y: zemin, olc: 0.62, yon: -1, durum: "kaz" };
@@ -257,16 +258,16 @@
     if (ad === "kovala" && og) {   // oğlanla köpek birbirini kovalar: sağa sola koşturur
       const f = (a.t * 0.9) % 2, git = f < 1, u = yum(git ? f : 2 - f);
       const ox = L2(400, 760, u), yon = git ? 1 : -1;
-      oglanYerlestir({ x: ox, y: zemin, s: 1 }, a.t * 14, Math.abs(Math.sin(a.t * 14)) * 14);
-      kolKoy(og.kolSol, 150 + Math.sin(a.t * 14) * 20, -20); kolKoy(og.kolSag, 150 - Math.sin(a.t * 14) * 20, -20);
+      oglanYerlestir({ x: ox, y: zemin, s: 1 }, a.t * 14, Math.abs(Math.sin(a.t * 14)) * 6);
+      kosKol(og, a.t * 14);
       kopek = { x: ox - yon * 260, y: zemin, olc: 0.62, yon, durum: "kos" };
     }
     if ((ad === "kac" || ad === "gel" || ad === "uzakta") && og) {
       const u = ad === "kac" ? ar(0.1, 1.7, s) : 1;
       const p = derin(470, 560, u);
-      const zip = ad !== "kac" ? Math.abs(Math.sin(a.t * 7)) * 50 * p.s : Math.abs(Math.sin(a.t * 16)) * 20 * p.s;
+      const zip = ad !== "kac" ? Math.abs(Math.sin(a.t * 6)) * 22 * p.s : Math.abs(Math.sin(a.t * 16)) * 8 * p.s;
       oglanYerlestir(p, a.t * 16, zip);
-      kolKoy(og.kolSol, 150 + Math.sin(a.t * 16) * 20, -20); kolKoy(og.kolSag, 150 - Math.sin(a.t * 16) * 20, -20);
+      if (ad === "kac") kosKol(og, a.t * 16); else { kolKoy(og.kolSol, 10, -10); kolKoy(og.kolSag, 150 + Math.sin(a.t * 8) * 20, -20); }   // uzakta: tek elle el sallar
       if (ad === "kac") {
         const kp = derin(650, 610, u);
         kopek = { x: kp.x, y: kp.y, olc: 0.62 * kp.s, yon: 1, durum: "kos" };
