@@ -107,7 +107,7 @@
       <!-- uçan video simgeleri -->
       <g id="mutfakVideo" opacity="0"><rect x="-40" y="-28" width="80" height="56" rx="14" fill="#e8403a"/><path d="M-12 -14 L18 0 L-12 14Z" fill="#fff" stroke="none"/></g>
       ${skalaSVG()}
-      ${yazi("kitir1", 880, 840, "KITIR!", 70, "#f2c744", -10)}${yazi("kitir2", 980, 960, "KUTUR!", 62, "#f2c744", 8)}
+      ${yazi("kitir1", 860, 820, "KITIR!", 64, "#f2c744", -10)}${yazi("kitir2", 900, 940, "KUTUR!", 58, "#f2c744", 8)}
       ${yazi("gluk1", 880, 800, "GLUK", 60, "#7cc8f4", -8)}${yazi("gluk2", 950, 900, "GLUK", 56, "#7cc8f4", 6)}${yazi("gluk3", 860, 700, "GLUK!", 68, "#7cc8f4", -4)}
     </g>`;
   }

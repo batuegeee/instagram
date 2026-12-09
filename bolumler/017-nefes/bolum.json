@@ -585,6 +585,30 @@
      "poz": "mikrofon"
     }
    }
+  },
+  {
+   "no": 22,
+   "sahne": "standup",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kapanis",
+   "gizli": [
+    "koca",
+    "esi"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "tepkiler": {
+    "komedyen": {
+     "ifade": "mutlu",
+     "poz": "mikrofon"
+    }
+   }
   }
  ]
 }
