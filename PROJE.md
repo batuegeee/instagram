@@ -104,6 +104,8 @@ Kanal sahibi örnekleri gördü, "yedekte dursun" dedi. Dosyalar: `araclar/yedek
 - Çekim, pencere ve yağan kar görünsün diye orta mesafeden yapılır (dolly zoom 1,03–1,26); `"sarsinti": true` dolly planına sarsıntı ekler.
 
 ## Stand-up formatı (014 ve sonrası)
+- **KALICI (kanal sahibinin kararı): komik hikâye anlatıcısı videolarında anlatıcı karakter DEĞİŞMEZ.** `komedyen` (araclar/cizgi/karakterler.js) bütün bu videolarda aynen kullanılır; görünüşü sorulmadan değiştirilmez.
+- **Kapak fotoğrafı her zaman anlatıcılı kare:** sahnede spot altında mikrofonla anlatıcı (tercihen gülme/kahkaha anı), önde arkası dönük izleyiciler, kare yakınlaştırılmaz (yazı yüzü kapatmasın). Üstte bölüm başlığı (Baloo 2 ExtraBold, beyaz + siyah kenar, vurgu altın #F2C744, üstten 330 px), videoyla aynı renk ayarı. Çıktı: `cikti/kapak.jpg`.
 - **Anlatıcı (komedyen) sabit karakterdir**, sonraki stand-up videolarında da aynı kalır: orta yaşlı, tombul yanaklı, tepesi kel, yanlarda kırlaşmış saç, kısa bıyık ve kısa (uzun olmayan) sakal, tuğla rengi kazak. Kıyafeti istenirse değişebilir.
 - Anlatıcı sahnede yürümez, ortada sabit durur; videoda en fazla 2–3 kez görünür ve araya izleyiciye gülme anları girer.
 - **Hikâyedeki karakterler her videoda hikâyeye göre değişir**; her zaman sakallı olmaları gerekmez, anlatıcıya benzememeleri yeterli.
