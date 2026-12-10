@@ -24,9 +24,9 @@ PLANLAR = [
     # 1) açılış: ikisi birlikte topları çeviriyor
     dict(foto="02_acilis.png", tur="canli", bas=0.0, son=3.0, a=(384, 688, 768), b=(384, 600, 660)),
     # 2) Kerem: "Benimki daha hızlı döner" (AI klip)
-    dict(video="kerem", tur="canli", hiz=1.0, bas=3.0, son=5.9, a=(360, 640, 720), b=(360, 620, 660), egri="duz"),
+    dict(video="kerem", tur="canli", hiz=1.0, v_bas=1.6, bas=3.0, son=5.9, a=(360, 640, 720), b=(360, 620, 660), egri="duz"),
     # 3) Duru: "Vaaay! Bunları kim yapıyor ki?" (AI klip)
-    dict(video="duru", tur="canli", hiz=1.0, bas=5.9, son=9.0, a=(360, 640, 720), b=(360, 620, 660), egri="duz"),
+    dict(video="duru", tur="canli", hiz=1.0, v_bas=1.0, bas=5.9, son=9.0, a=(360, 640, 720), b=(360, 620, 660), egri="duz"),
     # 4) gece, yazıcıya gizlice bakış
     dict(foto="05_yazici.png", tur="canli", bas=9.0, son=12.15, a=(384, 760, 768), b=(384, 700, 640)),
     # 5) GERÇEK MAKİNELER: hızlı kesmeler — "Katman katman basıyor! Sihir gibi!"
