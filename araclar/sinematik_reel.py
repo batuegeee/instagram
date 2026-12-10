@@ -23,7 +23,7 @@ VURGU = (184, 243, 90)  # neon yeşil (topların rengi)
 
 
 def font(ad, boyut):
-    return ImageFont.truetype(FONT_DIR + ad, boyut)
+    return ImageFont.truetype(ad if "/" in ad else FONT_DIR + ad, boyut)
 
 
 # ---------------------------------------------------------------- renk ayarı
@@ -31,6 +31,12 @@ def grade(im: Image.Image, tur: str) -> Image.Image:
     a = np.asarray(im).astype(np.float32) / 255.0
     lum = a @ np.array([0.299, 0.587, 0.114], np.float32)
     lum = lum[..., None]
+    if tur == "yok":
+        return im
+    if tur == "canli":  # AI görselleri: hafif kontrast + doygunluk
+        a = lum + (a - lum) * 1.08
+        a = 0.5 + (a - 0.5) * 1.05
+        return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
     if tur == "gece":
         a = lum + (a - lum) * 0.55
         a = a * 0.62
@@ -147,7 +153,7 @@ def parcala(metin):
 
 
 def yazi_ciz(img, metin, y, boyut, t_ic, t_dis, kalinlik="InterDisplay-Bold.otf",
-             renk=(255, 255, 255), max_g=920, aralik=0):
+             renk=(255, 255, 255), max_g=920, aralik=0, vurgu=None):
     """t_ic: belirme ilerlemesi (0-1), t_dis: kaybolma (0-1). Ortalanmış, satır kaydırmalı."""
     alfa = yumusak(t_ic) * (1 - yumusak(t_dis))
     if alfa <= 0:
@@ -175,7 +181,7 @@ def yazi_ciz(img, metin, y, boyut, t_ic, t_dis, kalinlik="InterDisplay-Bold.otf"
         x = (W - gen) / 2
         yy = y0 + i * yuk
         for k, v, g in sat:
-            c = VURGU if v else renk
+            c = (vurgu or VURGU) if v else renk
             if aralik:
                 xx = x
                 for ch in k:
@@ -304,6 +310,19 @@ def ses_tasarimi(sure, olaylar, seed=7):
             tt = np.arange(m) / SR
             s = np.sin(2 * np.pi * (f0 + 500 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 18)
             ekle((s * vol).astype(np.float32), bas)
+        elif tur == "dosya":  # ("dosya", bas, yol, ses, [kaynak_bas], [bitis_fade])
+            yol, vol = ol[2], ol[3]
+            kb = ol[4] if len(ol) > 4 else 0.0
+            ham = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(kb), "-i", str(yol), "-f", "f32le",
+                                  "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+            s = np.frombuffer(ham, np.float32).copy()
+            s = s / max(1e-6, np.abs(s).max()) * vol
+            kalan = n - int(bas * SR)
+            s = s[:kalan]
+            fd = int((ol[5] if len(ol) > 5 else 1.0) * SR)
+            if len(s) > fd:
+                s[-fd:] *= np.linspace(1, 0, fd)
+            ekle(s, bas)
         elif tur == "motor":  # 3D yazıcı step motor vızıltısı
             son, vol = ol[2], ol[3]
             m = int((son - bas) * SR)
@@ -336,12 +355,23 @@ def main():
 
     # ---- ses
     if sadece not in ("--goruntu", "--kare"):
-        efekt = ses_tasarimi(K.SURE, K.SESLER)
+        global KLASOR
+        KLASOR = klasor
+        olaylar = [tuple(str(klasor / o[2]) if (o[0] == "dosya" and i == 2) else x for i, x in enumerate(o))
+                   for o in K.SESLER]
+        efekt = ses_tasarimi(K.SURE, olaylar)
         anlatim = np.zeros(int(K.SURE * SR), np.float32)
-        ham = subprocess.run(["ffmpeg", "-v", "error", "-i", str(klasor / K.ANLATIM), "-f", "f32le",
-                              "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
-        ses = np.frombuffer(ham, np.float32)
-        for kb, ks, yer in K.CUMLELER:
+        sesler = {}
+        for c in K.CUMLELER:
+            dosya = c[0] if len(c) == 4 else K.ANLATIM
+            if dosya not in sesler:
+                ham = subprocess.run(["ffmpeg", "-v", "error", "-i", str(klasor / dosya), "-f", "f32le",
+                                      "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+                sesler[dosya] = np.frombuffer(ham, np.float32)
+        for c in K.CUMLELER:
+            dosya = c[0] if len(c) == 4 else K.ANLATIM
+            kb, ks, yer = c[-3:]
+            ses = sesler[dosya]
             p = ses[int(kb * SR):int(ks * SR)].copy()
             fade = int(0.03 * SR)
             p[:fade] *= np.linspace(0, 1, fade)
@@ -349,10 +379,10 @@ def main():
             i = int(yer * SR)
             anlatim[i:i + len(p)] += p[: len(anlatim) - i]
         anlatim = anlatim / max(1e-6, np.abs(anlatim).max()) * 0.9
-        efekt = efekt / max(1e-6, np.abs(efekt).max()) * 0.8
+        efekt = efekt / max(1e-6, np.abs(efekt).max()) * getattr(K, "EFEKT_SES", 0.8)
         # dış ses konuşurken efektleri biraz kıs (ducking)
         zarf = np.convolve(np.abs(anlatim), np.ones(SR // 10) / (SR // 10), mode="same")
-        duck = 1 - 0.45 * np.clip(zarf * 12, 0, 1)
+        duck = 1 - getattr(K, "DUCK", 0.45) * np.clip(zarf * 12, 0, 1)
         for ad, karisim in (("ses_anlatimli.wav", efekt * duck + anlatim), ("ses_muzik.wav", efekt)):
             k = np.clip(karisim / max(1e-6, np.abs(karisim).max()) * 0.95, -1, 1)
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1",
@@ -365,9 +395,10 @@ def main():
     kaynaklar = {ad: Kaynak(klasor / "foto" / ad) for ad in {p["foto"] for p in K.PLANLAR if "foto" in p}}
     for ad, (yol, vfps) in getattr(K, "VIDEOLAR", {}).items():
         kaynaklar[ad] = VideoKaynak(klasor / yol, vfps)
-    vin = vinyet()
+    vg = getattr(K, "VINYET", 1.0)
+    vin = 1 - (1 - vinyet()) * vg
     rng = np.random.default_rng(3)
-    gren_havuz = [rng.normal(0, 9, (H // 2, W // 2, 1)).astype(np.float32) for _ in range(8)]
+    gren_havuz = [rng.normal(0, getattr(K, "GREN", 9), (H // 2, W // 2, 1)).astype(np.float32) for _ in range(8)]
     bant = K.BANT
     kareler = int(K.SURE * FPS)
     tek_kare = sys.argv[3:] if sadece == "--kare" else None
@@ -399,17 +430,20 @@ def main():
                     a = a * yumusak(u)
                 elif g_tur == "kapan":
                     a = a * (1 - yumusak(u))
-        a[:bant] = 0
-        a[H - bant:] = 0
+        if bant:
+            a[:bant] = 0
+            a[H - bant:] = 0
         img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
         for y in K.YAZILAR:  # (bas, son, metin, y, boyut, kalinlik, aralik)
             bas, son = y[0], y[1]
             if bas - 0.01 <= t <= son:
                 yazi_ciz(img, y[2], y[3], y[4], (t - bas) / 0.3, (t - (son - 0.25)) / 0.25,
-                         kalinlik=y[5], aralik=y[6])
-        for (bas, x, yy, n) in K.NUMARALAR:
+                         kalinlik=y[5], aralik=y[6], vurgu=y[7] if len(y) > 7 else None)
+        for (bas, x, yy, n) in getattr(K, "NUMARALAR", []):
             if t >= bas and t < K.NUMARA_SON:
                 numara_ciz(img, x, yy, n, (t - bas) / 0.35)
+        if hasattr(K, "ciz_ek"):
+            K.ciz_ek(img, t, sys.modules[__name__])
         rgb = img.convert("RGB")
         if tek_kare:
             rgb.save(cikti / f"kare_{t:05.2f}.png")
