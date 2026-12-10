@@ -17,34 +17,36 @@ EFEKT_SES = 0.55
 ANLATIM = "ses/kerem.wav"
 
 # AI klipleri (720x1280) -> video/<ad>/%03d.jpg
-VIDEOLAR = {"kerem": ("video/kerem", 24), "duru": ("video/duru", 24)}
+VIDEOLAR = {"kerem": ("video/kerem", 24), "duru": ("video/duru", 24), "acilis": ("video/acilis", 24),
+            "yazici_bakis": ("video/yazici_bakis", 24), "hepsi": ("video/hepsi", 24),
+            "kapanis": ("video/kapanis", 24)}
 
-# Gerçek fotoğraflar 1449x2576, AI görselleri 768x1376.  a/b = (merkez x, merkez y, kadraj genişliği)
+# AI klipleri 720x1280, Pixar makine görselleri 768x1376, halı+gerçek toplar 1450x2598.
+# a/b = (merkez x, merkez y, kadraj genişliği)
+_V = dict(tur="canli", hiz=1.0, egri="duz")
 PLANLAR = [
-    # 1) açılış: ikisi birlikte topları çeviriyor
-    dict(foto="02_acilis.png", tur="canli", bas=0.0, son=3.0, a=(384, 688, 768), b=(384, 600, 660)),
-    # 2) Kerem: "Benimki daha hızlı döner" (AI klip)
-    dict(video="kerem", tur="canli", hiz=1.0, v_bas=1.6, bas=3.0, son=5.9, a=(360, 640, 720), b=(360, 620, 660), egri="duz"),
-    # 3) Duru: "Vaaay! Bunları kim yapıyor ki?" (AI klip)
-    dict(video="duru", tur="canli", hiz=1.0, v_bas=1.0, bas=5.9, son=9.0, a=(360, 640, 720), b=(360, 620, 660), egri="duz"),
-    # 4) gece, yazıcıya gizlice bakış
-    dict(foto="05_yazici.png", tur="canli", bas=9.0, son=12.15, a=(384, 760, 768), b=(384, 700, 640)),
-    # 5) GERÇEK MAKİNELER: hızlı kesmeler — "Katman katman basıyor! Sihir gibi!"
-    dict(foto="yazici.jpg", tur="sinema", bas=12.15, son=13.3, a=(380, 1760, 760), b=(440, 1720, 660), egri="duz"),
-    dict(foto="tabla.jpg", tur="sinema", bas=13.3, son=14.5, a=(470, 1260, 860), b=(760, 1240, 820), egri="duz"),
-    dict(foto="tabla.jpg", tur="sinema", bas=14.5, son=15.6, a=(560, 1350, 540), b=(620, 1330, 470), egri="duz"),
-    # 6) "Sihir değil Duru, 3D yazıcı! Onlarca top birden!"
-    dict(foto="yazici.jpg", tur="sinema", bas=15.6, son=17.8, a=(724, 1288, 1449), b=(700, 1380, 1180)),
-    dict(foto="tabla.jpg", tur="sinema", bas=17.8, son=20.9, a=(680, 1300, 760), b=(724, 1288, 1449)),
-    # 7) "Hepsi benim!" — geniş, Kerem'e yaklaş, Duru'ya kes
-    dict(foto="06_hepsi_benim.png", tur="canli", bas=20.9, son=24.0, a=(384, 700, 768), b=(384, 720, 700)),
-    dict(foto="06_hepsi_benim.png", tur="canli", bas=24.0, son=27.05, a=(290, 820, 560), b=(280, 820, 500)),
-    dict(foto="06_hepsi_benim.png", tur="canli", bas=27.05, son=28.2, a=(540, 560, 440), b=(540, 560, 400),
-         egri="duz"),
-    # 8) gerçek üç top, 1-2-3
-    dict(foto="uc_top.jpg", tur="sinema", bas=28.2, son=31.0, a=(725, 1288, 1450), b=(705, 1300, 1380)),
-    # 9) kapanış kartı
-    dict(foto="07_kapanis.png", tur="canli", bas=31.0, son=35.5, a=(384, 688, 768), b=(384, 700, 720)),
+    # 1) açılış: ikisi birlikte topları çeviriyor (hareketli)
+    dict(video="acilis", v_bas=0.0, bas=0.0, son=3.0, a=(360, 645, 720), b=(360, 600, 640), **_V),
+    # 2) Kerem: "Benimki daha hızlı döner"
+    dict(video="kerem", v_bas=1.6, bas=3.0, son=5.9, a=(360, 640, 720), b=(360, 620, 660), **_V),
+    # 3) Duru: "Vaaay! Bunları kim yapıyor ki?"
+    dict(video="duru", v_bas=1.0, bas=5.9, son=9.0, a=(360, 640, 720), b=(360, 620, 660), **_V),
+    # 4) gece, yazıcıya gizlice bakış (hareketli)
+    dict(video="yazici_bakis", v_bas=0.4, bas=9.0, son=12.15, a=(360, 700, 720), b=(360, 660, 620), **_V),
+    # 5) Pixar tarzı makineler: hızlı kesmeler
+    dict(foto="08_pixar_yazici.png", tur="canli", bas=12.15, son=13.3, a=(300, 600, 420), b=(305, 590, 350), egri="duz"),
+    dict(foto="09_pixar_tabla.png", tur="canli", bas=13.3, son=14.5, a=(300, 720, 560), b=(470, 720, 560), egri="duz"),
+    dict(foto="09_pixar_tabla.png", tur="canli", bas=14.5, son=15.6, a=(330, 980, 380), b=(335, 975, 320), egri="duz"),
+    dict(foto="08_pixar_yazici.png", tur="canli", bas=15.6, son=17.8, a=(384, 688, 768), b=(330, 760, 600)),
+    dict(foto="09_pixar_tabla.png", tur="canli", bas=17.8, son=20.9, a=(400, 820, 480), b=(384, 688, 768)),
+    # 6) "Hepsi benim!" (tek 8 sn klip, üç kadraj)
+    dict(video="hepsi", v_bas=0.0, bas=20.9, son=24.0, a=(360, 656, 720), b=(360, 675, 656), **_V),
+    dict(video="hepsi", v_bas=3.1, bas=24.0, son=27.05, a=(272, 769, 525), b=(262, 769, 469), **_V),
+    dict(video="hepsi", v_bas=6.15, bas=27.05, son=28.2, a=(506, 525, 412), b=(506, 525, 375), **_V),
+    # 7) GERÇEK üç top (fotoğraftan birebir kesildi) Pixar halı üstünde, 1-2-3
+    dict(foto="11_toplar_hali.png", tur="yok", bas=28.2, son=31.0, a=(725, 1299, 1450), b=(725, 1360, 1340)),
+    # 8) kapanış (hareketli)
+    dict(video="kapanis", v_bas=0.2, bas=31.0, son=35.5, a=(360, 640, 720), b=(360, 660, 680), **_V),
 ]
 
 GECISLER = [
@@ -85,7 +87,7 @@ YAZILAR = [  # (bas, son, metin, y, boyut, yazı tipi, harf aralığı, vurgu re
 ]
 
 NUMARA_SON = 31.0
-NUMARALAR = [(28.6, 158, 700, 1), (29.0, 521, 668, 2), (29.4, 892, 700, 3)]
+NUMARALAR = [(28.6, 194, 1070, 1), (29.0, 522, 1035, 2), (29.4, 863, 1085, 3)]
 
 SESLER = [
     ("dosya", 0.0, "ses/muzik.mp3", 0.9, 0.0, 1.5),
