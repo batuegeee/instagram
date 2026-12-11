@@ -6,7 +6,7 @@
   const yum = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const ar = (u0, u1, v) => yum((v - u0) / (u1 - u0));
   const el = id => document.getElementById(id);
-  const UST = ["operator", "gamze"], ALT = ["huseyin", "hasan", "biyikli"];   // bölünmüş ekran: üstte çağrı merkezi, altta müşteri
+  const UST = ["operator", "gamze", "mehtap"], ALT = ["huseyin", "hasan", "biyikli", "mehmet"];   // bölünmüş ekran: üstte çağrı merkezi, altta müşteri
   const SAHNELER = ["cagri_ofis", "cagri_bol", "ev_oda", "ev_gece", "ev_dosek"];
 
   // ---------------- OFİS ----------------
@@ -206,13 +206,38 @@
   const F = 'font-family="Baloo2EB, DejaVu Sans" font-weight="800"';
   const patla = (id, x, y, r) => `<g id="${id}" opacity="0" transform="translate(${x} ${y})"><g class="pk" data-o="1"><path d="${Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12, q = i % 2 ? 0.62 : 1; return `${i ? "L" : "M"}${(Math.cos(a) * 90 * q).toFixed(1)} ${(Math.sin(a) * 64 * q).toFixed(1)}`; }).join(" ")}Z" fill="#f7a8d0" stroke="#2a1a10" stroke-width="6" stroke-linejoin="round" transform="rotate(${r})"/>
       <text x="0" y="14" text-anchor="middle" ${F} font-size="40" fill="#fff" stroke="#2a1a10" stroke-width="8" paint-order="stroke" transform="rotate(${r / 2})">PITI!</text></g></g>`;
-  function altGag() { return patla("piti1", 260, 130, -8) + patla("piti2", 160, 300, 6) + patla("piti3", 300, 450, -4); }
+  // --- Kumbara bölümü: domuz kumbara, kimlik kartı ("mış"), puan rozeti, soru işaretleri, işlem damgası ---
+  const kumbaraSVG = () => `<g id="kumbara" transform="translate(176 548)"><g class="kb">
+      <ellipse cx="0" cy="0" rx="58" ry="44" fill="#f4a4b4" stroke="#2a1a10" stroke-width="5"/><ellipse cx="54" cy="2" rx="16" ry="14" fill="#f8bcc8" stroke="#2a1a10" stroke-width="4"/>
+      <circle cx="50" cy="0" r="3" fill="#2a1a10"/><circle cx="58" cy="0" r="3" fill="#2a1a10"/><circle cx="28" cy="-14" r="5" fill="#2a1a10"/>
+      <path d="M14 -38 L24 -56 L32 -36Z" fill="#f4a4b4" stroke="#2a1a10" stroke-width="4" stroke-linejoin="round"/><rect x="-22" y="-46" width="30" height="7" rx="3" fill="#2a1a10"/>
+      <path d="M-30 40 L-30 54 M20 40 L20 54" stroke="#2a1a10" stroke-width="10" stroke-linecap="round"/><path d="M-58 -4 Q-74 -14 -66 -24" stroke="#2a1a10" stroke-width="4" fill="none"/></g>
+      <g id="kumbaraSoru" opacity="0"><text x="0" y="-74" text-anchor="middle" ${F} font-size="58" fill="#f2c744" stroke="#2a1a10" stroke-width="8" paint-order="stroke">100 ₺ ?</text></g></g>`;
+  const kimlikSVG = () => `<g id="kimlik" opacity="0" transform="translate(800 330)"><g class="kk" transform="rotate(-6)">
+      <rect x="-200" y="-125" width="400" height="250" rx="22" fill="#dcecf6" stroke="#2a1a10" stroke-width="6"/>
+      <path d="M-200 -80 L-200 -103 Q-200 -125 -178 -125 L178 -125 Q200 -125 200 -103 L200 -80Z" fill="#c43a3a"/>
+      <text x="0" y="-92" text-anchor="middle" ${F} font-size="30" fill="#fff">KİMLİK KARTI</text>
+      <rect x="-180" y="-60" width="110" height="140" rx="10" fill="#fff" stroke="#2a1a10" stroke-width="4"/>
+      <circle cx="-125" cy="-10" r="34" fill="#ecc29c" stroke="#2a1a10" stroke-width="4"/><path d="M-160 -22 Q-150 -56 -122 -52 Q-94 -56 -90 -22 Q-110 -40 -125 -34 Q-140 -40 -160 -22Z" fill="#5a3a24"/>
+      <path d="M-140 4 Q-125 -4 -110 4" stroke="#4a2e1c" stroke-width="5" fill="none"/><path d="M-170 70 Q-125 30 -80 70" fill="#6e8a4a" stroke="#2a1a10" stroke-width="4"/>
+      <g ${F} fill="#2a1a10"><text x="-50" y="-44" font-size="18" fill="#5a6a7a">Adı</text><text x="-50" y="-18" font-size="28">MEHMET</text>
+        <text x="-50" y="12" font-size="18" fill="#5a6a7a">Soyadı</text><text x="-50" y="38" font-size="28">KARABULUT</text>
+        <text x="-50" y="66" font-size="18" fill="#5a6a7a">Doğum tarihi</text></g>
+      <g id="kimlikTarih"><text x="-50" y="96" ${F} font-size="28" fill="#2a1a10">__ . __ . ____</text></g>
+      <g id="kimlikMis" opacity="0"><rect x="-56" y="68" width="150" height="40" rx="8" fill="#f2e27a"/><text x="-44" y="98" ${F} font-size="32" fill="#c43a3a">- mış -</text></g></g></g>`;
+  function altGag() { return kumbaraSVG() + kimlikSVG() + patla("piti1", 260, 130, -8) + patla("piti2", 160, 300, 6) + patla("piti3", 300, 450, -4); }
   function ustGag() {
     return `<g id="hizGosterge" opacity="0" transform="translate(250 520) scale(1.6)">
         <rect x="-150" y="-120" width="300" height="200" rx="40" fill="#fff" stroke="#2a1a10" stroke-width="6"/>
         <g fill="none" stroke-width="30"><path d="M-100 40 A100 100 0 0 1 -70 -30" stroke="#4fb04a"/><path d="M-70 -30 A100 100 0 0 1 0 -60" stroke="#f2c744"/><path d="M0 -60 A100 100 0 0 1 70 -30" stroke="#f08a2a"/><path d="M70 -30 A100 100 0 0 1 100 40" stroke="#e0302a"/></g>
         <g id="hizIbre"><path d="M-7 40 L0 -80 L7 40Z" fill="#2a1a10"/></g><circle cx="0" cy="40" r="13" fill="#2a1a10"/>
         <text x="0" y="74" text-anchor="middle" ${F} font-size="26" fill="#2a1a10">KONUŞMA HIZI</text></g>
+      <g id="puanRozet" opacity="0" transform="translate(830 640)"><rect x="-150" y="-56" width="300" height="112" rx="56" fill="#f2c744" stroke="#2a1a10" stroke-width="6"/>
+        <text x="0" y="20" text-anchor="middle" ${F} font-size="54" fill="#fff" stroke="#2a1a10" stroke-width="8" paint-order="stroke">100 PUAN ⭐</text></g>
+      <g id="soruIsaret" opacity="0" ${F} font-size="150" fill="#f2c744" stroke="#2a1a10" stroke-width="9" paint-order="stroke"><text x="330" y="620">?</text><text x="720" y="580">?</text><text x="790" y="690" font-size="80">?</text></g>
+      <g id="islemDamga" opacity="0" transform="translate(540 820)"><g class="dg" transform="rotate(-10)">
+        <rect x="-330" y="-100" width="660" height="200" rx="18" fill="#fff" fill-opacity=".85" stroke="#d42a2a" stroke-width="14"/>
+        <text x="0" y="-8" text-anchor="middle" ${F} font-size="76" fill="#d42a2a">İŞLEM</text><text x="0" y="70" text-anchor="middle" ${F} font-size="76" fill="#d42a2a">YAPILAMADI</text></g></g>
       <g id="yavasRozet" opacity="0" transform="translate(860 700)">
         <rect x="-110" y="-56" width="220" height="112" rx="56" fill="#5b8cc4" stroke="#2a1a10" stroke-width="6"/>
         <text x="-20" y="22" text-anchor="middle" ${F} font-size="62" fill="#fff" stroke="#2a1a10" stroke-width="8" paint-order="stroke">0.5x</text>
@@ -337,6 +362,22 @@
         const hiz = ad === "silah";
         el("hizGosterge").setAttribute("opacity", hiz ? Math.min(1, s / 0.2).toFixed(2) : 0);
         el("hizIbre").setAttribute("transform", `rotate(${(-80 + 165 * ar(0.1, 0.7, s) + (s > 0.7 ? Math.sin(a.t * 40) * 5 : 0)).toFixed(1)} 0 40)`);
+        // kumbara bölümü
+        el("kumbara").style.display = altId === "mehmet" ? "" : "none";
+        const kb = ad === "kumbara";
+        el("kumbara").querySelector(".kb").setAttribute("transform", kb ? `rotate(${(Math.sin(a.t * 18) * 8 * (s < 1.2 ? 1 : 0.3)).toFixed(1)})` : "");
+        el("kumbaraSoru").setAttribute("opacity", kb ? Math.min(1, s / 0.25).toFixed(2) : 0);
+        const kim = ad === "kimlik" || ad === "mis";
+        el("kimlik").setAttribute("opacity", kim ? Math.min(1, s / 0.2).toFixed(2) : 0);
+        el("kimlik").querySelector(".kk").setAttribute("transform", `rotate(-6) scale(${kim ? (0.6 + 0.4 * ar(0, 0.25, s)).toFixed(3) : 1})`);
+        el("kimlikMis").setAttribute("opacity", ad === "mis" ? 1 : 0); el("kimlikTarih").setAttribute("opacity", ad === "mis" ? 0 : 1);
+        el("puanRozet").setAttribute("opacity", ad === "puan" ? Math.min(1, s / 0.25).toFixed(2) : 0);
+        el("puanRozet").setAttribute("transform", `translate(830 ${(640 + Math.sin(a.t * 2) * 8).toFixed(1)}) scale(${ad === "puan" ? (1.5 * (0.7 + 0.3 * ar(0, 0.25, s))).toFixed(3) : 1})`);
+        el("soruIsaret").setAttribute("opacity", ad === "karabuyuk" ? Math.min(1, s / 0.2).toFixed(2) : 0);
+        el("soruIsaret").setAttribute("transform", `translate(0 ${(Math.sin(a.t * 6) * 8).toFixed(1)})`);
+        const dg = ad === "islem" ? ar(0.15, 0.35, s) : 0;
+        el("islemDamga").setAttribute("opacity", dg > 0 ? 1 : 0);
+        el("islemDamga").querySelector(".dg").setAttribute("transform", `rotate(-10) scale(${(2.2 - 1.2 * dg).toFixed(3)})`);
         const yv = ad === "yavas";
         el("yavasRozet").setAttribute("opacity", yv ? Math.min(1, s / 0.3).toFixed(2) : 0);
         el("yavasRozet").setAttribute("transform", `translate(830 ${(640 + Math.sin(a.t * 1.5) * 8).toFixed(1)}) scale(1.7)`);

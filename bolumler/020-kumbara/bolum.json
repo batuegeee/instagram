@@ -1,0 +1,1100 @@
+{
+ "baslik": "Abla mış yazıyor",
+ "sahne": "cagri_bol",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "karakterler": [
+  "mehtap",
+  "mehmet"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "mehtap": 540,
+  "mehmet": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 4.4,
+   "metin": "Abla *\"mış\"* yazıyor!",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "İyi günler.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "T\\*\\* T\\*\\*\\*\\*\\* TL ekleme servisinden *Mehtap*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Nasıl yardımcı olabilirim?",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Selamünaleyküm *Mehtap bacı*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Buyurun.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Abla *mesaj* atmış.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Demişsin sana *yüz lira* vereceğim.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Nerede *alacağım?*",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Anlamadım.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "soru",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Yüz lira vereceğiz diye mi *mesaj* atmışız size?",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "soru",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "He abla. Mesaj *gelmiş*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Kumbarada *yüz lira* var.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   },
+   "efekt": "kumbara"
+  },
+  {
+   "no": 13,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Kumbaranızda yüz lira *yok*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Yüz kumbara *puan* var.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   },
+   "efekt": "puan"
+  },
+  {
+   "no": 15,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Abla çocuğun kumbarasına *baktım*. Yüz lira *yok*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   },
+   "efekt": "kumbara"
+  },
+  {
+   "no": 16,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Yüz lira değil *zaten*. Yüz kumbara *puanı*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   },
+   "efekt": "puan"
+  },
+  {
+   "no": 17,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Adınız soyadınız rica edebilir miyim?",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Abi adım *Mehmet*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Soyadınız nedir Mehmet Bey?",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 20,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Abla bir dakika kimliğe bakıp *söyleyeyim*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 21,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Soyadınızı mı?",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "sok",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 22,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Evet.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 23,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Tamam, kontrol edin Mehmet Bey *kimliğinizden*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 24,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Bakıyorum abla.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   },
+   "efekt": "kimlik"
+  },
+  {
+   "no": 25,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "*Karabulut.*",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   },
+   "efekt": "kimlik"
+  },
+  {
+   "no": 26,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Abla *Karabulut*'muş.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   },
+   "efekt": "kimlik"
+  },
+  {
+   "no": 27,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Anlayamadım soyadınızı.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "soru",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 28,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Karabulut.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   },
+   "efekt": "kimlik"
+  },
+  {
+   "no": 29,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "*Karabüyük?*",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "soru",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   },
+   "efekt": "karabuyuk"
+  },
+  {
+   "no": 30,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Karabulut.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 31,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Karabulut.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 32,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "He abla *aynen*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 33,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Ben şu anda kiminle görüşüyorum? Mehmet Karabulut'la mı görüşüyorum?",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 34,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Evet abla benim *inşallah*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 35,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Doğum tarihiniz nedir gün ay yıl şeklinde Mehmet Karabulut Bey?",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 36,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Ne abla?",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 37,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Doğum tarihiniz gün ay yıl *şeklinde*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 38,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Kimliğinizi çıkarmışken kontrol edin doğum tarihinizi de gün ay yıl olarak.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   },
+   "efekt": "kimlik"
+  },
+  {
+   "no": 39,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Abla *\"mış\"*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   },
+   "efekt": "mis"
+  },
+  {
+   "no": 40,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Anlayamadım.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "sok",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 41,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "*\"Mış\"*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   },
+   "efekt": "mis"
+  },
+  {
+   "no": 42,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Hayır. Doğum tarihiniz. Doğum tarihiniz. Hani kaç yılında *doğdunuz?*",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "kizgin",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 43,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "E abla *\"mış\"* yazıyor.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   },
+   "efekt": "mis"
+  },
+  {
+   "no": 44,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Bilgi eksikliği sebebiyle işlem *sağlayamıyorum* Mehmet Bey.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   },
+   "efekt": "islem"
+  },
+  {
+   "no": 45,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Görüşmeyi *sonlandırıyorum*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   },
+   "efekt": "islem"
+  },
+  {
+   "no": 46,
+   "sahne": "cagri_bol",
+   "konusan": "mehtap",
+   "metin": "Daha sonra doğum tarihinizi öğrendiğinizde tekrar dönüş *sağlayabilirsiniz*.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 47,
+   "sahne": "cagri_bol",
+   "konusan": "mehmet",
+   "metin": "Abla, oradaki eve *selam* söyle abla.",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehtap": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 48,
+   "sahne": "cagri_bol",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "mehtap": 540,
+    "mehmet": 540
+   },
+   "esya": {
+    "mehmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmet": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "mehtap": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  }
+ ]
+}
