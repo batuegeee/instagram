@@ -1,0 +1,186 @@
+{
+ "baslik": "Otomatik Silah",
+ "sahne": "cagri_bol",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "karakterler": [
+  "operator",
+  "biyikli"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "operator": 540,
+  "biyikli": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 3.4,
+   "metin": "Biraz *yavaş* konuş!",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "cagri_bol",
+   "konusan": "biyikli",
+   "metin": "Pıtı pıtı *pıtı!*",
+   "kamera": "genis",
+   "konum": {
+    "operator": 540,
+    "biyikli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "biyikli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "operator": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   },
+   "efekt": "piti"
+  },
+  {
+   "no": 2,
+   "sahne": "cagri_bol",
+   "konusan": "biyikli",
+   "metin": "Biraz *yavaş* konuş da anlayalım ya!",
+   "kamera": "genis",
+   "konum": {
+    "operator": 540,
+    "biyikli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "biyikli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "operator": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "cagri_bol",
+   "konusan": "biyikli",
+   "metin": "Aynı *otomatik silah* gibi konuşuyorsun ya!",
+   "kamera": "genis",
+   "konum": {
+    "operator": 540,
+    "biyikli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "biyikli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "operator": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   },
+   "efekt": "silah"
+  },
+  {
+   "no": 4,
+   "sahne": "cagri_bol",
+   "konusan": "operator",
+   "metin": "Tamam.",
+   "kamera": "genis",
+   "konum": {
+    "operator": 540,
+    "biyikli": 540
+   },
+   "ifade": "utanc",
+   "poz": "masada",
+   "esya": {
+    "biyikli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "biyikli": {
+     "ifade": "yan_bakis",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "cagri_bol",
+   "konusan": "operator",
+   "metin": "Önümüzdeki dönem… 31 Mart 2019'da… her yerde… sizinle *oy kullanacak* mısınız?",
+   "kamera": "genis",
+   "konum": {
+    "operator": 540,
+    "biyikli": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "biyikli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "biyikli": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    }
+   },
+   "efekt": "yavas"
+  },
+  {
+   "no": 6,
+   "sahne": "cagri_bol",
+   "konusan": "biyikli",
+   "metin": "*Ölmezsek* kullanacağız.",
+   "kamera": "genis",
+   "konum": {
+    "operator": 540,
+    "biyikli": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "telefon_kulak",
+   "esya": {
+    "biyikli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "operator": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "cagri_bol",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "operator": 540,
+    "biyikli": 540
+   },
+   "esya": {
+    "biyikli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "biyikli": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    },
+    "operator": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  }
+ ]
+}

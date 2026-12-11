@@ -731,6 +731,25 @@ const KARAKTERLER = {
       <path d="M-60 -160 Q30 -184 120 -130 M-20 -110 Q60 -150 130 -90" stroke="#c8a860" stroke-width="7" fill="none" stroke-linecap="round"/>`,
     ekstra: `<circle cx="-150" cy="70" r="8" fill="#e8e8f0" ${INCE}/><circle cx="150" cy="70" r="8" fill="#e8e8f0" ${INCE}/>`,
   },
+  // --- Çağrı merkezi 3: kocaman bıyıklı, mavi gömlekli müşteri ---
+  biyikli: {
+    x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 154, kafaRy: 162, omuz: 148,
+    kalca: 760, uyluk: 230, baldir: 210, pantolon: "#4a4038", ayakkabi: "#2a1e18",
+    ten: "#d9a06e", tenKoyu: "#bf8656", gozR: 27, gozX: 58, gozY: -10, agizY: 118, agizOlcek: 0.86, kasRenk: "#14100c",
+    kol: "#5b8cc4", kolKoyu: "#4a78ae",
+    govde: (k) => `
+      <path ${CIZGI} d="M-132 212 Q-192 206 -214 286 Q-262 540 -216 780 L216 780 Q262 540 214 286 Q192 206 132 212 Q0 248 -132 212Z" fill="#5b8cc4"/>
+      <path ${CIZGI} d="M-76 214 L-30 290 L0 240 L30 290 L76 214 Q0 246 -76 214Z" fill="#4a78ae"/>
+      <path d="M0 240 L0 780" stroke="#3a5f8c" stroke-width="5"/>
+      <g fill="#f4f1ea" stroke="#3a2416" stroke-width="3">${[320, 420, 520, 620, 720].map(y => `<circle cx="14" cy="${y}" r="7"/>`).join("")}</g>
+      <path ${INCE} d="M-150 320 L-70 320 L-74 400 L-146 400Z" fill="#4a78ae"/><path d="M-150 336 L-70 336" stroke="#3a2416" stroke-width="4"/>
+      <rect x="-120" y="300" width="14" height="40" rx="4" fill="#e8c040" stroke="#3a2416" stroke-width="3"/>`,
+    sacArka: `<path ${CIZGI} d="M-156 -10 Q-170 50 -150 90 Q-138 40 -136 0Z M156 -10 Q170 50 150 90 Q138 40 136 0Z" fill="#141010"/>`,
+    sacOn: `<path ${CIZGI} d="M-158 30 Q-176 -150 -20 -180 Q140 -186 164 -40 Q168 0 158 30 Q150 -40 120 -80 Q40 -110 -20 -96 Q-60 -130 -110 -96 Q-146 -50 -158 30Z" fill="#141010"/>
+      <path d="M-20 -96 Q-30 -150 30 -170" stroke="#3a3434" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    ekstra: `<path ${CIZGI} d="M-120 104 Q-110 64 -60 70 Q-24 60 0 80 Q24 60 60 70 Q110 64 120 104 Q128 140 104 150 Q96 116 60 110 Q24 116 0 100 Q-24 116 -60 110 Q-96 116 -104 150 Q-128 140 -120 104Z" fill="#141010"/>
+      <path d="M-90 92 Q-60 82 -30 88 M30 88 Q60 82 90 92" stroke="#3a3434" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  },
   huseyin: {
     x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 156, kafaRy: 160, omuz: 146,
     kalca: 760, uyluk: 230, baldir: 210, pantolon: "#6e7078", ayakkabi: "#7a4a2a",

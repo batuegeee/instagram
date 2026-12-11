@@ -6,7 +6,7 @@
   const yum = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const ar = (u0, u1, v) => yum((v - u0) / (u1 - u0));
   const el = id => document.getElementById(id);
-  const UST = ["operator", "gamze"], ALT = ["huseyin", "hasan"];   // bölünmüş ekran: üstte çağrı merkezi, altta müşteri
+  const UST = ["operator", "gamze"], ALT = ["huseyin", "hasan", "biyikli"];   // bölünmüş ekran: üstte çağrı merkezi, altta müşteri
   const SAHNELER = ["cagri_ofis", "cagri_bol", "ev_oda", "ev_gece", "ev_dosek"];
 
   // ---------------- OFİS ----------------
@@ -202,6 +202,22 @@
     </g>`;
   }
 
+  // --- Çağrı merkezi 3 şakaları: PITI patlamaları, konuşma hızı göstergesi, 0.5x yavaşlatma rozeti ---
+  const F = 'font-family="Baloo2EB, DejaVu Sans" font-weight="800"';
+  const patla = (id, x, y, r) => `<g id="${id}" opacity="0" transform="translate(${x} ${y})"><g class="pk" data-o="1"><path d="${Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12, q = i % 2 ? 0.62 : 1; return `${i ? "L" : "M"}${(Math.cos(a) * 90 * q).toFixed(1)} ${(Math.sin(a) * 64 * q).toFixed(1)}`; }).join(" ")}Z" fill="#f7a8d0" stroke="#2a1a10" stroke-width="6" stroke-linejoin="round" transform="rotate(${r})"/>
+      <text x="0" y="14" text-anchor="middle" ${F} font-size="40" fill="#fff" stroke="#2a1a10" stroke-width="8" paint-order="stroke" transform="rotate(${r / 2})">PITI!</text></g></g>`;
+  function altGag() { return patla("piti1", 260, 130, -8) + patla("piti2", 160, 300, 6) + patla("piti3", 300, 450, -4); }
+  function ustGag() {
+    return `<g id="hizGosterge" opacity="0" transform="translate(250 520) scale(1.6)">
+        <rect x="-150" y="-120" width="300" height="200" rx="40" fill="#fff" stroke="#2a1a10" stroke-width="6"/>
+        <g fill="none" stroke-width="30"><path d="M-100 40 A100 100 0 0 1 -70 -30" stroke="#4fb04a"/><path d="M-70 -30 A100 100 0 0 1 0 -60" stroke="#f2c744"/><path d="M0 -60 A100 100 0 0 1 70 -30" stroke="#f08a2a"/><path d="M70 -30 A100 100 0 0 1 100 40" stroke="#e0302a"/></g>
+        <g id="hizIbre"><path d="M-7 40 L0 -80 L7 40Z" fill="#2a1a10"/></g><circle cx="0" cy="40" r="13" fill="#2a1a10"/>
+        <text x="0" y="74" text-anchor="middle" ${F} font-size="26" fill="#2a1a10">KONUŞMA HIZI</text></g>
+      <g id="yavasRozet" opacity="0" transform="translate(860 700)">
+        <rect x="-110" y="-56" width="220" height="112" rx="56" fill="#5b8cc4" stroke="#2a1a10" stroke-width="6"/>
+        <text x="-20" y="22" text-anchor="middle" ${F} font-size="62" fill="#fff" stroke="#2a1a10" stroke-width="8" paint-order="stroke">0.5x</text>
+        <text x="66" y="24" text-anchor="middle" font-size="60">🐌</text></g>`;
+  }
   window.cagriKur = (ids, sahne) => {
     const goster = (id, v) => { const e = el(id); if (e) e.style.display = v ? "" : "none"; };
     goster("arkaCagri", SAHNELER.includes(sahne)); goster("onCagri", SAHNELER.includes(sahne));
@@ -211,8 +227,8 @@
     if (sahne === "cagri_bol") {
       arka.innerHTML = `<clipPath id="bolUstKes"><rect x="0" y="0" width="1080" height="954"/></clipPath>
         <clipPath id="bolAltKes"><rect x="0" y="966" width="1080" height="954"/></clipPath>
-        <g clip-path="url(#bolUstKes)"><g id="bolUst">${ofisArka()}${bolSaat()}${ofisSandalye()}<g id="bolUstK"></g>${ofisOn()}</g></g>
-        <g clip-path="url(#bolAltKes)"><g id="bolAlt">${salonArka()}${koltukArka()}<g id="bolAltK"></g>${koltukOn()}</g></g>
+        <g clip-path="url(#bolUstKes)"><g id="bolUst">${ofisArka()}${bolSaat()}${ofisSandalye()}<g id="bolUstK"></g>${ofisOn()}${ustGag()}</g></g>
+        <g clip-path="url(#bolAltKes)"><g id="bolAlt">${salonArka()}${koltukArka()}<g id="bolAltK"></g>${koltukOn()}${altGag()}</g></g>
         <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>`;
       for (const id of UST) if (el(id)) el("bolUstK").appendChild(el(id));
       for (const id of ALT) if (el(id)) el("bolAltK").appendChild(el(id));
@@ -285,7 +301,7 @@
         // müşteri: önce koltukta bacak bacak üstüne atmış rahat oturur; "bacak_indir" ile bacağını indirip
         // dik, gergin oturuşa geçer ("kizgin_otur" ve kapanışta bu oturuş sürer)
         const r = R[altId];
-        const u = ad === "bacak_indir" ? ar(0.1, 0.55, s) : (ad === "kizgin_otur" || ad === "kapanis") ? 1 : 0;
+        const u = ad === "bacak_indir" ? ar(0.1, 0.55, s) : (ad === "kizgin_otur" || (ad === "kapanis" && altId === "hasan")) ? 1 : 0;
         const L = (p, q) => p + (q - p) * u, sy = L(1, 0.5);   // oturuşta uyluk kameraya doğru: kısalır
         const zip = ad === "bacak_indir" ? Math.sin(ar(0.1, 0.55, s) * Math.PI) * -18 : 0;   // indirirken hafifçe sıçrar
         r.g.setAttribute("transform", `translate(${L(490, 500).toFixed(1)} ${(L(252, 262) + zip).toFixed(1)}) rotate(${L(-8, 1).toFixed(2)}) scale(.52)`);
@@ -298,6 +314,20 @@
         r.bacakKok[1].setAttribute("transform", `translate(${L(150, 70).toFixed(1)} ${L(660, 720).toFixed(1)})`);
         r.bacakSag.uyluk.setAttribute("transform", `rotate(${L(-96, -48).toFixed(1)}) scale(1 ${sy.toFixed(3)})`);
         r.bacakSag.diz.setAttribute("transform", `translate(0 230) scale(1 ${(1 / sy).toFixed(3)}) rotate(${(L(62, 48) + sallaA - tik).toFixed(1)})`);
+      }
+      // çağrı 3 şakaları
+      if (el("piti1")) {
+        [["piti1", 0.05], ["piti2", 0.32], ["piti3", 0.6]].forEach(([id, t0]) => {
+          const g = el(id), u = ad === "piti" ? (s - t0) / 0.18 : -1;
+          g.setAttribute("opacity", u > 0 ? 1 : 0);
+          g.querySelector(".pk").setAttribute("transform", `scale(${u > 0 ? (1.35 * Math.min(1, u) * (1 + 0.15 * Math.sin(Math.min(1, u) * Math.PI))).toFixed(3) : 0})`);
+        });
+        const hiz = ad === "silah";
+        el("hizGosterge").setAttribute("opacity", hiz ? Math.min(1, s / 0.2).toFixed(2) : 0);
+        el("hizIbre").setAttribute("transform", `rotate(${(-80 + 165 * ar(0.1, 0.7, s) + (s > 0.7 ? Math.sin(a.t * 40) * 5 : 0)).toFixed(1)} 0 40)`);
+        const yv = ad === "yavas";
+        el("yavasRozet").setAttribute("opacity", yv ? Math.min(1, s / 0.3).toFixed(2) : 0);
+        el("yavasRozet").setAttribute("transform", `translate(830 ${(640 + Math.sin(a.t * 1.5) * 8).toFixed(1)}) scale(1.7)`);
       }
       return 0;
     }
