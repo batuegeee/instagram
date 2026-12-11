@@ -297,7 +297,19 @@
       const kiz = ak && ak.ifade === "kizgin" ? 1 : 0;
       el("ofEkranUzgun").setAttribute("opacity", kiz); el("ofEkranNormal").setAttribute("opacity", kiz ? 0 : 0.85);
       el("ofUzgunYuz").setAttribute("transform", `translate(0 ${(Math.sin(a.t * 3) * 3).toFixed(1)})`);
-      if (altId) {
+      if (altId === "biyikli") {
+        // bağdaş kurmuş oturur: dizler iki yana açık, baldırlar önde çapraz; dizler hafifçe sallanır
+        const r = R[altId], sal = Math.sin(a.t * 2.4) * 4;
+        r.g.setAttribute("transform", `translate(520 226) rotate(${(Math.sin(a.t * 1.2) * 1.5).toFixed(2)}) scale(.52)`);
+        const nf = r.g.querySelector(".nefes");
+        r.bacakKok.forEach(b => { b.style.display = ""; if (b.parentNode === nf && nf.lastElementChild !== r.bacakKok[1]) nf.appendChild(b); });
+        if (nf.lastElementChild !== r.bacakKok[1]) nf.appendChild(r.bacakKok[1]);
+        r.bacakKok[0].setAttribute("transform", "translate(-80 730)"); r.bacakKok[1].setAttribute("transform", "translate(80 730)");
+        r.bacakSol.uyluk.setAttribute("transform", `rotate(${(66 + sal).toFixed(1)}) scale(1 .75)`);
+        r.bacakSol.diz.setAttribute("transform", `translate(0 230) scale(1 ${1 / 0.75}) rotate(${(-164 - sal).toFixed(1)})`);
+        r.bacakSag.uyluk.setAttribute("transform", `rotate(${(-66 - sal).toFixed(1)}) scale(1 .75)`);
+        r.bacakSag.diz.setAttribute("transform", `translate(0 230) scale(1 ${1 / 0.75}) rotate(${(156 + sal).toFixed(1)})`);
+      } else if (altId) {
         // müşteri: önce koltukta bacak bacak üstüne atmış rahat oturur; "bacak_indir" ile bacağını indirip
         // dik, gergin oturuşa geçer ("kizgin_otur" ve kapanışta bu oturuş sürer)
         const r = R[altId];
