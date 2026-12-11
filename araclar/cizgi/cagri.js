@@ -335,15 +335,49 @@
         r.bacakSag.uyluk.setAttribute("transform", `rotate(${(-66 - sal).toFixed(1)}) scale(1 .75)`);
         r.bacakSag.diz.setAttribute("transform", `translate(0 230) scale(1 ${1 / 0.75}) rotate(${(156 + sal).toFixed(1)})`);
       } else if (altId === "mehmet") {
-        // koltuğa yayılmış: sırtı sola yaslı, bacaklar sağ kolçağın üstünden sarkar, ayaklar sallanır
-        const r = R[altId], sal = Math.sin(a.t * 3) * 9, nf = Math.sin(a.t * 1.3) * 1.2;
-        r.g.setAttribute("transform", `translate(600 588) rotate(${(-20 + nf).toFixed(2)}) scale(.52) translate(0 -760)`);
+        // önce sağ kolçağın üstünde oturur; "kimliğe bakıp söyleyeyim" deyince kalkıp sağdan çıkar,
+        // kimlikle geri gelir ve koltuğa normal oturur
+        const r = R[altId], t = a.t, sal = Math.sin(t * 3) * 10;
+        const yum = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u), Lr = (p, q, u) => p + (q - p) * u;
+        const T1 = 36.6, T2 = 37.2, T3 = 39.6, T4 = 43.4, T5 = 45.4, T6 = 46.0, AY = 145;
+        const bac = (k0, k1, u0, d0, u1, d1, sy = 1) => {
+          r.bacakKok[0].setAttribute("transform", `translate(${k0} 760)`); r.bacakKok[1].setAttribute("transform", `translate(${k1} 760)`);
+          r.bacakSol.uyluk.setAttribute("transform", `rotate(${u0.toFixed(1)}) scale(1 ${sy.toFixed(3)})`);
+          r.bacakSol.diz.setAttribute("transform", `translate(0 230) scale(1 ${(1 / sy).toFixed(3)}) rotate(${d0.toFixed(1)})`);
+          r.bacakSag.uyluk.setAttribute("transform", `rotate(${u1.toFixed(1)}) scale(1 ${sy.toFixed(3)})`);
+          r.bacakSag.diz.setAttribute("transform", `translate(0 230) scale(1 ${(1 / sy).toFixed(3)}) rotate(${d1.toFixed(1)})`);
+        };
+        const yuru = (x, faz) => {   // ayakta yürüyüş: bacaklar salınır, hafif zıplar
+          const zip = -Math.abs(Math.sin(faz)) * 14;
+          r.g.setAttribute("transform", `translate(${x.toFixed(1)} ${(AY + zip).toFixed(1)}) rotate(${(Math.sin(faz) * 2).toFixed(2)}) scale(.52)`);
+          const a1 = Math.sin(faz) * 32;
+          bac(-60, 60, a1, -Math.max(0, -Math.sin(faz)) * 50, -a1, -Math.max(0, Math.sin(faz)) * 50);
+        };
         r.bacakKok.forEach(b => b && (b.style.display = ""));
-        r.bacakKok[0].setAttribute("transform", "translate(-78 760)"); r.bacakKok[1].setAttribute("transform", "translate(78 760)");
-        r.bacakSol.uyluk.setAttribute("transform", "rotate(-84)");
-        r.bacakSol.diz.setAttribute("transform", `translate(0 230) rotate(${(104 + sal).toFixed(1)})`);
-        r.bacakSag.uyluk.setAttribute("transform", "rotate(-94)");
-        r.bacakSag.diz.setAttribute("transform", `translate(0 230) rotate(${(114 - sal).toFixed(1)})`);
+        r.g.style.opacity = 1;
+        if (t < T1) {   // kolçakta: uyluklar öne (kısalır), baldırlar kolçağın önünden sarkar, ayaklar sallanır
+          r.g.setAttribute("transform", `translate(800 ${AY - 12}) rotate(${(-4 + Math.sin(t * 1.3) * 1.5).toFixed(2)}) scale(.52)`);
+          bac(-56, 40, 62, -58 + sal * 0.6, 50, -50 - sal * 0.6);
+        } else if (t < T2) {   // kolçaktan atlar
+          const u = yum((t - T1) / (T2 - T1));
+          r.g.setAttribute("transform", `translate(${Lr(800, 900, u).toFixed(1)} ${(Lr(AY - 12, AY, u) - Math.sin(u * Math.PI) * 50).toFixed(1)}) rotate(${Lr(-4, 0, u).toFixed(2)}) scale(.52)`);
+          bac(Lr(-56, -60, u), Lr(40, 60, u), Lr(62, 0, u), Lr(-58, 0, u), Lr(50, 0, u), Lr(-50, 0, u));
+        } else if (t < T3) {   // sağdan çıkar
+          yuru(Lr(900, 1260, (t - T2) / (T3 - T2)), (t - T2) * 9);
+        } else if (t < T4) {   // sahne dışında (kimliği arıyor)
+          r.g.style.opacity = 0;
+        } else if (t < T5) {   // kimlikle geri gelir
+          yuru(Lr(1260, 880, (t - T4) / (T5 - T4)), (t - T4) * 9);
+        } else {   // zıplayıp koltuğa normal oturur
+          const u = yum((t - T5) / (T6 - T5));
+          r.g.setAttribute("transform", `translate(${Lr(880, 500, u).toFixed(1)} ${(Lr(AY, 236, u) - Math.sin(u * Math.PI) * 60).toFixed(1)}) rotate(${Lr(0, 1, u).toFixed(2)}) scale(.52)`);
+          r.bacakKok[0].setAttribute("transform", `translate(${Lr(-60, -70, u)} ${Lr(760, 720, u)})`); r.bacakKok[1].setAttribute("transform", `translate(${Lr(60, 70, u)} ${Lr(760, 720, u)})`);
+          const sy = Lr(1, 0.42, u);
+          r.bacakSol.uyluk.setAttribute("transform", `rotate(${Lr(0, 34, u).toFixed(1)}) scale(1 ${sy.toFixed(3)})`);
+          r.bacakSol.diz.setAttribute("transform", `translate(0 230) scale(1 ${(1 / sy).toFixed(3)}) rotate(${Lr(0, -34, u).toFixed(1)})`);
+          r.bacakSag.uyluk.setAttribute("transform", `rotate(${Lr(0, -34, u).toFixed(1)}) scale(1 ${sy.toFixed(3)})`);
+          r.bacakSag.diz.setAttribute("transform", `translate(0 230) scale(1 ${(1 / sy).toFixed(3)}) rotate(${Lr(0, 34, u).toFixed(1)})`);
+        }
       } else if (altId) {
         // müşteri: önce koltukta bacak bacak üstüne atmış rahat oturur; "bacak_indir" ile bacağını indirip
         // dik, gergin oturuşa geçer ("kizgin_otur" ve kapanışta bu oturuş sürer)
