@@ -1,0 +1,1372 @@
+{
+ "baslik": "Arapça herkes var mı sokakta",
+ "sahne": "kurye",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "karakterler": [
+  "kurye",
+  "arap"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "kurye": 540,
+  "arap": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 3.9,
+   "metin": "Arapça herkes var mı *sokakta?*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Alo?",
+   "kamera": "genis",
+   "efekt": "ky_genis",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Alo, G\\*\\*\\*\\*.",
+   "kamera": "genis",
+   "efekt": "ky_bol",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Alo?",
+   "kamera": "genis",
+   "efekt": "ky_bol",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "G\\*\\*\\*\\* lan oğlum, *G\\*\\*\\*\\*!*",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Nerede *gittir?*",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "*Aşağıdayım.*",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Aşağıdayım, tamam.",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Geliyor musun *aşağı?*",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Tamam, *geliyorum.*",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Alo, ben *bilmiyorum...*",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "*Arapça* herkes var mı sokakta?",
+   "kamera": "genis",
+   "efekt": "ky_soru",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "E tamam, söylesin *Arapça.*",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Oğlum sen *dengesiz* misin lan?",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Sen kendini *öldürtecek* misin oğlum bana?!",
+   "kamera": "genis",
+   "efekt": "ky_sinir",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Abi ben Türkçe valla *bilmiyorum.*",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Git bir tane *Türk bul* lan, git bir tane Türk bul sokakta!",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 17,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Bir dakika, *bir dakika.*",
+   "kamera": "genis",
+   "efekt": "ky_bir_dk",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "O\\*\\*\\*\\*\\*\\* çocuğuna *bak ya.*",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Tövbe *estağfurullah*, tövbe ya...",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 20,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Sen... sen *araba* mı, motor?",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 21,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "*Motor, motor, motor!*",
+   "kamera": "genis",
+   "efekt": "ky_motor",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 22,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "O\\*\\*\\*\\*\\*\\*nun çocuğu, *motor!*",
+   "kamera": "genis",
+   "efekt": "ky_motor",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 23,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Sen kendine git lan *Türk bul* orada!",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 24,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "*Motor gittir*, ne?",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 25,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Lan *Türk bul* kendine bir tane!",
+   "kamera": "genis",
+   "efekt": "ky_sinir",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 26,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Türk birini bulsana kendine *sokakta!*",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 27,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Türk kişi *yok ya.*",
+   "kamera": "genis",
+   "efekt": "ky_bak",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 28,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Sen... sen *tatlı* biliyor?",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 29,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Türk bulsana kendine *sokakta!*",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 30,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Vallahi *yok ya.*",
+   "kamera": "genis",
+   "efekt": "ky_bak",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 31,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Ben *bakıyorum...*",
+   "kamera": "genis",
+   "efekt": "ky_bak",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 32,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Abi *sen kim?*",
+   "kamera": "genis",
+   "efekt": "ky_bol",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 33,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "*G\\*\\*\\*\\** oğlum ben, G\\*\\*\\*\\*!",
+   "kamera": "genis",
+   "efekt": "ky_bol",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 34,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "*Gerizekalı* mısın sen?!",
+   "kamera": "genis",
+   "efekt": "ky_sinir",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 35,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "E tamam, sen *nereye gittin?*",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 36,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Sen kim, sen *nereye gitti?*",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 37,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Oğlum sen *haritada işaretlemişsin*, ben oradayım şu anda!",
+   "kamera": "genis",
+   "efekt": "ky_harita",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 38,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Harit... *Harit ubi?!*",
+   "kamera": "genis",
+   "efekt": "ky_harit",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 39,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Lan sen *sipariş* verdin mi?!",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 40,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Sen sipariş verdin mi *G\\*\\*\\*\\*'den?!*",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 41,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Sen *G\\*\\*\\*\\*'i* çağırdın mı, G\\*\\*\\*\\*'i?!",
+   "kamera": "genis",
+   "efekt": "ky_sinir",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 42,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Gittiri... *gittiri...*",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 43,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Evet, *G\\*\\*\\*\\*'i* çağırmadın mı sen?!",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 44,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Program? Evet, program... *Program G\\*\\*\\*\\*?*",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 45,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Senin Allah *b...*",
+   "kamera": "genis",
+   "efekt": "ky_sinir",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 46,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "*WhatsApp'ı aç*, WhatsApp'ı!",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 47,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "E ben internet yok, ben sokakta ha! *İnternet yok!*",
+   "kamera": "genis",
+   "efekt": "ky_internet",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 48,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Ya Allah senin *belanı versin* ya! Nerede oğlum bu sokak?!",
+   "kamera": "genis",
+   "efekt": "ky_sinir",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 49,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Sokağın *ismine bak*, sokağın ismine!",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 50,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "E valla bilmiyorum sokak, ben *Çilek Mahallesi...*",
+   "kamera": "genis",
+   "efekt": "ky_cilek",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 51,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "*Tren* biliyor, teler?",
+   "kamera": "genis",
+   "efekt": "ky_musteri",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 52,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "*Telin* ne demek?",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 53,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "*Tren* ne demek oğlum?!",
+   "kamera": "genis",
+   "efekt": "ky_sinir",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 54,
+   "sahne": "kurye",
+   "konusan": "arap",
+   "metin": "Tren... O bii *trrrrt, trrrrt*, tren!",
+   "kamera": "genis",
+   "efekt": "ky_tren",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 55,
+   "sahne": "kurye",
+   "konusan": "kurye",
+   "metin": "Ya sizi bu ülkeye *alan...*",
+   "kamera": "genis",
+   "efekt": "ky_kurye",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "arap": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 56,
+   "sahne": "kurye",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "kurye": 540,
+    "arap": 540
+   },
+   "esya": {
+    "kurye": "kulak_telefonu",
+    "arap": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "kurye": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    },
+    "arap": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    }
+   }
+  }
+ ]
+}

@@ -1120,3 +1120,36 @@ function karakterSVG(id) {
 // Merve ile aynı operatör çizimi, yaka kartında MEHTAP
 KARAKTERLER.mehtap = { ...KARAKTERLER.operator, govde: k => KARAKTERLER.operator.govde(k).replace('font-size="36" fill="#4a3a8a">MERVE<', 'font-size="29" fill="#4a3a8a">MEHTAP<') };
 if (typeof module !== "undefined") module.exports = { KARAKTERLER, karakterSVG };
+
+// Kurye: Mehmet'in yüzü ve sarı gömleği, üstüne turuncu kurye şapkası ve yeleği
+KARAKTERLER.kurye = { ...KARAKTERLER.mehmet,
+  govde: k => KARAKTERLER.mehmet.govde(k) + `
+      <path ${CIZGI} d="M-178 300 Q-196 540 -186 776 L-60 776 L-64 330 L-110 236 Q-160 250 -178 300Z M178 300 Q196 540 186 776 L60 776 L64 330 L110 236 Q160 250 178 300Z" fill="#f0662a"/>
+      <path d="M-184 560 L-62 560 M184 560 L62 560" stroke="#fff4c8" stroke-width="16"/>
+      <path d="M-184 560 L-62 560 M184 560 L62 560" stroke="#2a1a10" stroke-width="3" opacity=".25"/>`,
+  sacOn: `<path ${CIZGI} d="M-146 -10 Q-160 -60 -150 -90 L150 -90 Q160 -60 148 -10 Q140 -50 122 -70 Q60 -78 0 -76 Q-60 -78 -122 -70 Q-140 -50 -146 -10Z" fill="#5a3a24"/>
+      <path ${CIZGI} d="M-158 -86 Q-150 -214 0 -222 Q150 -214 158 -86Z" fill="#f0662a"/>
+      <path ${CIZGI} d="M-170 -92 Q0 -120 170 -92 Q186 -60 150 -50 Q0 -74 -150 -50 Q-186 -60 -170 -92Z" fill="#d44e18"/>
+      <circle cx="0" cy="-216" r="12" fill="#d44e18" ${CIZGI}/>
+      <path d="M-90 -180 Q0 -206 90 -180" stroke="#ffb27a" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>`,
+};
+
+// Arap müşteri: esmer koyu ten, kıvırcık siyah saç, gür sakal ve bıyık, haki tişört
+KARAKTERLER.arap = {
+  x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 146, kafaRy: 166, omuz: 142,
+  kalca: 760, uyluk: 230, baldir: 210, pantolon: "#2c2c34", ayakkabi: "#1a1a1e",
+  ten: "#8a5634", tenKoyu: "#6a3d22", gozR: 30, gozX: 56, gozY: -10, agizY: 108, agizOlcek: 0.82, kasRenk: "#0e0a08",
+  kol: "#7a8a52", kolKoyu: "#64723f",
+  govde: (k) => `
+      <path ${CIZGI} d="M-128 212 Q-186 206 -206 286 Q-250 540 -208 780 L208 780 Q250 540 206 286 Q186 206 128 212 Q0 248 -128 212Z" fill="#7a8a52"/>
+      <path ${CIZGI} d="M-58 214 Q0 262 58 214 Q0 236 -58 214Z" fill="#64723f"/>
+      <path d="M-150 320 Q-170 540 -160 770 M150 320 Q170 540 160 770" stroke="#64723f" stroke-width="8" fill="none"/>
+      <path d="M-44 222 Q0 300 44 222" stroke="#e8c45a" stroke-width="6" fill="none"/><circle cx="0" cy="300" r="12" fill="#e8c45a" ${INCE}/>`,
+  sacArka: `<g fill="#0e0a08" stroke="#2a1a10" stroke-width="5">${[[-150, -60, 46], [-162, 10, 40], [150, -60, 46], [162, 10, 40], [-120, -140, 52], [120, -140, 52], [-50, -186, 56], [50, -186, 56], [0, -200, 50]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`,
+  sacOn: `<g fill="#0e0a08">${[[-122, -96, 34], [-80, -128, 36], [-30, -140, 36], [22, -140, 36], [72, -130, 36], [118, -100, 34], [-146, -40, 26], [146, -40, 26]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" stroke="#2a1a10" stroke-width="5"/>`).join("")}
+      <path d="M-150 -80 Q0 -150 150 -80 L140 -130 Q0 -200 -140 -130Z"/></g>
+      <g fill="none" stroke="#3a2c24" stroke-width="5" stroke-linecap="round">${[[-90, -150], [-20, -170], [50, -160], [100, -130]].map(([x, y]) => `<path d="M${x - 10} ${y} q10 -12 20 0"/>`).join("")}</g>`,
+  ekstra: `<path ${CIZGI} fill-rule="evenodd" d="M-146 10 Q-156 150 -90 222 Q-40 268 0 270 Q40 268 90 222 Q156 150 146 10 Q132 100 96 128 Q60 156 0 160 Q-60 156 -96 128 Q-132 100 -146 10Z" fill="#0e0a08"/>
+      <path ${CIZGI} d="M-82 88 Q-40 66 0 80 Q40 66 82 88 Q64 104 34 96 Q14 104 0 94 Q-14 104 -34 96 Q-64 104 -82 88Z" fill="#0e0a08"/>
+      <g fill="#3a2c24">${[[-100, 190], [-40, 230], [40, 230], [100, 190], [-120, 120], [120, 120], [0, 250]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join("")}</g>`,
+};
