@@ -93,8 +93,9 @@ function karakterUygula(r, d, t, gecis, bakX, kendiX) {
   for (const [i, gz] of r.gozler.entries()) {
     const s = f.gozOlcek;
     gz.e.setAttribute("transform", `translate(${gz.cx} ${gz.cy}) scale(${s}) translate(${-gz.cx} ${-gz.cy})`);
-    const bx = f.bebek[0] * (f.bebek[0] && i === 0 && d.ifade === "goz_devir" ? 1 : 1) + bakYon;
-    gz.bebek.setAttribute("transform", `translate(${bx} ${f.bebek[1]}) translate(${gz.cx} ${gz.cy}) scale(${f.bebek[2]}) translate(${-gz.cx} ${-gz.cy})`);
+    const ss = gz.e.dataset.sasi ? gz.e.dataset.sasi.split(",").map(Number) : [0, 0];   // şaşı göz: bebek sabit kayık
+    const bx = f.bebek[0] + bakYon * (ss[0] ? 0.25 : 1) + ss[0];
+    gz.bebek.setAttribute("transform", `translate(${bx} ${f.bebek[1] + ss[1]}) translate(${gz.cx} ${gz.cy}) scale(${f.bebek[2]}) translate(${-gz.cx} ${-gz.cy})`);
     const kap = Math.min(1, f.kapak + kirp);
     const h = kap * gz.r * 2;
     gz.kapak.setAttribute("height", h + 4);

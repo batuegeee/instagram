@@ -677,25 +677,25 @@ const KARAKTERLER = {
       <path d="M0 300 L0 780" stroke="#1e2024" stroke-width="6"/>
       <g stroke="#2a2c30" stroke-width="4" opacity=".7" fill="none">${[380, 480, 580, 680].map(y => `<path d="M-196 ${y} Q-100 ${y + 14} -8 ${y} M8 ${y} Q100 ${y + 14} 196 ${y}"/>`).join("")}</g>
       <path d="M-150 300 Q-120 360 -150 420 M150 300 Q120 360 150 420" stroke="#55595f" stroke-width="5" fill="none" opacity=".8"/>`,
-    sacArka: `<path ${CIZGI} d="M-150 -20 Q-178 60 -150 120 Q-136 60 -132 0Z M150 -20 Q178 60 150 120 Q136 60 132 0Z" fill="#1e1612"/>`,
-    sacOn: `<path ${CIZGI} d="M-158 50 Q-196 -150 -20 -196 Q176 -200 170 40 Q156 -30 132 -56 Q118 -10 92 -66 Q70 -16 36 -74 Q12 -28 -20 -76 Q-46 -26 -76 -72 Q-100 -20 -118 -58 Q-140 -10 -158 50Z" fill="#1e1612"/>
-      <path d="M-80 -160 Q0 -190 90 -156 M-120 -120 Q-60 -150 0 -146" stroke="#3a2c24" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    sacArka: ``,
+    sacOn: `<path ${CIZGI} d="M-148 0 Q-166 -112 -94 -166 Q-36 -198 14 -186 Q76 -200 120 -162 Q168 -112 150 0 Q142 -56 124 -82 Q104 -70 92 -100 Q66 -84 44 -110 Q20 -88 -6 -112 Q-30 -86 -56 -108 Q-78 -84 -100 -102 Q-130 -76 -148 0Z" fill="#1e1612"/>
+      <path d="M-84 -150 Q-24 -172 30 -160 M50 -164 Q90 -168 116 -136" stroke="#3a2c24" stroke-width="7" fill="none" stroke-linecap="round"/>`,
     ekstra: `<path d="M140 14 Q122 76 76 100" stroke="#e8c8a8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="72" cy="101" r="9" fill="#e0bc96" ${INCE}/>`,
   },
   gulsah: {
     x: 540, y: 640, olcek: 1.0, ayakta: { y: 757, olcek: 0.78 },
     kalca: 760, uyluk: 230, baldir: 210, pantolon: "#46648e", ayakkabi: "#26262c", etek: false,
-    ten: "#efc2a0", tenKoyu: "#d6a280", gozR: 29, gozX: 56, gozY: -6, agizY: 100, agizOlcek: 0.84, kirpik: true, kasRenk: "#2a1a12",
+    ten: "#efc2a0", tenKoyu: "#d6a280", gozR: 29, gozX: 56, gozY: -6, agizY: 100, agizOlcek: 0.84, kirpik: true, kasRenk: "#2a1a12", sasi: [-14, -4],
     kol: "#1e1e24", kolKoyu: "#141418",
     govde: (k) => `
       <path ${CIZGI} d="M-118 215 Q-156 210 -176 264 Q-206 520 -208 780 L208 780 Q206 520 176 264 Q156 210 118 215 Q0 245 -118 215Z" fill="#1e1e24"/>
       <path ${CIZGI} d="M-54 218 Q0 254 54 218 L40 214 Q0 236 -40 214Z" fill="#141418"/>
       <g stroke="#2c2c34" stroke-width="5" opacity=".9">${[-150, -90, -30, 30, 90, 150].map(x => `<line x1="${x}" y1="700" x2="${x}" y2="776"/>`).join("")}</g>
       <ellipse ${INCE} cx="88" cy="340" rx="44" ry="34" fill="#f6f6f8"/><path d="M62 336 Q88 324 114 336 M70 350 Q88 344 106 350" stroke="#9a9aa8" stroke-width="3" fill="none"/>`,
-    sacArka: `<path ${CIZGI} d="M-162 -50 Q-206 90 -184 230 Q-168 268 -116 256 Q-146 150 -130 20Z M162 -50 Q206 90 184 230 Q168 268 116 256 Q146 150 130 20Z" fill="#3a2a20"/>
-      <path d="M-186 120 Q-166 170 -182 220 M186 120 Q166 170 182 220" stroke="#2a1c14" stroke-width="6" fill="none"/>`,
-    sacOn: `<path ${CIZGI} d="M-166 40 Q-190 -160 -10 -188 Q170 -190 170 20 Q160 -30 140 -46 Q120 -16 104 -60 Q80 -24 50 -64 Q26 -30 -6 -66 Q-30 -28 -60 -62 Q-86 -24 -110 -56 Q-140 -10 -166 40Z" fill="#3a2a20"/>
-      <path d="M-70 -150 Q10 -176 100 -140 M-150 -60 Q-176 0 -170 60" stroke="#5a4232" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    sacArka: `<path ${CIZGI} d="M249 -14 Q244 14 235 39 Q225 64 233 94 Q240 125 219 144 Q198 163 175 177 Q153 191 139 214 Q124 238 98 241 Q72 245 48 248 Q24 251 -1 262 Q-26 273 -53 271 Q-79 268 -93 237 Q-106 205 -133 201 Q-159 198 -172 176 Q-185 154 -203 135 Q-220 116 -234 92 Q-248 69 -238 41 Q-227 14 -235 -13 Q-242 -39 -242 -69 Q-241 -98 -222 -119 Q-204 -140 -180 -153 Q-156 -166 -136 -180 Q-116 -195 -93 -202 Q-70 -210 -47 -217 Q-24 -223 -0 -223 Q24 -222 48 -219 Q72 -217 91 -200 Q109 -182 130 -172 Q152 -161 175 -148 Q197 -135 202 -108 Q206 -82 230 -62 Q253 -42 249 -14 Z" fill="#3a2a20"/>
+      <path d="M-200 -40 Q-226 60 -206 160 M206 -30 Q230 70 210 170 M-150 -170 Q-80 -214 0 -214" stroke="#2a1c14" stroke-width="6" fill="none"/>`,
+    sacOn: `<path ${CIZGI} d="M-176 60 Q-206 -150 -20 -200 Q180 -214 180 40 Q170 -10 156 -40 Q150 0 128 -30 Q116 -76 96 -40 Q90 -90 62 -50 Q52 -100 28 -60 Q8 -104 -10 -54 Q-30 -96 -48 -48 Q-66 -92 -84 -40 Q-100 -86 -116 -30 Q-132 -60 -146 -10 Q-150 30 -176 60Z" fill="#3a2a20"/>
+      <path d="M-60 -170 Q0 -196 80 -170 M-150 -80 Q-180 -10 -172 70 M-30 -60 Q-20 -10 -40 30 M60 -50 Q76 -10 66 24 M150 -30 Q176 20 168 80" stroke="#5a4232" stroke-width="6" fill="none" stroke-linecap="round"/>`,
     ekstra: ``,
   },
   anne: {
@@ -1005,7 +1005,7 @@ function goz(k, id, taraf) {
   const cx = taraf * k.gozX, cy = k.gozY, r = k.gozR;
   const kirpik = k.kirpik ? `<path class="kirpik" d="M${cx - r} ${cy - 10} l-16 -14 M${cx - r * .6} ${cy - r * .8} l-10 -18" stroke="#3a2416" stroke-width="5" stroke-linecap="round" transform="${taraf > 0 ? `translate(${2 * cx} 0) scale(-1 1)` : ''}"/>` : '';
   return `
-  <g class="goz goz${taraf > 0 ? 2 : 1}" data-cx="${cx}" data-cy="${cy}">
+  <g class="goz goz${taraf > 0 ? 2 : 1}" data-cx="${cx}" data-cy="${cy}"${k.sasi && taraf < 0 ? ` data-sasi="${k.sasi.join(",")}"` : ""}>
     <clipPath id="${id}-gk${taraf}"><ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * 0.92}"/></clipPath>
     <ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * 0.92}" fill="#fff" ${INCE}/>
     <g clip-path="url(#${id}-gk${taraf})">

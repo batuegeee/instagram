@@ -122,6 +122,21 @@
     if (G) { otur(G, gX, 30); kucak(G, t, 0.15); }
 
     // ---- hikâye hareketleri ----
+    const GS = 2200, EL_P = [33, -24, -46, -56];   // ayakta Gülşah: oğlanın elini tutup çektiği yer
+    const elEle = (tug, u = 1) => {   // Gülşah sol eliyle oğlanın sağ elini tutar ve çeker
+      const [g1, g2, d1, d2] = window.ELP || EL_P;
+      kolKoy(G.kolSol, L2(-8, g1 + tug * 3, u), L2(-44, g2, u)); kolS(G, L2(8, 20, u), L2(44, 30, u));
+      kolS(D, L2(8, d1 - tug * 3, u), L2(44, d2, u)); kolKoy(D.kolSol, -18, -62);
+    };
+    if (ad === "st_ailemi" && G && s > 1.1) {   // "Ailemi.": önüne bakarken birden kafasını çevirip oğlana bakar
+      const u = ar(1.1, 1.24, s), z = 1 + 0.28 * u;
+      G.kafa.setAttribute("transform", `rotate(${(-9 * u).toFixed(2)} 0 160) translate(${(-20 * u).toFixed(1)} ${(-6 * u).toFixed(1)})`);
+      for (const gz of G.gozler) {
+        gz.e.setAttribute("transform", `translate(${gz.cx} ${gz.cy}) scale(${z.toFixed(3)}) translate(${-gz.cx} ${-gz.cy})`);
+        gz.bebek.setAttribute("transform", (gz.bebek.getAttribute("transform") || "") + ` translate(${(-16 * u).toFixed(1)} 0)`);
+        gz.kapak.setAttribute("height", 4);
+      }
+    }
     if (ad === "st_dortlu" && G) {          // "Ne?": gövdesini ona doğru eğip yüzüne dikkatle bakar
       const u = ar(0.0, 0.4, s), tit = Math.sin(t * 30) * 1.2 * u;
       otur(G, gX - 40 * u, 30, -26 * u + tit, 0.5, 0);
@@ -129,24 +144,23 @@
     }
     if (ad === "st_oylemi" && G) {           // "Öyle mi?" → ayağa fırlar
       const u = ar(0.3, 0.75, s);
-      if (u > 0) { ayakta(G, L2(gX, 1990, u), -6 * Math.sin(u * Math.PI)); kolKoy(G.kolSol, L2(-18, 40, u), L2(-62, 10, u)); kolS(G, L2(18, -10, u), L2(62, -10, u)); }
+      if (u > 0) { ayakta(G, L2(gX, GS, u), L2(0, 6, u) - 6 * Math.sin(u * Math.PI)); if (D) elEle(0, u); }
     }
     if (ad === "st_cek" && G && D) {         // elinden tutup çekiştirir
       const tug = Math.sin(t * 7) * 0.5 + 0.5;
-      ayakta(G, 1990 + tug * 12, 8 + tug * 6);
-      kolKoy(G.kolSol, 34 + tug * 6, 14); kolS(G, 30, 40);
-      otur(D, dX + tug * 10, 40, 6 * tug);
-      kolS(D, -58 - tug * 8, -6); kolKoy(D.kolSol, -18, -62);
+      ayakta(G, GS + tug * 12, 6);
+      otur(D, dX + tug * 12, 40, 3 * tug);
+      elEle(tug);
     }
     if (ad === "st_atil" && G && D) {        // "Gel buraya!": çeker, üstüne atılır, boğuşur, fırlayıp kalkar
       if (s < 0.45) {
         const tug = Math.sin(t * 9) * 0.5 + 0.5;
-        ayakta(G, 1990 + tug * 14, 10 + tug * 8); kolKoy(G.kolSol, 38, 14); kolS(G, 34, 40);
-        otur(D, dX + tug * 12, 40, 8 * tug); kolS(D, -60, -6);
+        ayakta(G, GS + tug * 14, 6);
+        otur(D, dX + tug * 14, 40, 4 * tug); elEle(tug);
       } else if (s < 1.55) {
         const u = ar(0.45, 0.75, s), bog = s > 0.75 ? Math.sin(t * 16) : 0;
-        ayakta(G, L2(1990, dX + 110, u) + bog * 14, L2(0, -58, u) + bog * 6, 0, 0, L2(0, 40, u));
-        kolKoy(G.kolSol, L2(66, 110, u) + bog * 20, 30); kolS(G, L2(34, 120, u) - bog * 20, 40);
+        ayakta(G, L2(GS, dX + 110, u) + bog * 14, L2(0, -58, u) + bog * 6, 0, 0, L2(0, 40, u));
+        kolKoy(G.kolSol, L2(58, 110, u) + bog * 20, 30); kolS(G, L2(20, 120, u) - bog * 20, 40);
         otur(D, dX - 20 * u, 40, -14 * u + bog * 4, 0.5, -10 * u);
         kolKoy(D.kolSol, L2(-18, 140, u) + bog * 12, 30); kolS(D, L2(-60, -140, u) - bog * 12, -30);
         sars = bog ? 5 : 0;
@@ -182,9 +196,9 @@
     if (ad === "st_genc") P = [{ r: TAM, k: yakin(dX, OTUR_Y, 2.5, 40) }];
     if (ad === "st_ailemi") P = s < 1.0 ? [{ r: TAM, k: yakin(dX, OTUR_Y, 2.5, 40) }] : dort();
     if (ad === "st_dortlu") P = dort();
-    if (ad === "st_oylemi") P = s < 0.25 ? dort() : [{ r: TAM, k: [1890, 1120, 1.45] }];
-    if (ad === "st_cek") P = [{ r: TAM, k: [1890, 1120, 1.45] }];
-    if (ad === "st_atil") P = [{ r: TAM, k: [L2(1890, 1720, ar(1.7, 2.4, s)), 1120, 1.45] }];
+    if (ad === "st_oylemi") P = s < 0.25 ? dort() : [{ r: TAM, k: [1960, 1120, 1.45] }];
+    if (ad === "st_cek") P = [{ r: TAM, k: [1960, 1120, 1.45] }];
+    if (ad === "st_atil") P = [{ r: TAM, k: [L2(1960, 1720, ar(1.7, 2.4, s)), 1120, 1.45] }];
     if (ad === "st_kac") P = [{ r: TAM, k: [Math.max(1260, 1720 - s * 560), 1120, 1.3] }];
     if (ad === "st_anne") P = [{ r: TAM, k: yakin(750, OTUR_Y, 2.0) }];
     if (ad === "st_agla") P = [{ r: TAM, k: yakin(gGor, OTUR_Y, 2.0, -40) }];
