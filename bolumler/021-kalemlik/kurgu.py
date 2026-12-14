@@ -221,6 +221,84 @@ def baslik(img, metin, y, boyut, renk, u_ic, u_dis=0.0, kontur=(60, 30, 20)):
     img.alpha_composite(k)
 
 
+# ---------------------------------------------------------------- yüzler: ağız oynatma + göz kırpma
+# (gözler [(x, y, rx, ry)], ağız (cx, cy, genişlik, yükseklik)) — çizim koordinatı
+YUZ = {
+    "r4": dict(
+        anne=([(308, 408, 18, 18), (387, 400, 21, 20)], (343, 463, 55, 35)),
+        baba=([(775, 321, 22, 21), (846, 334, 24, 21)], (810, 397, 84, 35)),
+        bati=([(527, 660, 8, 8), (600, 636, 8, 8)], (570, 688, 56, 22)),
+        defne=([(982, 704, 8, 8), (1043, 730, 8, 8)], (1008, 752, 55, 17))),
+    "r3": dict(
+        anne=([(289, 355, 14, 16), (347, 363, 14, 16)], (306, 404, 44, 32)),
+        baba=([(657, 307, 17, 20), (713, 290, 19, 18)], (702, 347, 50, 28)),
+        bati=([(438, 632, 11, 11), (492, 617, 12, 12)], (469, 663, 42, 25)),
+        defne=([(615, 658, 10, 10), (665, 672, 10, 10)], (640, 700, 44, 26))),
+    "r1": dict(
+        ela=([(212, 607, 9, 9), (255, 598, 9, 9)], (237, 632, 30, 16)),
+        bati=([(348, 593, 9, 9), (395, 586, 9, 9)], (375, 619, 31, 17)),
+        defne=([], (522, 651, 33, 16)),
+        mustafa=([(647, 586, 7, 8), (691, 593, 8, 8)], (667, 617, 30, 15)),
+        ibrahim=([], (808, 621, 36, 17))),
+    "r2": dict(
+        sari=([(159, 558, 8, 8), (207, 551, 8, 8)], (184, 582, 35, 10)),
+        bati=([(283, 658, 11, 11), (340, 645, 11, 11)], (313, 690, 37, 22)),
+        ela=([(427, 523, 10, 10), (475, 513, 10, 10)], (458, 548, 40, 20)),
+        orgu=([], (698, 509, 37, 18)),
+        mustafa=([(600, 632, 9, 9), (653, 625, 9, 9)], (626, 661, 38, 22)),
+        defne=([(770, 602, 9, 9), (817, 607, 9, 9)], (797, 634, 39, 18))),
+}
+KOCUKLAR = ["bati", "ela", "mustafa", "defne", "sari", "orgu"]
+# CUMLELER sırasıyla: kim konuşuyor
+KONUSANLAR = [["anne"], ["baba"], [], ["anne", "baba"], ["bati"], ["defne"], ["mustafa"], ["bati"],
+              ["mustafa"], ["ela"], ["defne"], KOCUKLAR, [], [], []]
+FPS_Z = 60
+_ZARF = {}
+
+
+def _zarflar():
+    """Her konuşmacı için sesten ağız açıklığı zarfı (0..1), 60 adım/sn."""
+    if _ZARF:
+        return _ZARF
+    import subprocess
+    for (dosya, k0, k1, yer), kimler in zip(CUMLELER, KONUSANLAR):
+        if not kimler:
+            continue
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(k0), "-t", str(k1 - k0), "-i", str(KLASOR / dosya),
+                            "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
+        x = np.frombuffer(r, np.float32)
+        n = 16000 // FPS_Z
+        m = len(x) // n
+        rms = np.sqrt((x[:m * n].reshape(m, n) ** 2).mean(axis=1))
+        ref = np.percentile(rms, 90) + 1e-6
+        z = np.clip((rms / ref - 0.12) / 0.8, 0, 1)
+        z = np.convolve(z, np.ones(3) / 3, mode="same")
+        for kim in kimler:
+            _ZARF.setdefault(kim, []).append((yer, z))
+    return _ZARF
+
+
+def acik(kim, t):
+    for yer, z in _zarflar().get(kim, []):
+        i = int((t - yer) * FPS_Z)
+        if 0 <= i < len(z):
+            return float(z[i])
+    return 0.0
+
+
+def kirpiyor(kim, t, ek=0.0):
+    per = 3.1 + (sum(map(ord, kim)) % 7) * 0.23
+    faz = (sum(map(ord, kim)) * 0.37 + ek) % per
+    return (t + faz) % per < 0.13
+
+
+def yuzler(sahne_ad, t):
+    out = {}
+    for kim, (gozler, agiz) in YUZ[sahne_ad].items():
+        out[kim] = dict(gozler=gozler, agiz=agiz, kirp=kirpiyor(kim, t, len(sahne_ad)), acik=acik(kim, t))
+    return out
+
+
 # ---------------------------------------------------------------- sahne 1-3: aile, telefon, kargo
 def kutu_ciz(art, t):
     """Kargo kutusu: 10.4'te yukarıdan düşer, sekip oturur (çizim koordinatı r4)."""
@@ -265,7 +343,7 @@ def aile_hareket(t):
 
 def sahne_aile(t):
     s = sahne("r4")
-    art = s.kare(aile_hareket(t), ekstra=lambda a: kutu_ciz(a, t))
+    art = s.kare(aile_hareket(t), ekstra=lambda a: kutu_ciz(a, t), yuzler=yuzler("r4", t))
     if t < 3.4:
         cx, cy, z = kamera_yolu([(0.0, 603, 660, 0.90), (3.4, 520, 640, 1.05)], t)
     else:
@@ -353,7 +431,7 @@ def telefon(img, t):
 
 def sahne_telefon(t):
     s = sahne("r4")
-    art = s.kare(aile_hareket(t))
+    art = s.kare(aile_hareket(t), yuzler=yuzler("r4", t))
     arka = kamera(art, 640, 560, 1.35, s.zemin).filter(ImageFilter.GaussianBlur(10))
     arka = Image.blend(arka, Image.new("RGB", (W, H), (40, 30, 20)), 0.25).convert("RGBA")
     telefon(arka, t)
@@ -393,6 +471,10 @@ def kargo_cizim():
 def sahne_kargo(t):
     art = kargo_cizim()
     k = 2
+    if (t - 10.0) % 1.6 > 1.45:  # kargocu göz kırpar
+        art = kukla.yuz_ciz(art.convert("RGBA"), 0, 0, dict(
+            kirp=True, gozler=[(607 * k, 127 * k, 14 * k, 16 * k), (667 * k, 132 * k, 13 * k, 15 * k)]),
+            art).convert("RGB")
     cx, cy, z = kamera_yolu([(10.0, 612 * k, 360 * k, 2.72 / k), (12.4, 612 * k, 345 * k, 2.95 / k)], t)
     cx += 6 * math.sin(t * 2.1)
     cy += 4 * math.sin(t * 1.7 + 1)
@@ -423,7 +505,7 @@ def sahne_hediye(t):
         pariltilar(a, t, [(360, 500), (610, 470)])
         if t >= 17.9:
             kalpler(a, t, 17.9, 650, 640)
-    art = s.kare(h, ekstra=ek)
+    art = s.kare(h, ekstra=ek, yuzler=yuzler("r3", t))
     cx, cy, z = kamera_yolu([(12.4, 512, 560, 1.06), (13.75, 512, 560, 1.06), (14.35, 410, 600, 1.7),
                              (17.55, 425, 610, 1.85), (18.15, 625, 640, 1.7), (20.9, 640, 650, 1.85)], t)
     img = kamera(art, cx, cy, z, s.zemin).convert("RGBA")
@@ -444,7 +526,8 @@ def sahne_okul(t):
         h["bati"] = topla(h["bati"], konus(t, 0, 1.0))
     if aralik(t, 28.55, 30.6):
         h["mustafa"] = topla(h["mustafa"], topla(konus(t, 0, 1.0), zipla(t, 0, 7, 2.0)))
-    art = s.kare(h, ekstra=lambda a: pariltilar(a, t, [(370, 680), (520, 700)], seed=3))
+    art = s.kare(h, ekstra=lambda a: pariltilar(a, t, [(370, 680), (520, 700)], seed=3),
+                 yuzler=yuzler("r1", t))
     cx, cy, z = kamera_yolu([(21.1, 512, 590, 1.06), (21.35, 512, 590, 1.06), (21.95, 660, 650, 1.75),
                              (24.45, 665, 655, 1.9), (25.05, 375, 650, 1.75), (28.3, 372, 660, 1.9),
                              (28.85, 600, 650, 1.6), (30.6, 612, 655, 1.7)], t)
@@ -467,7 +550,8 @@ def sahne_sinif(t):
     if t >= 39.5:
         for i, ad in enumerate(h):
             h[ad] = topla(h[ad], zipla(t, i * 1.1, 7, 2.6))
-    art = s.kare(h, ekstra=lambda a: pariltilar(a, t, [(820, 740), (360, 780)], seed=5))
+    art = s.kare(h, ekstra=lambda a: pariltilar(a, t, [(820, 740), (360, 780)], seed=5),
+                 yuzler=yuzler("r2", t))
     cx, cy, z = kamera_yolu([(30.7, 512, 600, 1.06), (30.85, 512, 600, 1.06), (31.45, 430, 560, 1.75),
                              (34.5, 432, 565, 1.9), (35.1, 805, 640, 1.75), (39.3, 810, 650, 1.9),
                              (39.8, 512, 600, 1.06)], t)

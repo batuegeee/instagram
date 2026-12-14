@@ -10,7 +10,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 W, H = 1080, 1920
 
@@ -73,12 +73,14 @@ class Sahne:
         m = m | cv2.bitwise_not(ici)
         return cv2.GaussianBlur(m, (3, 3), 0)
 
-    def kare(self, hareket, ekstra=None):
+    def kare(self, hareket, ekstra=None, yuzler=None):
         """hareket: {ad: (dx, dy, olcek_x, olcek_y, aci)} — pivot karakterin alt ortası.
         ekstra: fonksiyon(img) — karakterlerden sonra çizim alanına çizer (kutu vb.)."""
         img = self.plaka.copy()
         for ad in self.sira:
             p, x0, y0, x1, y1 = self.parca[ad]
+            if yuzler and ad in yuzler:
+                p = yuz_ciz(p, x0, y0, yuzler[ad], self.art)
             dx, dy, sx, sy, aci = hareket.get(ad, (0, 0, 1, 1, 0))
             if (dx, dy, sx, sy, aci) == (0, 0, 1, 1, 0):
                 img.paste(p, (x0, y0), p)
@@ -149,3 +151,62 @@ def topla(*hareketler):
     sy = math.prod(h[3] for h in hareketler)
     a = sum(h[4] for h in hareketler)
     return (dx, dy, sx, sy, a)
+
+
+# ---------------------------------------------------------------- yüz: ağız oynatma + göz kırpma
+_TEN = {}
+
+
+def ten_rengi(art, x, y, r):
+    """(x, y) çevresindeki halkadan ten rengini örnekler (koyu çizgileri atar)."""
+    anahtar = (id(art), round(x), round(y), round(r))
+    if anahtar not in _TEN:
+        a = np.asarray(art).astype(np.int32)
+        r2 = int(r + 6)
+        x0, y0 = max(0, int(x - r2)), max(0, int(y - r2))
+        bolge = a[y0:int(y + r2) + 1, x0:int(x + r2) + 1]
+        yy, xx = np.mgrid[y0:y0 + bolge.shape[0], x0:x0 + bolge.shape[1]]
+        dist = np.hypot(xx - x, yy - y)
+        parlak = bolge.sum(axis=2)
+        sec = (dist >= r + 1) & (dist <= r2) & (parlak > 330)
+        pix = bolge[sec] if sec.sum() > 8 else bolge.reshape(-1, 3)
+        _TEN[anahtar] = tuple(int(v) for v in np.median(pix, axis=0)) + (255,)
+    return _TEN[anahtar]
+
+
+def yuz_ciz(p, ox, oy, yuz, art):
+    """Kesilmiş karakterin üstüne göz kırpma ve açılıp kapanan ağız çizer.
+    yuz: dict(gozler=[(x, y, rx, ry)], agiz=(cx, cy, w, h), kirp=bool, acik=0..1) — çizim koordinatı."""
+    kirp = yuz.get("kirp") and yuz.get("gozler")
+    acik = yuz.get("acik", 0.0) if "agiz" in yuz else 0.0
+    if not kirp and acik < 0.08:
+        return p
+    q = p.copy()
+    d = ImageDraw.Draw(q)
+    if kirp:
+        for (x, y, rx, ry) in yuz["gozler"]:
+            ten = ten_rengi(art, x, y, max(rx, ry) + 2)
+            X, Y = x - ox, y - oy
+            pd = 2 + max(rx, ry) // 5
+            d.ellipse((X - rx - pd, Y - ry - pd, X + rx + pd, Y + ry + pd), fill=ten)
+            k = max(2, round(max(rx, ry) / 4))
+            d.arc((X - rx - 1, Y - ry * 0.7, X + rx + 1, Y + ry * 0.7), 15, 165, fill=(50, 28, 22, 255), width=k)
+    if acik >= 0.08:
+        cx, cy, w, h = yuz["agiz"]
+        X, Y = cx - ox, cy - oy
+        ten = ten_rengi(art, cx, cy, w / 2 + 2)
+        d.ellipse((X - w / 2 - 3, Y - h / 2 - 3, X + w / 2 + 3, Y + h / 2 + 3), fill=ten)
+        mw = w * (0.72 + 0.2 * acik)
+        mh = max(h, 0.55 * w) * (0.3 + 0.75 * acik)
+        ust = Y - mh * 0.4
+        alt = ust + mh
+        kal = max(2, round(w / 22))
+        d.chord((X - mw / 2, ust - mh, X + mw / 2, alt), 0, 180, fill=(105, 32, 38, 255))
+        # dil
+        d.ellipse((X - mw * 0.28, alt - mh * 0.42, X + mw * 0.28, alt - mh * 0.04), fill=(232, 120, 125, 255))
+        # üst dişler
+        d.chord((X - mw / 2 + kal, ust - mh * 0.22, X + mw / 2 - kal, ust + mh * 0.22), 0, 180,
+                fill=(255, 255, 255, 255))
+        d.arc((X - mw / 2, ust - mh, X + mw / 2, alt), 0, 180, fill=(55, 25, 20, 255), width=kal)
+        d.line((X - mw / 2, ust, X + mw / 2, ust), fill=(55, 25, 20, 255), width=kal)
+    return q
