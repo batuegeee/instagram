@@ -226,29 +226,28 @@
       <g id="kimlikTarih"><text x="-50" y="96" ${F} font-size="28" fill="#2a1a10">__ . __ . ____</text></g>
       <g id="kimlikMis" opacity="0"><rect x="-56" y="68" width="150" height="40" rx="8" fill="#f2e27a"/><text x="-44" y="98" ${F} font-size="32" fill="#c43a3a">- mış -</text></g></g></g>`;
 
-  // --- Belgin bölümü: küfürsüz çağrı sayacı, son 3 harf kutuları, KESİK + makas, guguklu saat, HAAA?, ONAYLANDI ---
-  // guguklu saat: Ahmet Bey her şehir söylediğinde kuş fırlar
-  const harita = () => `<g id="bgHarita" transform="translate(860 70)">
-      <g id="bgSarkac"><line x1="0" y1="200" x2="0" y2="285" stroke="#2a1a10" stroke-width="5"/><circle cx="0" cy="292" r="16" fill="#e0b040" stroke="#2a1a10" stroke-width="4"/></g>
-      <line x1="-50" y1="200" x2="-50" y2="262" stroke="#2a1a10" stroke-width="3"/><line x1="50" y1="200" x2="50" y2="248" stroke="#2a1a10" stroke-width="3"/>
-      <path d="M-62 262 Q-62 242 -50 240 Q-38 242 -38 262 L-38 292 Q-50 304 -62 292Z" fill="#6a4020" stroke="#2a1a10" stroke-width="4"/>
-      <path d="M38 248 Q38 228 50 226 Q62 228 62 248 L62 278 Q50 290 38 278Z" fill="#6a4020" stroke="#2a1a10" stroke-width="4"/>
-      <rect x="-92" y="40" width="184" height="162" rx="8" fill="#8a5a34" stroke="#2a1a10" stroke-width="6"/>
-      <path d="M-122 50 L0 -34 L122 50 Z" fill="#5a3418" stroke="#2a1a10" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M-72 40 L-52 24 M72 40 L52 24 M-30 10 L-14 -2 M30 10 L14 -2" stroke="#3a2010" stroke-width="5"/>
-      <path d="M-40 200 L-30 222 L-10 210 L0 228 L10 210 L30 222 L40 200" fill="#4a7a32" stroke="#2a1a10" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="0" cy="138" r="48" fill="#f6efd8" stroke="#2a1a10" stroke-width="5"/>
-      ${[0,1,2,3,4,5,6,7,8,9,10,11].map(i => `<circle cx="${(Math.sin(i*Math.PI/6)*38).toFixed(1)}" cy="${(138-Math.cos(i*Math.PI/6)*38).toFixed(1)}" r="${i%3?2.5:4.5}" fill="#2a1a10"/>`).join("")}
-      <line x1="0" y1="138" x2="16" y2="112" stroke="#2a1a10" stroke-width="6" stroke-linecap="round"/><line id="bgYelkovan" x1="0" y1="138" x2="0" y2="102" stroke="#2a1a10" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="138" r="5" fill="#c0392b"/>
-      <rect x="-24" y="46" width="48" height="40" rx="4" fill="#1a0e06" stroke="#2a1a10" stroke-width="4"/>
-      <g id="bgKus" opacity="0" transform="translate(0 70)"><g class="ku">
-        <line x1="0" y1="10" x2="0" y2="30" stroke="#8a5a34" stroke-width="6"/>
-        <ellipse cx="0" cy="0" rx="26" ry="18" fill="#f2c744" stroke="#2a1a10" stroke-width="4"/><path d="M-22 -4 L-40 -12 L-34 4Z" fill="#e8a020" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/>
-        <path id="bgGaga" d="M22 -6 L42 -2 L22 4Z" fill="#e8463a" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/><circle cx="10" cy="-6" r="4" fill="#2a1a10"/>
-      </g><text id="bgGuguk" x="-150" y="-40" text-anchor="end" ${F} font-size="54" fill="#fff" stroke="#2a1a10" stroke-width="10" paint-order="stroke" transform="rotate(-8)">GUGUK!</text></g>
-      <path id="bgKapakSol" d="M-24 46 L-24 86 L-44 92 L-44 40Z" fill="#a8703e" stroke="#2a1a10" stroke-width="3" opacity="0"/>
-      <path id="bgKapakSag" d="M24 46 L24 86 L44 92 L44 40Z" fill="#a8703e" stroke="#2a1a10" stroke-width="3" opacity="0"/>
-      <rect id="bgKapakKapali" x="-24" y="46" width="48" height="40" rx="4" fill="#a8703e" stroke="#2a1a10" stroke-width="4"/><line id="bgKapakCizgi" x1="0" y1="46" x2="0" y2="86" stroke="#2a1a10" stroke-width="3"/>
+  // --- Belgin bölümü: küfürsüz çağrı sayacı, son 3 harf kutuları, KESİK + makas, televizyon, HAAA?, ONAYLANDI ---
+  // eski tüplü televizyon: KELİME AVI yarışması; şehirler söylendikçe harfler açılır, HAAA?'da karlanır
+  const harita = () => `<g id="bgHarita" transform="translate(850 130) scale(1.15)">
+      <line x1="-20" y1="-6" x2="-70" y2="-90" stroke="#2a1a10" stroke-width="5"/><line x1="20" y1="-6" x2="74" y2="-84" stroke="#2a1a10" stroke-width="5"/>
+      <circle cx="-70" cy="-90" r="7" fill="#c0c0c8" stroke="#2a1a10" stroke-width="3"/><circle cx="74" cy="-84" r="7" fill="#c0c0c8" stroke="#2a1a10" stroke-width="3"/>
+      <ellipse cx="0" cy="-4" rx="30" ry="12" fill="#3a3a40" stroke="#2a1a10" stroke-width="4"/>
+      <rect x="-150" y="190" width="300" height="18" rx="4" fill="#7a4a24" stroke="#2a1a10" stroke-width="5"/>
+      <path d="M-120 208 L-120 240 L-96 208 M120 208 L120 240 L96 208" fill="none" stroke="#2a1a10" stroke-width="6"/>
+      <rect x="-142" y="2" width="284" height="190" rx="22" fill="#8a5a34" stroke="#2a1a10" stroke-width="6"/>
+      <rect x="-128" y="16" width="196" height="160" rx="26" fill="#1a1a22" stroke="#2a1a10" stroke-width="5"/>
+      <g id="bgTvEkran"><rect x="-120" y="24" width="180" height="144" rx="22" fill="#2a4a9a"/>
+        <text x="-30" y="58" text-anchor="middle" ${F} font-size="26" fill="#f2c744" stroke="#1a1a22" stroke-width="5" paint-order="stroke">KELİME AVI</text>
+        ${[0,1,2].map(i => `<g transform="translate(${-80 + i * 50} 80)"><rect width="40" height="48" rx="6" fill="#fff" stroke="#1a1a22" stroke-width="4"/><text id="bgTvH${i}" x="20" y="38" text-anchor="middle" ${F} font-size="36" fill="#1a1a22"></text></g>`).join("")}
+        <text id="bgTvAlt" x="-30" y="154" text-anchor="middle" ${F} font-size="16" fill="#fff">SON 3 HARF</text></g>
+      <g id="bgTvKar"><rect x="-120" y="24" width="180" height="144" rx="22" fill="#888"/><g id="bgTvKarD"></g>
+        <text x="-30" y="108" text-anchor="middle" ${F} font-size="24" fill="#fff" stroke="#1a1a22" stroke-width="6" paint-order="stroke">SİNYAL YOK</text></g>
+      <rect x="-120" y="24" width="180" height="144" rx="22" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="10"/>
+      <path d="M-104 40 Q-60 30 -20 36" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="104" cy="52" r="16" fill="#d8c8a0" stroke="#2a1a10" stroke-width="4"/><line x1="104" y1="52" x2="104" y2="40" stroke="#2a1a10" stroke-width="4"/>
+      <circle cx="104" cy="96" r="16" fill="#d8c8a0" stroke="#2a1a10" stroke-width="4"/><line x1="104" y1="96" x2="114" y2="88" stroke="#2a1a10" stroke-width="4"/>
+      ${[0,1,2,3].map(i => `<line x1="88" y1="${128 + i * 10}" x2="120" y2="${128 + i * 10}" stroke="#5a3418" stroke-width="4"/>`).join("")}
+      <circle id="bgTvLed" cx="104" cy="176" r="5" fill="#e8463a"/>
     </g>`;
   const kesikSVG = () => `<g id="bgKesik" opacity="0" transform="translate(760 360)"><g class="ks">
       <g id="bgKE"><text x="-70" y="0" text-anchor="middle" ${F} font-size="110" fill="#f2c744" stroke="#2a1a10" stroke-width="12" paint-order="stroke">KE</text></g>
@@ -485,18 +484,21 @@
           el("bgOnay").setAttribute("transform", `scale(${(1.6 - 0.6 * on).toFixed(3)}) rotate(-8)`);
         }
         if (altId === "ahmet") {
-          // guguklu saat: sarkaç sallanır, her şehirde kuş fırlar
-          el("bgSarkac").setAttribute("transform", `rotate(${(Math.sin(a.t * 3.2) * 14).toFixed(1)} 0 200)`);
-          el("bgYelkovan").setAttribute("transform", `rotate(${((a.t * 6) % 360).toFixed(1)} 0 138)`);
-          let gk = 0, kn = -1;
-          if (rp === 11) [1.2, 1.84, 2.48].forEach((t0, i) => { const d = s - t0; if (d >= 0 && d < 0.6) { gk = Math.sin(Math.min(1, d / 0.6) * Math.PI); kn = i; } });
-          if (rp === 14 && s < 1.2) { gk = Math.sin(Math.min(1, s / 1.2) * Math.PI); kn = 9; }
-          const acik = gk > 0.02;
-          el("bgKus").setAttribute("opacity", acik ? 1 : 0);
-          el("bgKus").querySelector(".ku").setAttribute("transform", `translate(${(-gk * 70).toFixed(1)} ${(gk * 20).toFixed(1)}) scale(${(-(0.5 + gk * 1.4)).toFixed(3)} ${(0.5 + gk * 1.4).toFixed(3)})`);
-          el("bgGuguk").setAttribute("opacity", gk > 0.5 ? 1 : 0);
-          el("bgGuguk").textContent = kn === 9 ? "GUGUK?!" : "GUGUK!";
-          ["bgKapakSol", "bgKapakSag"].forEach(id => gor(id, acik)); ["bgKapakKapali", "bgKapakCizgi"].forEach(id => gor(id, !acik));
+          // televizyon: harfler açılır, HAAA?'da karlanır, son sözde kırmızı yanıp söner
+          const harf = ["S", "✱", "✱"];
+          [1.2, 1.84, 2.48].forEach((t0, i) => {
+            const ac = rp > 11 || (rp === 11 && s >= t0);
+            const h = el("bgTvH" + i); h.textContent = ac ? harf[i] : "";
+            h.setAttribute("fill", i && rp >= 16 && Math.sin(a.t * 10) > -0.3 ? "#e8463a" : "#1a1a22");
+          });
+          const kar = rp === 14;
+          gor("bgTvKar", kar); gor("bgTvEkran", !kar);
+          if (kar) {
+            let r = Math.floor(a.t * 30) * 7919, d = "";
+            for (let i = 0; i < 70; i++) { r = (r * 16807 + 12345) % 2147483647; const x = -116 + (r % 172); r = (r * 16807 + 12345) % 2147483647; const y = 28 + (r % 136); d += `<rect x="${x}" y="${y}" width="${4 + (r % 9)}" height="3" fill="${r % 2 ? "#fff" : "#333"}"/>`; }
+            el("bgTvKarD").innerHTML = d;
+          }
+          el("bgTvAlt").textContent = rp >= 16 ? "TEBRİKLER!" : "SON 3 HARF";
           // KESİK / makas
           const kes = [2, 4, 7, 8].includes(rp), ku = kes ? Math.min(1, s / 0.25) : 0;
           el("bgKesik").setAttribute("opacity", ku.toFixed(3));
