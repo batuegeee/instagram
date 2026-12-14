@@ -1,0 +1,434 @@
+{
+ "baslik": "Annenizin kızlık soyadının son 3 harfi",
+ "sahne": "cagri_bol",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "belgin",
+  "ahmet"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "belgin": 540,
+  "ahmet": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 4.4,
+   "metin": "Annenizin kızlık soyadının *son 3 harfi?*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "cagri_bol",
+   "konusan": "belgin",
+   "metin": "Ahmet Bey, annenizin kızlık soyadının *son üç harfini* öğrenebilir miyim acaba?",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "ahmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "cagri_bol",
+   "konusan": "ahmet",
+   "metin": "*Kesik.*",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "belgin": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   },
+   "efekt": "bg_kesik"
+  },
+  {
+   "no": 3,
+   "sahne": "cagri_bol",
+   "konusan": "belgin",
+   "metin": "Ahmet Bey, son üç harfi *sadece.*",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "ahmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "cagri_bol",
+   "konusan": "ahmet",
+   "metin": "Kesik hanımefendi, *kesik.*",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "belgin": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   },
+   "efekt": "bg_kesik"
+  },
+  {
+   "no": 5,
+   "sahne": "cagri_bol",
+   "konusan": "belgin",
+   "metin": "Ahmet Bey, *anlatamıyorum* galiba.",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "masada",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "ahmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "cagri_bol",
+   "konusan": "belgin",
+   "metin": "Sadece *son üç harfi* istiyorum.",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "ahmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "cagri_bol",
+   "konusan": "ahmet",
+   "metin": "Hanımefendi, soy ismi *kesik.*",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "belgin": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   },
+   "efekt": "bg_kesik"
+  },
+  {
+   "no": 8,
+   "sahne": "cagri_bol",
+   "konusan": "ahmet",
+   "metin": "Siz *iki harfini* çıkartamıyor musunuz arada?",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "belgin": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   },
+   "efekt": "bg_makas"
+  },
+  {
+   "no": 9,
+   "sahne": "cagri_bol",
+   "konusan": "belgin",
+   "metin": "Hayır, *maalesef.*",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "ahmet": {
+     "ifade": "huzunlu",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "cagri_bol",
+   "konusan": "belgin",
+   "metin": "Benim sizden son üç harfi *öğrenmem* gerekiyor.",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "ahmet": {
+     "ifade": "huzunlu",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "cagri_bol",
+   "konusan": "ahmet",
+   "metin": "*Samsun, İzmir, Kahramanmaraş.*",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "belgin": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   },
+   "efekt": "bg_sehir"
+  },
+  {
+   "no": 12,
+   "sahne": "cagri_bol",
+   "konusan": "belgin",
+   "metin": "Ahmet Bey, kodlamadan lütfen *direkt* söyler misiniz son üç harfi?",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "ahmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "cagri_bol",
+   "konusan": "ahmet",
+   "metin": "Hanımefendi, siz ne *duymak* istiyorsunuz?",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "belgin": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "cagri_bol",
+   "konusan": "ahmet",
+   "metin": "Haaa? *Haaa?*",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "belgin": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   },
+   "efekt": "bg_haa"
+  },
+  {
+   "no": 15,
+   "sahne": "cagri_bol",
+   "konusan": "belgin",
+   "metin": "Anne kızlık soy isminin *son üç harfini.*",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "ahmet": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "cagri_bol",
+   "konusan": "ahmet",
+   "metin": "*S\\*\\*.*",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "belgin": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   },
+   "efekt": "bg_sik"
+  },
+  {
+   "no": 17,
+   "sahne": "cagri_bol",
+   "konusan": "ahmet",
+   "metin": "S\\*\\* *hanımefendi.*",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "belgin": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   },
+   "efekt": "bg_sik"
+  },
+  {
+   "no": 18,
+   "sahne": "cagri_bol",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "belgin": 540,
+    "ahmet": 540
+   },
+   "esya": {
+    "ahmet": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "ahmet": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "belgin": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  }
+ ]
+}

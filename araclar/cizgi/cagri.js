@@ -6,7 +6,7 @@
   const yum = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const ar = (u0, u1, v) => yum((v - u0) / (u1 - u0));
   const el = id => document.getElementById(id);
-  const UST = ["operator", "gamze", "mehtap"], ALT = ["huseyin", "hasan", "biyikli", "mehmet"];   // bölünmüş ekran: üstte çağrı merkezi, altta müşteri
+  const UST = ["operator", "gamze", "mehtap", "belgin"], ALT = ["huseyin", "hasan", "biyikli", "mehmet", "ahmet"];   // bölünmüş ekran: üstte çağrı merkezi, altta müşteri
   const SAHNELER = ["cagri_ofis", "cagri_bol", "ev_oda", "ev_gece", "ev_dosek"];
 
   // ---------------- OFİS ----------------
@@ -225,9 +225,36 @@
         <text x="-50" y="66" font-size="18" fill="#5a6a7a">Doğum tarihi</text></g>
       <g id="kimlikTarih"><text x="-50" y="96" ${F} font-size="28" fill="#2a1a10">__ . __ . ____</text></g>
       <g id="kimlikMis" opacity="0"><rect x="-56" y="68" width="150" height="40" rx="8" fill="#f2e27a"/><text x="-44" y="98" ${F} font-size="32" fill="#c43a3a">- mış -</text></g></g></g>`;
-  function altGag() { return kumbaraSVG() + kimlikSVG() + patla("piti1", 260, 130, -8) + patla("piti2", 160, 300, 6) + patla("piti3", 300, 450, -4); }
+
+  // --- Belgin bölümü: küfürsüz çağrı sayacı, son 3 harf kutuları, KESİK + makas, Türkiye haritası, HAAA?, ONAYLANDI ---
+  const harita = () => `<g id="bgHarita" transform="translate(690 86)">
+      <rect x="-14" y="-14" width="372" height="196" rx="10" fill="#8a5a34" stroke="#2a1a10" stroke-width="6"/><rect x="0" y="0" width="344" height="168" fill="#bfe3f4"/>
+      <g transform="translate(6 12)"><path d="M0 37 L11 21 L35 14 L54 23 L94 25 L128 5 L161 5 L191 21 L215 30 L247 28 L271 16 L304 25 L329 58 L322 87 L329 115 L287 117 L256 117 L214 122 L187 124 L179 143 L168 129 L151 124 L119 140 L81 126 L56 129 L26 120 L5 90 L11 62 L2 51Z" fill="#f2dca0" stroke="#2a1a10" stroke-width="4" stroke-linejoin="round"/><g id="pinS" opacity="0" transform="translate(181 21)"><g class="pn"><path d="M0 0 Q-14 -18 -14 -28 Q-14 -42 0 -42 Q14 -42 14 -28 Q14 -18 0 0Z" fill="#e8463a" stroke="#2a1a10" stroke-width="4"/><circle cx="0" cy="-29" r="6" fill="#fff"/><text x="0" y="-50" text-anchor="middle" ${F} font-size="22" fill="#fff" stroke="#2a1a10" stroke-width="6" paint-order="stroke">Samsun</text></g></g><g id="pinI" opacity="0" transform="translate(20 87)"><g class="pn"><path d="M0 0 Q-14 -18 -14 -28 Q-14 -42 0 -42 Q14 -42 14 -28 Q14 -18 0 0Z" fill="#e8463a" stroke="#2a1a10" stroke-width="4"/><circle cx="0" cy="-29" r="6" fill="#fff"/><text x="0" y="-50" text-anchor="middle" ${F} font-size="22" fill="#fff" stroke="#2a1a10" stroke-width="6" paint-order="stroke">İzmir</text></g></g><g id="pinK" opacity="0" transform="translate(191 106)"><g class="pn"><path d="M0 0 Q-14 -18 -14 -28 Q-14 -42 0 -42 Q14 -42 14 -28 Q14 -18 0 0Z" fill="#e8463a" stroke="#2a1a10" stroke-width="4"/><circle cx="0" cy="-29" r="6" fill="#fff"/><text x="0" y="-50" text-anchor="middle" ${F} font-size="22" fill="#fff" stroke="#2a1a10" stroke-width="6" paint-order="stroke">K.Maraş</text></g></g></g>
+      <text x="172" y="160" text-anchor="middle" ${F} font-size="20" fill="#2a5a9a">TÜRKİYE</text></g>`;
+  const kesikSVG = () => `<g id="bgKesik" opacity="0" transform="translate(760 360)"><g class="ks">
+      <g id="bgKE"><text x="-70" y="0" text-anchor="middle" ${F} font-size="110" fill="#f2c744" stroke="#2a1a10" stroke-width="12" paint-order="stroke">KE</text></g>
+      <g id="bgSIK"><text x="80" y="0" text-anchor="middle" ${F} font-size="110" fill="#f2c744" stroke="#2a1a10" stroke-width="12" paint-order="stroke"><tspan id="bgSIKt">SİK</tspan></text></g>
+      <g id="bgMakas" opacity="0" transform="translate(0 -40)"><text x="0" y="0" text-anchor="middle" font-size="110">✂️</text></g></g></g>`;
+  const haaSVG = () => `<g id="bgHaa" opacity="0" transform="translate(760 330)"><g class="hs">
+      <g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M-160 -40 Q-130 0 -160 40"/><path d="M-130 -70 Q-80 0 -130 70"/><path d="M-100 -100 Q-30 0 -100 100"/></g>
+      <text x="60" y="30" text-anchor="middle" ${F} font-size="120" fill="#f2c744" stroke="#2a1a10" stroke-width="12" paint-order="stroke">HAAA?</text></g></g>`;
+  const sayacSVG = () => `<g id="bgSayac" transform="translate(320 430)">
+      <rect x="-200" y="-110" width="400" height="220" rx="16" fill="#fff" stroke="#2a1a10" stroke-width="7"/>
+      <rect x="-200" y="-110" width="400" height="62" rx="16" fill="#2a8a4a"/><rect x="-200" y="-70" width="400" height="22" fill="#2a8a4a"/>
+      <text x="0" y="-66" text-anchor="middle" ${F} font-size="34" fill="#fff">KÜFÜRSÜZ ÇAĞRI</text>
+      <rect x="-150" y="-34" width="300" height="110" rx="10" fill="#1a1a22"/>
+      <text id="bgSayacNo" x="-10" y="56" text-anchor="middle" ${F} font-size="96" fill="#4ad46a" letter-spacing="4">247</text>
+      <text x="116" y="56" text-anchor="middle" ${F} font-size="30" fill="#4ad46a" id="bgSayacGun">GÜN</text></g>`;
+  const kutuSVG = () => `<g id="bgKutu" opacity="0" transform="translate(540 960)">
+      <rect x="-250" y="-96" width="500" height="192" rx="26" fill="#1c2346" stroke="#fff" stroke-width="7"/>
+      <text x="0" y="-52" text-anchor="middle" ${F} font-size="34" fill="#f2c744">SON 3 HARF?</text>
+      ${[-140, 0, 140].map((x, i) => `<rect x="${x - 56}" y="-30" width="112" height="108" rx="14" fill="#fff" stroke="#2a1a10" stroke-width="5"/>
+        <g id="bgH${i}" opacity="0" transform="translate(${x} 52)"><text class="ht" x="0" y="0" text-anchor="middle" ${F} font-size="84" fill="#2a1a10">${["S", "✱", "✱"][i]}</text></g>`).join("")}
+      <g id="bgOnay" opacity="0" transform="translate(0 0) rotate(-8)"><rect x="-260" y="-64" width="520" height="128" rx="16" fill="#fff" fill-opacity=".9" stroke="#2a9a4a" stroke-width="12"/>
+        <text x="0" y="30" text-anchor="middle" ${F} font-size="80" fill="#2a9a4a">ONAYLANDI ✓</text></g></g>`;
+  function altGag() { return harita() + kesikSVG() + haaSVG() + kumbaraSVG() + kimlikSVG() + patla("piti1", 260, 130, -8) + patla("piti2", 160, 300, 6) + patla("piti3", 300, 450, -4); }
   function ustGag() {
-    return `<g id="hizGosterge" opacity="0" transform="translate(250 520) scale(1.6)">
+    return sayacSVG() + `<g id="hizGosterge" opacity="0" transform="translate(250 520) scale(1.6)">
         <rect x="-150" y="-120" width="300" height="200" rx="40" fill="#fff" stroke="#2a1a10" stroke-width="6"/>
         <g fill="none" stroke-width="30"><path d="M-100 40 A100 100 0 0 1 -70 -30" stroke="#4fb04a"/><path d="M-70 -30 A100 100 0 0 1 0 -60" stroke="#f2c744"/><path d="M0 -60 A100 100 0 0 1 70 -30" stroke="#f08a2a"/><path d="M70 -30 A100 100 0 0 1 100 40" stroke="#e0302a"/></g>
         <g id="hizIbre"><path d="M-7 40 L0 -80 L7 40Z" fill="#2a1a10"/></g><circle cx="0" cy="40" r="13" fill="#2a1a10"/>
@@ -254,7 +281,7 @@
         <clipPath id="bolAltKes"><rect x="0" y="966" width="1080" height="954"/></clipPath>
         <g clip-path="url(#bolUstKes)"><g id="bolUst">${ofisArka()}${bolSaat()}${ofisSandalye()}<g id="bolUstK"></g>${ofisOn()}${ustGag()}</g></g>
         <g clip-path="url(#bolAltKes)"><g id="bolAlt">${salonArka()}${koltukArka()}<g id="bolAltK"></g>${koltukOn()}${altGag()}</g></g>
-        <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>`;
+        <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>${kutuSVG()}`;
       for (const id of UST) if (el(id)) el("bolUstK").appendChild(el(id));
       for (const id of ALT) if (el(id)) el("bolAltK").appendChild(el(id));
       return;
@@ -408,6 +435,60 @@
         el("hizIbre").setAttribute("transform", `rotate(${(-80 + 165 * ar(0.1, 0.7, s) + (s > 0.7 ? Math.sin(a.t * 40) * 5 : 0)).toFixed(1)} 0 40)`);
         // kumbara bölümü
         el("kumbara").style.display = altId === "mehmet" ? "" : "none";
+        // Belgin bölümü
+        const BG = ustId === "belgin", rp = a.replik || 0, gor = (id, v) => { const e2 = el(id); if (e2) e2.style.display = v ? "" : "none"; };
+        ["bgSayac", "bgKutu"].forEach(id => gor(id, BG)); ["bgHarita", "bgKesik", "bgHaa"].forEach(id => gor(id, altId === "ahmet"));
+        if (BG) {
+          const pop = (u) => u <= 0 ? 0 : u >= 1 ? 1 : 1 + Math.sin(u * Math.PI) * 0.35 - (1 - u) * 0.6;
+          // küfürsüz çağrı sayacı: son sözde sıfırlanır
+          const sif = rp >= 16, no = el("bgSayacNo");
+          if (!sif) { no.textContent = "247"; no.setAttribute("fill", "#4ad46a"); el("bgSayacGun").setAttribute("fill", "#4ad46a"); }
+          else {
+            const ilk = rp === 16 && s < 0.45;
+            no.textContent = ilk ? String(100 + Math.floor((a.t * 37) % 900)).slice(0, 3) : "000";
+            const kirmizi = ilk || Math.sin(a.t * 10) > -0.3 ? "#ff4a3a" : "#6a1a14";
+            no.setAttribute("fill", kirmizi); el("bgSayacGun").setAttribute("fill", kirmizi);
+          }
+          el("bgSayac").setAttribute("transform", `translate(320 430) rotate(${sif && rp === 16 && s < 0.6 ? (Math.sin(a.t * 40) * 4).toFixed(1) : 0})`);
+          // son 3 harf kutuları
+          const ko = rp === 1 ? ar(2.5, 2.9, s) : rp >= 2 ? 1 : 0;
+          const dolu = rp === 11 || rp >= 12;
+          el("bgKutu").setAttribute("opacity", ko.toFixed(3));
+          el("bgKutu").setAttribute("transform", `translate(838 690) scale(${(0.7 * (rp === 11 ? 1.1 : 1) * (0.7 + 0.3 * ko)).toFixed(3)})`);
+          [1.2, 1.84, 2.48].forEach((t0, i) => {
+            const u = rp > 11 ? 1 : rp === 11 ? Math.min(1, Math.max(0, (s - t0) / 0.3)) : 0;
+            const h = el("bgH" + i); h.setAttribute("opacity", u > 0 ? 1 : 0);
+            h.setAttribute("transform", `translate(${[-140, 0, 140][i]} 52) scale(${pop(u).toFixed(3)})`);
+            h.querySelector(".ht").setAttribute("fill", i && rp >= 16 ? "#e8463a" : "#2a1a10");
+          });
+          const on = rp >= 17 ? ar(0.15, 0.4, rp === 17 ? s : 9) : 0;
+          el("bgOnay").setAttribute("opacity", on.toFixed(3));
+          el("bgOnay").setAttribute("transform", `scale(${(1.6 - 0.6 * on).toFixed(3)}) rotate(-8)`);
+        }
+        if (altId === "ahmet") {
+          // Türkiye haritası: şehirler söylendikçe pin düşer
+          [["pinS", 1.2], ["pinI", 1.84], ["pinK", 2.48]].forEach(([id, t0]) => {
+            const u = rp > 11 ? 1 : rp === 11 ? Math.min(1, Math.max(0, (s - t0) / 0.35)) : 0;
+            const g = el(id); g.setAttribute("opacity", u > 0 ? 1 : 0);
+            g.querySelector(".pn").setAttribute("transform", `translate(0 ${(-(1 - u) * 80).toFixed(1)}) scale(${(1 + (rp === 11 && u >= 1 ? Math.max(0, 0.3 - (s - t0 - 0.35)) : 0)).toFixed(3)})`);
+          });
+          // KESİK / makas
+          const kes = [2, 4, 7, 8].includes(rp), ku = kes ? Math.min(1, s / 0.25) : 0;
+          el("bgKesik").setAttribute("opacity", ku.toFixed(3));
+          el("bgKesik").setAttribute("transform", `translate(760 360) scale(${(0.6 + 0.4 * ku + (kes && s < 0.4 ? Math.sin(s / 0.4 * Math.PI) * 0.15 : 0)).toFixed(3)})`);
+          const mk = rp === 8 ? s : -1, kesildi = mk > 0.9;
+          el("bgMakas").setAttribute("opacity", mk > 0.2 && mk < 1.4 ? 1 : 0);
+          el("bgMakas").setAttribute("transform", `translate(${(-40 + Math.min(1, Math.max(0, (mk - 0.2) / 0.7)) * 40).toFixed(1)} -10) rotate(${(Math.sin(a.t * 30) * 12).toFixed(1)})`);
+          const dus = kesildi ? (mk - 0.9) : 0;
+          el("bgKE").setAttribute("transform", `translate(${(-dus * 120).toFixed(1)} ${(dus * dus * 900).toFixed(1)}) rotate(${(-dus * 90).toFixed(1)})`);
+          el("bgKE").setAttribute("opacity", dus > 1 ? 0 : 1);
+          el("bgSIKt").textContent = kesildi ? "S✱✱" : "SİK";
+          el("bgSIK").setAttribute("transform", `translate(${(-ar(1.2, 1.6, mk) * 80).toFixed(1)} 0)`);
+          // HAAA?
+          const hu = rp === 14 ? Math.min(1, s / 0.2) : 0;
+          el("bgHaa").setAttribute("opacity", hu.toFixed(3));
+          el("bgHaa").setAttribute("transform", `translate(760 330) scale(${(0.7 + 0.3 * hu + Math.sin(a.t * 9) * 0.04 * hu).toFixed(3)})`);
+        }
         const kb = ad === "kumbara";
         el("kumbara").querySelector(".kb").setAttribute("transform", kb ? `rotate(${(Math.sin(a.t * 18) * 8 * (s < 1.2 ? 1 : 0.3)).toFixed(1)})` : "");
         el("kumbaraSoru").setAttribute("opacity", kb ? Math.min(1, s / 0.25).toFixed(2) : 0);

@@ -1153,3 +1153,29 @@ KARAKTERLER.arap = {
       <path ${CIZGI} d="M-82 88 Q-40 66 0 80 Q40 66 82 88 Q64 104 34 96 Q14 104 0 94 Q-14 104 -34 96 Q-64 104 -82 88Z" fill="#0e0a08"/>
       <g fill="#3a2c24">${[[-100, 190], [-40, 230], [40, 230], [100, 190], [-120, 120], [120, 120], [0, 250]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join("")}</g>`,
 };
+
+// Belgin: müşteri temsilcisi (operatör tasarımı, BELGİN yaka kartı)
+KARAKTERLER.belgin = { ...KARAKTERLER.operator, govde: k => KARAKTERLER.operator.govde(k).replace('font-size="36" fill="#4a3a8a">MERVE<', 'font-size="30" fill="#4a3a8a">BELGİN<') };
+
+// Ahmet Bey: yaşlı amca. Kel tepe, kulak üstlerinde beyaz saç, yuvarlak gözlük, gür beyaz bıyık, bordo örgü yelek
+KARAKTERLER.ahmet = {
+  x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 150, kafaRy: 164, omuz: 140,
+  kalca: 760, uyluk: 230, baldir: 210, pantolon: "#6a5a4a", ayakkabi: "#2a1a10",
+  ten: "#f0c4a0", tenKoyu: "#d8a47e", gozR: 24, gozX: 58, gozY: -6, agizY: 116, agizOlcek: 0.8, kasRenk: "#e8e8ec",
+  kol: "#f2ead8", kolKoyu: "#dcd2bc",
+  govde: (k) => `
+      <path ${CIZGI} d="M-126 212 Q-184 206 -206 286 Q-250 540 -208 780 L208 780 Q250 540 206 286 Q184 206 126 212 Q0 248 -126 212Z" fill="#f2ead8"/>
+      <path ${CIZGI} d="M-116 236 Q-164 250 -172 310 Q-190 540 -176 776 L176 776 Q190 540 172 310 Q164 250 116 236 L0 420Z" fill="#8a2e36"/>
+      <g stroke="#6e2028" stroke-width="5" fill="none" opacity=".85">${[0, 1, 2, 3].map(r => [-1, 1].map(sg => `<path d="M${sg * 40} ${470 + r * 80} l${sg * 50} 40 l${-sg * 50} 40 l${-sg * 50} -40Z"/>`).join("")).join("")}</g>
+      <g fill="#d8b44a" stroke="#2a1a10" stroke-width="3">${[480, 560, 640, 720].map(y => `<circle cx="0" cy="${y}" r="9"/>`).join("")}</g>
+      <path ${CIZGI} d="M-62 214 L-20 300 L0 262 L20 300 L62 214 Q0 240 -62 214Z" fill="#fffaf0"/>`,
+  sacArka: `<path ${CIZGI} d="M-150 -30 Q-176 40 -150 104 Q-130 60 -130 0Z M150 -30 Q176 40 150 104 Q130 60 130 0Z" fill="#eeeef2"/>`,
+  sacOn: `<ellipse cx="-34" cy="-118" rx="58" ry="20" fill="#fff" opacity=".5" transform="rotate(-14 -34 -118)"/>
+      <path ${CIZGI} d="M-150 40 Q-172 -40 -140 -96 Q-130 -60 -120 -40 Q-124 0 -136 40Z M150 40 Q172 -40 140 -96 Q130 -60 120 -40 Q124 0 136 40Z" fill="#eeeef2"/>
+      <path d="M-120 -130 Q0 -156 120 -130" stroke="#d8a47e" stroke-width="5" fill="none" opacity=".5"/>`,
+  ekstra: `<g fill="#fff" fill-opacity=".18" stroke="#5a3a24" stroke-width="7"><circle cx="-58" cy="-6" r="46"/><circle cx="58" cy="-6" r="46"/></g>
+      <path d="M-12 -12 Q0 -20 12 -12 M-104 -14 L-144 -24 M104 -14 L144 -24" stroke="#5a3a24" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path ${CIZGI} d="M-104 108 Q-88 76 -44 80 Q-18 70 0 84 Q18 70 44 80 Q88 76 104 108 Q90 124 70 112 Q50 128 30 112 Q14 126 0 110 Q-14 126 -30 112 Q-50 128 -70 112 Q-90 124 -104 108Z" fill="#f4f4f8"/>
+      <path d="M-60 -40 Q-40 -50 -20 -40 M20 -40 Q40 -50 60 -40" stroke="#d8a47e" stroke-width="4" fill="none" opacity=".6"/>
+      <path d="M-110 40 Q-100 60 -110 80 M110 40 Q100 60 110 80" stroke="#d8a47e" stroke-width="4" fill="none" opacity=".5"/>`,
+};

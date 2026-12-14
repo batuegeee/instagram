@@ -7,6 +7,7 @@ Kullanım:
 import argparse
 import json
 import re
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -112,6 +113,7 @@ def main():
     kareler = tmp / "kareler"
     for eski in kareler.glob("*.jpg"):
         eski.unlink()
+    if bolum.get("ultra"): os.environ["KARE_KALITE"] = "98"   # ultra kalite: kareler neredeyse kayıpsız
     calistir(["node", str(BURASI / "render.js"), str(tmp / "cizelge.json"), str(kareler)])
 
     # Ses: her replik kendi süresine kesilip boşluğuyla birleştirilir (karelerle birebir hizalı)
@@ -173,8 +175,9 @@ def main():
     else:
         cmd += ["-vf", vf, "-map", "0:v", "-map", "1:a"]
     son = a.bolum / "cikti" / "reel.mp4"
-    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest",
+    kal = ["-preset", "slow", "-crf", "14", "-tune", "animation"] if bolum.get("ultra") else ["-preset", "medium", "-crf", "19"]
+    cmd += ["-c:v", "libx264", *kal, "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "256k" if bolum.get("ultra") else "192k", "-ar", "48000", "-ac", "2", "-shortest",
             "-movflags", "+faststart", str(son)]
     calistir(cmd)
     print(f"Hazır: {son}")
