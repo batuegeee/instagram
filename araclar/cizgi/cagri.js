@@ -226,11 +226,30 @@
       <g id="kimlikTarih"><text x="-50" y="96" ${F} font-size="28" fill="#2a1a10">__ . __ . ____</text></g>
       <g id="kimlikMis" opacity="0"><rect x="-56" y="68" width="150" height="40" rx="8" fill="#f2e27a"/><text x="-44" y="98" ${F} font-size="32" fill="#c43a3a">- mış -</text></g></g></g>`;
 
-  // --- Belgin bölümü: küfürsüz çağrı sayacı, son 3 harf kutuları, KESİK + makas, Türkiye haritası, HAAA?, ONAYLANDI ---
-  const harita = () => `<g id="bgHarita" transform="translate(690 86)">
-      <rect x="-14" y="-14" width="372" height="196" rx="10" fill="#8a5a34" stroke="#2a1a10" stroke-width="6"/><rect x="0" y="0" width="344" height="168" fill="#bfe3f4"/>
-      <g transform="translate(6 12)"><path d="M0 37 L11 21 L35 14 L54 23 L94 25 L128 5 L161 5 L191 21 L215 30 L247 28 L271 16 L304 25 L329 58 L322 87 L329 115 L287 117 L256 117 L214 122 L187 124 L179 143 L168 129 L151 124 L119 140 L81 126 L56 129 L26 120 L5 90 L11 62 L2 51Z" fill="#f2dca0" stroke="#2a1a10" stroke-width="4" stroke-linejoin="round"/><g id="pinS" opacity="0" transform="translate(181 21)"><g class="pn"><path d="M0 0 Q-14 -18 -14 -28 Q-14 -42 0 -42 Q14 -42 14 -28 Q14 -18 0 0Z" fill="#e8463a" stroke="#2a1a10" stroke-width="4"/><circle cx="0" cy="-29" r="6" fill="#fff"/><text x="0" y="-50" text-anchor="middle" ${F} font-size="22" fill="#fff" stroke="#2a1a10" stroke-width="6" paint-order="stroke">Samsun</text></g></g><g id="pinI" opacity="0" transform="translate(20 87)"><g class="pn"><path d="M0 0 Q-14 -18 -14 -28 Q-14 -42 0 -42 Q14 -42 14 -28 Q14 -18 0 0Z" fill="#e8463a" stroke="#2a1a10" stroke-width="4"/><circle cx="0" cy="-29" r="6" fill="#fff"/><text x="0" y="-50" text-anchor="middle" ${F} font-size="22" fill="#fff" stroke="#2a1a10" stroke-width="6" paint-order="stroke">İzmir</text></g></g><g id="pinK" opacity="0" transform="translate(191 106)"><g class="pn"><path d="M0 0 Q-14 -18 -14 -28 Q-14 -42 0 -42 Q14 -42 14 -28 Q14 -18 0 0Z" fill="#e8463a" stroke="#2a1a10" stroke-width="4"/><circle cx="0" cy="-29" r="6" fill="#fff"/><text x="0" y="-50" text-anchor="middle" ${F} font-size="22" fill="#fff" stroke="#2a1a10" stroke-width="6" paint-order="stroke">K.Maraş</text></g></g></g>
-      <text x="172" y="160" text-anchor="middle" ${F} font-size="20" fill="#2a5a9a">TÜRKİYE</text></g>`;
+  // --- Belgin bölümü: küfürsüz çağrı sayacı, son 3 harf kutuları, KESİK + makas, guguklu saat, HAAA?, ONAYLANDI ---
+  // guguklu saat: Ahmet Bey her şehir söylediğinde kuş fırlar
+  const harita = () => `<g id="bgHarita" transform="translate(860 70)">
+      <g id="bgSarkac"><line x1="0" y1="200" x2="0" y2="285" stroke="#2a1a10" stroke-width="5"/><circle cx="0" cy="292" r="16" fill="#e0b040" stroke="#2a1a10" stroke-width="4"/></g>
+      <line x1="-50" y1="200" x2="-50" y2="262" stroke="#2a1a10" stroke-width="3"/><line x1="50" y1="200" x2="50" y2="248" stroke="#2a1a10" stroke-width="3"/>
+      <path d="M-62 262 Q-62 242 -50 240 Q-38 242 -38 262 L-38 292 Q-50 304 -62 292Z" fill="#6a4020" stroke="#2a1a10" stroke-width="4"/>
+      <path d="M38 248 Q38 228 50 226 Q62 228 62 248 L62 278 Q50 290 38 278Z" fill="#6a4020" stroke="#2a1a10" stroke-width="4"/>
+      <rect x="-92" y="40" width="184" height="162" rx="8" fill="#8a5a34" stroke="#2a1a10" stroke-width="6"/>
+      <path d="M-122 50 L0 -34 L122 50 Z" fill="#5a3418" stroke="#2a1a10" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-72 40 L-52 24 M72 40 L52 24 M-30 10 L-14 -2 M30 10 L14 -2" stroke="#3a2010" stroke-width="5"/>
+      <path d="M-40 200 L-30 222 L-10 210 L0 228 L10 210 L30 222 L40 200" fill="#4a7a32" stroke="#2a1a10" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="0" cy="138" r="48" fill="#f6efd8" stroke="#2a1a10" stroke-width="5"/>
+      ${[0,1,2,3,4,5,6,7,8,9,10,11].map(i => `<circle cx="${(Math.sin(i*Math.PI/6)*38).toFixed(1)}" cy="${(138-Math.cos(i*Math.PI/6)*38).toFixed(1)}" r="${i%3?2.5:4.5}" fill="#2a1a10"/>`).join("")}
+      <line x1="0" y1="138" x2="16" y2="112" stroke="#2a1a10" stroke-width="6" stroke-linecap="round"/><line id="bgYelkovan" x1="0" y1="138" x2="0" y2="102" stroke="#2a1a10" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="138" r="5" fill="#c0392b"/>
+      <rect x="-24" y="46" width="48" height="40" rx="4" fill="#1a0e06" stroke="#2a1a10" stroke-width="4"/>
+      <g id="bgKus" opacity="0" transform="translate(0 70)"><g class="ku">
+        <line x1="0" y1="10" x2="0" y2="30" stroke="#8a5a34" stroke-width="6"/>
+        <ellipse cx="0" cy="0" rx="26" ry="18" fill="#f2c744" stroke="#2a1a10" stroke-width="4"/><path d="M-22 -4 L-40 -12 L-34 4Z" fill="#e8a020" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/>
+        <path id="bgGaga" d="M22 -6 L42 -2 L22 4Z" fill="#e8463a" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/><circle cx="10" cy="-6" r="4" fill="#2a1a10"/>
+      </g><text id="bgGuguk" x="-150" y="-40" text-anchor="end" ${F} font-size="54" fill="#fff" stroke="#2a1a10" stroke-width="10" paint-order="stroke" transform="rotate(-8)">GUGUK!</text></g>
+      <path id="bgKapakSol" d="M-24 46 L-24 86 L-44 92 L-44 40Z" fill="#a8703e" stroke="#2a1a10" stroke-width="3" opacity="0"/>
+      <path id="bgKapakSag" d="M24 46 L24 86 L44 92 L44 40Z" fill="#a8703e" stroke="#2a1a10" stroke-width="3" opacity="0"/>
+      <rect id="bgKapakKapali" x="-24" y="46" width="48" height="40" rx="4" fill="#a8703e" stroke="#2a1a10" stroke-width="4"/><line id="bgKapakCizgi" x1="0" y1="46" x2="0" y2="86" stroke="#2a1a10" stroke-width="3"/>
+    </g>`;
   const kesikSVG = () => `<g id="bgKesik" opacity="0" transform="translate(760 360)"><g class="ks">
       <g id="bgKE"><text x="-70" y="0" text-anchor="middle" ${F} font-size="110" fill="#f2c744" stroke="#2a1a10" stroke-width="12" paint-order="stroke">KE</text></g>
       <g id="bgSIK"><text x="80" y="0" text-anchor="middle" ${F} font-size="110" fill="#f2c744" stroke="#2a1a10" stroke-width="12" paint-order="stroke"><tspan id="bgSIKt">SİK</tspan></text></g>
@@ -466,12 +485,18 @@
           el("bgOnay").setAttribute("transform", `scale(${(1.6 - 0.6 * on).toFixed(3)}) rotate(-8)`);
         }
         if (altId === "ahmet") {
-          // Türkiye haritası: şehirler söylendikçe pin düşer
-          [["pinS", 1.2], ["pinI", 1.84], ["pinK", 2.48]].forEach(([id, t0]) => {
-            const u = rp > 11 ? 1 : rp === 11 ? Math.min(1, Math.max(0, (s - t0) / 0.35)) : 0;
-            const g = el(id); g.setAttribute("opacity", u > 0 ? 1 : 0);
-            g.querySelector(".pn").setAttribute("transform", `translate(0 ${(-(1 - u) * 80).toFixed(1)}) scale(${(1 + (rp === 11 && u >= 1 ? Math.max(0, 0.3 - (s - t0 - 0.35)) : 0)).toFixed(3)})`);
-          });
+          // guguklu saat: sarkaç sallanır, her şehirde kuş fırlar
+          el("bgSarkac").setAttribute("transform", `rotate(${(Math.sin(a.t * 3.2) * 14).toFixed(1)} 0 200)`);
+          el("bgYelkovan").setAttribute("transform", `rotate(${((a.t * 6) % 360).toFixed(1)} 0 138)`);
+          let gk = 0, kn = -1;
+          if (rp === 11) [1.2, 1.84, 2.48].forEach((t0, i) => { const d = s - t0; if (d >= 0 && d < 0.6) { gk = Math.sin(Math.min(1, d / 0.6) * Math.PI); kn = i; } });
+          if (rp === 14 && s < 1.2) { gk = Math.sin(Math.min(1, s / 1.2) * Math.PI); kn = 9; }
+          const acik = gk > 0.02;
+          el("bgKus").setAttribute("opacity", acik ? 1 : 0);
+          el("bgKus").querySelector(".ku").setAttribute("transform", `translate(${(-gk * 70).toFixed(1)} ${(gk * 20).toFixed(1)}) scale(${(-(0.5 + gk * 1.4)).toFixed(3)} ${(0.5 + gk * 1.4).toFixed(3)})`);
+          el("bgGuguk").setAttribute("opacity", gk > 0.5 ? 1 : 0);
+          el("bgGuguk").textContent = kn === 9 ? "GUGUK?!" : "GUGUK!";
+          ["bgKapakSol", "bgKapakSag"].forEach(id => gor(id, acik)); ["bgKapakKapali", "bgKapakCizgi"].forEach(id => gor(id, !acik));
           // KESİK / makas
           const kes = [2, 4, 7, 8].includes(rp), ku = kes ? Math.min(1, s / 0.25) : 0;
           el("bgKesik").setAttribute("opacity", ku.toFixed(3));
