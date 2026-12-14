@@ -43,7 +43,8 @@ CUMLELER = [
     ("ses/zuu.mp3", 0.10, 3.80, 13.90),        # Batı: Vaaay!
     ("ses/defne_y.wav", 0.05, 3.30, 17.70),    # Defne: Benimkinde de...
     ("ses/mustafa.wav", 11.60, 14.65, 21.40),  # Mustafa: Batı! O kocaman kalem...
-    ("ses/zuu.mp3", 4.55, 10.55, 24.55),       # Batı: Kalem değil o, kalemlik!
+    ("ses/bati_kalem.wav", 0.0, 3.82, 24.55),  # Batı: Kalem değil o, kalemlik! Bak adım bile yazıyor!
+    ("ses/mustafa_iste.wav", 0.0, 2.06, 28.55),  # Mustafa: Vaaay! Ben de istiyorum!
     ("ses/ela.mp3", 0.10, 3.85, 30.80),        # Ela: Defne, seninki çok tatlı!
     ("ses/defne_y.wav", 5.17, 10.00, 34.65),   # Defne: Üç De Mafyaları'ndan!
     ("ses/koro.wav", 0.00, 1.63, 39.55),       # Hepsi: Biz de istiyoruuuz!
@@ -61,7 +62,7 @@ SESLER = [
     ("pop", 8.95, 1000.0, 0.6),
     ("nota", 9.2, 1046.5, 0.45), ("nota", 9.32, 1318.5, 0.45), ("nota", 9.44, 1568.0, 0.45),
     ("nota", 10.05, 659.3, 0.9), ("nota", 10.4, 523.3, 0.9),          # ding-dong
-    ("boom", 10.55, 0.35),                                              # kutu yere düşer
+    ("pop", 10.95, 900.0, 0.4),                                         # paket uzatılır
     ("whoosh", 12.4, 0.35, 0.4),
     ("nota", 12.55, 1568.0, 0.3), ("nota", 12.7, 2093.0, 0.3),          # parıltı
     ("whoosh", 13.95, 0.25, 0.3), ("whoosh", 17.7, 0.25, 0.3),
@@ -85,7 +86,8 @@ ALTYAZI = [  # (bas, son, metin, renk)
     (13.9, 17.6, "*Batı:* Vaaay! Üstünde benim adım yazıyor!", BATI),
     (17.7, 20.95, "*Defne:* Benimkinde de DEFNE yazıyor! Teşekkürler anneciğim!", DEFNE),
     (21.4, 24.45, "*Mustafa:* Batı! O kocaman kalem ne öyle?", MUSTAFA),
-    (24.55, 30.55, "*Batı:* Kalem değil o, kalemlik! 3D yazıcıda yapıldı, bak adım bile yazıyor!", BATI),
+    (24.55, 28.4, "*Batı:* Kalem değil o, kalemlik! Bak, adım bile yazıyor!", BATI),
+    (28.55, 30.6, "*Mustafa:* Vaaay! Ben de istiyorum!", MUSTAFA),
     (30.8, 34.55, "*Ela:* Defne, seninki çok tatlı! Nereden aldınız?", ELA),
     (34.65, 39.45, "*Defne:* 3dmafyalari'ndan! Annem sipariş verdi, kargoyla kapımıza geldi!", DEFNE),
     (39.55, 41.3, "*Hepsi:* Biz de istiyoruuuz!", HEPSI),
@@ -358,6 +360,51 @@ def sahne_telefon(t):
     return arka
 
 
+# ---------------------------------------------------------------- sahne 3: kapıda kargocu
+def kargo_cizim():
+    """Kargocu çizimi (2x büyütülmüş); paketin ön yüzüne 3dmafyalari + shopier etiketi basılır."""
+    if "kargo" in _G:
+        return _G["kargo"]
+    k = 2
+    art = gorsel("kargo_a.png").resize((1280 * k, 720 * k), Image.LANCZOS).convert("RGBA")
+    # paket ön yüzü (orijinal koordinat): x 466-755, y 360-530; başparmaklar sol alt kenarda
+    x0, y0, x1, y1 = 466 * k, 360 * k, 755 * k, 530 * k
+    cx = (x0 + x1) / 2 + 6 * k
+    katman = Image.new("RGBA", art.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(katman)
+    # mürekkep baskı gibi koyu kırmızı marka adı
+    d.text((cx, y0 + 52 * k), "3dmafyalari", font=fnt(46 * k), fill=(170, 30, 30, 235), anchor="mm")
+    d.line((cx - 105 * k, y0 + 84 * k, cx + 105 * k, y0 + 84 * k), fill=(170, 30, 30, 200), width=3 * k)
+    # beyaz kargo etiketi: shopier adresi
+    f = fnt(21 * k, INTER)
+    yazi = "shopier.com/3dmafyalari"
+    tw = d.textlength(yazi, font=f)
+    ey = y0 + 118 * k
+    d.rounded_rectangle((cx - tw / 2 - 14 * k, ey - 19 * k, cx + tw / 2 + 14 * k, ey + 19 * k), radius=6 * k,
+                        fill=(250, 248, 240, 245), outline=(120, 90, 60, 220), width=2 * k)
+    d.text((cx, ey), yazi, font=f, fill=(40, 40, 50, 255), anchor="mm")
+    # hafif kâğıt dokusu için çok az bulanıklaştır
+    katman = katman.filter(ImageFilter.GaussianBlur(0.6 * k))
+    art.alpha_composite(katman)
+    _G["kargo"] = art.convert("RGB")
+    return _G["kargo"]
+
+
+def sahne_kargo(t):
+    art = kargo_cizim()
+    k = 2
+    cx, cy, z = kamera_yolu([(10.0, 612 * k, 360 * k, 2.72 / k), (12.4, 612 * k, 345 * k, 2.95 / k)], t)
+    cx += 6 * math.sin(t * 2.1)
+    cy += 4 * math.sin(t * 1.7 + 1)
+    img = kamera(art, cx, cy, z, (240, 230, 210)).convert("RGBA")
+    # paket etrafında parıltılar (ekran koordinatı)
+    pariltilar(img, t, [(130, 960), (950, 950), (960, 1420), (120, 1430)], seed=9)
+    # "Ding-dong!" balonu
+    if aralik(t, 10.02, 10.95):
+        baslik(img, "Ding-dong!", 150, 110, (255, 255, 255), (t - 10.02) / 0.2, (t - 10.75) / 0.2)
+    return img
+
+
 # ---------------------------------------------------------------- sahne 4: hediye
 def sahne_hediye(t):
     s = sahne("r3")
@@ -393,11 +440,14 @@ def sahne_okul(t):
         h[ad] = topla(nefes(t, i), salla(t, i * 1.3, 2.0, 0.8))
     if aralik(t, 21.4, 24.45):
         h["mustafa"] = topla(h["mustafa"], konus(t, 0, 1.0))
-    if aralik(t, 24.55, 30.55):
+    if aralik(t, 24.55, 28.4):
         h["bati"] = topla(h["bati"], konus(t, 0, 1.0))
+    if aralik(t, 28.55, 30.6):
+        h["mustafa"] = topla(h["mustafa"], topla(konus(t, 0, 1.0), zipla(t, 0, 7, 2.0)))
     art = s.kare(h, ekstra=lambda a: pariltilar(a, t, [(370, 680), (520, 700)], seed=3))
     cx, cy, z = kamera_yolu([(21.1, 512, 590, 1.06), (21.35, 512, 590, 1.06), (21.95, 660, 650, 1.75),
-                             (24.45, 665, 655, 1.9), (25.05, 375, 650, 1.75), (30.5, 372, 660, 1.95)], t)
+                             (24.45, 665, 655, 1.9), (25.05, 375, 650, 1.75), (28.3, 372, 660, 1.9),
+                             (28.85, 600, 650, 1.6), (30.6, 612, 655, 1.7)], t)
     img = kamera(art, cx, cy, z, s.zemin).convert("RGBA")
     baslik(img, "Ertesi gün okulda...", 230, 92, (255, 255, 255), (t - 21.1) / 0.35, (t - 22.4) / 0.3,
            kontur=(40, 90, 150))
@@ -537,11 +587,11 @@ def kapanis(t):
 SAHNELER = [  # (bas, son, fonksiyon)
     (0.0, 3.4, sahne_aile),
     (3.4, 10.0, sahne_telefon),
-    (10.0, 12.4, sahne_aile),
+    (10.0, 12.4, sahne_kargo),
     (12.4, 21.1, sahne_hediye),
     (21.1, 30.7, sahne_okul),
     (30.7, 41.4, sahne_sinif),
-    (41.4, 44.5, lambda t: foto_kart("g2_siyah.jpg", t, 41.4, 3.1, "3D yazıcıda özenle üretilir",
+    (41.4, 44.5, lambda t: foto_kart("g2_siyah.jpg", t, 41.4, 3.1, "Özenle üretilir",
                                      "Kişiye özel kalemlik")),
     (44.5, 46.7, lambda t: foto_kart("g1_kirmizi.jpg", t, 44.5, 2.2, "İster isimli,", "ister isimsiz!")),
     (46.7, SURE + 1, kapanis),
