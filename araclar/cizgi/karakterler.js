@@ -1154,8 +1154,8 @@ KARAKTERLER.arap = {
       <g fill="#3a2c24">${[[-100, 190], [-40, 230], [40, 230], [100, 190], [-120, 120], [120, 120], [0, 250]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join("")}</g>`,
 };
 
-// Belgin: müşteri temsilcisi (operatör tasarımı, BELGİN yaka kartı)
-KARAKTERLER.belgin = { ...KARAKTERLER.operator, govde: k => KARAKTERLER.operator.govde(k).replace('font-size="36" fill="#4a3a8a">MERVE<', 'font-size="30" fill="#4a3a8a">BELGİN<') };
+// Ayşe: müşteri temsilcisi (operatör tasarımı, AYŞE yaka kartı; iç kimlik "belgin")
+KARAKTERLER.belgin = { ...KARAKTERLER.operator, govde: k => KARAKTERLER.operator.govde(k).replace('font-size="36" fill="#4a3a8a">MERVE<', 'font-size="36" fill="#4a3a8a">AYŞE<') };
 
 // Ahmet Bey: yaşlı amca. Kel tepe, kulak üstlerinde beyaz saç, yuvarlak gözlük, gür beyaz bıyık, bordo örgü yelek
 KARAKTERLER.ahmet = {
