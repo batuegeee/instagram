@@ -1179,3 +1179,37 @@ KARAKTERLER.ahmet = {
       <path d="M-60 -40 Q-40 -50 -20 -40 M20 -40 Q40 -50 60 -40" stroke="#d8a47e" stroke-width="4" fill="none" opacity=".6"/>
       <path d="M-110 40 Q-100 60 -110 80 M110 40 Q100 60 110 80" stroke="#d8a47e" stroke-width="4" fill="none" opacity=".5"/>`,
 };
+
+// Melike: müşteri temsilcisi; dikkat çekici pembe saç, petrol yeşili ceket, MELİKE yaka kartı
+KARAKTERLER.melike = (() => {
+  const o = KARAKTERLER.operator, P = "#ff3d9a";
+  const boya = s => s.replaceAll('fill="#2a1a14"', `fill="${P}"`).replace('stroke="#4a3228"', 'stroke="#ffb3dc"');
+  return { ...o, kol: "#1f8f86", kolKoyu: "#16736c",
+    govde: k => o.govde(k).replaceAll('fill="#7d62c4"', 'fill="#1f8f86"')
+      .replace('font-size="36" fill="#4a3a8a">MERVE<', 'font-size="29" fill="#16736c">MELİKE<'),
+    sacArka: boya(o.sacArka) + `<path d="M-150 30 Q-160 90 -144 140 M150 30 Q160 90 144 140" stroke="#ffb3dc" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    sacOn: boya(o.sacOn) + `<path d="M-120 -60 Q-90 -120 -30 -140" stroke="#ffb3dc" stroke-width="7" fill="none" stroke-linecap="round"/>` };
+})();
+
+// Veli Emmi: Aksaraylı köylü amca; kasket, kalın kır bıyık, beyaz gömlek üstüne lacivert yelek ve köstek
+KARAKTERLER.veli = {
+  x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 150, kafaRy: 160, omuz: 142,
+  kalca: 760, uyluk: 230, baldir: 210, pantolon: "#5a4a3a", ayakkabi: "#2a1a10",
+  ten: "#e0a878", tenKoyu: "#c48a5c", gozR: 26, gozX: 58, gozY: -4, agizY: 118, agizOlcek: 0.82, kasRenk: "#9a9a9e",
+  kol: "#f4f1ea", kolKoyu: "#ddd8cc",
+  govde: (k) => `
+      <path ${CIZGI} d="M-126 212 Q-184 206 -206 286 Q-250 540 -208 780 L208 780 Q250 540 206 286 Q184 206 126 212 Q0 248 -126 212Z" fill="#f4f1ea"/>
+      <path ${CIZGI} d="M-116 236 Q-164 250 -172 310 Q-190 540 -176 776 L-10 776 L-10 420Z M116 236 Q164 250 172 310 Q190 540 176 776 L10 776 L10 420Z" fill="#26324e"/>
+      <path ${INCE} d="M-150 520 L-80 520 M80 520 L150 520" stroke="#1a2238" stroke-width="5"/>
+      <path d="M90 520 Q40 580 -40 540" stroke="#e0b440" stroke-width="5" fill="none"/><circle cx="-42" cy="540" r="10" fill="#e0b440" stroke="#2a1a10" stroke-width="3"/>
+      <g fill="#c9c2b0" stroke="#2a1a10" stroke-width="3">${[480, 580, 680].map(y => `<circle cx="-24" cy="${y}" r="8"/>`).join("")}</g>
+      <path ${CIZGI} d="M-62 214 L-24 300 L0 258 L24 300 L62 214 Q0 240 -62 214Z" fill="#fffaf0"/>`,
+  sacArka: `<path ${CIZGI} d="M-150 -10 Q-170 40 -148 96 Q-128 56 -128 6Z M150 -10 Q170 40 148 96 Q128 56 128 6Z" fill="#b8b8bc"/>`,
+  sacOn: `<path ${CIZGI} d="M-168 -20 Q-178 -150 -30 -176 Q130 -190 176 -70 Q190 -30 160 -20 Q40 -70 -168 -20Z" fill="#6a5a48"/>
+      <path ${CIZGI} d="M-168 -20 Q-20 -70 160 -20 Q200 -12 226 6 Q170 -4 150 -6 Q0 -36 -168 -6Z" fill="#54463a"/>
+      <g stroke="#54463a" stroke-width="4" opacity=".7">${[-120, -70, -20, 30, 80, 130].map(x => `<path d="M${x} -150 L${x + 10} -40"/>`).join("")}</g>
+      <circle cx="-14" cy="-168" r="9" fill="#54463a"/>`,
+  ekstra: `<path ${CIZGI} d="M-112 104 Q-96 70 -48 76 Q-20 66 0 80 Q20 66 48 76 Q96 70 112 104 Q100 128 76 112 Q56 130 34 112 Q16 128 0 110 Q-16 128 -34 112 Q-56 130 -76 112 Q-100 128 -112 104Z" fill="#b8b8bc"/>
+      <path d="M-66 -44 Q-42 -56 -20 -46 M20 -46 Q42 -56 66 -44" stroke="#c48a5c" stroke-width="4" fill="none" opacity=".6"/>
+      <path d="M-112 34 Q-100 56 -112 78 M112 34 Q100 56 112 78" stroke="#c48a5c" stroke-width="4" fill="none" opacity=".5"/>`,
+};

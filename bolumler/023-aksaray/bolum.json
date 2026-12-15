@@ -1,0 +1,558 @@
+{
+ "baslik": "Aksaray nereye bağlı?",
+ "sahne": "cagri_bol",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "melike",
+  "veli"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "melike": 540,
+  "veli": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 4.2,
+   "metin": "Aksaray nereye *bağlı?*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "Aksaray nereye bağlı, *ilçe* mi *il* mi öğrenebilir miyim?",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "Aksaray kendi çapında, bilmem kaç sene oldu... *68 plakalı.*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "Nüfus olarak bayağı *kuvvetli.*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "Ben *plakayı* sormuyorum Veli Bey.",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "Ben plakayı sormuyorum *size.*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "Gız ne dedin *ya?*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "Aksaray nereye *bağlı?*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "Aksaray *il* abam, kendi başına il, *il!*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "Kendi başına il... Peki *ilçe* neresi?",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "İlçesi de *Eskil.*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "*Eskil?*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "soru",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "Eskil *ya!*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "A\\*\\*\\*\\* koyacam *şimdi...*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "Duyuyom valla! Fena sövüyon, *\"A\\*\\*\\*\\* koyacam\"* diye!",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "sok",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "Şikâyet edecem *yarın seni!*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "Eskil mi, eski mi, *anlayamadım?*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "utanc",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 17,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "Sen az önce ne dedin *bana?*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "Bana bir *kodlar mısınız?* Edirne'nin E'si, Sivas'ın S'i, Kastamonu'nun K'si *olarak...*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "Sen az önce bana ne dedin *orada* ya?",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 20,
+   "sahne": "cagri_bol",
+   "konusan": "veli",
+   "metin": "*Küfrettin!*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "melike": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 21,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "Yanımızda konuşan farklı *arkadaşlarımız* bulunmakta.",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "utanc",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 22,
+   "sahne": "cagri_bol",
+   "konusan": "melike",
+   "metin": "Sadece ben burada *hizmet...*",
+   "kamera": "genis",
+   "efekt": "ml",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 23,
+   "sahne": "cagri_bol",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "melike": 540,
+    "veli": 540
+   },
+   "esya": {
+    "veli": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "veli": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    },
+    "melike": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  }
+ ]
+}

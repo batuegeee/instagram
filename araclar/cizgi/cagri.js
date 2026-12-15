@@ -6,7 +6,7 @@
   const yum = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const ar = (u0, u1, v) => yum((v - u0) / (u1 - u0));
   const el = id => document.getElementById(id);
-  const UST = ["operator", "gamze", "mehtap", "belgin"], ALT = ["huseyin", "hasan", "biyikli", "mehmet", "ahmet"];   // bölünmüş ekran: üstte çağrı merkezi, altta müşteri
+  const UST = ["operator", "gamze", "mehtap", "belgin", "melike"], ALT = ["huseyin", "hasan", "biyikli", "mehmet", "ahmet", "veli"];   // bölünmüş ekran: üstte çağrı merkezi, altta müşteri
   const SAHNELER = ["cagri_ofis", "cagri_bol", "ev_oda", "ev_gece", "ev_dosek"];
 
   // ---------------- OFİS ----------------
@@ -213,7 +213,7 @@
       <path d="M14 -38 L24 -56 L32 -36Z" fill="#f4a4b4" stroke="#2a1a10" stroke-width="4" stroke-linejoin="round"/><rect x="-22" y="-46" width="30" height="7" rx="3" fill="#2a1a10"/>
       <path d="M-30 40 L-30 54 M20 40 L20 54" stroke="#2a1a10" stroke-width="10" stroke-linecap="round"/><path d="M-58 -4 Q-74 -14 -66 -24" stroke="#2a1a10" stroke-width="4" fill="none"/></g>
       <g id="kumbaraSoru" opacity="0"><text x="0" y="-74" text-anchor="middle" ${F} font-size="58" fill="#f2c744" stroke="#2a1a10" stroke-width="8" paint-order="stroke">100 ₺ ?</text></g></g>`;
-  const kimlikSVG = () => `<g id="kimlik" opacity="0" transform="translate(800 330)"><g class="kk" transform="rotate(-6)">
+  const kimlikSVG = () => `<g id="kimlik" opacity="0" transform="translate(810 470)"><g class="kk" transform="rotate(-6)">
       <rect x="-200" y="-125" width="400" height="250" rx="22" fill="#dcecf6" stroke="#2a1a10" stroke-width="6"/>
       <path d="M-200 -80 L-200 -103 Q-200 -125 -178 -125 L178 -125 Q200 -125 200 -103 L200 -80Z" fill="#c43a3a"/>
       <text x="0" y="-92" text-anchor="middle" ${F} font-size="30" fill="#fff">KİMLİK KARTI</text>
@@ -270,9 +270,89 @@
         <g id="bgH${i}" opacity="0" transform="translate(${x} 52)"><text class="ht" x="0" y="0" text-anchor="middle" ${F} font-size="84" fill="#2a1a10">${["S", "✱", "✱"][i]}</text></g>`).join("")}
       <g id="bgOnay" opacity="0" transform="translate(0 0) rotate(-8)"><rect x="-260" y="-64" width="520" height="128" rx="16" fill="#fff" fill-opacity=".9" stroke="#2a9a4a" stroke-width="12"/>
         <text x="0" y="30" text-anchor="middle" ${F} font-size="80" fill="#2a9a4a">ONAYLANDI ✓</text></g></g>`;
-  function altGag() { return harita() + kesikSVG() + haaSVG() + kumbaraSVG() + kimlikSVG() + patla("piti1", 260, 130, -8) + patla("piti2", 160, 300, 6) + patla("piti3", 300, 450, -4); }
+
+  // --- Melike / Veli Emmi bölümü: köy avlusu (Hasan Dağı, traktör, ESKİL tabelası, tavuk), YAYINDA lambası, adres formu, kaktüs ---
+  const koyArka = () => `<g id="vlKoy" style="display:none" stroke="#2a1a10" stroke-width="5" stroke-linejoin="round">
+      <defs><linearGradient id="vlGok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc6ef"/><stop offset="1" stop-color="#e4f4fb"/></linearGradient></defs>
+      <rect x="-400" y="-400" width="1880" height="940" fill="url(#vlGok)" stroke="none"/>
+      <circle cx="940" cy="90" r="46" fill="#fff3b0" stroke="none"/>
+      <path d="M470 500 Q620 380 760 190 L790 170 L812 186 L838 160 L866 196 Q980 360 1200 500Z" fill="#8f93b0"/>
+      <path d="M738 220 L760 190 L790 170 L812 186 L838 160 L866 196 L884 222 Q860 240 840 226 Q820 246 800 228 Q780 248 760 232 Q748 242 738 220Z" fill="#fff"/>
+      <text x="820" y="300" text-anchor="middle" ${F} font-size="26" fill="#fff" stroke="none" opacity=".9">HASAN DAĞI</text>
+      <path d="M-400 520 Q-100 440 200 500 Q500 450 800 510 Q1100 460 1480 520 L1480 560 L-400 560Z" fill="#a8c86a"/>
+      <rect x="-400" y="540" width="1880" height="900" fill="#d9b27c" stroke="none"/>
+      <g fill="#c9a06a" stroke="none">${[[120, 760, 70], [620, 880, 90], [900, 740, 60], [380, 940, 80]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.25}"/>`).join("")}</g>
+      <g fill="#a89a8a">${[[40, 900], [560, 990], [980, 880]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="22" ry="12"/>`).join("")}</g>
+      <!-- kerpiç ev -->
+      <path d="M-80 640 L-80 250 L310 250 L310 640Z" fill="#d9a877"/>
+      <g stroke="#b88654" stroke-width="3">${[320, 400, 480, 560].map(y => `<line x1="-80" y1="${y}" x2="310" y2="${y}"/>`).join("")}</g>
+      <rect x="-100" y="226" width="430" height="30" rx="4" fill="#7a5230"/>
+      <rect x="-20" y="320" width="120" height="110" fill="#9fd3ef"/><path d="M40 320 L40 430 M-20 375 L100 375"/>
+      <rect x="-30" y="428" width="140" height="18" fill="#7a5230"/>
+      <g stroke-width="3">${[0, 40, 80].map(x => `<path d="M${x - 10} 428 L${x - 14} 408 L${x + 14} 408 L${x + 10} 428Z" fill="#c9661e"/><circle cx="${x}" cy="398" r="12" fill="#e8463a"/>`).join("")}</g>
+      <rect x="170" y="420" width="110" height="220" fill="#3a7ab8"/><circle cx="260" cy="535" r="7" fill="#f2c744"/>
+      <!-- yol tabelası -->
+      <g id="vlTabela"><line x1="110" y1="300" x2="110" y2="720" stroke-width="12"/>
+        <path d="M30 330 L280 330 L316 370 L280 410 L30 410Z" fill="#f2c744"/><text x="160" y="384" text-anchor="middle" ${F} font-size="40" fill="#2a1a10" stroke="none">ESKİL 2</text>
+        <path d="M60 430 L290 430 L290 500 L60 500 L24 465Z" fill="#fff"/><text x="170" y="480" text-anchor="middle" ${F} font-size="32" fill="#2a1a10" stroke="none">AKSARAY 70</text>
+        <rect id="vlTabelaPar" x="20" y="320" width="306" height="100" rx="12" fill="none" stroke="#fff" stroke-width="10" opacity="0"/></g>
+      <!-- traktör -->
+      <g id="vlTraktor" transform="translate(860 660)">
+        <g id="vlDuman" opacity="0">${[0, 1, 2].map(i => `<circle class="dm" cx="${-40 + i * 6}" cy="${-300 - i * 50}" r="${22 + i * 10}" fill="#9a9aa4" stroke="#5a5a64" stroke-width="4"/>`).join("")}</g>
+        <rect x="-50" y="-290" width="16" height="110" fill="#4a4a54"/>
+        <path d="M-130 -60 L-130 -170 L40 -180 L60 -120 L200 -120 L200 -40 L-130 -40Z" fill="#d6352a"/>
+        <path d="M40 -180 L40 -330 L200 -330 L200 -120 L60 -120Z" fill="#c9e6f2" opacity=".85"/><path d="M30 -340 L210 -340" stroke-width="10"/>
+        <rect x="-150" y="-110" width="40" height="30" rx="6" fill="#fff6c8"/><circle id="vlFar" cx="-130" cy="-95" r="40" fill="#fff6a0" stroke="none" opacity="0"/>
+        <circle cx="140" cy="-40" r="96" fill="#2a2a30"/><circle cx="140" cy="-40" r="44" fill="#e0b440"/>
+        <circle cx="-80" cy="-14" r="52" fill="#2a2a30"/><circle cx="-80" cy="-14" r="22" fill="#e0b440"/>
+        <g id="vlPlaka" transform="translate(-60 -64)"><g class="pl"><rect x="-74" y="-20" width="148" height="40" rx="5" fill="#fff"/><rect x="-74" y="-20" width="22" height="40" rx="4" fill="#2a5ab8"/>
+          <text x="10" y="13" text-anchor="middle" ${F} font-size="28" fill="#2a1a10" stroke="none">68 ESK 68</text></g></g></g>
+      <!-- tavuk -->
+      <g id="vlTavuk" transform="translate(150 830)"><g class="tv">
+        <path d="M-50 0 Q-60 -60 0 -64 Q50 -66 56 -10 Q40 30 -10 30 Q-46 26 -50 0Z" fill="#fff"/><path d="M-50 -20 L-80 -50 L-74 -10Z" fill="#f4f1ea"/>
+        <g class="kf"><circle cx="40" cy="-78" r="26" fill="#fff"/><path d="M30 -104 Q36 -118 44 -104 Q50 -116 56 -100" fill="#e8463a" stroke-width="3"/><path d="M64 -82 L84 -76 L64 -70Z" fill="#f2a020" stroke-width="3"/><circle cx="48" cy="-82" r="5" fill="#2a1a10" stroke="none"/><path d="M62 -66 Q66 -54 58 -52" fill="#e8463a" stroke-width="3"/></g>
+        <path d="M-10 30 L-14 58 M14 28 L18 58" stroke="#f2a020" stroke-width="6"/></g></g>
+    </g>`;
+  const bankArka = () => `<g id="vlBank" style="display:none" stroke="#2a1a10" stroke-width="6" stroke-linejoin="round">
+      <path d="M300 420 L300 760 M800 420 L800 760" stroke-width="18" stroke="#6a4424"/>
+      <rect x="270" y="410" width="560" height="56" rx="10" fill="#a8743e"/><rect x="270" y="490" width="560" height="50" rx="10" fill="#9a6a38"/>
+      <rect x="250" y="630" width="600" height="50" rx="10" fill="#b8844a"/><path d="M270 680 L262 770 M830 680 L838 770" stroke-width="14"/></g>`;
+  const koyOn = () => `<g id="vlOn" style="display:none"><text id="vlTavukSoru" x="230" y="720" ${F} font-size="130" fill="#f2c744" stroke="#2a1a10" stroke-width="10" paint-order="stroke" opacity="0" transform="rotate(10 230 720)">?</text>
+      <g id="vlPlakaB" opacity="0" transform="translate(810 470)"><g class="pb"><rect x="-190" y="-52" width="380" height="104" rx="12" fill="#fff" stroke="#2a1a10" stroke-width="8"/><rect x="-190" y="-52" width="56" height="104" rx="10" fill="#2a5ab8" stroke="#2a1a10" stroke-width="8"/>
+        <text x="-162" y="34" text-anchor="middle" ${F} font-size="30" fill="#fff">TR</text><text x="26" y="30" text-anchor="middle" ${F} font-size="80" fill="#2a1a10">68 ESK 68</text></g></g>
+      <g id="vlKart" opacity="0" transform="translate(240 230)"><g class="kk" transform="rotate(-12)">
+        <rect x="-70" y="-100" width="140" height="200" rx="14" fill="#e8302a" stroke="#2a1a10" stroke-width="7"/>
+        <text x="0" y="-130" text-anchor="middle" ${F} font-size="70" fill="#fff" stroke="#2a1a10" stroke-width="10" paint-order="stroke">FIRRT!</text></g></g>
+      <g id="vlVrm" opacity="0" transform="translate(820 300)"><text x="0" y="0" text-anchor="middle" ${F} font-size="96" fill="#f2c744" stroke="#2a1a10" stroke-width="11" paint-order="stroke" transform="rotate(-6)">VRRRM!</text></g>
+      <g id="vlPat" opacity="0" ${F} font-size="60" fill="#fff" stroke="#2a1a10" stroke-width="9" paint-order="stroke"><text class="p0" x="760" y="250">PAT</text><text class="p1" x="880" y="190">PAT</text><text class="p2" x="980" y="270">PAT!</text></g>
+      <g id="vlTuy" opacity="0" fill="#fff" stroke="#2a1a10" stroke-width="3">${[[-60, -40, 30], [40, -70, -20], [90, -10, 50], [-30, 20, -40]].map(([x, y, r]) => `<path d="M${150 + x} ${830 + y} q10 -24 20 0 q-10 18 -20 0Z" transform="rotate(${r} ${160 + x} ${830 + y})"/>`).join("")}
+        <text x="230" y="700" ${F} font-size="70" fill="#e8463a" stroke="#2a1a10" stroke-width="8" paint-order="stroke">!!</text></g></g>`;
+  const yayindaSVG = () => `<g id="mlYayin" transform="translate(810 470)"><rect x="-150" y="-52" width="300" height="104" rx="18" fill="#3a3a44" stroke="#2a1a10" stroke-width="7"/>
+      <rect id="mlYayinIc" x="-136" y="-38" width="272" height="76" rx="10" fill="#5a2a2a"/>
+      <circle id="mlYayinNok" cx="-96" cy="0" r="18" fill="#7a3a3a"/>
+      <text id="mlYayinYz" x="22" y="20" text-anchor="middle" ${F} font-size="52" fill="#8a5a5a">YAYINDA</text></g>`;
+  const kaktusSVG = () => `<g id="mlKaktus" transform="translate(-10 1270)">
+      <path d="M-46 0 L46 0 L36 70 L-36 70Z" fill="#c9661e" stroke="#2a1a10" stroke-width="6"/>
+      <path d="M-26 0 L-26 -130 Q0 -160 26 -130 L26 0Z M-26 -60 L-56 -60 L-56 -100 Q-42 -116 -30 -100 M26 -80 L54 -80 L54 -120 Q42 -134 30 -120" fill="#4aa04a" stroke="#2a1a10" stroke-width="6"/>
+      <g id="mlKaktusYuz"><circle cx="-10" cy="-100" r="11" fill="#fff" stroke="#2a1a10" stroke-width="3"/><circle cx="12" cy="-100" r="11" fill="#fff" stroke="#2a1a10" stroke-width="3"/>
+        <circle class="gb" cx="-8" cy="-98" r="5" fill="#2a1a10"/><circle class="gb2" cx="14" cy="-98" r="5" fill="#2a1a10"/>
+        <ellipse id="mlKaktusAgiz" cx="2" cy="-74" rx="8" ry="3" fill="#2a1a10"/></g>
+      <path id="mlKaktusTer" d="M34 -130 Q42 -116 34 -108 Q26 -116 34 -130Z" fill="#9fd8f8" stroke="#2a1a10" stroke-width="3" opacity="0"/>
+      <g id="mlOk" opacity="0"><g class="ok"><path d="M260 -190 L110 -190 L110 -220 L50 -160 L110 -100 L110 -130 L260 -130Z" fill="#f2c744" stroke="#2a1a10" stroke-width="7"/>
+        <text x="170" y="-148" text-anchor="middle" ${F} font-size="34" fill="#2a1a10">ARKADAŞ</text></g>
+        <text x="-40" y="-190" text-anchor="middle" ${F} font-size="64" fill="#fff" stroke="#2a1a10" stroke-width="9" paint-order="stroke">?!</text></g></g>`;
+  const formSVG = () => `<g id="mlForm" opacity="0" transform="translate(838 690)">
+      <rect x="-250" y="-130" width="500" height="260" rx="24" fill="#fff" stroke="#2a1a10" stroke-width="7"/>
+      <rect x="-250" y="-130" width="500" height="66" rx="24" fill="#1f8f86"/><rect x="-250" y="-90" width="500" height="26" fill="#1f8f86"/>
+      <text x="0" y="-82" text-anchor="middle" ${F} font-size="38" fill="#fff">ADRES KAYDI</text>
+      <text x="-220" y="0" ${F} font-size="40" fill="#5a6a7a">İL:</text><rect x="-120" y="-34" width="340" height="50" rx="8" fill="#eef4f6" stroke="#9ab" stroke-width="3"/>
+      <text id="mlIl" x="-104" y="6" ${F} font-size="40" fill="#2a1a10"></text>
+      <text x="-220" y="84" ${F} font-size="40" fill="#5a6a7a">İLÇE:</text><rect x="-90" y="50" width="310" height="50" rx="8" fill="#eef4f6" stroke="#9ab" stroke-width="3"/>
+      <text id="mlIlce" x="-74" y="90" ${F} font-size="40" fill="#2a1a10"></text><rect id="mlImlec" x="0" y="56" width="5" height="38" fill="#2a1a10"/>
+      <g id="mlTik" opacity="0"><circle cx="196" cy="-10" r="22" fill="#2a9a4a"/><path d="M184 -10 L194 0 L210 -20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></g></g>`;
+  function altGag() { return koyOn() + harita() + kesikSVG() + haaSVG() + kumbaraSVG() + kimlikSVG() + patla("piti1", 260, 130, -8) + patla("piti2", 160, 300, 6) + patla("piti3", 300, 450, -4); }
   function ustGag() {
-    return sayacSVG() + `<g id="hizGosterge" opacity="0" transform="translate(250 520) scale(1.6)">
+    return yayindaSVG() + kaktusSVG() + sayacSVG() + `<g id="hizGosterge" opacity="0" transform="translate(250 520) scale(1.6)">
         <rect x="-150" y="-120" width="300" height="200" rx="40" fill="#fff" stroke="#2a1a10" stroke-width="6"/>
         <g fill="none" stroke-width="30"><path d="M-100 40 A100 100 0 0 1 -70 -30" stroke="#4fb04a"/><path d="M-70 -30 A100 100 0 0 1 0 -60" stroke="#f2c744"/><path d="M0 -60 A100 100 0 0 1 70 -30" stroke="#f08a2a"/><path d="M70 -30 A100 100 0 0 1 100 40" stroke="#e0302a"/></g>
         <g id="hizIbre"><path d="M-7 40 L0 -80 L7 40Z" fill="#2a1a10"/></g><circle cx="0" cy="40" r="13" fill="#2a1a10"/>
@@ -298,8 +378,8 @@
       arka.innerHTML = `<clipPath id="bolUstKes"><rect x="0" y="0" width="1080" height="954"/></clipPath>
         <clipPath id="bolAltKes"><rect x="0" y="966" width="1080" height="954"/></clipPath>
         <g clip-path="url(#bolUstKes)"><g id="bolUst">${ofisArka()}${bolSaat()}${ofisSandalye()}<g id="bolUstK"></g>${ofisOn()}${ustGag()}</g></g>
-        <g clip-path="url(#bolAltKes)"><g id="bolAlt">${salonArka()}${koltukArka()}<g id="bolAltK"></g>${koltukOn()}${altGag()}</g></g>
-        <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>${kutuSVG()}`;
+        <g clip-path="url(#bolAltKes)"><g id="bolAlt">${salonArka()}${koyArka()}<g id="koltukA">${koltukArka()}</g>${bankArka()}<g id="bolAltK"></g><g id="koltukO">${koltukOn()}</g>${altGag()}</g></g>
+        <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>${kutuSVG()}${formSVG()}`;
       for (const id of UST) if (el(id)) el("bolUstK").appendChild(el(id));
       for (const id of ALT) if (el(id)) el("bolAltK").appendChild(el(id));
       return;
@@ -455,7 +535,86 @@
         el("kumbara").style.display = altId === "mehmet" ? "" : "none";
         // Belgin bölümü
         const BG = ustId === "belgin", rp = a.replik || 0, gor = (id, v) => { const e2 = el(id); if (e2) e2.style.display = v ? "" : "none"; };
-        ["bgSayac", "bgKutu"].forEach(id => gor(id, BG)); ["bgHarita", "bgKesik", "bgHaa"].forEach(id => gor(id, altId === "ahmet"));
+        ["bgSayac", "bgKutu"].forEach(id => gor(id, BG));
+        // Melike / Veli Emmi bölümü
+        const ML = ustId === "melike", VL = altId === "veli";
+        ["mlYayin", "mlKaktus", "mlForm"].forEach(id => gor(id, ML)); ["vlKoy", "vlBank", "vlOn"].forEach(id => gor(id, VL)); ["koltukA", "koltukO"].forEach(id => gor(id, !VL));
+        if (ML) {
+          const pp = (u) => u <= 0 ? 0 : u >= 1 ? 1 : 1 + Math.sin(u * Math.PI) * 0.3 - (1 - u) * 0.5;
+          // YAYINDA lambası: küfürde yanar, şikâyete kadar yanıp söner
+          const yan = rp >= 13 && rp <= 20 && !(rp === 13 && s < 0.6), yf = yan && (rp > 14 || Math.sin(a.t * 14) > -0.4);
+          el("mlYayinIc").setAttribute("fill", yf ? "#e8302a" : "#5a2a2a"); el("mlYayinNok").setAttribute("fill", yf ? "#fff" : "#7a3a3a");
+          el("mlYayinYz").setAttribute("fill", yf ? "#fff" : "#8a5a5a");
+          el("mlYayin").setAttribute("transform", `translate(810 470) scale(${(yan && rp === 13 ? 1.18 + Math.sin(a.t * 20) * 0.04 : 1).toFixed(3)})`);
+          // sarsıntı: küfür anı
+          if (rp === 13 && s > 0.6 && s < 1.6) {
+            const sh = (Math.sin(a.t * 60) * 8).toFixed(1);
+            el("bolUst").setAttribute("transform", `translate(${sh} 0) ` + el("bolUst").getAttribute("transform"));
+          }
+          // adres formu
+          const fo = rp === 1 ? ar(1.6, 2.0, s) : rp >= 2 && rp <= 22 ? 1 : 0;
+          el("mlForm").setAttribute("opacity", fo.toFixed(3));
+          el("mlForm").setAttribute("transform", `translate(838 690) scale(${(0.62 * (0.75 + 0.25 * fo)).toFixed(3)})`);
+          const ilU = rp > 8 ? 1 : rp === 8 ? Math.min(1, Math.max(0, (s - 2.0) / 0.3)) : 0;
+          el("mlIl").textContent = ilU > 0 ? "AKSARAY" : "";
+          el("mlTik").setAttribute("opacity", ilU >= 1 ? 1 : 0);
+          el("mlTik").setAttribute("transform", `translate(196 -10) scale(${pp(ilU).toFixed(3)}) translate(-196 10)`);
+          let ilce = "";
+          if (rp === 10) ilce = s > 0.8 ? "ESKİL" : "";
+          else if (rp === 11) ilce = "ESKİM?";
+          else if (rp === 12) ilce = s > 0.3 ? "ESKİL" : "ESKİM?";
+          else if (rp >= 13 && rp <= 15) ilce = "ESKİ?";
+          else if (rp === 16 || rp === 17) ilce = Math.sin(a.t * 8) > 0 ? "ESKİL?" : "ESKİ?";
+          else if (rp === 18) ilce = s < 1.85 ? "" : s < 2.6 ? "E" : s < 3.6 ? "ES" : "ESK";
+          else if (rp >= 19) ilce = "ESK";
+          const ilceEl = el("mlIlce"); ilceEl.textContent = ilce;
+          ilceEl.setAttribute("fill", ilce.includes("?") ? "#e8463a" : "#2a1a10");
+          let gw = 0; try { gw = ilce ? ilceEl.getComputedTextLength() : 0; } catch (_) { }
+          el("mlImlec").setAttribute("x", (-74 + gw + 4).toFixed(1));
+          el("mlImlec").setAttribute("opacity", Math.sin(a.t * 9) > 0 ? 1 : 0);
+          // kaktüs: "yanımızda konuşan arkadaşlarımız" → suç kaktüse
+          const kt = rp >= 21 && rp <= 22 ? (rp === 21 ? ar(1.0, 1.3, s) : 1) : 0;
+          el("mlOk").setAttribute("opacity", kt.toFixed(3));
+          el("mlOk").querySelector(".ok").setAttribute("transform", `translate(${(Math.sin(a.t * 10) * 8 * kt).toFixed(1)} 0)`);
+          el("mlKaktusTer").setAttribute("opacity", kt > 0.5 ? 1 : 0);
+          el("mlKaktusTer").setAttribute("transform", `translate(0 ${((a.t * 40) % 30).toFixed(1)})`);
+          el("mlKaktusAgiz").setAttribute("ry", kt > 0.5 ? 12 : 3);
+          el("mlKaktus").setAttribute("transform", `translate(-10 1270) rotate(${(kt > 0.5 ? Math.sin(a.t * 30) * 2 : Math.sin(a.t * 1.3) * 1.2).toFixed(2)})`);
+        }
+        if (VL) {
+          const pp = (u) => u <= 0 ? 0 : u >= 1 ? 1 : 1 + Math.sin(u * Math.PI) * 0.3 - (1 - u) * 0.5;
+          // plaka: "68 plakalı"
+          const pl = rp === 2 ? ar(3.75, 4.05, s) - ar(5.0, 5.3, s) : 0;
+          el("vlPlakaB").setAttribute("opacity", pl.toFixed(3));
+          el("vlPlakaB").querySelector(".pb").setAttribute("transform", `rotate(-6) scale(${pp(rp === 2 ? ar(3.75, 4.1, s) : 0).toFixed(3)})`);
+          // traktör: "kuvvetli" PAT PAT, "yarın seni!" VRRRM
+          const pat = rp === 3 ? 1 : 0, vrm = rp === 15 ? ar(0.2, 0.4, s) : 0;
+          const tsal = (pat || vrm) ? Math.sin(a.t * 45) * (vrm ? 5 : 3) : 0;
+          el("vlTraktor").setAttribute("transform", `translate(${(860 + tsal).toFixed(1)} 660) rotate(${(tsal * 0.3).toFixed(2)})`);
+          el("vlDuman").setAttribute("opacity", pat || vrm ? 0.9 : 0);
+          el("vlDuman").querySelectorAll(".dm").forEach((c, i) => { const u = ((a.t * 1.6) + i / 3) % 1; c.setAttribute("transform", `translate(${(-u * 30).toFixed(1)} ${(-u * 90).toFixed(1)}) scale(${(0.6 + u * 0.8).toFixed(2)})`); c.setAttribute("opacity", (1 - u).toFixed(2)); });
+          el("vlPat").setAttribute("opacity", pat ? 1 : 0);
+          ["p0", "p1", "p2"].forEach((c, i) => { const g = el("vlPat").querySelector("." + c); g.setAttribute("opacity", pat && s > 0.25 + i * 0.35 ? 1 : 0); });
+          el("vlFar").setAttribute("opacity", vrm && Math.sin(a.t * 16) > 0 ? 0.9 : 0);
+          el("vlVrm").setAttribute("opacity", vrm.toFixed(3));
+          el("vlVrm").setAttribute("transform", `translate(820 300) scale(${pp(rp === 15 ? ar(0.2, 0.5, s) : 0).toFixed(3)})`);
+          // ESKİL tabelası parlar
+          const tb = rp >= 10 && rp <= 12;
+          el("vlTabelaPar").setAttribute("opacity", tb ? (0.5 + 0.5 * Math.sin(a.t * 10)).toFixed(2) : 0);
+          el("vlTabela").setAttribute("transform", tb ? `rotate(${(Math.sin(a.t * 6) * 2).toFixed(2)} 110 720)` : "");
+          // tavuk: "Gız ne dedin ya?" soru, küfürü duyunca zıplar
+          const tz = rp === 14 ? Math.abs(Math.sin(Math.min(s, 1.2) * Math.PI * 2.5)) * (s < 1.2 ? 1 : 0) : 0;
+          el("vlTavuk").querySelector(".tv").setAttribute("transform", `translate(0 ${(-tz * 70).toFixed(1)})`);
+          el("vlTavuk").querySelector(".kf").setAttribute("transform", rp === 6 ? "rotate(18 40 -78)" : `rotate(${(Math.sin(a.t * 3) > 0.7 ? 12 : 0)} 40 -78)`);
+          el("vlTavukSoru").setAttribute("opacity", rp === 6 || rp === 7 ? 1 : 0);
+          el("vlTuy").setAttribute("opacity", rp === 14 && s > 0.15 && s < 2.2 ? 1 : 0);
+          el("vlTuy").setAttribute("transform", `translate(0 ${(rp === 14 ? s * 30 : 0).toFixed(1)})`);
+          // kırmızı kart: "Küfrettin!"
+          const kk = rp === 20 ? ar(0.05, 0.25, s) : 0;
+          el("vlKart").setAttribute("opacity", kk.toFixed(3));
+          el("vlKart").querySelector(".kk").setAttribute("transform", `rotate(-12) scale(${pp(rp === 20 ? ar(0.05, 0.35, s) : 0).toFixed(3)})`);
+        }
+ ["bgHarita", "bgKesik", "bgHaa"].forEach(id => gor(id, altId === "ahmet"));
         if (BG) {
           const pop = (u) => u <= 0 ? 0 : u >= 1 ? 1 : 1 + Math.sin(u * Math.PI) * 0.35 - (1 - u) * 0.6;
           // küfürsüz çağrı sayacı: son sözde sıfırlanır
