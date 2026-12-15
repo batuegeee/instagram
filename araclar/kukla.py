@@ -187,7 +187,7 @@ def yuz_ciz(p, ox, oy, yuz, art):
         for (x, y, rx, ry) in yuz["gozler"]:
             ten = ten_rengi(art, x, y, max(rx, ry) + 2)
             X, Y = x - ox, y - oy
-            pd = 2 + max(rx, ry) // 5
+            pd = min(6, 2 + max(rx, ry) // 5)
             d.ellipse((X - rx - pd, Y - ry - pd, X + rx + pd, Y + ry + pd), fill=ten)
             k = max(2, round(max(rx, ry) / 4))
             d.arc((X - rx - 1, Y - ry * 0.7, X + rx + 1, Y + ry * 0.7), 15, 165, fill=(50, 28, 22, 255), width=k)
@@ -210,3 +210,27 @@ def yuz_ciz(p, ox, oy, yuz, art):
         d.arc((X - mw / 2, ust - mh, X + mw / 2, alt), 0, 180, fill=(55, 25, 20, 255), width=kal)
         d.line((X - mw / 2, ust, X + mw / 2, ust), fill=(55, 25, 20, 255), width=kal)
     return q
+
+
+def agiz_esnet(img, cx, cy, w, h, s):
+    """Çizilmiş (açık) ağzı dikeyde esnetir/büzer: s<1 kapanır, s>1 daha çok açılır.
+    Üst dudak (cy - 0.35h) sabit kalır; etki elips içinde yumuşakça sıfıra iner. img: PIL RGB/RGBA."""
+    if abs(s - 1) < 0.02:
+        return img
+    ax, ay = w * 0.78, h * 1.25
+    ya = cy - h * 0.35
+    x0, y0 = int(max(0, cx - ax)), int(max(0, cy - ay))
+    x1, y1 = int(min(img.width, cx + ax)), int(min(img.height, cy + ay * 1.15))
+    a = np.asarray(img)
+    parca = a[y0:y1, x0:x1]
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    r2 = ((xx - cx) / ax) ** 2 + ((yy - cy) / ay) ** 2
+    agr = np.clip(1 - r2, 0, 1) ** 2
+    s_e = 1 + (s - 1) * agr
+    ys = ya + (yy - ya) / s_e
+    harita_x = (xx - x0).astype(np.float32)
+    harita_y = (ys - y0).astype(np.float32)
+    yeni = cv2.remap(np.ascontiguousarray(parca), harita_x, harita_y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    b = a.copy()
+    b[y0:y1, x0:x1] = yeni
+    return Image.fromarray(b, img.mode)
