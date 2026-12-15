@@ -305,13 +305,14 @@ def kirpiyor(kim, t, ek=0.0):
 
 def yuzleri_oynat(art, sahne_ad, t):
     """Göz kırpma + konuşurken çizilmiş ağzı esnetme (çizimin üstüne, kameradan önce)."""
+    ref = _G.setdefault(("ref", sahne_ad), art.convert("RGB"))  # ten rengi için sabit referans
     for kim, (gozler, agiz) in YUZ[sahne_ad].items():
         a = acik(kim, t)
         if agiz and a is not None:
             s = 0.58 + 0.62 * a
             art = kukla.agiz_esnet(art, *agiz, s)
         if kirpiyor(kim, t, len(sahne_ad)):
-            art = kukla.yuz_ciz(art.convert("RGBA"), 0, 0, dict(kirp=True, gozler=gozler), art).convert(art.mode)
+            art = kukla.yuz_ciz(art.convert("RGBA"), 0, 0, dict(kirp=True, gozler=gozler), ref).convert(art.mode)
     return art
 
 
