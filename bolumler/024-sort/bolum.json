@@ -1,0 +1,149 @@
+{
+ "baslik": "Şortum nerede Seda",
+ "sahne": "mahkeme",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "hakim",
+  "eda"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "hakim": 540,
+  "eda": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 2.8,
+   "metin": "Kocasını neden *öldürdü?*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "mahkeme",
+   "konusan": "hakim",
+   "metin": "Kadın, kocanı neden *öldürdün?*",
+   "kamera": "genis",
+   "efekt": "mh_acilis",
+   "konum": {
+    "hakim": 540,
+    "eda": 540
+   },
+   "ifade": "kizgin",
+   "poz": "dinlen",
+   "tepkiler": {
+    "eda": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "mahkeme",
+   "konusan": "eda",
+   "metin": "*Şortum nerede Seda,* dedi.",
+   "kamera": "genis",
+   "efekt": "mh_delil",
+   "konum": {
+    "hakim": 540,
+    "eda": 540
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "tepkiler": {
+    "hakim": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "mahkeme",
+   "konusan": "hakim",
+   "metin": "Yani *şortum nerede* dediği için mi kocanı öldürdün?",
+   "kamera": "genis",
+   "efekt": "mh_hakim",
+   "konum": {
+    "hakim": 540,
+    "eda": 540
+   },
+   "ifade": "soru",
+   "poz": "dinlen",
+   "tepkiler": {
+    "eda": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "mahkeme",
+   "konusan": "eda",
+   "metin": "Hayır, benim ismim *Eda.*",
+   "kamera": "genis",
+   "efekt": "mh_isim",
+   "konum": {
+    "hakim": 540,
+    "eda": 540
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "tepkiler": {
+    "hakim": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "mahkeme",
+   "konusan": "hakim",
+   "metin": "*Beraat!*",
+   "kamera": "genis",
+   "efekt": "mh_beraat",
+   "konum": {
+    "hakim": 540,
+    "eda": 540
+   },
+   "ifade": "kizgin",
+   "poz": "dinlen",
+   "tepkiler": {
+    "eda": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "mahkeme",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "hakim": 540,
+    "eda": 540
+   },
+   "tepkiler": {
+    "hakim": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "eda": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  }
+ ]
+}

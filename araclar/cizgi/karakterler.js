@@ -1213,3 +1213,65 @@ KARAKTERLER.veli = {
       <path d="M-66 -44 Q-42 -56 -20 -46 M20 -46 Q42 -56 66 -44" stroke="#c48a5c" stroke-width="4" fill="none" opacity=".6"/>
       <path d="M-112 34 Q-100 56 -112 78 M112 34 Q100 56 112 78" stroke="#c48a5c" stroke-width="4" fill="none" opacity=".5"/>`,
 };
+
+// Hakim: kel, yanları kır saçlı, kalın kaşlı; burnunun ucunda yarım ay okuma gözlüğü; kırmızı yakalı siyah cüppe, beyaz gömlek, siyah kravat
+KARAKTERLER.hakim = {
+  x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 148, kafaRy: 166, omuz: 146,
+  kalca: 760, uyluk: 230, baldir: 210, pantolon: "#1d1d24", ayakkabi: "#141418",
+  ten: "#efc39c", tenKoyu: "#d6a47c", gozR: 25, gozX: 56, gozY: -10, agizY: 112, agizOlcek: 0.8, kasRenk: "#5a5a62",
+  kol: "#1d1d24", kolKoyu: "#141418",
+  govde: (k) => `
+      <path ${CIZGI} d="M-130 212 Q-192 206 -214 286 Q-262 540 -222 780 L222 780 Q262 540 214 286 Q192 206 130 212 Q0 248 -130 212Z" fill="#1d1d24"/>
+      <path ${CIZGI} d="M-58 214 L-22 296 L0 262 L22 296 L58 214 Q0 238 -58 214Z" fill="#fbfaf6"/>
+      <path ${INCE} d="M-14 262 L14 262 L10 286 L22 420 L0 446 L-22 420 L-10 286Z" fill="#141418"/>
+      <path ${CIZGI} d="M-130 212 Q-90 232 -58 214 L-22 296 L-40 780 L-104 780 Q-120 520 -150 300Z" fill="#b01f2a"/>
+      <path ${CIZGI} d="M130 212 Q90 232 58 214 L22 296 L40 780 L104 780 Q120 520 150 300Z" fill="#b01f2a"/>
+      <path d="M-120 300 Q-96 520 -84 776 M120 300 Q96 520 84 776" stroke="#7e121c" stroke-width="6" fill="none" opacity=".6"/>
+      <path d="M-180 520 Q-150 600 -170 700 M180 520 Q150 600 170 700" stroke="#0a0a10" stroke-width="7" fill="none" opacity=".7"/>`,
+  sacArka: `<path ${CIZGI} d="M-150 -40 Q-178 40 -152 110 Q-128 70 -128 -6Z M150 -40 Q178 40 152 110 Q128 70 128 -6Z" fill="#b4b4ba"/>`,
+  sacOn: `<ellipse cx="-30" cy="-120" rx="60" ry="20" fill="#fff" opacity=".45" transform="rotate(-14 -30 -120)"/>
+      <path ${CIZGI} d="M-152 30 Q-174 -50 -138 -100 Q-126 -60 -120 -36 Q-124 0 -138 30Z M152 30 Q174 -50 138 -100 Q126 -60 120 -36 Q124 0 138 30Z" fill="#c4c4ca"/>
+      <path d="M-110 -138 Q0 -162 110 -138" stroke="#d6a47c" stroke-width="5" fill="none" opacity=".5"/>`,
+  ekstra: `<path d="M-66 -52 Q-40 -60 -18 -50 M18 -50 Q40 -60 66 -52" stroke="#d6a47c" stroke-width="4" fill="none" opacity=".6"/>
+      <path d="M-46 136 Q0 150 46 136" stroke="#d6a47c" stroke-width="4" fill="none" opacity=".5"/>
+      <path d="M-110 50 Q-96 80 -104 108 M110 50 Q96 80 104 108" stroke="#d6a47c" stroke-width="4" fill="none" opacity=".5"/>
+      <g class="gozluk"><g fill="#fff" fill-opacity=".2" stroke="#3a2a1a" stroke-width="6"><path d="M-104 30 L-14 30 Q-16 70 -58 72 Q-100 70 -104 30Z"/><path d="M14 30 L104 30 Q100 70 58 72 Q16 70 14 30Z"/></g>
+        <path d="M-14 32 Q0 22 14 32 M-104 32 L-142 14 M104 32 L142 14" stroke="#3a2a1a" stroke-width="6" fill="none" stroke-linecap="round"/></g>`,
+};
+
+// Eda: sanık; yorgun ama sakin, alçak at kuyruğu ve dağınık tutamlar, göz altı torbaları; gri hırka, hardal bluz
+KARAKTERLER.eda = {
+  ...KARAKTERLER.operator,
+  ten: "#f0c4a0", tenKoyu: "#d8a47e", gozR: 34, kasRenk: "#2a1a10", ruj: true,
+  kol: "#8c8c96", kolKoyu: "#74747e", pantolon: "#3a3a48",
+  govde: (k) => `
+      <path ${CIZGI} d="M-118 215 Q-152 210 -172 264 Q-200 520 -200 780 L200 780 Q200 520 172 264 Q152 210 118 215 Q0 245 -118 215Z" fill="#d8a83a"/>
+      <path ${CIZGI} d="M-118 215 Q-152 210 -172 264 Q-200 520 -200 780 L-70 780 L-60 300 L-80 220Z M118 215 Q152 210 172 264 Q200 520 200 780 L70 780 L60 300 L80 220Z" fill="#8c8c96"/>
+      <g stroke="#74747e" stroke-width="5" opacity=".8">${[300, 380, 460, 540, 620, 700].map(y => `<path d="M-180 ${y} L-80 ${y} M80 ${y} L180 ${y}"/>`).join("")}</g>
+      <g fill="#dcdce2" stroke="#2a1a10" stroke-width="3">${[360, 470, 580, 690].map(y => `<circle cx="-72" cy="${y}" r="8"/>`).join("")}</g>
+      <path d="M-62 222 Q0 262 62 222" stroke="#b88a24" stroke-width="6" fill="none"/>`,
+  sacArka: `<path ${CIZGI} d="M-156 -30 Q-188 90 -160 210 Q-120 250 -110 190 Q-140 100 -128 0Z M156 -30 Q188 90 160 210 Q120 250 110 190 Q140 100 128 0Z" fill="#3a2418"/>
+      <path ${CIZGI} d="M120 150 Q200 200 176 330 Q150 300 132 240Z" fill="#3a2418"/>`,
+  sacOn: `<path ${CIZGI} d="M-160 20 Q-180 -160 -20 -180 Q150 -186 166 -40 Q172 10 160 40 Q140 -50 80 -100 Q30 -70 -50 -88 Q-120 -60 -160 20Z" fill="#3a2418"/>
+      <path d="M-70 -150 Q0 -176 90 -150" stroke="#5a3a28" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M-128 -60 Q-150 20 -132 80 M150 -50 Q170 10 158 70 M20 -170 Q40 -210 80 -214 M-40 -176 Q-70 -214 -100 -206" stroke="#3a2418" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  ekstra: `<path d="M-90 26 Q-58 44 -26 26 M26 26 Q58 44 90 26" stroke="#c49272" stroke-width="5" fill="none" opacity=".7"/>
+      <path d="M-84 38 Q-58 52 -32 38 M32 38 Q58 52 84 38" stroke="#c49272" stroke-width="4" fill="none" opacity=".45"/>`,
+};
+
+// Eda'nın yemenisi: mor çiçekli, yüzün çevresinde renkli oya, çene altında kocaman düğüm ve sarkan uçlar (hafif yamuk bağlanmış)
+(() => {
+  const Y = "#7a3a8a", YK = "#5e2a6e";
+  const cicek = (x, y, r, c) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${c}"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.cos(a * Math.PI / 180) * r * 1.3).toFixed(1)}" cy="${(Math.sin(a * Math.PI / 180) * r * 1.3).toFixed(1)}" r="${(r * 0.75).toFixed(1)}" fill="#fff4d0"/>`).join("")}<circle r="${(r * 0.6).toFixed(1)}" fill="${c}"/></g>`;
+  const desen = [[-120, -120], [-40, -170], [60, -168], [130, -110], [-160, -20], [165, -10], [-150, 90], [152, 96], [-60, -110], [40, -120]].map(([x, y], i) => cicek(x, y, 9, ["#f2c744", "#e8463a", "#ff8ac4"][i % 3])).join("");
+  const oya = Array.from({ length: 26 }, (_, i) => { const a = Math.PI * (0.88 + i * 1.24 / 25); const x = Math.cos(a) * 140, y = 28 + Math.sin(a) * 162; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${["#e8463a", "#f2c744", "#4ab04a", "#3a9ad8"][i % 4]}" stroke="#2a1a10" stroke-width="3"/>`; }).join("");
+  KARAKTERLER.eda.sacArka = `<path ${CIZGI} d="M-178 -40 Q-230 140 -214 270 Q-120 300 -60 250 L60 250 Q120 300 214 270 Q230 140 178 -40Z" fill="${YK}"/>`;
+  KARAKTERLER.eda.sacOn = `<g transform="rotate(-4)">
+      <path ${CIZGI} fill-rule="evenodd" fill="${Y}" d="M-192 60 Q-206 -170 0 -214 Q206 -170 192 60 Q190 150 120 196 L-120 196 Q-190 150 -192 60Z M-140 28 Q-140 -134 0 -134 Q140 -134 140 28 Q140 150 0 184 Q-140 150 -140 28Z"/>
+      ${desen}
+      <path d="M-70 -126 Q-40 -110 -10 -128" stroke="#3a2418" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-60 -128 Q-50 -108 -26 -118" stroke="#3a2418" stroke-width="6" fill="none"/>
+      ${oya.replace(/cy="([-\d.]+)"/g, (m, v) => `cy="${(+v - 162 * 0 ).toFixed(1)}"`)}
+      <g transform="translate(26 196) rotate(14)"><path ${CIZGI} d="M-20 -10 Q-80 20 -70 120 Q-40 100 -18 40Z M20 -10 Q90 30 76 130 Q46 110 18 40Z" fill="${Y}"/>
+        <ellipse ${CIZGI} cx="0" cy="0" rx="38" ry="28" fill="${YK}"/><circle cx="-60" cy="110" r="9" fill="#f2c744" stroke="#2a1a10" stroke-width="3"/><circle cx="66" cy="120" r="9" fill="#e8463a" stroke="#2a1a10" stroke-width="3"/>
+        ${cicek(-6, -4, 7, "#f2c744")}</g></g>`;
+})();
