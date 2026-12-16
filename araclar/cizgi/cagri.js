@@ -368,6 +368,7 @@
         <text x="-20" y="22" text-anchor="middle" ${F} font-size="62" fill="#fff" stroke="#2a1a10" stroke-width="8" paint-order="stroke">0.5x</text>
         <text x="66" y="24" text-anchor="middle" font-size="60">🐌</text></g>`;
   }
+  window.CAGRI_OFIS = { ofisArka, ofisOn, bolSaat, ofisSandalye };   // muhtar.js üst paneli aynı ofisi kullanır
   window.cagriKur = (ids, sahne) => {
     const goster = (id, v) => { const e = el(id); if (e) e.style.display = v ? "" : "none"; };
     goster("arkaCagri", SAHNELER.includes(sahne)); goster("onCagri", SAHNELER.includes(sahne));

@@ -1275,3 +1275,51 @@ KARAKTERLER.eda = {
         <ellipse ${CIZGI} cx="0" cy="0" rx="38" ry="28" fill="${YK}"/><circle cx="-60" cy="110" r="9" fill="#f2c744" stroke="#2a1a10" stroke-width="3"/><circle cx="66" cy="120" r="9" fill="#e8463a" stroke="#2a1a10" stroke-width="3"/>
         ${cicek(-6, -4, 7, "#f2c744")}</g></g>`;
 })();
+
+// Gözde: sarı saçlı (dikkat çekici) çağrı merkezi temsilcisi, lacivert ceket, GÖZDE yaka kartı
+KARAKTERLER.gozde = (() => {
+  const o = KARAKTERLER.operator, P = "#f5c83a";
+  const boya = s => s.replaceAll('fill="#2a1a14"', `fill="${P}"`).replace('stroke="#4a3228"', 'stroke="#fff1a8"');
+  return { ...o, kol: "#2c4a8a", kolKoyu: "#223a6e", kasRenk: "#a07a2a",
+    govde: k => o.govde(k).replaceAll('fill="#7d62c4"', 'fill="#2c4a8a"')
+      .replace('font-size="36" fill="#4a3a8a">MERVE<', 'font-size="32" fill="#223a6e">GÖZDE<'),
+    sacArka: boya(o.sacArka) + `<path d="M-150 30 Q-160 90 -144 140 M150 30 Q160 90 144 140" stroke="#fff1a8" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    sacOn: boya(o.sacOn) + `<path d="M-120 -60 Q-90 -120 -30 -140 M40 -150 Q90 -140 120 -100" stroke="#fff1a8" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M-20 -230 Q0 -250 30 -236" stroke="#fff1a8" stroke-width="6" fill="none" stroke-linecap="round"/>` };
+})();
+
+// Yırvahim Yanbasan: köy muhtarı. Koyu yeşil kasket, kocaman beyaz pala bıyık, gür beyaz kaşlar, kırmızı burun ucu,
+// kahverengi yelek, ekose gömlek
+KARAKTERLER.yirvahim = {
+  ...KARAKTERLER.veli,
+  ten: "#e4a87a", tenKoyu: "#c8885a", kasRenk: "#f4f1ea", agizY: 122,
+  kol: "#c9a87a", kolKoyu: "#b08e60", pantolon: "#4a4038",
+  govde: (k) => `
+      <path ${CIZGI} d="M-126 212 Q-184 206 -206 286 Q-250 540 -208 780 L208 780 Q250 540 206 286 Q184 206 126 212 Q0 248 -126 212Z" fill="#c9a87a"/>
+      <g stroke="#a8865a" stroke-width="6" opacity=".7">${[300, 380, 460, 540, 620, 700].map(y => `<line x1="-200" y1="${y}" x2="200" y2="${y}"/>`).join("")}${[-140, -70, 0, 70, 140].map(x => `<line x1="${x}" y1="230" x2="${x}" y2="776"/>`).join("")}</g>
+      <path ${CIZGI} d="M-116 236 Q-164 250 -172 310 Q-190 540 -176 776 L-14 776 L-14 420Z M116 236 Q164 250 172 310 Q190 540 176 776 L14 776 L14 420Z" fill="#6a4628"/>
+      <path ${INCE} d="M-150 520 L-80 520 M80 520 L150 520" stroke="#4a2e18" stroke-width="5"/>
+      <g fill="#e0b440" stroke="#2a1a10" stroke-width="3">${[470, 570, 670].map(y => `<circle cx="-30" cy="${y}" r="8"/>`).join("")}</g>
+      <path ${CIZGI} d="M-62 214 L-24 300 L0 258 L24 300 L62 214 Q0 240 -62 214Z" fill="#e8dcc0"/>
+      <g class="muhtarKusak" opacity="0"><path ${CIZGI} d="M-170 280 L-120 250 L170 640 L130 690Z" fill="#c0202a"/>
+        <text x="0" y="0" transform="translate(10 470) rotate(53)" text-anchor="middle" font-family="Baloo2EB, DejaVu Sans" font-weight="800" font-size="40" fill="#fff">MUHTAR</text></g>`,
+  sacOn: `<path ${CIZGI} d="M-170 -18 Q-180 -150 -30 -178 Q130 -192 178 -70 Q192 -30 162 -18 Q40 -70 -170 -18Z" fill="#3e4a38"/>
+      <path ${CIZGI} d="M-170 -18 Q-20 -70 162 -18 Q204 -10 232 10 Q172 0 150 -4 Q0 -34 -170 -4Z" fill="#2e3828"/>
+      <g stroke="#2e3828" stroke-width="4" opacity=".7">${[-120, -70, -20, 30, 80, 130].map(x => `<path d="M${x} -150 L${x + 10} -40"/>`).join("")}</g>
+      <circle cx="-14" cy="-170" r="9" fill="#2e3828"/>`,
+  ekstra: `<path ${CIZGI} d="M-150 112 Q-140 66 -60 72 Q-24 60 0 78 Q24 60 60 72 Q140 66 150 112 Q150 132 128 126 Q120 104 96 110 Q70 132 40 112 Q18 124 0 106 Q-18 124 -40 112 Q-70 132 -96 110 Q-120 104 -128 126 Q-150 132 -150 112Z" fill="#f4f1ea"/>
+      <path d="M-100 -60 Q-60 -86 -18 -62 M18 -62 Q60 -86 100 -60" stroke="#f4f1ea" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="56" rx="30" ry="22" fill="#e0606a" opacity=".45"/>
+      <path d="M-112 34 Q-100 56 -112 78 M112 34 Q100 56 112 78" stroke="#c8885a" stroke-width="4" fill="none" opacity=".5"/>`,
+};
+
+// Nine: muhtarın hanımı. Yeşil çiçekli yemeni (Eda'nınkinin rengi değişmiş), bordo hırka, yaşlı yüz çizgileri
+KARAKTERLER.nine = {
+  ...KARAKTERLER.eda,
+  ten: "#e8b48a", tenKoyu: "#cc9468", ruj: false, kasRenk: "#9a9a9e",
+  kol: "#8a2a3a", kolKoyu: "#6e2030", pantolon: "#3a2a3a",
+  govde: k => KARAKTERLER.eda.govde(k).replaceAll("#8c8c96", "#8a2a3a").replaceAll("#74747e", "#6e2030").replace('fill="#d8a83a"', 'fill="#e8d8b0"'),
+  sacArka: KARAKTERLER.eda.sacArka.replaceAll("#5e2a6e", "#1f5a34"),
+  sacOn: KARAKTERLER.eda.sacOn.replaceAll("#7a3a8a", "#2e7a48").replaceAll("#5e2a6e", "#1f5a34"),
+  ekstra: KARAKTERLER.eda.ekstra + `<path d="M-60 60 Q-70 90 -50 110 M60 60 Q70 90 50 110 M-30 -90 Q0 -100 30 -90" stroke="#c09070" stroke-width="4" fill="none" opacity=".6"/>`,
+};

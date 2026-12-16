@@ -1,0 +1,1207 @@
+{
+ "baslik": "34 yokum ama 35 varım",
+ "sahne": "cagri_muhtar",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "gozde",
+  "yirvahim",
+  "nine"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "gozde": 540,
+  "yirvahim": 540,
+  "nine": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 4.5,
+   "metin": "34 yokum ama *35 varım!*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Kimin *adı soyadı?*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "normal",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Amcacığım, *senin* adın soyadın.",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Benim ismimi de *soruyorsun.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "normal",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Evet.",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Ha, *Yırvahim Yanbasan.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "soru",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "*İbrahim.*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "İbrahim değil, *Yırvahim.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Böyle Yırvahim, *he he.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Yanbas, *yan yan basıyorum.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "sok",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Tamam, *Yanbasan.*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Ha, o benim *karım da* yan basıyor.",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "sok",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Hah, tamam *amca.*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "utanc",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Çünkü senin karın olsa, *o da öyle basar.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Kaç *yaşındasınız?*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Ben, eee, *35 yaşındayım.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "soru",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "He, 34 yokum ama *35 varım,* he.",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 17,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "*61.*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "kizgin",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "utanc",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Tamam, tamam.",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Medeni *durumunuz?*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 20,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Medine, o *Medine Peskenan.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "soru",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 21,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Medine gitti, gitti. O da *Kınada'ya* gitti.",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "soru",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 22,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Medeni durumunuz, yani *evli misiniz?*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "soru",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 23,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Durumu iyiydi ama gitti, yine *Kınada'ya* gitti.",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 24,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "He, iyi gitti. Valla Medine *bana şiye durdu.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 25,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Medine *şiye şiye.*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 26,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "O bizi *yedi bitirdi* ha vallahi.",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "soru",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 27,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Geliyordu her sabah, bizde *çay içiyordu.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 28,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Neyse, bir şey olmaz, gitti. *Kendini kurtardı.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 29,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Evli misiniz, *bekar mısınız?*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 30,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Ben? Ben *bekarım.* Bu evli midir? He he.",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "sinsi",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "soru",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 31,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Vay Peskenan. Ben *muhtar* olduğum için hep bekârım efendim, bir şey olmaz.",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 32,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Herhangi bir *hastalığınız* var mı amca?",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 33,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Herhangi bir hastalığınız *var mı?*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "kizgin",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 34,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Sağlığımız *iyidir,* he.",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "normal",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 35,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "İyi, iyi. Bir şey olmaz. *Ne olmuş?*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 36,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "*Şekeriniz* var mı?",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 37,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Ne? *Şeker?* Bana şekeriniz var mı?",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "normal",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 38,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Var, *bir torba* var. Bir şey olmaz.",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "sok",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 39,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "*Şeker* değil.",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "kizgin",
+   "poz": "masada",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 40,
+   "sahne": "cagri_muhtar",
+   "konusan": "gozde",
+   "metin": "Şeker *hastalığı.*",
+   "kamera": "genis",
+   "efekt": "mu_g",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "kizgin",
+   "poz": "yuz_kapat",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 41,
+   "sahne": "cagri_muhtar",
+   "konusan": "yirvahim",
+   "metin": "Maşallah, benim *şeker dansa.*",
+   "kamera": "genis",
+   "efekt": "mu_y",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 42,
+   "sahne": "cagri_muhtar",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "gozde": 540,
+    "yirvahim": 540,
+    "nine": 540
+   },
+   "esya": {
+    "yirvahim": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "yirvahim": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "gozde": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    },
+    "nine": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  }
+ ]
+}
