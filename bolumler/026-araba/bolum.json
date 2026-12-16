@@ -1,0 +1,149 @@
+{
+ "baslik": "Üstü açık araba",
+ "sahne": "kamyon",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "baba",
+  "oglan"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "baba": 540,
+  "oglan": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 1.8,
+   "metin": "Üstü açık *araba* hayali",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "kamyon",
+   "konusan": "baba",
+   "metin": "Oğlum, en büyük *hayalin* nedir?",
+   "kamera": "genis",
+   "efekt": "km_soru",
+   "konum": {
+    "baba": 540,
+    "oglan": 540
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "tepkiler": {
+    "oglan": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "kamyon",
+   "konusan": "oglan",
+   "metin": "Üstü açık bir *arabaya* binmek.",
+   "kamera": "genis",
+   "efekt": "km_hayal",
+   "konum": {
+    "baba": 540,
+    "oglan": 540
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen",
+   "tepkiler": {
+    "baba": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "kamyon",
+   "konusan": "baba",
+   "metin": "*Gel.*",
+   "kamera": "genis",
+   "efekt": "km_gel",
+   "konum": {
+    "baba": 540,
+    "oglan": 540
+   },
+   "ifade": "sinsi",
+   "poz": "dinlen",
+   "tepkiler": {
+    "oglan": {
+     "ifade": "mutlu",
+     "poz": "eller_havada"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "kamyon",
+   "konusan": "baba",
+   "metin": "Kastamonu Taşköprü *sarımsak* geldi!",
+   "kamera": "genis",
+   "efekt": "km_megafon",
+   "konum": {
+    "baba": 540,
+    "oglan": 540
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "tepkiler": {
+    "oglan": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "kamyon",
+   "konusan": "baba",
+   "metin": "Kastamonu'dan *kışlık sarımsak* geldi!",
+   "kamera": "genis",
+   "efekt": "km_sokak",
+   "konum": {
+    "baba": 540,
+    "oglan": 540
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "tepkiler": {
+    "oglan": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "kamyon",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "baba": 540,
+    "oglan": 540
+   },
+   "tepkiler": {
+    "baba": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    },
+    "oglan": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   }
+  }
+ ]
+}
