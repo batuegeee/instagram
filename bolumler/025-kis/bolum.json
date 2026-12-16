@@ -1,0 +1,61 @@
+{
+ "baslik": "Kış problemi",
+ "sahne": "yorgan",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "delikanli"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "delikanli": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 10.4,
+   "metin": "Kış *problemi*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "yorgan",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "yg",
+   "konum": {
+    "delikanli": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "dinlen",
+   "tepkiler": {
+    "delikanli": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "yorgan",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kapanis",
+   "konum": {
+    "delikanli": 540
+   },
+   "tepkiler": {
+    "delikanli": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   }
+  }
+ ]
+}
