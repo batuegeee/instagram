@@ -85,8 +85,8 @@
       <g stroke="none"><rect x="-770" y="-405" width="900" height="225" rx="18" fill="#fff6dc"/>
         <rect x="-770" y="-405" width="900" height="225" rx="18" fill="none" stroke="#e8a020" stroke-width="8"/>
         <g transform="translate(-700 -292)"><circle r="44" fill="#e3242b"/><path d="M-12 -22 L24 0 L-12 22Z" fill="#fff"/></g>
-        <text x="-270" y="-300" text-anchor="middle" ${F} font-size="64" fill="#2a1a10">TİPLERSAHADAÇİZGİ</text>
-        <text x="-110" y="-212" text-anchor="middle" ${F} font-size="72" fill="#e3242b" letter-spacing="8">REELS</text></g>
+        <text x="-270" y="-300" text-anchor="middle" ${F} font-size="50" fill="#2a1a10">TİPLERSAHADAÇİZGİ</text>
+        <text x="-110" y="-222" text-anchor="middle" ${F} font-size="56" fill="#e3242b" letter-spacing="6">REELS</text></g>
       ${orgu(-790, -440, 6, 0)}${orgu(150, -440, 5, 1)}
       <!-- kabin -->
       <path fill-rule="evenodd" d="M150 -150 L150 -650 Q150 -690 190 -690 L540 -690 Q600 -690 620 -620 L660 -420 L660 -150Z M190 -640 L520 -640 Q556 -640 568 -600 L600 -430 L190 -430Z" fill="#3a7a4a"/>
