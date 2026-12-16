@@ -125,11 +125,50 @@
           <text x="75" y="0" text-anchor="middle" ${F} font-size="26" fill="#c9302a" stroke="none">DELİL NO: 1</text>
           <text x="75" y="34" text-anchor="middle" ${F} font-size="24" fill="#2a1a10" stroke="none">ŞORT</text></g></g></g></g>`;
   }
-  function sanikArka() {   // izleyici sıraları ve parmaklık (sanığın arkasında)
-    const bas = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x - r * 1.5} ${y + r * 3} Q${x - r * 1.4} ${y + r} ${x} ${y + r} Q${x + r * 1.4} ${y + r} ${x + r * 1.5} ${y + r * 3}Z" fill="${c}"/>`;
+  function seyirci(i, x, y, sc) {   // izleyici: farklı tipler; göz kırpar, tepki verir (ağız: .sa düz / .so şaşkın / .sg gülen)
+    const tipler = [
+      { ten: "#f0c4a0", sac: "#f2c744", tip: "kadinUzun", ust: "#e8463a" },
+      { ten: "#e0a878", sac: "#3a2418", tip: "biyik", ust: "#3a6ab8" },
+      { ten: "#f3c9a6", sac: "#4aa8e8", tip: "kadinKisa", ust: "#f2c744" },
+      { ten: "#c48a5c", sac: "#1a1a20", tip: "sakal", ust: "#4ab04a" },
+      { ten: "#efc39c", sac: "#b4b4ba", tip: "kel", ust: "#8a5a9a" },
+      { ten: "#f0c4a0", sac: "#e8a030", tip: "kadinTopuz", ust: "#2bb3a3" },
+      { ten: "#e0a878", sac: "#5a3a28", tip: "kasket", ust: "#c9661e" },
+      { ten: "#f3c9a6", sac: "#4aa8e8", tip: "kadinUzun", ust: "#e85a9a" },
+      { ten: "#d8a47e", sac: "#2a1a10", tip: "gozluk", ust: "#5a6a7a" },
+      { ten: "#f0c4a0", sac: "#f2c744", tip: "kadinKisa", ust: "#3a9ad8" },
+    ];
+    const T = tipler[i % tipler.length], c = 'stroke="#2a1a10" stroke-width="5" stroke-linejoin="round"';
+    let arkaS = "", onS = "", ek = "";
+    if (T.tip === "kadinUzun") arkaS = `<path ${c} d="M-58 -10 Q-70 70 -50 110 L50 110 Q70 70 58 -10Z" fill="${T.sac}"/>`;
+    if (T.tip.startsWith("kadin")) onS = `<path ${c} d="M-56 10 Q-64 -64 0 -66 Q64 -64 56 10 Q46 -24 20 -34 Q-10 -20 -40 -30 Q-52 -10 -56 10Z" fill="${T.sac}"/>`;
+    if (T.tip === "kadinTopuz") onS += `<circle ${c} cx="0" cy="-70" r="22" fill="${T.sac}"/>`;
+    if (T.tip === "biyik" || T.tip === "gozluk" || T.tip === "sakal") onS = `<path ${c} d="M-54 -6 Q-60 -62 0 -64 Q60 -62 54 -6 Q40 -40 0 -44 Q-40 -40 -54 -6Z" fill="${T.sac}"/>`;
+    if (T.tip === "kel") { onS = `<path ${c} d="M-54 0 Q-60 -30 -50 -40 L-44 4Z M54 0 Q60 -30 50 -40 L44 4Z" fill="${T.sac}"/>`; ek += `<ellipse cx="-14" cy="-40" rx="18" ry="7" fill="#fff" opacity=".5"/>`; }
+    if (T.tip === "kasket") onS = `<path ${c} d="M-58 -10 Q-60 -66 0 -68 Q60 -66 60 -10 Q20 -26 -58 -10Z" fill="#6a5a48"/><path ${c} d="M-58 -10 Q10 -26 60 -10 Q80 -4 88 6 Q40 -4 -58 0Z" fill="#54463a"/>`;
+    if (T.tip === "biyik") ek += `<path ${c} stroke-width="3" d="M-26 22 Q-12 12 0 18 Q12 12 26 22 Q12 30 0 24 Q-12 30 -26 22Z" fill="${T.sac}"/>`;
+    if (T.tip === "sakal") ek += `<path ${c} stroke-width="3" d="M-50 10 Q-46 62 0 70 Q46 62 50 10 Q40 40 20 38 Q0 50 -20 38 Q-40 40 -50 10Z" fill="${T.sac}"/>`;
+    if (T.tip === "gozluk") ek += `<g fill="#fff" fill-opacity=".25" stroke="#2a1a10" stroke-width="4"><circle cx="-20" cy="-4" r="15"/><circle cx="20" cy="-4" r="15"/></g><line x1="-5" y1="-4" x2="5" y2="-4" stroke="#2a1a10" stroke-width="4"/>`;
+    return `<g class="sy" data-i="${i}" transform="translate(${x} ${y}) scale(${sc})"><g class="syk">
+      ${arkaS}<path ${c} d="M-74 150 Q-74 76 0 74 Q74 76 74 150Z" fill="${T.ust}"/>
+      <ellipse ${c} cx="0" cy="6" rx="52" ry="58" fill="${T.ten}"/>
+      <circle cx="-20" cy="-4" r="6" fill="#2a1a10" class="gz"/><circle cx="20" cy="-4" r="6" fill="#2a1a10" class="gz"/>
+      <path class="kp" d="M-30 -6 L-10 -6 M10 -6 L30 -6" stroke="#2a1a10" stroke-width="4" opacity="0"/>
+      <path d="M-30 -22 Q-20 -28 -10 -22 M10 -22 Q20 -28 30 -22" stroke="#2a1a10" stroke-width="4" fill="none"/>
+      <circle cx="-30" cy="18" r="9" fill="#e88a8a" opacity=".35"/><circle cx="30" cy="18" r="9" fill="#e88a8a" opacity=".35"/>
+      <path class="sa" d="M-12 32 Q0 38 12 32" stroke="#2a1a10" stroke-width="4" fill="none"/>
+      <ellipse class="so" cx="0" cy="34" rx="8" ry="11" fill="#5a1a14" opacity="0"/>
+      <path class="sg" d="M-18 28 Q0 50 18 28Z" fill="#5a1a14" stroke="#2a1a10" stroke-width="3" opacity="0"/>
+      ${onS}${ek}</g></g>`;
+  }
+  function sanikArka() {   // izleyici sıraları (yüzlü, farklı tipler) ve parmaklık (sanığın arkasında)
+    const kisiler = [];
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 9; i++) kisiler.push(seyirci(r * 9 + i + r * 3, 2040 + i * 140 + r * 70, 900 + r * 90, 0.82 + r * 0.06));
     return `<g ${C} stroke-width="4">
-      ${[0, 1].map(r => `<g>${Array.from({ length: 9 }, (_, i) => bas(2020 + i * 130 + r * 60, 930 + r * 70, 34, ["#4a4a58", "#5a4a44", "#3a4458", "#58504a"][(i + r) % 4])).join("")}</g>
-        <rect x="1960" y="${1010 + r * 70}" width="1300" height="40" rx="6" fill="#6e4024"/>`).join("")}
+      <rect x="1960" y="990" width="1300" height="40" rx="6" fill="#6e4024"/>
+      ${kisiler.slice(0, 9).join("")}
+      <rect x="1960" y="1080" width="1300" height="40" rx="6" fill="#6e4024"/>
+      ${kisiler.slice(9).join("")}
       <rect x="1960" y="1180" width="1300" height="30" fill="#8a5430"/>
       ${Array.from({ length: 22 }, (_, i) => `<rect x="${1980 + i * 58}" y="1210" width="20" height="250" fill="#7a4a2a"/>`).join("")}
       <rect x="1960" y="1440" width="1300" height="20" fill="#5a3418"/></g>`;
@@ -252,7 +291,7 @@
     let P;
     switch (ad) {
       case "mh_acilis": {   // geniş açılış → hakime doğru yavaş ve kesintisiz yaklaşma
-        const u = ar(0.3, 2.7, s), hk = hakimYakin(0, t, 2.1);
+        const u = ar(1.0, 2.8, s), hk = hakimYakin(0, t, 2.1);
         P = [{ r: TAM, k: [L2(GENIS[0], hk[0], u), L2(GENIS[1], hk[1], u), GENIS[2] * Math.pow(hk[2] / GENIS[2], u)] }]; break;
       }
       case "mh_eda": P = [{ r: TAM, k: edaYakin(s, t, 2.2) }]; break;
@@ -301,6 +340,16 @@
     goster("mhTak", to, tc);
     el("mhFlas").setAttribute("opacity", vu >= 0 && vu < 0.12 ? (0.55 * (1 - vu / 0.12)).toFixed(3) : 0);
     if (vu >= 0 && vu < 0.3) sars = 14 * (1 - vu / 0.3);
+    // izleyiciler: ara ara göz kırpar, sallanır; "Eda" anında şaşırır, "Beraat!"te güler
+    document.querySelectorAll("#mhDunya .sy").forEach(g => {
+      const i = +g.dataset.i, kirp = ((t + i * 0.37) % 3.4) < 0.12;
+      g.querySelectorAll(".gz").forEach(z => z.setAttribute("opacity", kirp ? 0 : 1)); g.querySelector(".kp").setAttribute("opacity", kirp ? 1 : 0);
+      const sok = (ad === "mh_isim" && s > 2.0) || (ad === "mh_beraat" && s < 1.5) || (ad === "mh_hakim" && s > 2.2 && i % 3 === 0);
+      const gul = (ad === "mh_beraat" && s >= 1.5) || ad === "kapanis" || (ad === "mh_delil" && i % 2 === 0 && s > 1.0);
+      g.querySelector(".sa").setAttribute("opacity", sok || gul ? 0 : 1); g.querySelector(".so").setAttribute("opacity", sok && !gul ? 1 : 0); g.querySelector(".sg").setAttribute("opacity", gul ? 1 : 0);
+      const zip = gul ? Math.abs(Math.sin(t * 7 + i)) * 10 : 0;
+      g.querySelector(".syk").setAttribute("transform", `translate(0 ${(-zip).toFixed(1)}) rotate(${(Math.sin(t * 0.8 + i * 1.7) * 3).toFixed(2)})`);
+    });
     // katip ekranı: yazı satırları kayar
     el("mhEkranYazi").setAttribute("transform", `translate(0 ${(-((t * 6) % 24)).toFixed(1)})`);
     return sars;
