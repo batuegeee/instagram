@@ -244,10 +244,10 @@
       case "km_gel": P = s < 0.45 ? [{ r: TAM, k: [BABA_Y[0], BABA_Y[1], 2.1 * (1 + 0.05 * s)] }] : [{ r: TAM, k: kam([910, 1020, 1.3], [940, 1000, 1.2], ar(0.45, 1.6, s)) }]; break;
       case "km_megafon": {
         if (s < 1.15) P = [{ r: TAM, k: kam([TX + 400, TY - 600, 2.0], [TX + 390, TY - 560, 1.75], ar(0, 1.15, s)) }];
-        else P = [{ r: TAM, k: [TX - 170 + Math.sin(t) * 3, TY - 540, 1.3 * (1 + 0.04 * (s - 1.15))] }];
+        else P = [{ r: TAM, k: kam([TX - 170, TY - 540, 1.3], [TX - 270 + Math.sin(t) * 3, TY - 560, 0.86], ar(1.15, 1.7, s)) }];
         break;
       }
-      case "km_sokak": P = [{ r: TAM, k: kam([TX - 100, TY - 520, 1.05], [TX + 60, 1500, 0.72], ar(0, 2.2, s)) }]; break;
+      case "km_sokak": P = [{ r: TAM, k: kam([TX - 270, TY - 560, 0.86], [TX + 60, 1500, 0.72], ar(0, 2.2, s)) }]; break;
       case "kapanis": P = [{ r: TAM, k: [780 + 300 * 2.9 + 60, 1500, 0.72] }]; break;
       default: P = [{ r: TAM, k: IKILI }];
     }
