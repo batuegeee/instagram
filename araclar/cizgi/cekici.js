@@ -89,9 +89,9 @@
     return `<g ${C}>
       <path d="M-170 -120 L-180 -250 Q-170 -280 -120 -290 L-10 -300 L90 -440 Q110 -460 150 -460 L400 -460 Q440 -460 460 -430 L560 -300 L760 -280 Q800 -270 800 -230 L800 -130 Q800 -110 780 -110 L-150 -110Z" fill="${BEYAZ}"/>
       <path d="M20 -300 L110 -430 L240 -430 L240 -300Z" fill="#9fd0ec"/><path d="M270 -430 L410 -430 Q430 -430 444 -410 L520 -300 L270 -300Z" fill="#9fd0ec"/>
-      <g id="ckArabaIcMini"><circle cx="330" cy="-360" r="44" fill="#eab894"/><path d="M286 -372 Q290 -420 336 -420 Q378 -416 376 -372 Q360 -392 330 -388 Q300 -392 286 -372Z" fill="#1e1612"/>
+      <g id="ckArabaIcMini"><circle cx="330" cy="-360" r="44" fill="#efbf98"/><path d="M286 -372 Q290 -420 336 -420 Q378 -416 376 -372 Q360 -392 330 -388 Q300 -392 286 -372Z" fill="#3a2414"/>
         <circle cx="348" cy="-364" r="6" fill="#1a1410" stroke="none"/><rect x="362" y="-382" width="16" height="40" rx="5" fill="#2a2a30" stroke-width="3"/>
-        <g id="ckMiniEl"><path d="M290 -320 L250 -400" stroke="#eab894" stroke-width="18"/><circle cx="246" cy="-410" r="18" fill="#eab894"/></g></g>
+        <g id="ckMiniEl"><path d="M290 -320 L250 -400" stroke="#efbf98" stroke-width="18"/><circle cx="246" cy="-410" r="18" fill="#efbf98"/></g></g>
       <path d="M20 -300 L110 -430 L240 -430 L240 -300Z M270 -430 L410 -430 Q430 -430 444 -410 L520 -300 L270 -300Z" fill="none"/>
       <path d="M-160 -200 L780 -200" stroke="#cfccc2" stroke-width="8"/>
       <rect x="250" y="-240" width="40" height="12" rx="5" fill="#a8a49a" stroke-width="3"/>
@@ -108,10 +108,10 @@
       <path d="M-220 -110 L-170 -300 Q-160 -330 -120 -330 L120 -330 Q160 -330 170 -300 L220 -110Z" fill="${BEYAZ}"/>
       <path d="M-196 -120 L-150 -290 L150 -290 L196 -120Z" fill="#7ab8dc"/>
       <g class="icAdam"><path d="M-110 -120 Q-100 -170 -40 -176 Q20 -170 30 -120Z" fill="#3a6a4a"/>
-        <circle cx="-40" cy="-215" r="44" fill="#eab894"/><path d="M-84 -226 Q-80 -272 -36 -272 Q6 -268 4 -226 Q-14 -246 -40 -242 Q-66 -246 -84 -226Z" fill="#1e1612"/>
+        <circle cx="-40" cy="-215" r="44" fill="#efbf98"/><path d="M-84 -226 Q-80 -272 -36 -272 Q6 -268 4 -226 Q-14 -246 -40 -242 Q-66 -246 -84 -226Z" fill="#3a2414"/>
         <circle cx="-56" cy="-216" r="6" fill="#1a1410" stroke="none"/><circle cx="-24" cy="-216" r="6" fill="#1a1410" stroke="none"/><path class="agz" d="M-52 -194 Q-40 -184 -28 -194" fill="none" stroke-width="4"/>
         <rect x="-10" y="-236" width="16" height="40" rx="5" fill="#2a2a30" stroke-width="3"/>
-        <g class="el"><path d="M60 -130 L90 -220" stroke="#eab894" stroke-width="22"/><circle cx="94" cy="-232" r="22" fill="#eab894"/></g></g>
+        <g class="el"><path d="M60 -130 L90 -220" stroke="#efbf98" stroke-width="22"/><circle cx="94" cy="-232" r="22" fill="#efbf98"/></g></g>
       <path d="M-196 -120 L-150 -290 L150 -290 L196 -120Z" fill="#fff" fill-opacity=".12"/><path d="M-170 -150 L-130 -270 L-100 -270 L-140 -150Z" fill="#fff" opacity=".35" stroke="none"/>
       <rect x="-150" y="-40" width="300" height="80" rx="14" fill="#3a3a42"/><g stroke="#8a8e98" stroke-width="5">${[-120, -80, -40, 0, 40, 80, 120].map(x => `<line x1="${x}" y1="-30" x2="${x}" y2="30"/>`).join("")}</g>
       <g class="far">${[-1, 1].map(k => `<rect x="${k > 0 ? 170 : -260}" y="-50" width="90" height="56" rx="16" fill="#fff6b0"/>`).join("")}</g>
@@ -165,7 +165,7 @@
       <path d="M380 700 L390 560 Q400 500 540 498 Q680 500 690 560 L700 700Z" fill="#8a6a48" ${C}/>
       <g stroke="#5a4028" stroke-width="6" fill="none">${[880, 1060, 1240, 1420].map(y => `<path d="M270 ${y} Q540 ${y - 30} 810 ${y}"/>`).join("")}</g>
       <g id="ckKarY"></g>
-      <g id="ckIcDir">${direksiyon(1380)}${tutan("ckElY", "#eab894")}</g>
+      <g id="ckIcDir">${direksiyon(1380)}${tutan("ckElY", "#efbf98")}</g>
       <!-- dikiz aynası + koku ağacı -->
       <g ${C}><rect x="420" y="40" width="240" height="70" rx="20" fill="#2a2a30"/><rect x="436" y="52" width="208" height="46" rx="12" fill="#8ab0c4"/>
         <g id="ckKoku" transform="translate(540 110)"><path d="M0 0 L0 60" stroke="#ddd" stroke-width="4"/><path d="M0 60 L-34 120 L-14 120 L-40 170 L40 170 L14 120 L34 120Z" fill="#4aa84a"/></g></g>
@@ -232,7 +232,7 @@
       <g id="ckUI">${yazi("ckSoruUnlem", 760, 520, "?!", 170, "#f2c744", 8)}${yazi("ckSoru", 780, 520, "?", 190, "#f2c744", 10)}
         ${yazi("ckSelektor", 540, 300, "SELEKTÖR!", 110, "#fff6b0", -6)}${yazi("ckDolmus", 540, 330, "DOLMUŞ?!", 120, "#f2c744", -6)}</g>
       <rect id="ckFlas" x="-200" y="-200" width="1480" height="2320" fill="#fff" opacity="0"/>`;
-    if (el("delikanli")) el("ckKarY").appendChild(el("delikanli"));
+    if (el("safi")) el("ckKarY").appendChild(el("safi"));
     if (el("biyikli")) el("ckKarD").appendChild(el("biyikli"));
   };
 
@@ -254,8 +254,9 @@
   window.cekiciKare = (a, xi) => {
     if (a.sahne !== "cekici") return 0;
     const e = a.efekt || {}, s = e.t ?? 0, ad = e.ad || "ck_genis", t = a.t, R = KARE_REF, rp = a.replik || 0;
-    const Y = R.delikanli, D = R.biyikli;
+    const Y = R.safi, D = R.biyikli;
     let sars = 0;
+    if (Y) Y.yanak.forEach(y => y.setAttribute("opacity", 0));   // Safi'de allık yok
     // hangi çekim
     let cek = ad === "ck_ic" ? "ic" : ad === "ck_kabin" ? "kabin" : ad === "ck_ayna" ? "ayna" : "genis";
     if (ad === "ck_ic" && rp === 1 && s < 1.3) cek = "genis";
@@ -315,10 +316,10 @@
       kaydir("#ckIcManzara .akan", -((t * 160) % (PER * 0.3)));
       kaydir("#ckIcManzara .yolCizgi", -((t * 300) % 160));
       const yy = 820 + Math.abs(Math.sin(t * 9)) * 3;
-      yerles(Y, "delikanli", 540, yy, 0.98, 0);
+      yerles(Y, "safi", 540, yy, 0.98, 0);
       const dv = Math.sin(t * 1.9) * 3;
       el("ckIcDir").setAttribute("transform", `rotate(${dv.toFixed(2)} 540 1500)`);
-      kolHedef(Y, "delikanli", 540, yy, 0.98, 740, 1356 + dv * 3.5);
+      kolHedef(Y, "safi", 540, yy, 0.98, 740, 1356 + dv * 3.5);
       el("ckKoku").setAttribute("transform", `translate(540 110) rotate(${(Math.sin(t * 3.1) * 14).toFixed(1)})`);
       // uyku: rp 9'da başta Zzz, gözler yarı
       const zz = rp === 9 ? 1 - ar(1.0, 1.4, s) : 0;

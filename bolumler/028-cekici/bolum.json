@@ -7,12 +7,12 @@
  "ultra": true,
  "sinematik": true,
  "karakterler": [
-  "delikanli",
+  "safi",
   "biyikli"
  ],
  "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
  "baslangic": {
-  "delikanli": 540,
+  "safi": 540,
   "biyikli": 540
  },
  "ara_yazilar": [
@@ -27,18 +27,18 @@
   {
    "no": 1,
    "sahne": "cekici",
-   "konusan": "delikanli",
+   "konusan": "safi",
    "metin": "Abi beni şu sağda *fırın köşede* indirsen he.",
    "kamera": "genis",
    "efekt": "ck_ic",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "mutlu",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
@@ -56,17 +56,17 @@
    "kamera": "genis",
    "efekt": "ck_kabin",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "soru",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
-    "delikanli": {
+    "safi": {
      "ifade": "mutlu",
      "poz": "telefon_kulak"
     }
@@ -80,17 +80,17 @@
    "kamera": "genis",
    "efekt": "ck_kabin",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "normal",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
-    "delikanli": {
+    "safi": {
      "ifade": "mutlu",
      "poz": "telefon_kulak"
     }
@@ -104,17 +104,17 @@
    "kamera": "genis",
    "efekt": "ck_kabin",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "kizgin",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
-    "delikanli": {
+    "safi": {
      "ifade": "soru",
      "poz": "telefon_kulak"
     }
@@ -123,18 +123,18 @@
   {
    "no": 5,
    "sahne": "cekici",
-   "konusan": "delikanli",
+   "konusan": "safi",
    "metin": "Arkadaki beyaz *Şahin* diyen.",
    "kamera": "genis",
    "efekt": "ck_genis",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "mutlu",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
@@ -152,17 +152,17 @@
    "kamera": "genis",
    "efekt": "ck_kabin",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "soru",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
-    "delikanli": {
+    "safi": {
      "ifade": "mutlu",
      "poz": "telefon_kulak"
     }
@@ -171,18 +171,18 @@
   {
    "no": 7,
    "sahne": "cekici",
-   "konusan": "delikanli",
+   "konusan": "safi",
    "metin": "El sallıyorum *arkanda,* baksana.",
    "kamera": "genis",
    "efekt": "ck_ayna",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "mutlu",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
@@ -200,17 +200,17 @@
    "kamera": "genis",
    "efekt": "ck_kabin",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "sok",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
-    "delikanli": {
+    "safi": {
      "ifade": "utanc",
      "poz": "telefon_kulak"
     }
@@ -219,18 +219,18 @@
   {
    "no": 9,
    "sahne": "cekici",
-   "konusan": "delikanli",
+   "konusan": "safi",
    "metin": "Uyumuşum ya. Bir kalktım *araba gidiyor.*",
    "kamera": "genis",
    "efekt": "ck_ic",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "utanc",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
@@ -248,17 +248,17 @@
    "kamera": "genis",
    "efekt": "ck_kabin",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "kizgin",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
-    "delikanli": {
+    "safi": {
      "ifade": "utanc",
      "poz": "telefon_kulak"
     }
@@ -267,18 +267,18 @@
   {
    "no": 11,
    "sahne": "cekici",
-   "konusan": "delikanli",
+   "konusan": "safi",
    "metin": "Yarım saattir *selektör* yapıyorum lan.",
    "kamera": "genis",
    "efekt": "ck_ayna",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "kizgin",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
@@ -296,17 +296,17 @@
    "kamera": "genis",
    "efekt": "ck_kenar",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "goz_devir",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
-    "delikanli": {
+    "safi": {
      "ifade": "kizgin",
      "poz": "telefon_kulak"
     }
@@ -320,17 +320,17 @@
    "kamera": "genis",
    "efekt": "ck_kabin",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "ifade": "kizgin",
    "poz": "telefon_kulak",
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
-    "delikanli": {
+    "safi": {
      "ifade": "utanc",
      "poz": "telefon_kulak"
     }
@@ -344,15 +344,15 @@
    "efekt": "kapanis",
    "kamera": "genis",
    "konum": {
-    "delikanli": 540,
+    "safi": 540,
     "biyikli": 540
    },
    "esya": {
-    "delikanli": "kulak_telefonu",
+    "safi": "kulak_telefonu",
     "biyikli": "kulak_telefonu"
    },
    "tepkiler": {
-    "delikanli": {
+    "safi": {
      "ifade": "utanc",
      "poz": "telefon_kulak"
     },
