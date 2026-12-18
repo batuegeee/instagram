@@ -134,6 +134,24 @@
       <ellipse cx="540" cy="${y + 120}" rx="400" ry="170" fill="none" stroke="#3a3a42" stroke-width="48"/>
       <path d="M140 ${y + 120} L940 ${y + 120}" stroke="#3a3a42" stroke-width="40"/><ellipse cx="540" cy="${y + 140}" rx="90" ry="60" fill="#3a3a42"/></g>`;
   }
+  // direksiyonu kavrayan el (parmaklar jantın üstünde)
+  function tutan(id, ten) {
+    return `<g id="${id}" transform="translate(740 1353) rotate(14)" stroke="#2a1a10" stroke-width="5" stroke-linejoin="round">
+      ${[-30, -10, 10, 30].map(x => `<rect x="${x - 11}" y="-30" width="22" height="54" rx="11" fill="${ten}"/>`).join("")}
+      <path d="M-44 -22 Q-48 -44 -20 -46 L30 -46 Q48 -44 44 -22Z" fill="${ten}"/></g>`;
+  }
+  // sağ kolu (aynalı) omuzdan hedef noktaya uzatır: iki parçalı ters kinematik
+  function kolHedef(r, id, hx, hy, sc, ex, ey) {
+    if (!r) return;
+    const k = KARAKTERLER[id], om = k.omuz || 118;
+    const dx = (ex - hx) / sc - om, dy = (ey - hy) / sc - 245;      // omuza göre: dışa (+x), aşağı (+y)
+    const L1 = 165, L2 = 182, d = Math.min(L1 + L2 - 1, Math.hypot(dx, dy));
+    const t2 = Math.acos(Math.max(-1, Math.min(1, (d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2))));
+    const taban = Math.atan2(dx, dy), ofs = Math.atan2(L2 * Math.sin(t2), L1 + L2 * Math.cos(t2));
+    const a1 = (taban + ofs) * 180 / Math.PI, a2 = -t2 * 180 / Math.PI;
+    r.kolSag.ust.setAttribute("transform", `rotate(${a1.toFixed(1)})`);
+    r.kolSag.alt.setAttribute("transform", `translate(0 165) rotate(${a2.toFixed(1)})`);
+  }
   function icArac() {   // çekilen arabanın içi: delikanlı koltukta, arkasında arka cam
     return `<g id="ckIc">
       <rect x="-200" y="-200" width="1480" height="2320" fill="#4a4540"/>
@@ -147,7 +165,7 @@
       <path d="M380 700 L390 560 Q400 500 540 498 Q680 500 690 560 L700 700Z" fill="#8a6a48" ${C}/>
       <g stroke="#5a4028" stroke-width="6" fill="none">${[880, 1060, 1240, 1420].map(y => `<path d="M270 ${y} Q540 ${y - 30} 810 ${y}"/>`).join("")}</g>
       <g id="ckKarY"></g>
-      <g id="ckIcDir">${direksiyon(1560)}</g>
+      <g id="ckIcDir">${direksiyon(1380)}${tutan("ckElY", "#eab894")}</g>
       <!-- dikiz aynası + koku ağacı -->
       <g ${C}><rect x="420" y="40" width="240" height="70" rx="20" fill="#2a2a30"/><rect x="436" y="52" width="208" height="46" rx="12" fill="#8ab0c4"/>
         <g id="ckKoku" transform="translate(540 110)"><path d="M0 0 L0 60" stroke="#ddd" stroke-width="4"/><path d="M0 60 L-34 120 L-14 120 L-40 170 L40 170 L14 120 L34 120Z" fill="#4aa84a"/></g></g>
@@ -172,7 +190,7 @@
       <path d="M380 720 L390 590 Q400 530 540 528 Q680 530 690 590 L700 720Z" fill="#4a4a52" ${C}/>
       <g stroke="#2a2a30" stroke-width="6" fill="none">${[900, 1080, 1260, 1440].map(y => `<path d="M270 ${y} Q540 ${y - 30} 810 ${y}"/>`).join("")}</g>
       <g id="ckKarD"></g>
-      ${direksiyon(1560)}
+      ${direksiyon(1380)}${tutan("ckElD", "#d9a06e")}
       <g ${C}><rect x="740" y="1560" width="230" height="130" rx="16" fill="#1a1a22"/><text x="855" y="1640" text-anchor="middle" ${F} font-size="38" fill="#4aff8a" stroke="none">90 km</text></g>
       <g id="ckKbKoku" transform="translate(220 230)" ${C}><path d="M0 0 L0 60" stroke="#ddd" stroke-width="4"/><path d="M0 60 L-34 120 L-14 120 L-40 170 L40 170 L14 120 L34 120Z" fill="#e8c020"/></g></g>`;
   }
@@ -296,7 +314,11 @@
       el("ckIc").setAttribute("transform", `rotate(${(-3 + Math.sin(t * 5) * 0.4).toFixed(2)} 540 960) translate(0 ${(Math.abs(Math.sin(t * 9)) * 4).toFixed(1)})`);
       kaydir("#ckIcManzara .akan", -((t * 160) % (PER * 0.3)));
       kaydir("#ckIcManzara .yolCizgi", -((t * 300) % 160));
-      yerles(Y, "delikanli", 540, 820 + Math.abs(Math.sin(t * 9)) * 3, 0.98, sall * 0.3);
+      const yy = 820 + Math.abs(Math.sin(t * 9)) * 3;
+      yerles(Y, "delikanli", 540, yy, 0.98, 0);
+      const dv = Math.sin(t * 1.9) * 3;
+      el("ckIcDir").setAttribute("transform", `rotate(${dv.toFixed(2)} 540 1500)`);
+      kolHedef(Y, "delikanli", 540, yy, 0.98, 740, 1356 + dv * 3.5);
       el("ckKoku").setAttribute("transform", `translate(540 110) rotate(${(Math.sin(t * 3.1) * 14).toFixed(1)})`);
       // uyku: rp 9'da başta Zzz, gözler yarı
       const zz = rp === 9 ? 1 - ar(1.0, 1.4, s) : 0;
@@ -332,7 +354,8 @@
       if (rp === 8) { z = s < 0.55 ? 1.0 : 1.35; if (s > 0.55 && s < 0.85) sars = 14 * (1 - (s - 0.55) / 0.3); }
       if (rp === 10) z = 1.08 + 0.06 * ar(0, 1.4, s);
       if (rp === 13) z = 1.0 + 0.2 * ar(0.2, 1.4, s);
-      yerles(D, "biyikli", hx, hy, sc, eg);
+      yerles(D, "biyikli", hx, hy, sc, 0);
+      kolHedef(D, "biyikli", hx, hy, sc, 740, 1356);
       el("ckKabin").setAttribute("transform", `translate(${zx} ${zy}) scale(${z.toFixed(4)}) translate(${-zx} ${-zy + Math.abs(Math.sin(t * 9)) * 4})`);
       // bakış: rp 6–8 aynaya / arkaya bakar
       if (rp >= 6 && rp <= 8) bebek(D, 18, 4, 1); else bebek(D, 0, 0, 1);
