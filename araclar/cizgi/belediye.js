@@ -157,7 +157,7 @@
     arka.innerHTML = `<defs><linearGradient id="blGok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2454"/><stop offset=".55" stop-color="#4a4a86"/><stop offset=".85" stop-color="#c88a90"/><stop offset="1" stop-color="#f2b07a"/></linearGradient></defs>
       <clipPath id="blUstKes"><rect x="0" y="0" width="1080" height="954"/></clipPath>
       <clipPath id="blAltKes"><rect x="0" y="966" width="1080" height="954"/></clipPath>
-      <g clip-path="url(#blUstKes)"><g id="blUst">${O.ofisArka()}${O.bolSaat()}${duvar()}${O.ofisSandalye()}<g id="blUstK"></g>${O.ofisOn()}${isimlik()}</g>${formSVG()}</g>
+      <g clip-path="url(#blUstKes)"><g id="blUst">${O.ofisArka()}${O.bolSaat()}${duvar()}${O.ofisSandalye()}<g id="blUstK"></g>${O.ofisOn()}</g>${formSVG()}</g>
       <g clip-path="url(#blAltKes)"><g transform="translate(0 966)"><g id="blKam">${mahalle()}<g id="blKarH"></g>
         ${KOPEKLER.map(([id, x, r, k, y]) => kopek(id, r, k, y)).join("")}</g>${balon()}${altUI()}</g></g>
       <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>`;

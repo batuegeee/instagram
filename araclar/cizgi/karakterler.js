@@ -1359,8 +1359,8 @@ KARAKTERLER.mehmetop = {
       <path ${CIZGI} d="M-18 262 L18 262 L12 290 L-12 290Z M-12 290 L12 290 L26 520 L0 556 L-26 520Z" fill="#22355e"/>
       <path d="M-14 340 L14 330 M-18 410 L18 398 M-22 480 L22 468" stroke="#3a5a8e" stroke-width="5"/>
       <g fill="#c9ccd4" stroke="#2a1a10" stroke-width="3">${[560, 640, 720].map(y => `<circle cx="-40" cy="${y}" r="7"/>`).join("")}</g>
-      <rect ${INCE} x="60" y="318" width="120" height="62" rx="10" fill="#f4f1ea"/><rect x="60" y="318" width="120" height="14" rx="6" fill="#1f8a8a"/>
-      <text x="120" y="368" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#1f4a6a">MEHMET</text>`,
+      <rect ${INCE} x="-166" y="316" width="136" height="70" rx="10" fill="#f4f1ea"/><rect x="-166" y="316" width="136" height="16" rx="6" fill="#1f8a8a"/>
+      <text x="-98" y="372" text-anchor="middle" font-family="Baloo2EB, DejaVu Sans" font-weight="800" font-size="32" fill="#1f4a6a">MEHMET</text>`,
   sacArka: ``,
   sacOn: `<path ${CIZGI} d="M-152 10 Q-170 -120 -80 -168 Q0 -200 80 -176 Q164 -140 154 10 Q146 -50 120 -84 Q60 -70 10 -100 Q-30 -130 -50 -96 Q-100 -70 -132 -60 Q-148 -30 -152 10Z" fill="#2a1c14"/>
       <path d="M-50 -96 Q-20 -150 60 -150 M-110 -120 Q-80 -150 -40 -160" stroke="#4a3426" stroke-width="7" fill="none" stroke-linecap="round"/>
