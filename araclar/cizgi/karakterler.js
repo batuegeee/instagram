@@ -1344,3 +1344,51 @@ KARAKTERLER.nine = {
   sacOn: KARAKTERLER.eda.sacOn.replaceAll("#7a3a8a", "#2e7a48").replaceAll("#5e2a6e", "#1f5a34"),
   ekstra: KARAKTERLER.eda.ekstra + `<path d="M-60 60 Q-70 90 -50 110 M60 60 Q70 90 50 110 M-30 -90 Q0 -100 30 -90" stroke="#c09070" stroke-width="4" fill="none" opacity=".6"/>`,
 };
+
+// Mehmet: belediye çağrı merkezi (ALO 153) temsilcisi. Yandan ayrılmış kısa koyu saç, kulaklıklı mikrofon,
+// açık mavi gömlek, lacivert kravat, gri yelek, MEHMET yaka kartı
+KARAKTERLER.mehmetop = {
+  x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 146, kafaRy: 164, omuz: 140,
+  kalca: 760, uyluk: 230, baldir: 210, pantolon: "#2c3448", ayakkabi: "#1e1e22",
+  ten: "#eebd96", tenKoyu: "#d49c74", gozR: 29, gozX: 55, gozY: -6, agizY: 104, agizOlcek: 0.84, kasRenk: "#2a1a12",
+  kol: "#a8cdea", kolKoyu: "#8ab4d6",
+  govde: (k) => `
+      <path ${CIZGI} d="M-124 212 Q-180 206 -202 286 Q-246 540 -204 780 L204 780 Q246 540 202 286 Q180 206 124 212 Q0 248 -124 212Z" fill="#a8cdea"/>
+      <path ${CIZGI} d="M-112 236 Q-160 250 -168 310 Q-186 540 -172 776 L-30 776 L-30 400Z M112 236 Q160 250 168 310 Q186 540 172 776 L30 776 L30 400Z" fill="#5a6270"/>
+      <path ${CIZGI} d="M-64 212 L-22 296 L0 262 L22 296 L64 212 Q0 240 -64 212Z" fill="#cfe4f6"/>
+      <path ${CIZGI} d="M-18 262 L18 262 L12 290 L-12 290Z M-12 290 L12 290 L26 520 L0 556 L-26 520Z" fill="#22355e"/>
+      <path d="M-14 340 L14 330 M-18 410 L18 398 M-22 480 L22 468" stroke="#3a5a8e" stroke-width="5"/>
+      <g fill="#c9ccd4" stroke="#2a1a10" stroke-width="3">${[560, 640, 720].map(y => `<circle cx="-40" cy="${y}" r="7"/>`).join("")}</g>
+      <rect ${INCE} x="60" y="318" width="120" height="62" rx="10" fill="#f4f1ea"/><rect x="60" y="318" width="120" height="14" rx="6" fill="#1f8a8a"/>
+      <text x="120" y="368" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#1f4a6a">MEHMET</text>`,
+  sacArka: ``,
+  sacOn: `<path ${CIZGI} d="M-152 10 Q-170 -120 -80 -168 Q0 -200 80 -176 Q164 -140 154 10 Q146 -50 120 -84 Q60 -70 10 -100 Q-30 -130 -50 -96 Q-100 -70 -132 -60 Q-148 -30 -152 10Z" fill="#2a1c14"/>
+      <path d="M-50 -96 Q-20 -150 60 -150 M-110 -120 Q-80 -150 -40 -160" stroke="#4a3426" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M-168 0 Q-174 -192 0 -198 Q174 -192 168 0" stroke="#2c2c34" stroke-width="16" fill="none"/>
+      <rect ${INCE} x="-192" y="-30" width="46" height="80" rx="18" fill="#2c2c34"/><rect ${INCE} x="146" y="-30" width="46" height="80" rx="18" fill="#2c2c34"/>
+      <path d="M-176 40 Q-160 130 -70 126" stroke="#2c2c34" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="-66" cy="126" r="13" fill="#2c2c34"/>`,
+  ekstra: ``,
+};
+
+// Hacı Amca: Subaşı mahallesinden emekli amca. Beyaz örgü takke, ak sakal ve bıyık, kır kaşlar,
+// beyaz yakasız gömlek üstüne kahverengi ceket, cebinde tespih
+KARAKTERLER.haci = {
+  ...KARAKTERLER.veli,
+  ten: "#e2a97c", tenKoyu: "#c68a5e", kasRenk: "#e8e6e0", agizY: 116, agizOlcek: 0.8,
+  kol: "#6a5440", kolKoyu: "#56432f", pantolon: "#4a4038",
+  govde: (k) => `
+      <path ${CIZGI} d="M-126 212 Q-184 206 -206 286 Q-250 540 -208 780 L208 780 Q250 540 206 286 Q184 206 126 212 Q0 248 -126 212Z" fill="#f2efe6"/>
+      <path ${CIZGI} d="M-120 230 Q-168 246 -176 310 Q-194 540 -180 776 L-40 776 L-60 420 L-40 300Z M120 230 Q168 246 176 310 Q194 540 180 776 L40 776 L60 420 L40 300Z" fill="#6a5440"/>
+      <path ${CIZGI} d="M-40 300 L-90 250 L-60 420Z M40 300 L90 250 L60 420Z" fill="#56432f"/>
+      <rect ${INCE} x="90" y="520" width="70" height="14" rx="5" fill="#56432f"/>
+      <g fill="#2a8a6a" stroke="#14100c" stroke-width="2">${Array.from({ length: 9 }, (_, i) => `<circle cx="${(112 + Math.sin(i * 0.7) * 16).toFixed(0)}" cy="${534 + i * 14}" r="6"/>`).join("")}</g>
+      <path d="M-50 222 Q0 244 50 222" stroke="#d8d4c8" stroke-width="6" fill="none"/>
+      <g fill="#d8d4c8" stroke="#2a1a10" stroke-width="3">${[300, 380, 460].map(y => `<circle cx="0" cy="${y}" r="6"/>`).join("")}</g>`,
+  sacArka: `<path ${CIZGI} d="M-150 -20 Q-172 40 -150 100 Q-128 56 -128 0Z M150 -20 Q172 40 150 100 Q128 56 128 0Z" fill="#e8e6e0"/>`,
+  sacOn: `<path ${CIZGI} d="M-136 -70 Q-130 -186 0 -190 Q130 -186 136 -70 Q70 -92 0 -92 Q-70 -92 -136 -70Z" fill="#fbfaf6"/>
+      <g stroke="#d8d4c8" stroke-width="5" fill="none">${[-100, -60, -20, 20, 60, 100].map(x => `<path d="M${x} -82 Q${x * 0.8} -140 ${x * 0.5} -180"/>`).join("")}<path d="M-130 -96 Q0 -116 130 -96"/></g>`,
+  ekstra: `<path ${CIZGI} d="M-140 40 Q-146 150 -90 216 Q-40 268 0 270 Q40 268 90 216 Q146 150 140 40 Q128 96 100 120 Q86 160 50 160 Q20 150 0 156 Q-20 150 -50 160 Q-86 160 -100 120 Q-128 96 -140 40Z" fill="#f2f0ea"/>
+      <path d="M-60 190 Q-50 220 -30 236 M0 200 L0 250 M60 190 Q50 220 30 236 M-100 150 Q-96 180 -80 200 M100 150 Q96 180 80 200" stroke="#cfcac0" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path ${CIZGI} d="M-96 100 Q-80 72 -40 78 Q-16 70 0 84 Q16 70 40 78 Q80 72 96 100 Q86 112 66 104 Q40 116 20 104 Q8 110 0 100 Q-8 110 -20 104 Q-40 116 -66 104 Q-86 112 -96 100Z" fill="#f2f0ea"/>
+      <path d="M-62 -44 Q-40 -54 -20 -46 M20 -46 Q40 -54 62 -44 M-112 30 Q-100 50 -112 70 M112 30 Q100 50 112 70" stroke="#c68a5e" stroke-width="4" fill="none" opacity=".6"/>`,
+};

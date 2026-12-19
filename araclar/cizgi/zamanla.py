@@ -4,8 +4,8 @@ from pathlib import Path
 from kutuphane import IFADELER, POZLAR, KAMERALAR, ESYALAR, EFEKTLER, KARAKTER_X, KAFA_Y, AYAKTA_KAFA_Y, AYAKTA_X, YURUME_HIZI, ADIM_BOYU
 
 FPS = 30
-KONUMLU_SAHNELER = ("ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi", "saloon", "standup", "park", "cagri_ofis", "cagri_bol", "ev_cocuk", "ev_mutfak", "ev_yatak", "studyo", "ev_oda", "ev_gece", "ev_dosek", "kurye", "mahkeme", "yorgan", "kamyon", "cagri_muhtar", "cekici")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
-SAHNE_OLCEK = {"salon": 0.8, "kisla": 0.6, "serif_ofisi": 0.85, "saloon": 0.72, "standup": 0.95, "park": 0.8, "cagri_ofis": 0.95, "cagri_bol": 1.0, "ev_cocuk": 0.8, "ev_mutfak": 0.8, "ev_yatak": 0.8, "studyo": 1.0, "kurye": 1.0, "mahkeme": 1.0, "yorgan": 1.0, "kamyon": 1.0, "cagri_muhtar": 1.0, "cekici": 1.0, "ev_oda": 0.8, "ev_gece": 0.8, "ev_dosek": 0.8}   # geniş salon / kışla kalabalığında karakterler küçük çizilir (ayaklar yerde kalır); sahne.html ile aynı olmalı
+KONUMLU_SAHNELER = ("ayakta", "yol", "salon", "anlatim", "kisla", "kisla_on", "oda", "serif_ofisi", "saloon", "standup", "park", "cagri_ofis", "cagri_bol", "ev_cocuk", "ev_mutfak", "ev_yatak", "studyo", "ev_oda", "ev_gece", "ev_dosek", "kurye", "mahkeme", "yorgan", "kamyon", "cagri_muhtar", "cekici", "cagri_belediye")   # karakterlerin tam boy görünüp yürüyebildiği sahneler
+SAHNE_OLCEK = {"salon": 0.8, "kisla": 0.6, "serif_ofisi": 0.85, "saloon": 0.72, "standup": 0.95, "park": 0.8, "cagri_ofis": 0.95, "cagri_bol": 1.0, "ev_cocuk": 0.8, "ev_mutfak": 0.8, "ev_yatak": 0.8, "studyo": 1.0, "kurye": 1.0, "mahkeme": 1.0, "yorgan": 1.0, "kamyon": 1.0, "cagri_muhtar": 1.0, "cekici": 1.0, "cagri_belediye": 1.0, "ev_oda": 0.8, "ev_gece": 0.8, "ev_dosek": 0.8}   # geniş salon / kışla kalabalığında karakterler küçük çizilir (ayaklar yerde kalır); sahne.html ile aynı olmalı
 ZEMIN_Y = 1727                 # ayakta sahnelerde ayakların bastığı yükseklik
 BOSLUK_KARE = round(0.25 * FPS)  # replikler arası boşluk
 SON_KARE = 20                    # son replikten sonra tepki karesi
@@ -161,7 +161,7 @@ def cizelge(bolum: dict, sesler: dict, fps: int = FPS) -> dict:
                                bolum.get("yakin_yalniz") and r.get("kamera") in ("yakin", "sarsinti") and kid != (r.get("kamera_odak") or r["konusan"]))}
             odak = r.get("kamera_odak") or r["konusan"]
             kx = konum[odak]["x"] if yy and odak else None
-            efekt = {"ad": r["efekt"], "t": round(j / fps, 4)} if r.get("efekt") else None
+            efekt = {"ad": r["efekt"], "t": round(j / fps, 4), "sure": round((len(v) + ek) / fps, 4)} if r.get("efekt") else None
             gecis_s = None
             if bolum.get("sahne_gecisi"):   # sahne değişiminde yumuşak geçiş: önceki sahne kararır, yenisi açılır
                 onceki = bolum["replikler"][i - 1].get("sahne", ana_sahne) if i > 0 else sahne_r

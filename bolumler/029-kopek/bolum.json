@@ -1,0 +1,788 @@
+{
+ "baslik": "Ben onu demiyorum",
+ "sahne": "cagri_belediye",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "mehmetop",
+  "haci"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "mehmetop": 540,
+  "haci": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 4.5,
+   "metin": "Köpekler kısırlaştırıldı ama *derdi o değil!*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "Alo, *buyurun.*",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Ee... *Selamün* aleyküm.",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Ben... *Tavşanlı* Belediyesi...",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "Buyurun *efendim.*",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Kusura bakma, *rahatsız* ediyorum.",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "utanc",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "*Estağfurullah* amca.",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Yavrum, biz *Subaşı'nda* oturuyoruz da,",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "*sabahleyin* namaz kılmaya giderken, sabah namazına...",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "Evet *efendim.*",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Caminin etrafında pek çok *köpek* var ya.",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Bir *havlıyorlar,* insan namaza giderken pek *korkuyoruz.*",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "sok",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "*Hacı* arkadaşlar falan.",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Sen bir *belediyeye* bu konuda *şikâyet* et dediler bana da.",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "*Estağfurullah* amca.",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "*Dinliyorum.*",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Ee... *oğlum,* bu köpekleri, Allah *günah* yazmasın,",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 17,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "*Öldürecek* misiniz?",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "*Alın* bunu buradan be!",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "*Amcacığım,* bu konu hakkında zaten *çalışmalarımız* var.",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 20,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "*Hayvan Hakları* Koruma Derneği çok *baskı* yapıyor.",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 21,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "O yüzden *başıboş* köpeklerin tamamına yakını şu an için *kısırlaştırıldı.*",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 22,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "*Korkulacak* bir şey yok amcacığım.",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 23,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Yavrum... sen beni *anlamıyorsun.*",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 24,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Bu *köpekler* bizi s\\*\\*\\*\\*\\*\\* *demiyorum* ben!",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 25,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Vallahi namaza giderken *ısıracaklar!*",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "sok",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 26,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "Amca... siz *belediyeye* kadar *gelebilir* misiniz?",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "soru",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 27,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Ya ben gelip de ne *yapacağım* orada?",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 28,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "Şey... hiç değilse *konuşmuş* oluruz.",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "utanc",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 29,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "*Anlatamayacağım* ben size derdimi şu anda.",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 30,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Tamam, *ikindi* namazından sonra geleyim mi ben?",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 31,
+   "sahne": "cagri_belediye",
+   "konusan": "mehmetop",
+   "metin": "Peki amca, *bekliyoruz.*",
+   "kamera": "genis",
+   "efekt": "bl_m",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 32,
+   "sahne": "cagri_belediye",
+   "konusan": "haci",
+   "metin": "Hadi bakalım. *Hayırlı* işler, kusura bakma.",
+   "kamera": "genis",
+   "efekt": "bl_h",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "mehmetop": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 33,
+   "sahne": "cagri_belediye",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "mehmetop": 540,
+    "haci": 540
+   },
+   "esya": {
+    "haci": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "haci": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "mehmetop": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  }
+ ]
+}
