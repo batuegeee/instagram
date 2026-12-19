@@ -129,11 +129,25 @@
       <rect x="-290" y="-190" width="590" height="70" rx="24" fill="#1f8a8a"/><rect x="-290" y="-146" width="590" height="26" fill="#1f8a8a"/>
       <text x="5" y="-140" text-anchor="middle" ${F} font-size="36" fill="#fff">ŞİKAYET KAYDI</text>
       ${["ARAYAN", "MAHALLE", "KONU", "TALEP", "DURUM"].map((a, i) => `<g class="sat" data-i="${i}">${satir(i, a)}</g>`).join("")}
-      <rect id="blImlec" x="0" y="0" width="5" height="34" fill="#2a1a10"/></g>
-      <g id="blAlo" transform="translate(170 110)"><rect x="-130" y="-50" width="260" height="100" rx="20" fill="#1f8a8a" stroke="#2a1a10" stroke-width="6"/>
-        <text x="0" y="0" text-anchor="middle" ${F} font-size="44" fill="#fff">ALO 153</text><text x="0" y="34" text-anchor="middle" ${F} font-size="22" fill="#d8f4f0">ÇÖZÜM MERKEZİ</text></g>`;
+      <rect id="blImlec" x="0" y="0" width="5" height="34" fill="#2a1a10"/></g>`;
   }
 
+  // ofis duvarı ve masası (ofis koordinatı; üst panel kamerasıyla birlikte ölçeklenir)
+  function duvar() {
+    return `<g ${C}>
+      <g transform="translate(-20 360)"><rect x="-100" y="0" width="200" height="560" rx="10" fill="#1f8a8a"/><rect x="-100" y="0" width="200" height="30" fill="#16706e"/>
+        <circle cx="0" cy="120" r="62" fill="#fff"/><path d="M-30 100 Q-30 80 -12 80 L-4 96 Q-14 106 -6 122 Q4 138 18 130 L30 140 Q20 160 0 154 Q-30 144 -30 100Z" fill="#1f8a8a" stroke-width="4"/>
+        <text x="0" y="250" text-anchor="middle" ${F} font-size="54" fill="#fff" stroke="none">ALO</text><text x="0" y="316" text-anchor="middle" ${F} font-size="72" fill="#f2c744" stroke="none">153</text>
+        <rect x="-80" y="350" width="160" height="4" fill="#fff" stroke="none"/><text x="0" y="400" text-anchor="middle" ${F} font-size="30" fill="#fff" stroke="none">ÇÖZÜM</text><text x="0" y="436" text-anchor="middle" ${F} font-size="30" fill="#fff" stroke="none">MERKEZİ</text>
+        <text x="0" y="500" text-anchor="middle" ${F} font-size="24" fill="#d8f4f0" stroke="none">7/24 Yanınızdayız</text></g>
+      <g transform="translate(1010 530) scale(.9)"><rect x="-110" y="-70" width="220" height="150" rx="14" fill="#1e2430"/><rect x="-96" y="-56" width="192" height="122" rx="8" fill="#0e141c" stroke="none"/>
+        <text x="0" y="-22" text-anchor="middle" ${F} font-size="22" fill="#9ab8c8" stroke="none">BEKLEYEN ÇAĞRI</text>
+        <text id="blSayac" x="0" y="48" text-anchor="middle" ${F} font-size="64" fill="#ff6a4a" stroke="none">12</text></g></g>`;
+  }
+  function isimlik() {
+    return `<g transform="translate(540 1240)" ${C}><path d="M-150 30 L-130 -40 L130 -40 L150 30Z" fill="#2c3448"/><rect x="-118" y="-32" width="236" height="44" rx="6" fill="#f2c744" stroke-width="4"/>
+      <text x="0" y="4" text-anchor="middle" ${F} font-size="38" fill="#1e2430" stroke="none">MEHMET</text></g>`;
+  }
   window.belediyeKur = (ids, sahne) => {
     const arka = el("arkaBelediye");
     arka.style.display = sahne === "cagri_belediye" ? "" : "none";
@@ -143,7 +157,7 @@
     arka.innerHTML = `<defs><linearGradient id="blGok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2454"/><stop offset=".55" stop-color="#4a4a86"/><stop offset=".85" stop-color="#c88a90"/><stop offset="1" stop-color="#f2b07a"/></linearGradient></defs>
       <clipPath id="blUstKes"><rect x="0" y="0" width="1080" height="954"/></clipPath>
       <clipPath id="blAltKes"><rect x="0" y="966" width="1080" height="954"/></clipPath>
-      <g clip-path="url(#blUstKes)"><g id="blUst">${O.ofisArka()}${O.bolSaat()}${O.ofisSandalye()}<g id="blUstK"></g>${O.ofisOn()}</g>${formSVG()}</g>
+      <g clip-path="url(#blUstKes)"><g id="blUst">${O.ofisArka()}${O.bolSaat()}${duvar()}${O.ofisSandalye()}<g id="blUstK"></g>${O.ofisOn()}${isimlik()}</g>${formSVG()}</g>
       <g clip-path="url(#blAltKes)"><g transform="translate(0 966)"><g id="blKam">${mahalle()}<g id="blKarH"></g>
         ${KOPEKLER.map(([id, x, r, k, y]) => kopek(id, r, k, y)).join("")}</g>${balon()}${altUI()}</g></g>
       <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>`;
@@ -209,7 +223,7 @@
     el("blImlec").setAttribute("opacity", fo > 0.5 && Math.sin(t * 8) > 0 ? 1 : 0);
     const sat = rp < 8 ? 0 : rp < 13 ? 1 : rp < 17 ? 2 : rp < 30 ? 3 : 4;
     el("blImlec").setAttribute("transform", `translate(-62 ${-76 + 6 + sat * 62})`);
-    el("blAlo").setAttribute("opacity", 1);
+    el("blSayac").textContent = String(12 + Math.floor(t / 7));
 
     // ---- alt panel: Hacı Amca ----
     let hx = HX, hEgim = Math.sin(t * 1.1) * 1.2, hAdim = 0, titre = 0;
