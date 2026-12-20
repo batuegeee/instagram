@@ -1400,7 +1400,7 @@ KARAKTERLER.meltem = (() => {
   return { ...o, kol: "#ef7d2a", kolKoyu: "#d0661c", kasRenk: "#1f4f9a",
     govde: k => o.govde(k).replaceAll('fill="#7d62c4"', 'fill="#ef7d2a"').replace('fill="#e07a2a"', 'fill="#2f7fe8"')
       .replace('font-size="36" fill="#4a3a8a">MERVE<', 'font-size="31" fill="#1f4f9a">MELTEM<')
-      .replace('x="-24" y="318" width="150" height="66"', 'x="-160" y="318" width="150" height="66"').replace('x="-24" y="318" width="150" height="14"', 'x="-160" y="318" width="150" height="14"').replace('<text x="51" y="370"', '<text x="-85" y="370"'),
+      .replace('x="-24" y="318" width="150" height="66"', 'x="-118" y="318" width="150" height="66"').replace('x="-24" y="318" width="150" height="14"', 'x="-118" y="318" width="150" height="14"').replace('<text x="51" y="370"', '<text x="-43" y="370"'),
     sacArka: boya(o.sacArka) + `<path d="M-150 30 Q-160 90 -144 140 M150 30 Q160 90 144 140" stroke="#9fd6ff" stroke-width="6" fill="none" stroke-linecap="round"/>`,
     sacOn: boya(o.sacOn) + `<path d="M-120 -60 Q-90 -120 -30 -140 M40 -150 Q90 -140 120 -100" stroke="#9fd6ff" stroke-width="7" fill="none" stroke-linecap="round"/>
       <path d="M-30 -236 Q0 -256 34 -240" stroke="#9fd6ff" stroke-width="6" fill="none" stroke-linecap="round"/>`,
