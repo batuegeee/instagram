@@ -1392,3 +1392,38 @@ KARAKTERLER.haci = {
       <path ${CIZGI} d="M-96 100 Q-80 72 -40 78 Q-16 70 0 84 Q16 70 40 78 Q80 72 96 100 Q86 112 66 104 Q40 116 20 104 Q8 110 0 100 Q-8 110 -20 104 Q-40 116 -66 104 Q-86 112 -96 100Z" fill="#f2f0ea"/>
       <path d="M-62 -44 Q-40 -54 -20 -46 M20 -46 Q40 -54 62 -44 M-112 30 Q-100 50 -112 70 M112 30 Q100 50 112 70" stroke="#c68a5e" stroke-width="4" fill="none" opacity=".6"/>`,
 };
+
+// Meltem: elektrik arıza hattı temsilcisi. Dikkat çekici mavi saç (topuz), turuncu ceket, MELTEM yaka kartı
+KARAKTERLER.meltem = (() => {
+  const o = KARAKTERLER.operator, P = "#2f7fe8";
+  const boya = s => s.replaceAll('fill="#2a1a14"', `fill="${P}"`).replace('stroke="#4a3228"', 'stroke="#9fd6ff"');
+  return { ...o, kol: "#ef7d2a", kolKoyu: "#d0661c", kasRenk: "#1f4f9a",
+    govde: k => o.govde(k).replaceAll('fill="#7d62c4"', 'fill="#ef7d2a"').replace('fill="#e07a2a"', 'fill="#2f7fe8"')
+      .replace('font-size="36" fill="#4a3a8a">MERVE<', 'font-size="31" fill="#1f4f9a">MELTEM<')
+      .replace('x="-24" y="318" width="150" height="66"', 'x="-160" y="318" width="150" height="66"').replace('x="-24" y="318" width="150" height="14"', 'x="-160" y="318" width="150" height="14"').replace('<text x="51" y="370"', '<text x="-85" y="370"'),
+    sacArka: boya(o.sacArka) + `<path d="M-150 30 Q-160 90 -144 140 M150 30 Q160 90 144 140" stroke="#9fd6ff" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    sacOn: boya(o.sacOn) + `<path d="M-120 -60 Q-90 -120 -30 -140 M40 -150 Q90 -140 120 -100" stroke="#9fd6ff" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M-30 -236 Q0 -256 34 -240" stroke="#9fd6ff" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    ekstra: `<circle cx="-150" cy="70" r="9" fill="#9fd6ff" ${INCE}/><circle cx="150" cy="70" r="9" fill="#9fd6ff" ${INCE}/>` };
+})();
+
+// Taraftar: maç izlerken elektriği kesilen abi. Geride saç çizgisi, kalın siyah bıyık, kirli sakal;
+// sarı-kırmızı yarım yarım forma (logosuz), 10 numara
+KARAKTERLER.taraftar = {
+  ...KARAKTERLER.biyikli,
+  ten: "#dca274", tenKoyu: "#c08658", kol: "#f6c21a", kolKoyu: "#d8a810", pantolon: "#3a3e4a",
+  govde: (k) => `
+      <clipPath id="trForma"><path d="M-132 212 Q-192 206 -214 286 Q-262 540 -216 780 L216 780 Q262 540 214 286 Q192 206 132 212 Q0 248 -132 212Z"/></clipPath>
+      <g clip-path="url(#trForma)"><rect x="-300" y="150" width="300" height="700" fill="#f6c21a"/><rect x="0" y="150" width="300" height="700" fill="#c8102e"/></g>
+      <path ${CIZGI} d="M-132 212 Q-192 206 -214 286 Q-262 540 -216 780 L216 780 Q262 540 214 286 Q192 206 132 212 Q0 248 -132 212Z" fill="none"/>
+      <path ${CIZGI} d="M-62 214 Q0 262 62 214" fill="none" stroke-width="10"/><path d="M-62 214 Q0 262 62 214" stroke="#c8102e" stroke-width="5" fill="none"/>
+      <text x="-90" y="440" text-anchor="middle" font-family="Baloo2EB, DejaVu Sans" font-weight="800" font-size="130" fill="#c8102e" stroke="#2a1a10" stroke-width="5" paint-order="stroke">1</text>
+      <text x="90" y="440" text-anchor="middle" font-family="Baloo2EB, DejaVu Sans" font-weight="800" font-size="130" fill="#f6c21a" stroke="#2a1a10" stroke-width="5" paint-order="stroke">0</text>`,
+  sacArka: `<path ${CIZGI} d="M-156 -10 Q-170 50 -150 90 Q-138 40 -136 0Z M156 -10 Q170 50 150 90 Q138 40 136 0Z" fill="#1c1612"/>`,
+  sacOn: `<path ${CIZGI} d="M-160 40 Q-178 -110 -110 -150 Q-120 -90 -136 -40 Q-150 0 -160 40Z M160 40 Q178 -110 110 -150 Q120 -90 136 -40 Q150 0 160 40Z" fill="#1c1612"/>
+      <path ${CIZGI} d="M-70 -160 Q0 -186 70 -160 Q40 -140 0 -150 Q-40 -140 -70 -160Z" fill="#1c1612"/>
+      <ellipse cx="-20" cy="-110" rx="60" ry="18" fill="#fff" opacity=".35" transform="rotate(-10 -20 -110)"/>`,
+  ekstra: KARAKTERLER.biyikli.ekstra.replaceAll("#141010", "#1c1612") + `
+      <g fill="#5a4030" opacity=".35">${[[-110, 120], [-90, 150], [-60, 165], [60, 165], [90, 150], [110, 120], [-30, 172], [30, 172], [0, 176], [-120, 90], [120, 90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join("")}</g>
+      <path d="M-66 -54 Q-40 -64 -18 -54 M18 -54 Q40 -64 66 -54" stroke="#c08658" stroke-width="4" fill="none" opacity=".6"/>`,
+};

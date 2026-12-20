@@ -1,0 +1,374 @@
+{
+ "baslik": "Maçta elektrik kesilirse",
+ "sahne": "cagri_elektrik",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "meltem",
+  "taraftar"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "meltem": 540,
+  "taraftar": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 4.5,
+   "metin": "Maçın en kritik anında *elektrik kesildi!*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "İyi *akşamlar.*",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "*Doğancı'ya* elektriği *ne saat* vereceksiniz?",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "cagri_elektrik",
+   "konusan": "meltem",
+   "metin": "*Neresi?*",
+   "kamera": "genis",
+   "efekt": "el_m",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "soru",
+   "poz": "masada",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "taraftar": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "*DOĞANCI'YA* elektriği ne saat vereceksiniz?",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "cagri_elektrik",
+   "konusan": "meltem",
+   "metin": "*10 dakika sonra* verilir bölgeniz.",
+   "kamera": "genis",
+   "efekt": "el_m",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "taraftar": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "Tamam. 10 dakika sonra verecek olan *kişilere* söyleyin:",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "bir daha *Galatasaray* maçında *elektrik* kesilirse",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "baş üstünde baş, *kelle* üstünde baş bırakmayacağım, \\*\\*\\*!",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "*Bundan sonra* Galatasaray maçlarında *kesmeyecekler* o elektriği!",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "*Yeter ya artık!* Nedir bu ama?",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "*Gıcıklık* yaparsınız yani, nedir?",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "*İnsan gibi* konuşalım, *insan gibi* edelim. Budur yani.",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "cagri_elektrik",
+   "konusan": "taraftar",
+   "metin": "Gelip mi *çıkalım* elektrik *kabına?*",
+   "kamera": "genis",
+   "efekt": "el_a",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "meltem": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "cagri_elektrik",
+   "konusan": "meltem",
+   "metin": "*Çağrıyı* sonlandırıyorum.",
+   "kamera": "genis",
+   "efekt": "el_m",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "ifade": "goz_devir",
+   "poz": "masada",
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "taraftar": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "cagri_elektrik",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "meltem": 540,
+    "taraftar": 540
+   },
+   "esya": {
+    "taraftar": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "taraftar": {
+     "ifade": "huzunlu",
+     "poz": "telefon_kulak"
+    },
+    "meltem": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  }
+ ]
+}
