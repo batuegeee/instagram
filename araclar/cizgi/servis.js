@@ -165,7 +165,7 @@
     arka.innerHTML = `<clipPath id="svUstKes"><rect x="0" y="0" width="1080" height="954"/></clipPath>
       <clipPath id="svAltKes"><rect x="0" y="966" width="1080" height="954"/></clipPath>
       <g clip-path="url(#svUstKes)"><g id="svUst">${O.ofisArka()}${O.bolSaat()}${duvar()}${O.ofisSandalye()}<g id="svUstK"></g>${O.ofisOn()}</g>${formSVG()}</g>
-      <g clip-path="url(#svAltKes)"><g transform="translate(0 966)"><g id="svKam">${oda()}<g id="svKarA"></g>${koltukOn()}</g>${balon()}${altUI()}</g></g>
+      <g clip-path="url(#svAltKes)"><g transform="translate(0 966)"><g id="svKam">${oda()}${koltukOn()}<g id="svKarA"></g></g>${balon()}${altUI()}</g></g>
       <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>`;
     if (el("dilek")) el("svUstK").appendChild(el("dilek"));
     if (el("dadas")) el("svKarA").appendChild(el("dadas"));
@@ -243,12 +243,12 @@
     const simdi = AYAKTA.has(rp), once = AYAKTA.has(rp - 1);
     const u = simdi ? (once ? 1 : ar(0.0, 0.55, s)) : (once ? 1 - ar(0.0, 0.6, s) : 0);
     const uy = simdi ? ar(0, 0.4, u) : ar(0.6, 1, u), ux = simdi ? ar(0.25, 1, u) : ar(0, 0.7, u);
-    const dus = (1 - uy) * 150;
+    const dus = (1 - uy) * 100;
     const yuru = u > 0.05 && u < 0.95;
     const axx = OX + (ax - HX) + (HX - OX) * ux;
     if (A) {
       koy(A, "dadas", axx, AYAK + dus, SC, egim * (0.4 + 0.6 * u));
-      const k = KARAKTERLER.dadas, sy = 1 - 0.55 * (1 - uy), ac = 30 * (1 - uy), ad = yuru ? Math.sin(t * 16) * 16 : 0;
+      const k = KARAKTERLER.dadas, sy = 1 - 0.55 * (1 - uy), ac = 38 * (1 - uy), ad = yuru ? Math.sin(t * 16) * 16 : 0;
       A.bacakKok[0].setAttribute("transform", `translate(-78 ${k.kalca})`); A.bacakKok[1].setAttribute("transform", `translate(78 ${k.kalca})`);
       A.bacakSol.uyluk.setAttribute("transform", `rotate(${(ac + ad).toFixed(1)}) scale(1 ${sy.toFixed(3)})`);
       A.bacakSol.diz.setAttribute("transform", `translate(0 ${k.uyluk}) scale(1 ${(1 / sy).toFixed(3)}) rotate(${(-ac).toFixed(1)})`);
