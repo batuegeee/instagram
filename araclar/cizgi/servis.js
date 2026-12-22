@@ -9,7 +9,8 @@
   const C = 'stroke="#2a1a10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
   const F = 'font-family="Baloo2EB, DejaVu Sans" font-weight="800"';
   const pp = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + Math.sin(u * Math.PI) * 0.3 - (1 - u) * 0.5;
-  const AYAK = 905, HX = 300, SC = 0.5;
+  const AYAK = 905, HX = 200, OX = 560, SC = 0.5;
+  const AYAKTA = new Set([9, 10, 12, 13, 14, 18, 20, 22, 23, 24, 25, 27, 28, 29, 30, 32, 33, 36, 37, 38, 39, 40]);   // sinirlenince kalkar
   const KUFUR = { 22: [1.6], 23: [1.4], 25: [0.7, 3.2], 27: [1.4], 28: [1.2], 29: [1.3], 33: [3.8], 37: [2.2], 39: [2.0] };   // küfür anları (replik içi sn)
   const ARA = new Set([1, 3, 5, 8, 11, 17, 19, 21, 26, 31, 34, 35]);   // Dilek'in replikleri
   const DURUMLAR = ["TOPLANTIDA", "ÇAY MOLASI", "YERİNDE YOK", "ÖĞLE ARASI", "BİRAZDAN DÖNER", "YERİNDE YOK"];
@@ -29,16 +30,17 @@
         <rect x="0" y="0" width="320" height="380" fill="none"/><path d="M160 0 L160 380 M0 190 L320 190" stroke-width="10"/>
         <path d="M-40 -20 Q-10 200 -40 420 L30 420 Q10 200 30 -20Z" fill="#a8323a"/><path d="M360 -20 Q330 200 360 420 L290 420 Q310 200 290 -20Z" fill="#a8323a"/>
         <rect x="-60" y="-34" width="440" height="20" rx="8" fill="#5a3a24"/>
-        <!-- dış termometre -->
-        <g transform="translate(70 230)"><rect x="-16" y="-80" width="32" height="130" rx="14" fill="#fff"/><rect x="-6" y="10" width="12" height="34" fill="#3a8ae8" stroke="none"/><circle cx="0" cy="48" r="14" fill="#3a8ae8"/>
-          <text x="0" y="-92" text-anchor="middle" ${F} font-size="30" fill="#fff" stroke="#2a1a10" stroke-width="5" paint-order="stroke">-27°</text></g></g>
+</g>
+        <!-- termometre (duvarda) -->
+        <g transform="translate(470 240)"><rect x="-16" y="-80" width="32" height="130" rx="14" fill="#fff"/><rect x="-6" y="10" width="12" height="34" fill="#3a8ae8" stroke="none"/><circle cx="0" cy="48" r="14" fill="#3a8ae8"/>
+          <text x="0" y="-92" text-anchor="middle" ${F} font-size="30" fill="#fff" stroke="#2a1a10" stroke-width="5" paint-order="stroke">-27°</text></g>
       <!-- duvarda halı / tablo -->
       <g transform="translate(560 90)"><rect x="0" y="0" width="200" height="150" rx="6" fill="#a8323a"/><rect x="14" y="14" width="172" height="122" fill="none" stroke="#e8c060" stroke-width="5"/>
         <path d="M100 30 L150 75 L100 120 L50 75Z" fill="#2a4a7a" stroke="#e8c060" stroke-width="4"/><circle cx="100" cy="75" r="14" fill="#e8c060" stroke-width="3"/></g>
-      <!-- sedir -->
-      <g transform="translate(540 0)"><rect x="-170" y="520" width="340" height="140" rx="20" fill="#8a3a2a"/>
-        <rect x="-160" y="470" width="100" height="80" rx="20" fill="#c8963a"/><rect x="-50" y="470" width="100" height="80" rx="20" fill="#2a6a5a"/><rect x="60" y="470" width="100" height="80" rx="20" fill="#c8963a"/>
-        <path d="M-170 610 L170 610" stroke-width="5"/></g>
+      <!-- koltuk (berjer) arkalığı: kilim desenli kumaş -->
+      <g transform="translate(560 0)"><rect x="-190" y="440" width="380" height="420" rx="50" fill="#9a3a2e"/>
+        <rect x="-160" y="470" width="320" height="320" rx="34" fill="#b84a3a"/>
+        ${[-90, 0, 90].map(x => `<path d="M${x} 520 L${x + 26} 566 L${x} 612 L${x - 26} 566Z" fill="#e8c060" stroke-width="4"/>`).join("")}</g>
       <!-- soba, boru, çaydanlık -->
       <g transform="translate(870 0)"><rect x="-14" y="-300" width="28" height="580" fill="#3a3a40"/><path d="M-14 -40 L-60 -40 L-60 -300" fill="none" stroke="#3a3a40" stroke-width="24"/>
         <rect x="-110" y="400" width="220" height="250" rx="14" fill="#2a2a30"/><rect x="-120" y="390" width="240" height="24" rx="6" fill="#3a3a42"/>
@@ -53,8 +55,15 @@
       <!-- zemin, kilim -->
       <rect x="-300" y="662" width="1680" height="400" fill="#8a6440"/>
       <g stroke="#7a5634" stroke-width="5">${Array.from({ length: 6 }, (_, i) => `<line x1="-300" y1="${700 + i * 50}" x2="1380" y2="${700 + i * 50}"/>`).join("")}</g>
-      <g transform="translate(560 850)"><rect x="-420" y="-60" width="840" height="120" rx="6" fill="#b8323a"/><rect x="-400" y="-44" width="800" height="88" fill="none" stroke="#e8c060" stroke-width="6"/>
+      <g transform="translate(560 880)"><rect x="-420" y="-60" width="840" height="120" rx="6" fill="#b8323a"/><rect x="-400" y="-44" width="800" height="88" fill="none" stroke="#e8c060" stroke-width="6"/>
         ${[-300, -150, 0, 150, 300].map(x => `<path d="M${x} -36 L${x + 40} 0 L${x} 36 L${x - 40} 0Z" fill="#2a4a7a" stroke="#e8c060" stroke-width="4"/>`).join("")}</g></g>`;
+  }
+  function koltukOn() {   // kolçaklar ve oturağın önü: oturan amcanın alt gövdesini örter
+    return `<g transform="translate(560 0)" ${C}>
+      <rect x="-170" y="770" width="340" height="120" rx="22" fill="#a8402f"/><path d="M-150 800 L150 800" stroke="#8a3024" stroke-width="6"/>
+      <rect x="-240" y="650" width="84" height="250" rx="34" fill="#8a3024"/><rect x="156" y="650" width="84" height="250" rx="34" fill="#8a3024"/>
+      <ellipse cx="-198" cy="664" rx="42" ry="16" fill="#a8402f"/><ellipse cx="198" cy="664" rx="42" ry="16" fill="#a8402f"/>
+      <rect x="-220" y="890" width="24" height="40" fill="#5a3a24"/><rect x="196" y="890" width="24" height="40" fill="#5a3a24"/></g>`;
   }
   function balon() {
     const isk = (x, y, s, sac) => `<g transform="translate(${x} ${y}) scale(${s})" ${C} stroke-width="4"><path d="M-44 110 Q-48 40 0 34 Q48 40 44 110Z" fill="#24365e"/>
@@ -156,7 +165,7 @@
     arka.innerHTML = `<clipPath id="svUstKes"><rect x="0" y="0" width="1080" height="954"/></clipPath>
       <clipPath id="svAltKes"><rect x="0" y="966" width="1080" height="954"/></clipPath>
       <g clip-path="url(#svUstKes)"><g id="svUst">${O.ofisArka()}${O.bolSaat()}${duvar()}${O.ofisSandalye()}<g id="svUstK"></g>${O.ofisOn()}</g>${formSVG()}</g>
-      <g clip-path="url(#svAltKes)"><g transform="translate(0 966)"><g id="svKam">${oda()}<g id="svKarA"></g></g>${balon()}${altUI()}</g></g>
+      <g clip-path="url(#svAltKes)"><g transform="translate(0 966)"><g id="svKam">${oda()}<g id="svKarA"></g>${koltukOn()}</g>${balon()}${altUI()}</g></g>
       <rect x="-10" y="952" width="1100" height="16" fill="#1e1a24"/>`;
     if (el("dilek")) el("svUstK").appendChild(el("dilek"));
     if (el("dadas")) el("svKarA").appendChild(el("dadas"));
@@ -230,7 +239,22 @@
     let ax = HX, egim = Math.sin(t * 1.1) * 1.2;
     if (kf.son < 0.8) { ax += Math.sin(t * 50) * 5 * (1 - kf.son / 0.8); egim += Math.sin(t * 18) * 3 * (1 - kf.son / 0.8); }
     if (rp === 20) egim += Math.sin(t * 20) * 2 * ar(0, 0.3, s);
-    if (A) koy(A, "dadas", ax, AYAK, SC, egim);
+    // oturuş: u = 0 koltukta oturur, u = 1 ayakta, koltuğun soluna geçmiş; kalkış önce doğrulur, sonra yana adım atar
+    const simdi = AYAKTA.has(rp), once = AYAKTA.has(rp - 1);
+    const u = simdi ? (once ? 1 : ar(0.0, 0.55, s)) : (once ? 1 - ar(0.0, 0.6, s) : 0);
+    const uy = simdi ? ar(0, 0.4, u) : ar(0.6, 1, u), ux = simdi ? ar(0.25, 1, u) : ar(0, 0.7, u);
+    const dus = (1 - uy) * 150;
+    const yuru = u > 0.05 && u < 0.95;
+    const axx = OX + (ax - HX) + (HX - OX) * ux;
+    if (A) {
+      koy(A, "dadas", axx, AYAK + dus, SC, egim * (0.4 + 0.6 * u));
+      const k = KARAKTERLER.dadas, sy = 1 - 0.55 * (1 - uy), ac = 30 * (1 - uy), ad = yuru ? Math.sin(t * 16) * 16 : 0;
+      A.bacakKok[0].setAttribute("transform", `translate(-78 ${k.kalca})`); A.bacakKok[1].setAttribute("transform", `translate(78 ${k.kalca})`);
+      A.bacakSol.uyluk.setAttribute("transform", `rotate(${(ac + ad).toFixed(1)}) scale(1 ${sy.toFixed(3)})`);
+      A.bacakSol.diz.setAttribute("transform", `translate(0 ${k.uyluk}) scale(1 ${(1 / sy).toFixed(3)}) rotate(${(-ac).toFixed(1)})`);
+      A.bacakSag.uyluk.setAttribute("transform", `rotate(${(-ac - ad).toFixed(1)}) scale(1 ${sy.toFixed(3)})`);
+      A.bacakSag.diz.setAttribute("transform", `translate(0 ${k.uyluk}) scale(1 ${(1 / sy).toFixed(3)}) rotate(${ac.toFixed(1)})`);
+    }
     // kar
     el("svKar").querySelectorAll(".kr").forEach(k => { const i = +k.dataset.i, u = (t * (0.12 + (i % 5) * 0.03) + i / 40) % 1;
       k.setAttribute("cx", ((i * 83) % 340 - 10 + Math.sin(t * 1.5 + i) * 12).toFixed(1)); k.setAttribute("cy", (u * 400 - 10).toFixed(1)); });
@@ -267,7 +291,7 @@
     if (rp === 20 && s > 0.4 && s < 0.6) sars = Math.max(sars, 6);
     goster("svSok", rp === 35 ? ar(2.0, 2.2, s) : rp === 36 ? 1 - ar(0.3, 0.6, s) : 0, 1 + 0.05 * Math.sin(t * 10));
     el("svTer").setAttribute("opacity", (rp >= 22 && rp <= 33) || rp >= 36 ? 1 : 0);
-    el("svTer").setAttribute("transform", `translate(${(ax + 80).toFixed(1)} ${(130 + ((t * 40) % 50)).toFixed(1)})`);
+    el("svTer").setAttribute("transform", `translate(${(axx + 80).toFixed(1)} ${(130 + dus + ((t * 40) % 50)).toFixed(1)})`);
     // düşünce balonu: 1 cehennem/boş sandalye (rp 9), 2 kule (rp 10, 24, 38), 3 Erzurum (rp 13), 4 kapattı (rp 16, 32), 5 satılan araç (rp 37)
     const no = rp === 9 ? 1 : (rp === 10 || rp === 24 || rp === 38) ? 2 : rp === 13 ? 3 : (rp === 16 || rp === 32) ? 4 : rp === 37 ? 5 : 0;
     const bo = no ? ar(0.1, 0.35, s) * (1 - ar(Math.max(0.5, sure - 0.3), sure, s)) : 0;
