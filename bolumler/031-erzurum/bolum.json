@@ -1,0 +1,949 @@
+{
+ "baslik": "Ben Erzurumluyum",
+ "sahne": "cagri_servis",
+ "bosluk_kare": 0,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "dilek",
+  "dadas"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "dilek": 540,
+  "dadas": 540
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 4.5,
+   "metin": "Her gün arıyor, *Nil Hanım hep yok!*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "İyi günler, müşteri hizmetleri, nasıl yardımcı *olabilirim?*",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "İyi *günler.*",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "normal",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "*Buyurun.*",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "*Nil Hanım* orada mı?",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "Efendim, konu neydi, ben *yardımcı* olayım?",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Ya bırak yardımcısı. Ben *Erzurum'dan* arıyorum.",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "soru",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Nil Hanım orada mı? Verir misin *telefona?*",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "normal",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "Efendim, Nil Hanım yerinde *yoklar.*",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "utanc",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Nerede? Biraz önce *cehenneme* mi gitti? Biraz önce benimle konuştu.",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Oranın genel müdürü *kim?*",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "Beyefendi, mümkünse kaydınıza ulaşabilmemiz için aracınızın *plakasını* ve adınızı öğrenebilir miyim?",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Senin adın ne? Benim adımı daha *öğrenemediniz* mi?",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Ben *Erzurumluyum!* Beni daha öğrenemediniz?",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "*Her gün* arıyorum! Allah belanızı...",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Bu nasıl işe *düştüm* kardeşim ya?",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "huzunlu",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Ya oğlum, sen kaçıncı defa *kapadın?*",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 17,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "Ben Nil Hanım'a, eee, aradığınızı *iletiyorum.* Eee, konu...",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "utanc",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Yav Nil'i bırak *bacı* yav, bırak yav! Allah'ını...",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 19,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "Beyefendi, bizi daha önceden *aramışsınız.*",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 20,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Yav *ellişer* defa!",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 21,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "Aracınızı...",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "utanc",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 22,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Yav Nil Hanım'ın da babasının *s\\*\\*\\*\\*\\*\\*!*",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 23,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Sizin de babanızın ağzına *s\\*\\*\\*\\*\\*\\*!*",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 24,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "*Yetkilisi* kimse yetkilisini bağlayın bana yav!",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 25,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Ağzına s\\*\\*\\*\\*\\*\\*\\*\\*\\* evlatları, şimdi Nil Hanım'ın babasının ağzına *s\\*\\*\\*\\*\\*\\*\\*\\*\\*\\*\\*\\*\\*\\** ha!",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 26,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "Adam Bey...",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "utanc",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 27,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Senin kızın babasının ağzına *s\\*\\*\\*\\*\\*\\*!*",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 28,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Nil Hanım'ın *ellişer* defa s\\*\\*\\*\\*\\*\\* yav!",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 29,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Defa bir anasının ağzına s\\*\\*\\*\\*\\*\\*\\*\\*\\* *kızını...*",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 30,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Senin adın ne? *Hanım kız.*",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 31,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "*Dilek* efendim.",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "utanc",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 32,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Dilek mi? Bak ara, o Nil Hanım kimse, o telefonu *yüzüme* kapattı.",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "utanc",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 33,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Dedi ki, diyor: onun babasının ağzına, bizim babamızın ağzına bir sefer *s\\*\\*\\*\\*\\*\\*...*",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "sok",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 34,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "*Peki* efendim.",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "normal",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 35,
+   "sahne": "cagri_servis",
+   "konusan": "dilek",
+   "metin": "Etmiş olduğunuz bütün küfürleri isteğiniz üzerine *Nil Hanım'a* aktaracağım.",
+   "kamera": "genis",
+   "efekt": "sv_d",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "mutlu",
+   "poz": "masada",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    }
+   }
+  },
+  {
+   "no": 36,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "*Hayret* bir şey yav!",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "sok",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "mutlu",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 37,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Araç satmışsınız, araç sahibinin ağzına s\\*\\*\\*\\*\\*\\*\\*\\*\\* *çocukları* yav!",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 38,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "Yav bu en üstün sizin kim *bacı?* En üstün kim?",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 39,
+   "sahne": "cagri_servis",
+   "konusan": "dadas",
+   "metin": "En üstün babasının ağzına *s\\*\\*\\*\\*\\*\\** yav!",
+   "kamera": "genis",
+   "efekt": "sv_a",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak",
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dilek": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  },
+  {
+   "no": 40,
+   "sahne": "cagri_servis",
+   "konusan": null,
+   "metin": "",
+   "efekt": "kapanis",
+   "kamera": "genis",
+   "konum": {
+    "dilek": 540,
+    "dadas": 540
+   },
+   "esya": {
+    "dadas": "kulak_telefonu"
+   },
+   "tepkiler": {
+    "dadas": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    },
+    "dilek": {
+     "ifade": "goz_devir",
+     "poz": "masada"
+    }
+   }
+  }
+ ]
+}

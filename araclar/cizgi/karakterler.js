@@ -1427,3 +1427,38 @@ KARAKTERLER.taraftar = {
       <g fill="#5a4030" opacity=".35">${[[-110, 120], [-90, 150], [-60, 165], [60, 165], [90, 150], [110, 120], [-30, 172], [30, 172], [0, 176], [-120, 90], [120, 90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join("")}</g>
       <path d="M-66 -54 Q-40 -64 -18 -54 M18 -54 Q40 -64 66 -54" stroke="#c08658" stroke-width="4" fill="none" opacity=".6"/>`,
 };
+
+// Dilek: yetkili servis müşteri temsilcisi. Bakır-kızıl uzun at kuyruğu, lacivert yelek, beyaz gömlek, DİLEK yaka kartı
+KARAKTERLER.dilek = (() => {
+  const o = KARAKTERLER.operator, P = "#c4501e";
+  const boya = s => s.replaceAll('fill="#2a1a14"', `fill="${P}"`).replace('stroke="#4a3228"', 'stroke="#f0965a"');
+  return { ...o, kol: "#f4f1ea", kolKoyu: "#ddd8cc", kasRenk: "#8a3410",
+    govde: k => o.govde(k).replaceAll('fill="#7d62c4"', 'fill="#24365e"').replace('fill="#e07a2a"', 'fill="#c4501e"')
+      .replace('font-size="36" fill="#4a3a8a">MERVE<', 'font-size="34" fill="#24365e">DİLEK<')
+      .replace('x="-24" y="318" width="150" height="66"', 'x="-118" y="318" width="150" height="66"').replace('x="-24" y="318" width="150" height="14"', 'x="-118" y="318" width="150" height="14"').replace('<text x="51" y="370"', '<text x="-43" y="370"'),
+    sacArka: boya(o.sacArka) + `<path ${CIZGI} d="M120 -120 Q250 -60 210 120 Q190 220 230 300 Q150 260 160 150 Q170 20 110 -60Z" fill="${P}"/>
+      <path d="M190 -20 Q215 80 190 180" stroke="#f0965a" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    sacOn: boya(o.sacOn).replace(`<circle ${CIZGI} cx="0" cy="-200" r="62" fill="${P}"/>`, `<circle ${CIZGI} cx="110" cy="-150" r="26" fill="#2fa86a"/>`)
+      + `<path d="M-120 -60 Q-90 -120 -30 -140 M40 -150 Q90 -140 120 -100" stroke="#f0965a" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    ekstra: `<g fill="#d0845a" opacity=".55">${[[-96, 40], [-80, 54], [-108, 58], [96, 40], [80, 54], [108, 58]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join("")}</g>` };
+})();
+
+// Dadaş Amca: Erzurumlu emekli. Siyah kasket, kalın kır bıyık, gür kaşlar; zeytin yeşili örgü kazak, cebinde oltu taşı tespih
+KARAKTERLER.dadas = {
+  ...KARAKTERLER.veli,
+  ten: "#e0a070", tenKoyu: "#c48454", kasRenk: "#d8d8dc", kol: "#5a6e3a", kolKoyu: "#4a5c2e", pantolon: "#3a3630",
+  govde: (k) => `
+      <path ${CIZGI} d="M-126 212 Q-184 206 -206 286 Q-250 540 -208 780 L208 780 Q250 540 206 286 Q184 206 126 212 Q0 248 -126 212Z" fill="#5a6e3a"/>
+      <g stroke="#4a5c2e" stroke-width="7" fill="none" opacity=".9">${[320, 420, 520, 620, 720].map(y => `<path d="M-200 ${y} ${Array.from({ length: 10 }, (_, i) => `L${-180 + i * 40} ${y + (i % 2 ? 22 : 0)}`).join(" ")}"/>`).join("")}</g>
+      <path ${CIZGI} d="M-70 214 Q0 300 70 214 L56 206 Q0 262 -56 206Z" fill="#4a5c2e"/>
+      <path d="M-40 230 Q0 268 40 230" stroke="#f4f1ea" stroke-width="10" fill="none"/>
+      <g transform="translate(-120 470)"><path d="M0 0 Q-10 50 6 90" stroke="#1a1a1e" stroke-width="5" fill="none"/>
+        ${[0, 14, 28, 42, 56, 70].map(y => `<circle cx="${(Math.sin(y / 20) * 6).toFixed(1)}" cy="${y}" r="7" fill="#1a1a1e" stroke="#4a4a52" stroke-width="2"/>`).join("")}<path d="M6 90 L0 112 L12 112Z" fill="#c8a040" stroke="#2a1a10" stroke-width="2"/></g>`,
+  sacOn: `<path ${CIZGI} d="M-170 -18 Q-180 -150 -30 -178 Q130 -192 178 -70 Q192 -30 162 -18 Q40 -70 -170 -18Z" fill="#26262c"/>
+      <path ${CIZGI} d="M-170 -18 Q-20 -70 162 -18 Q204 -10 232 10 Q172 0 150 -4 Q0 -34 -170 -4Z" fill="#1a1a1e"/>
+      <g stroke="#1a1a1e" stroke-width="4" opacity=".7">${[-120, -70, -20, 30, 80, 130].map(x => `<path d="M${x} -150 L${x + 10} -40"/>`).join("")}</g>
+      <circle cx="-14" cy="-170" r="9" fill="#1a1a1e"/>`,
+  ekstra: KARAKTERLER.veli.ekstra.replace('fill="#b8b8bc"', 'fill="#d0d0d4"') + `
+      <path d="M-96 -58 Q-60 -82 -20 -60 M20 -60 Q60 -82 96 -58" stroke="#d8d8dc" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="54" rx="26" ry="18" fill="#d86a5a" opacity=".35"/>`,
+};
