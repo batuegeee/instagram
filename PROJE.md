@@ -13,6 +13,9 @@ Denenip bırakılan yollar (2026-12-01/02):
 - Kaggle ücretsiz GPU (SDXL + SadTalker): GPU kuyruğu 1 günden uzun başlamadı.
 - Hugging Face ücretsiz GPU demoları: girişsiz kota doldu.
 - ElevenLabs lipsync: ~2.700 kredi / 5 sn; 1,5 dk bölüm Starter planı aşar.
+- 033'te (2026-12-23) bir kereliğine yapay zekâ 3D görselleri kullanıldı (`kn3d` sahnesi, ~1.260 kredi).
+  Hareket/ağız oynatma denendi: ElevenLabs video ~3.670 kredi / 5 sn (indirimli), HF ücretsiz demolar kota/token
+  sorunu verdi. **Kanal sahibinin kararı: sonraki bölümler yine 2D çizimle yapılır.**
 
 ## Ses: ElevenLabs (Starter, 40.000 kredi/ay)
 | Karakter | Ses | voice_id |
