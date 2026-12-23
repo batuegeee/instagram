@@ -41,6 +41,7 @@ function gecisler(kareler) {
   await p.evaluate(() => document.fonts.load("40px Baloo2EB"));
   await p.evaluate(d => { window.DOGAL = d; }, !!c.dogal);   // gerçekçi hareket modu (abartısız)
   await p.evaluate(([ids, s]) => kur(ids, s), [c.karakterler, c.sahne || "masa"]);
+  await p.waitForTimeout(400);   // gömülü görsellerin (ör. 3D planlar) çözülmesi için
   const secili = bayrak === "--tek" ? tekler.split(",").map(Number) : c.kareler.map((_, i) => i);
   const t0 = Date.now();
   let aktif = c.sahne || "masa";
@@ -50,6 +51,7 @@ function gecisler(kareler) {
     if (k.sahne && k.sahne !== aktif) {   // repliğe göre sahne değişimi (sert kesme)
       aktif = k.sahne;
       await p.evaluate(([ids, s]) => kur(ids, s), [c.karakterler, aktif]);
+      await p.waitForTimeout(150);   // gömülü görsellerin çözülmesi için
     }
     await p.evaluate(a => kare(a), { t: k.t, kamera: k.kamera, k: k.k, gecis: g[i], efekt: k.efekt || null, replik: k.replik, sahne: k.sahne, kesme: k.kesme, sahneGecis: k.sahne_gecis || null });
     await p.screenshot({ path: path.join(klasor, String(i).padStart(5, "0") + ".jpg"), type: "jpeg", quality: +(process.env.KARE_KALITE || 90) });

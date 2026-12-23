@@ -1,6 +1,6 @@
 {
  "baslik": "Cipli abinin kör noktası",
- "sahne": "standup",
+ "sahne": "kn3d",
  "bosluk_kare": 0,
  "sahne_gecisi": true,
  "dogal": true,
@@ -28,26 +28,26 @@
  "replikler": [
   {
    "no": 1,
-   "sahne": "standup",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "Mesela *fakir farı* diye bir şey var.",
    "kamera": "genis",
    "gizli": [
+    "komedyen",
     "surucu",
     "cipli"
    ],
-   "konum": {
-    "komedyen": 540
-   },
+   "efekt": "kn",
    "esya": {
-    "komedyen": "mikrofon"
+    "komedyen": null,
+    "surucu": null,
+    "cipli": null
    },
-   "poz": "mikrofon",
-   "ifade": "sinsi"
+   "dis_ses": true
   },
   {
    "no": 2,
-   "sahne": "kn_yol",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "Abi, *kısaları* açarsın, yakını göstermez,",
    "kamera": "genis",
@@ -56,17 +56,17 @@
     "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
-   }
+   },
+   "dis_ses": true
   },
   {
    "no": 3,
-   "sahne": "kn_yol",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "*uzunu* açarsın, yakını gösterir.",
    "kamera": "genis",
@@ -75,65 +75,55 @@
     "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
-   }
+   },
+   "dis_ses": true
   },
   {
    "no": 4,
-   "sahne": "kn_on",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "Bir de ben böyle giderken, arkadan *iyi bir* araba geliyor,",
    "kamera": "genis",
    "gizli": [
     "komedyen",
+    "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
    },
-   "tepkiler": {
-    "surucu": {
-     "ifade": "normal",
-     "poz": "dinlen"
-    }
-   }
+   "dis_ses": true
   },
   {
    "no": 5,
-   "sahne": "kn_on",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "farları bir *çakıyor*.",
    "kamera": "genis",
    "gizli": [
     "komedyen",
+    "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
    },
-   "tepkiler": {
-    "surucu": {
-     "ifade": "sok",
-     "poz": "dinlen"
-    }
-   }
+   "dis_ses": true
   },
   {
    "no": 6,
-   "sahne": "kn_yol",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "Bak, benim arabamın farı açık, *gölgem* önüme düşüyor ya.",
    "kamera": "genis",
@@ -142,7 +132,25 @@
     "surucu",
     "cipli"
    ],
-   "dis_ses": true,
+   "efekt": "kn",
+   "esya": {
+    "komedyen": null,
+    "surucu": null,
+    "cipli": null
+   },
+   "dis_ses": true
+  },
+  {
+   "no": 7,
+   "sahne": "kn3d",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "surucu",
+    "cipli"
+   ],
    "efekt": "kn",
    "esya": {
     "komedyen": null,
@@ -151,32 +159,8 @@
    }
   },
   {
-   "no": 7,
-   "sahne": "standup",
-   "konusan": null,
-   "metin": "",
-   "kamera": "genis",
-   "gizli": [
-    "surucu",
-    "cipli"
-   ],
-   "konum": {
-    "komedyen": 540
-   },
-   "esya": {
-    "komedyen": "mikrofon"
-   },
-   "efekt": "kahkaha",
-   "tepkiler": {
-    "komedyen": {
-     "ifade": "mutlu",
-     "poz": "mikrofon"
-    }
-   }
-  },
-  {
    "no": 8,
-   "sahne": "kn_sehir",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "Ben *kör nokta algılayıcısı* sistemini",
    "kamera": "genis",
@@ -185,17 +169,17 @@
     "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
-   }
+   },
+   "dis_ses": true
   },
   {
    "no": 9,
-   "sahne": "kn_sehir",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "trafikte bir *Volvo XC90*'da öğrendim.",
    "kamera": "genis",
@@ -204,17 +188,17 @@
     "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
-   }
+   },
+   "dis_ses": true
   },
   {
    "no": 10,
-   "sahne": "kn_sehir",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "Arabanın *yanına* yanaşınca ışıkta,",
    "kamera": "genis",
@@ -223,17 +207,17 @@
     "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
-   }
+   },
+   "dis_ses": true
   },
   {
    "no": 11,
-   "sahne": "kn_sehir",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "yan aynada *ışık yandı*.",
    "kamera": "genis",
@@ -242,22 +226,23 @@
     "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
-   }
+   },
+   "dis_ses": true
   },
   {
    "no": 12,
-   "sahne": "kn_ic",
-   "konusan": "surucu",
+   "sahne": "kn3d",
+   "konusan": "komedyen",
    "metin": "\"*Hadi lan*,\" dedim.",
    "kamera": "genis",
    "gizli": [
     "komedyen",
+    "surucu",
     "cipli"
    ],
    "efekt": "kn",
@@ -266,17 +251,17 @@
     "surucu": null,
     "cipli": null
    },
-   "ifade": "sok",
-   "poz": "dinlen"
+   "dis_ses": true
   },
   {
    "no": 13,
-   "sahne": "kn_ic",
-   "konusan": "surucu",
+   "sahne": "kn3d",
+   "konusan": "komedyen",
    "metin": "\"Bu kadar da *yapmamışlardır*,\" dedim,",
    "kamera": "genis",
    "gizli": [
     "komedyen",
+    "surucu",
     "cipli"
    ],
    "efekt": "kn",
@@ -285,60 +270,49 @@
     "surucu": null,
     "cipli": null
    },
-   "ifade": "soru",
-   "poz": "dinlen"
+   "dis_ses": true
   },
   {
    "no": 14,
-   "sahne": "kn_ic",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "*yapmışlar*.",
    "kamera": "genis",
    "gizli": [
     "komedyen",
+    "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
    },
-   "tepkiler": {
-    "surucu": {
-     "ifade": "sok",
-     "poz": "dinlen"
-    }
-   }
+   "dis_ses": true
   },
   {
    "no": 15,
-   "sahne": "kn_ic",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "Sonra ben bunu kendime *oyun* haline getirdim.",
    "kamera": "genis",
    "gizli": [
     "komedyen",
+    "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
    },
-   "tepkiler": {
-    "surucu": {
-     "ifade": "sinsi",
-     "poz": "dinlen"
-    }
-   }
+   "dis_ses": true
   },
   {
    "no": 16,
-   "sahne": "kn_ust",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "Adamın sürekli *kör noktasında* kalıp, ışığı *yanık* tutmaya çalışıyordum.",
    "kamera": "genis",
@@ -347,17 +321,17 @@
     "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
-   }
+   },
+   "dis_ses": true
   },
   {
    "no": 17,
-   "sahne": "kn_ust",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "Adam gidiyor, ben gidiyorum. Adam gidiyor, *ben gidiyorum*.",
    "kamera": "genis",
@@ -366,47 +340,43 @@
     "surucu",
     "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
-   }
+   },
+   "dis_ses": true
   },
   {
    "no": 18,
-   "sahne": "kn_ic",
+   "sahne": "kn3d",
    "konusan": "komedyen",
    "metin": "Adam *fark etti* tabii.",
    "kamera": "genis",
    "gizli": [
     "komedyen",
-    "surucu"
+    "surucu",
+    "cipli"
    ],
-   "dis_ses": true,
    "efekt": "kn",
    "esya": {
     "komedyen": null,
     "surucu": null,
     "cipli": null
    },
-   "tepkiler": {
-    "cipli": {
-     "ifade": "yan_bakis",
-     "poz": "dinlen"
-    }
-   }
+   "dis_ses": true
   },
   {
    "no": 19,
-   "sahne": "kn_ic",
-   "konusan": "cipli",
+   "sahne": "kn3d",
+   "konusan": "komedyen",
    "metin": "Işıkta, \"Ne *takip* ediyorsun lan deminden beri?\" dedi.",
    "kamera": "genis",
    "gizli": [
     "komedyen",
-    "surucu"
+    "surucu",
+    "cipli"
    ],
    "efekt": "kn",
    "esya": {
@@ -414,17 +384,17 @@
     "surucu": null,
     "cipli": null
    },
-   "ifade": "kizgin",
-   "poz": "dinlen"
+   "dis_ses": true
   },
   {
    "no": 20,
-   "sahne": "kn_ic",
-   "konusan": "surucu",
+   "sahne": "kn3d",
+   "konusan": "komedyen",
    "metin": "\"Abi,\" dedim, \"seni değil, *teknolojiyi* takip ediyorum.\"",
    "kamera": "genis",
    "gizli": [
     "komedyen",
+    "surucu",
     "cipli"
    ],
    "efekt": "kn",
@@ -433,55 +403,42 @@
     "surucu": null,
     "cipli": null
    },
-   "ifade": "mutlu",
-   "poz": "dinlen"
+   "dis_ses": true
   },
   {
    "no": 21,
-   "sahne": "standup",
+   "sahne": "kn3d",
    "konusan": null,
    "metin": "",
    "kamera": "genis",
-   "efekt": "kahkaha",
+   "efekt": "kn",
    "gizli": [
+    "komedyen",
     "surucu",
     "cipli"
    ],
-   "konum": {
-    "komedyen": 540
-   },
    "esya": {
-    "komedyen": "mikrofon"
-   },
-   "tepkiler": {
-    "komedyen": {
-     "ifade": "mutlu",
-     "poz": "mikrofon"
-    }
+    "komedyen": null,
+    "surucu": null,
+    "cipli": null
    }
   },
   {
    "no": 22,
-   "sahne": "standup",
+   "sahne": "kn3d",
    "konusan": null,
    "metin": "",
    "kamera": "genis",
    "efekt": "kapanis",
    "gizli": [
+    "komedyen",
     "surucu",
     "cipli"
    ],
-   "konum": {
-    "komedyen": 540
-   },
    "esya": {
-    "komedyen": "mikrofon"
-   },
-   "tepkiler": {
-    "komedyen": {
-     "ifade": "mutlu",
-     "poz": "mikrofon"
-    }
+    "komedyen": null,
+    "surucu": null,
+    "cipli": null
    },
    "kanca": false
   }

@@ -14,7 +14,7 @@
   const C = 'stroke="#14100c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
   const F = 'font-family="Baloo2EB, DejaVu Sans" font-weight="800"';
   const pp = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + Math.sin(u * Math.PI) * 0.3 - (1 - u) * 0.5;
-  const SAHNELER = ["kn_yol", "kn_on", "kn_sehir", "kn_ic", "kn_ust"];
+  const SAHNELER = ["kn_yol", "kn_on", "kn_sehir", "kn_ic", "kn_ust", "kn3d"];
   const YESIL = "#3f8f7c", YESIL_K = "#2c6b5c", YESIL_A = "#6cb8a2";
   const goster = (id, o, sc = 1) => { const e = el(id); if (!e) return; e.setAttribute("opacity", Math.max(0, Math.min(1, o)).toFixed(3));
     const m = e.getAttribute("transform").match(/translate\([^)]*\)/)[0]; e.setAttribute("transform", `${m} scale(${sc.toFixed(3)})`); };
@@ -340,6 +340,124 @@
     </g>`;
   }
 
+
+  // =============================== kn3d: 3D görsellerle sinematik kurgu ===============================
+  // Her replik bir plan (görsel) + kamera hareketi + üst katman efektleri.
+  // plan: [görsel, zoom başı, zoom sonu, odak x, odak y, kayma x, kayma y]
+  const PLAN = {
+    1: ["komedyen", 1.0, 1.07, 540, 820, 0, 0], 2: ["yol_arka", 1.04, 1.14, 540, 1250, 0, -20], 3: ["yol_arka", 1.14, 1.24, 540, 1230, 0, -20],
+    4: ["yol_on", 1.02, 1.12, 560, 900, -20, 0], 5: ["yol_on", 1.12, 1.18, 600, 760, 0, 0], 6: ["yol_golge", 1.0, 1.1, 560, 900, 0, 30],
+    7: ["komedyen", 1.12, 1.18, 560, 760, 0, 0], 8: ["sehir_cip", 1.0, 1.08, 540, 1000, 0, 0], 9: ["sehir_cip", 1.08, 1.18, 540, 900, 0, 0],
+    10: ["sehir_yan", 1.0, 1.1, 620, 900, -30, 0], 11: ["sehir_yan", 1.1, 1.14, 620, 900, -30, 0],
+    12: ["surucu_sok", 1.0, 1.08, 640, 760, 0, 0], 13: ["surucu_sok", 1.12, 1.22, 680, 720, 0, 0], 14: ["ayna", 1.08, 1.16, 380, 760, 0, 0],
+    15: ["surucu_sinsi", 1.0, 1.1, 640, 760, 0, 0], 16: ["ust", 1.0, 1.08, 600, 900, 0, 40], 17: ["ust", 1.08, 1.16, 600, 860, 0, -30],
+    18: ["cipli_kizgin2", 1.0, 1.06, 700, 700, 0, 0], 19: ["cipli_kizgin2", 1.08, 1.2, 740, 640, 0, 0], 20: ["surucu_sinsi", 1.06, 1.24, 660, 700, 0, 0],
+    21: ["komedyen", 1.06, 1.12, 540, 800, 0, 0], 22: ["komedyen", 1.06, 1.06, 540, 800, 0, 0],
+  };
+  const CIP_CAM = "M20 1215 L20 1190 L285 380 Q300 300 420 285 L1080 236 L1080 1215Z";
+  function uc() {
+    return `${DEF}<clipPath id="k3CamKes"><path d="${CIP_CAM}"/></clipPath>
+      <g id="k3A" opacity="1">${resimler()}
+        <g id="k3Cam" clip-path="url(#k3CamKes)" opacity="0"><g class="cm"><path d="${CIP_CAM}" fill="#0e1a26" opacity=".72"/>
+          <path d="M300 300 L420 290 L120 1215 L20 1215Z M520 282 L580 278 L300 1215 L240 1215Z" fill="#fff" opacity=".14"/>
+          <path d="M1080 236 L780 260 L560 1215 L1080 1215Z" fill="#9ab8d8" opacity=".08"/></g></g></g>
+      <g id="k3B" opacity="0">${resimler()}</g>
+      <ellipse id="k3ArkaFar" cx="610" cy="600" rx="260" ry="120" fill="url(#knBeyaz)" opacity="0"/>
+      <g id="k3FarIsik" opacity="0"><ellipse cx="300" cy="1640" rx="300" ry="160" fill="url(#knSari)"/><ellipse cx="900" cy="1640" rx="300" ry="160" fill="url(#knSari)"/></g>
+      <g id="k3Bsi" opacity="0" transform="translate(310 570)"><circle r="150" fill="url(#knTuruncu)"/><circle r="60" fill="url(#knTuruncu)"/></g>
+      <g id="k3Hiz" opacity="0" stroke="#fff" stroke-linecap="round">${Array.from({ length: 18 }, (_, i) => `<line class="hc" x1="${(60 + rnd(i) * 960).toFixed(0)}" y1="0" x2="${(60 + rnd(i) * 960).toFixed(0)}" y2="${(140 + rnd(i + 4) * 200).toFixed(0)}" stroke-width="${(3 + rnd(i + 2) * 5).toFixed(1)}" opacity="${(0.2 + rnd(i + 9) * 0.35).toFixed(2)}"/>`).join("")}</g>
+      <g id="k3Bolge" opacity="0"><path d="M235 760 L500 760 L500 1310 L235 1310Z" fill="#ff9a1a" opacity=".2" stroke="#ffa21a" stroke-width="6" stroke-dasharray="22 14"/>
+        <text x="368" y="745" text-anchor="middle" ${F} font-size="40" fill="#ffd36a" stroke="#000" stroke-width="7" paint-order="stroke">KÖR NOKTA</text></g>
+      <rect id="k3Flas" x="-50" y="-50" width="1180" height="2020" fill="#f4faff" opacity="0"/>
+      <rect id="k3Kirmizi" x="-50" y="-50" width="1180" height="2020" fill="#ff2a1a" opacity="0"/>
+      ${rozet("knRozKisa", 540, 250, farIkon("#3ad16a", false), "KISA FAR", "#3ad16a")}
+      ${rozet("knRozUzun", 540, 250, farIkon("#3a8aff", true), "UZUN FAR", "#3a8aff")}
+      <g id="knMenzil" opacity="0" transform="translate(540 345)"><text class="m" x="0" y="0" text-anchor="middle" ${F} font-size="44" fill="#ffd36a" stroke="#000" stroke-width="8" paint-order="stroke">MENZİL: 50 cm</text></g>
+      ${etiket("knSelektor", 540, 330, "SELEKTÖR!", "#eaf6ff", "")}
+      ${etiket("knEtGolge", 590, 720, "GÖLGEM", "#ffffff", "")}
+      ${etiket("knEtFar", 590, 1110, "FARIM", "#ffd36a", `<path d="M0 -70 L0 -112" stroke="#ffd36a" stroke-width="10" stroke-linecap="round"/><path d="M-16 -96 L0 -118 L16 -96" fill="none" stroke="#ffd36a" stroke-width="10" stroke-linecap="round"/>`)}
+      ${rozet("knRozKor", 540, 250, bsIkon("#ff9a1a", 0.8), "KÖR NOKTA ALGILAYICI", "#ff9a1a", 640)}
+      ${etiket("knYandi", 560, 980, "YANDI!", "#ffa21a", "")}
+      ${oyunHud()}
+      <g id="knUstHud" opacity="0">
+        <g transform="translate(240 250)"><rect x="-160" y="-50" width="320" height="100" rx="24" fill="#0b0f1e" fill-opacity=".88" stroke="#ffa21a" stroke-width="5"/>
+          <text x="-130" y="-10" ${F} font-size="28" fill="#ffd36a" stroke="none">SKOR</text><text id="knSkor" x="-130" y="36" ${F} font-size="48" fill="#fff" stroke="none">0000</text></g>
+        <g id="knIsikRoz" transform="translate(830 250)"><rect x="-170" y="-50" width="340" height="100" rx="24" fill="#0b0f1e" fill-opacity=".88" stroke="#ffa21a" stroke-width="5" class="cer"/>
+          <g transform="translate(-100 0) scale(.85)" class="ikK" opacity="0">${bsIkon("#5a5048")}</g><g transform="translate(-100 0) scale(.85)" class="ikY">${bsIkon("#ffa21a")}</g>
+          <text class="m" x="40" y="16" text-anchor="middle" ${F} font-size="40" fill="#ffd36a" stroke="none">YANIK</text></g>
+        <g id="knArti" opacity="0" transform="translate(470 250)"><text x="0" y="0" text-anchor="middle" ${F} font-size="52" fill="#3ad16a" stroke="#0a0a0a" stroke-width="8" paint-order="stroke">+10</text></g>
+      </g>
+      ${etiket("knAdam", 760, 560, "ADAM GİDİYOR", "#ffffff", "")}${etiket("knBen", 330, 560, "BEN GİDİYORUM", "#ffd36a", "")}`;
+  }
+  const resimler = () => Object.entries(window.KN3D || {}).map(([ad, v]) => `<image class="im" data-ad="${ad}" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice" href="${v}" style="display:none"/>`).join("");
+  const resim = (g, ad) => g.querySelectorAll(".im").forEach(im => { im.style.display = im.dataset.ad === ad ? "" : "none"; });
+  const kenBurns = (g, pl, u, t, sars = 0) => { const [, z0, z1, fx, fy, kx, ky] = pl, z = L2(z0, z1, yum(u)), [ex, ey] = el_(t, 0.8);
+    const dx = kx * u + ex * 0.8 + (sars ? (Math.sin(t * 61) * sars) : 0), dy = ky * u + ey * 0.8 + (sars ? Math.cos(t * 47) * sars : 0);
+    g.setAttribute("transform", `translate(${(fx + dx).toFixed(1)} ${(fy + dy).toFixed(1)}) scale(${z.toFixed(4)}) translate(${-fx} ${-fy})`); };
+  function ucKare(a) {
+    const e = a.efekt || {}, s = e.t ?? 0, sure = e.sure || 2, t = a.t, rp = a.replik || 0, u = Math.min(1, s / sure);
+    let pl = PLAN[rp] || PLAN[1];
+    if (rp === 11 && s >= 1.05) pl = ["ayna", 1.06, 1.14, 360, 720, 0, 0];
+    const ab = el("k3A"), bb = el("k3B");
+    const sars = rp === 5 ? 6 * Math.max(0, 1 - s / 0.9) : rp === 19 ? 3 * Math.max(0, 1 - s / 0.8) : 0;
+    resim(ab, pl[0]); kenBurns(ab, pl, rp === 11 && s >= 1.05 ? (s - 1.05) / (sure - 1.05) : u, t, sars);
+    // önceki plandan yumuşak geçiş (farklı görsele geçerken 0.25 sn)
+    const once = PLAN[rp - 1], gecis = once && once[0] !== pl[0] && s < 0.25 && !(rp === 11);
+    bb.setAttribute("opacity", gecis ? (1 - s / 0.25).toFixed(3) : 0);
+    if (gecis) { resim(bb, once[0]); kenBurns(bb, once, 1, t); }
+    const im = pl[0];
+    // yol: kısa/uzun far rozetleri
+    goster("knRozKisa", rp === 2 ? ar(0.4, 0.7, s) : 0, rp === 2 ? pp(ar(0.4, 0.8, s)) : 1);
+    goster("knRozUzun", rp === 3 ? ar(0.0, 0.3, s) : 0, rp === 3 ? pp(ar(0.0, 0.4, s)) : 1);
+    const mz = el("knMenzil"); mz.setAttribute("opacity", rp === 2 ? ar(1.6, 1.9, s) : rp === 3 ? ar(1.0, 1.3, s) : 0);
+    mz.querySelector(".m").textContent = rp === 2 ? "MENZİL: 50 cm" : "MENZİL: 1 metre";
+    el("k3FarIsik").setAttribute("opacity", im === "yol_arka" ? 0 : 0);
+    // önden: arkadan gelen farlar parlar, selektör
+    el("k3ArkaFar").setAttribute("opacity", im === "yol_on" ? (rp === 4 ? 0.25 + 0.45 * ar(0.5, sure, s) : 0.7) : 0);
+    const fl = rp === 5 ? Math.max(s < 0.35 ? Math.sin(Math.PI * ar(0.03, 0.33, s)) : 0, s > 0.45 && s < 0.8 ? Math.sin(Math.PI * ar(0.45, 0.78, s)) : 0) : 0;
+    el("k3Flas").setAttribute("opacity", (fl * 0.75).toFixed(3));
+    goster("knSelektor", rp === 5 ? ar(0.1, 0.3, s) : 0, rp === 5 ? pp(ar(0.1, 0.4, s)) * (1 + 0.04 * Math.sin(t * 20)) : 1);
+    // gölge
+    goster("knEtFar", rp === 6 ? ar(0.8, 1.1, s) * (1 - ar(1.7, 1.9, s)) : 0, rp === 6 ? 0.7 * pp(ar(0.8, 1.2, s)) : 1);
+    goster("knEtGolge", rp === 6 ? ar(1.8, 2.1, s) : 0, rp === 6 ? pp(ar(1.8, 2.2, s)) : 1);
+    // şehir: kör nokta rozeti, kırmızı ışık nabzı
+    goster("knRozKor", rp === 8 ? ar(0.6, 0.9, s) : rp === 9 ? 1 - ar(sure - 0.3, sure, s) : 0, rp === 8 ? pp(ar(0.6, 1.0, s)) : 1);
+    el("k3Kirmizi").setAttribute("opacity", ["sehir_cip", "sehir_yan", "surucu_sok", "surucu_sinsi", "cipli_kizgin2"].includes(im) ? (0.03 + 0.025 * Math.sin(t * 1.3)).toFixed(3) : 0);
+    // ayna: kör nokta ışığı yanıp söner
+    const aynada = im === "ayna", t0 = rp === 11 ? 1.05 : 0, yan = aynada && ((s - t0) % 0.7) < 0.45;
+    el("k3Bsi").setAttribute("opacity", aynada ? (yan ? 0.95 : 0.15) : 0);
+    goster("knYandi", aynada ? ar(t0, t0 + 0.2, s) : 0, aynada ? 0.9 * pp(ar(t0, t0 + 0.35, s)) : 1);
+    // oyun ekranı
+    goster("knOyun", rp === 15 ? ar(1.0, 1.3, s) : 0, rp === 15 ? 0.8 * pp(ar(1.0, 1.4, s)) : 0.8);
+    el("knOyun").querySelector(".basla").setAttribute("opacity", rp === 15 && s > 1.6 ? (Math.sin(t * 8) > -0.3 ? 1 : 0.4) : 0);
+    // kuşbakışı: HUD, kör nokta bölgesi, hız çizgileri, adam gidiyor / ben gidiyorum
+    const ust = im === "ust";
+    el("knUstHud").setAttribute("opacity", ust ? (rp === 16 ? ar(0.2, 0.5, s) : 1) : 0);
+    el("k3Bolge").setAttribute("opacity", ust ? (rp === 16 ? ar(0.4, 0.8, s) * (0.75 + 0.25 * Math.sin(t * 5)) : 0.8) : 0);
+    let hiz = 0, sapma = false;
+    if (rp === 17) { hiz = Math.sin(Math.PI * ar(0.05, 0.75, s)) + Math.sin(Math.PI * ar(0.9, 1.45, s)) + Math.sin(Math.PI * ar(1.5, 2.05, s)) + Math.sin(Math.PI * ar(2.12, 2.7, s));
+      sapma = (s > 0.35 && s < 0.95) || (s > 1.75 && s < 2.15); }
+    if (rp === 16) sapma = s > 2.2 && s < 2.75;
+    el("k3Hiz").setAttribute("opacity", ust ? (0.25 + hiz * 0.6).toFixed(3) : 0);
+    el("k3Hiz").querySelectorAll(".hc").forEach((l, i) => l.setAttribute("transform", `translate(0 ${(((t * (1800 + hiz * 2600) + i * 397) % 2300) - 300).toFixed(1)})`));
+    const roz = el("knIsikRoz");
+    roz.querySelector(".ikY").setAttribute("opacity", sapma ? 0 : 1); roz.querySelector(".ikK").setAttribute("opacity", sapma ? 1 : 0);
+    roz.querySelector(".cer").setAttribute("stroke", sapma ? "#5a5048" : "#ffa21a");
+    roz.querySelector(".m").textContent = sapma ? "SÖNDÜ!" : "YANIK"; roz.querySelector(".m").setAttribute("fill", sapma ? "#ff6a5a" : "#ffd36a");
+    const T0 = rp === 16 ? s : 4.4 + s;
+    el("knSkor").textContent = String(Math.max(0, Math.floor(Math.max(0, T0 - 0.5) * 4) * 10 - (sapma ? 0 : 0))).padStart(4, "0");
+    const a10 = (T0 * 4) % 1;
+    el("knArti").setAttribute("opacity", ust && !sapma && T0 > 0.5 ? (1 - a10).toFixed(3) : 0);
+    el("knArti").setAttribute("transform", `translate(470 ${(260 - a10 * 40).toFixed(1)})`);
+    goster("knAdam", rp === 17 ? Math.max(Math.sin(Math.PI * ar(0.0, 0.95, s)), Math.sin(Math.PI * ar(1.5, 2.15, s))) : 0, 0.8);
+    goster("knBen", rp === 17 ? Math.max(Math.sin(Math.PI * ar(0.9, 1.55, s)), Math.sin(Math.PI * ar(2.1, 3.0, s))) : 0, 0.8);
+    // cipli abinin camı: rp 18 kapalı (füme cam), rp 19 başında iner
+    const camA = im === "cipli_kizgin2", cam = rp === 18 ? 0 : rp === 19 ? ar(0.0, 0.7, s) : 1;
+    el("k3Cam").setAttribute("opacity", camA ? (1 - ar(0.9, 1, cam)).toFixed(3) : 0);
+    el("k3Cam").querySelector(".cm").setAttribute("transform", `translate(0 ${(cam * 980).toFixed(1)})`);
+    return rp === 5 ? 8 * fl : 0;
+  }
+
   window.kornoktaKur = (ids, sahne) => {
     const arka = el("arkaKornokta");
     const v = SAHNELER.includes(sahne);
@@ -352,6 +470,7 @@
     if (sahne === "kn_sehir") arka.innerHTML = sehir();
     if (sahne === "kn_ic") { arka.innerHTML = ic(); tasi("surucu", "knKarIc"); tasi("cipli", "knKarIc"); }
     if (sahne === "kn_ust") arka.innerHTML = ust();
+    if (sahne === "kn3d") arka.innerHTML = uc();
   };
 
   // ---------------- zaman çizelgesi (replik numaraları) ----------------
@@ -362,6 +481,7 @@
     if (!SAHNELER.includes(S)) return 0;
     const e = a.efekt || {}, s = e.t ?? 0, sure = e.sure || 2, t = a.t, R = KARE_REF, rp = a.replik || 0;
     const [ex, ey] = el_(t);
+    if (S === "kn3d") return ucKare(a);
 
     if (S === "kn_yol") {
       const golge = rp === 6;
