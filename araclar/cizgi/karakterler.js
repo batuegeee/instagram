@@ -1524,3 +1524,47 @@ KARAKTERLER.hanim = (() => {
       <path ${CIZGI} d="M-150 -78 Q0 -116 150 -78 L146 -44 Q0 -80 -146 -44Z" fill="#6a4a9a"/>
       <path d="M-100 -70 Q-70 -58 -40 -70 M40 -70 Q70 -58 100 -70" stroke="#f4f1ea" stroke-width="5" fill="none" stroke-linecap="round"/>` };
 })();
+
+// --- 033 "Kör nokta" stand-up hikâyesi (yalnızca bu bölüme özel): hacimli, yumuşak gölgeli iki tip ---
+// yüzün sağ alt kenarına hacim veren gölge ve ten parlaklığı
+const HACIM = (ry = 160) => `<path d="M60 ${-ry + 40} Q160 -20 120 ${ry - 60} Q60 ${ry + 6} -60 ${ry - 6} Q40 ${ry - 30} 96 ${ry - 110} Q140 0 60 ${-ry + 40}Z" fill="#3a1a08" opacity=".14"/>
+      <ellipse cx="-70" cy="-60" rx="40" ry="26" fill="#fff" opacity=".16" transform="rotate(-20 -70 -60)"/>`;
+// Sürücü (anlatıcının hikâyedeki hâli): kıvırcık gür saç, kalın bıyık, sakal gölgesi, hardal örgü kazak
+KARAKTERLER.surucu = {
+  x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 150, kafaRy: 164, omuz: 144,
+  kalca: 760, uyluk: 230, baldir: 210, pantolon: "#3a3a4a", ayakkabi: "#2a1e18",
+  ten: "#c4824e", tenKoyu: "#a4683a", gozR: 36, gozX: 60, gozY: -6, agizY: 112, agizOlcek: 0.9, kasRenk: "#1a1210",
+  kol: "#d49a2a", kolKoyu: "#b8821e",
+  govde: (k) => `
+      <path ${CIZGI} d="M-130 212 Q-190 206 -212 286 Q-256 540 -212 780 L212 780 Q256 540 212 286 Q190 206 130 212 Q0 250 -130 212Z" fill="#d49a2a"/>
+      <g stroke="#b07a18" stroke-width="7" fill="none" opacity=".9">${[-120, -40, 40, 120].map(x => `<path d="M${x} 250 ${Array.from({ length: 13 }, (_, i) => `Q${x + (i % 2 ? 18 : -18)} ${270 + i * 40} ${x} ${290 + i * 40}`).join(" ")}"/>`).join("")}</g>
+      <path d="M-200 300 Q-226 540 -196 776 L-140 776 Q-170 540 -150 300Z" fill="#7a4a08" opacity=".18"/><path d="M140 300 Q170 540 150 776 L206 776 Q232 540 204 300Z" fill="#7a4a08" opacity=".22"/>
+      <path ${CIZGI} d="M-76 216 Q0 270 76 216 L66 250 Q0 296 -66 250Z" fill="#c48a1e"/>
+      <g stroke="#a87414" stroke-width="4">${Array.from({ length: 9 }, (_, i) => `<line x1="${-56 + i * 14}" y1="${238 + Math.abs(i - 4) * -3}" x2="${-56 + i * 14}" y2="${262 + Math.abs(i - 4) * -3}"/>`).join("")}</g>`,
+  sacArka: `<g fill="#1e1410" stroke="#120c08" stroke-width="4">${[[-150, -20], [150, -20], [-160, 30], [160, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="34"/>`).join("")}</g>`,
+  sacOn: `<g fill="#241812" stroke="#120c08" stroke-width="4">${[[-120, -110], [-70, -150], [-10, -168], [50, -160], [104, -128], [140, -80], [-146, -60], [-90, -120], [-30, -140], [30, -140], [86, -112], [150, -30], [-152, -10]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${38 + (i % 3) * 6}"/>`).join("")}</g>
+      <g fill="none" stroke="#4a3426" stroke-width="5" stroke-linecap="round">${[[-120, -118], [-60, -158], [10, -176], [70, -160], [120, -126], [-20, -140], [50, -134]].map(([x, y]) => `<path d="M${x - 14} ${y} Q${x} ${y - 14} ${x + 14} ${y}"/>`).join("")}</g>`,
+  ekstra: HACIM(164) + `<path d="M-128 40 Q-120 176 0 190 Q120 176 128 40 Q110 140 0 152 Q-110 140 -128 40Z" fill="#2a1a10" opacity=".2"/>
+      <path ${CIZGI} d="M-86 94 Q-60 68 -20 76 Q0 70 20 76 Q60 68 86 94 Q92 116 74 122 Q60 100 20 100 Q0 104 -20 100 Q-60 100 -74 122 Q-92 116 -86 94Z" fill="#1a1210"/>`,
+};
+// Cipli abi: yaşlı, gür beyaz saç, kalın siyah yuvarlak gözlük, lacivert ceket, açık mavi gömlek
+KARAKTERLER.cipli = {
+  x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 148, kafaRy: 160, omuz: 140,
+  kalca: 760, uyluk: 230, baldir: 210, pantolon: "#2a3048", ayakkabi: "#1a1a1e",
+  ten: "#f0c4a2", tenKoyu: "#d6a27e", gozR: 30, gozX: 58, gozY: -4, agizY: 108, agizOlcek: 0.86, kasRenk: "#d8d8dc",
+  kol: "#26325a", kolKoyu: "#1c2648",
+  govde: (k) => `
+      <path ${CIZGI} d="M-128 212 Q-186 206 -208 286 Q-252 540 -208 780 L208 780 Q252 540 208 286 Q186 206 128 212 Q0 248 -128 212Z" fill="#26325a"/>
+      <path ${CIZGI} d="M-60 214 L0 330 L60 214 Q0 240 -60 214Z" fill="#a8c8ec"/>
+      <path ${CIZGI} d="M-70 210 L-24 330 L-60 420 L-110 230Z M70 210 L24 330 L60 420 L110 230Z" fill="#1c2648"/>
+      <path d="M0 330 L0 780" stroke="#141c38" stroke-width="5"/><g fill="#c8ccd4" stroke="#141c38" stroke-width="3"><circle cx="-24" cy="470" r="9"/><circle cx="-24" cy="580" r="9"/></g>
+      <path d="M100 300 Q140 540 120 776 L204 776 Q232 540 204 300Z" fill="#000" opacity=".18"/>
+      <path ${INCE} d="M70 360 L140 352 L138 372 L72 380Z" fill="#f4f1ea"/>`,
+  sacArka: `<g fill="#f4f4f6" stroke="#9a9aa4" stroke-width="4">${[[-158, -40], [-168, 10], [-156, 60], [158, -40], [168, 10], [156, 60]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="36"/>`).join("")}</g>`,
+  sacOn: `<path ${CIZGI} d="M-150 -10 Q-170 -150 -40 -176 Q90 -190 150 -100 Q166 -60 152 -10 Q130 -90 60 -110 Q0 -96 -60 -116 Q-120 -90 -150 -10Z" fill="#f4f4f6" stroke="#9a9aa4"/>
+      <g fill="none" stroke="#c8c8d0" stroke-width="5" stroke-linecap="round"><path d="M-90 -140 Q-50 -166 -10 -150"/><path d="M20 -160 Q70 -164 110 -130"/></g>`,
+  ekstra: HACIM(160) + `<g fill="none" stroke="#141418" stroke-width="12"><circle cx="-58" cy="-4" r="54"/><circle cx="58" cy="-4" r="54"/><path d="M-6 -10 Q0 -18 6 -10" stroke-width="9"/><path d="M-112 -12 L-148 -22 M112 -12 L148 -22" stroke-width="9"/></g>
+      <path d="M-86 -40 Q-70 -50 -50 -46" stroke="#fff" stroke-width="5" fill="none" opacity=".55"/>
+      <path ${INCE} d="M-56 90 Q-30 78 0 86 Q30 78 56 90 Q36 100 0 96 Q-36 100 -56 90Z" fill="#d0d0d6"/>
+      <path d="M-100 40 Q-80 50 -60 44 M60 44 Q80 50 100 40 M-40 150 Q0 160 40 150" stroke="#c08a64" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>`,
+};
