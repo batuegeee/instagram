@@ -910,6 +910,12 @@ const ESYA_SVG = `
       <rect x="-14" y="50" width="28" height="50" rx="4" fill="#efe0bc" stroke="#3a2416" stroke-width="3" transform="scale(.72)"/>
       <path d="M-18 60 L-18 140" stroke="#bfe0a0" stroke-width="6" opacity=".5" transform="scale(.72)"/>
     </g>
+    <g class="e-bira" opacity="0"><g transform="scale(.8)">
+      <path d="M26 -110 Q62 -110 62 -76 Q62 -42 26 -42" stroke="#3a2416" stroke-width="14" fill="none"/><path d="M26 -110 Q54 -110 54 -76 Q54 -48 26 -48" stroke="#f4e8c8" stroke-width="6" fill="none"/>
+      <rect ${CIZGI} x="-34" y="-140" width="64" height="130" rx="8" fill="#f2a62a"/>
+      <path d="M-24 -120 L-24 -24 M-4 -120 L-4 -24 M16 -120 L16 -24" stroke="#ffd27a" stroke-width="5" opacity=".7"/>
+      <path ${CIZGI} d="M-40 -136 Q-44 -164 -20 -164 Q-10 -180 8 -168 Q30 -178 36 -156 Q48 -140 34 -130 L-36 -130Z" fill="#fffaf0"/></g>
+    </g>
     <g class="e-sise_kirik" opacity="0">
       <path ${CIZGI} d="M-9 -40 L9 -40 L9 20 Q24 30 26 44 L14 58 L6 40 L-4 62 L-14 42 L-26 52 Q-24 30 -9 20Z" fill="#3e6a2a" transform="scale(.72)"/>
     </g>
@@ -1462,3 +1468,59 @@ KARAKTERLER.dadas = {
       <path d="M-96 -58 Q-60 -82 -20 -60 M20 -60 Q60 -82 96 -58" stroke="#d8d8dc" stroke-width="13" fill="none" stroke-linecap="round"/>
       <ellipse cx="0" cy="54" rx="26" ry="18" fill="#d86a5a" opacity=".35"/>`,
 };
+
+// --- 032 "Portakal" stand-up hikâyesi: er Cem, annesi, gece aranan Hasan Abi ve hanımı ---
+// Cem: genç er. Sıfıra yakın asker tıraşı (berecik yok), kamuflajlı gömlek, boynunda künye, gözlüksüz
+KARAKTERLER.cem = {
+  ...KARAKTERLER.asker, ten: "#ecbc94", tenKoyu: "#d29e78", gozR: 30, gozX: 56, kasRenk: "#2a1a12",
+  govde: (k) => KARAKTERLER.asker.govde(k) + `
+      <g opacity=".55">${[[-140, 300, 34, "#3f4d22"], [100, 280, 28, "#6f7f44"], [-60, 470, 40, "#3f4d22"], [130, 520, 34, "#6f7f44"], [-150, 600, 30, "#6f7f44"], [60, 600, 26, "#3f4d22"], [-20, 360, 22, "#6f7f44"]].map(([x, y, r, c]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.6}" fill="${c}" transform="rotate(-20 ${x} ${y})"/>`).join("")}</g>
+      <path d="M-34 222 Q0 300 34 222" stroke="#9a9aa2" stroke-width="3" fill="none"/>
+      <g transform="translate(0 302)"><rect x="-17" y="-4" width="34" height="46" rx="9" fill="#c8ccd4" stroke="#3a3a44" stroke-width="3"/><path d="M-9 10 L9 10 M-9 20 L9 20 M-9 30 L4 30" stroke="#6a6e78" stroke-width="3"/></g>
+      <rect x="-150" y="330" width="98" height="22" rx="4" fill="#2a3418"/><text x="-101" y="347" text-anchor="middle" font-family="Baloo2EB, DejaVu Sans" font-weight="800" font-size="17" fill="#e8e0c0">CEM</text>`,
+  sacOn: `<path ${CIZGI} d="M-150 -6 Q-160 -150 -40 -176 Q80 -192 146 -110 Q162 -60 150 -6 Q140 -80 100 -110 Q0 -136 -100 -110 Q-140 -80 -150 -6Z" fill="#3a2c22"/>
+      <g fill="#2a1e16" opacity=".55">${Array.from({ length: 34 }, (_, i) => `<circle cx="${(-120 + (i % 9) * 30 + (Math.floor(i / 9) % 2) * 14).toFixed(0)}" cy="${-150 + Math.floor(i / 9) * 24}" r="3"/>`).join("")}</g>
+      <path d="M-150 -6 L-154 40 Q-146 20 -140 -2Z M150 -6 L154 40 Q146 20 140 -2Z" fill="#3a2c22"/>`,
+  ekstra: `<path d="M-96 -56 Q-60 -74 -26 -60 M26 -60 Q60 -74 96 -56" stroke="#2a1a12" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <g fill="#c9805a" opacity=".5"><circle cx="-76" cy="56" r="4"/><circle cx="-60" cy="64" r="4"/><circle cx="76" cy="56" r="4"/><circle cx="60" cy="64" r="4"/></g>`,
+};
+// Cem'in annesi: bordo çiçekli yazma, bej pardösü
+KARAKTERLER.cemanne = (() => {
+  const o = KARAKTERLER.karisi;
+  return { ...o, kol: "#d8c8a4", kolKoyu: "#c2b28e", pantolon: "#6a4a3a", ayakkabi: "#3a2a22", ten: "#eab894", tenKoyu: "#d29a74",
+    govde: k => `
+      <path ${CIZGI} d="M-120 215 Q-156 210 -176 264 Q-206 520 -210 780 L210 780 Q206 520 176 264 Q156 210 120 215 Q0 245 -120 215Z" fill="#d8c8a4"/>
+      <path d="M0 240 L0 780" stroke="#b8a884" stroke-width="5"/><g fill="#8a6a4a">${[340, 450, 560, 670].map(y => `<circle cx="-24" cy="${y}" r="9"/>`).join("")}</g>
+      <path ${INCE} d="M-150 520 L-70 520 L-74 590 L-146 590Z M150 520 L70 520 L74 590 L146 590Z" fill="#c8b894"/>
+      <path ${CIZGI} d="M-80 214 Q0 260 80 214 L60 300 Q0 320 -60 300Z" fill="#7a2a3a"/>`,
+    sacArka: o.sacArka.replace('fill="#e8773a"', 'fill="#8a2a3e"'),
+    sacOn: o.sacOn.replaceAll('#e8773a', '#8a2a3e').replace('fill="#c95e28"', 'fill="#6a1e2e"').replace('fill="#fff3c8"', 'fill="#f4b8c8"'),
+    ekstra: `<path d="M-90 40 Q-70 50 -50 44 M50 44 Q70 50 90 40" stroke="#c08a64" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M-74 -40 Q-50 -50 -30 -44 M30 -44 Q50 -50 74 -40" stroke="#c08a64" stroke-width="3" fill="none" opacity=".5"/>` };
+})();
+// Hasan Abi: gece 03.30'da uyandırılan adam. Tepesi açık, yanlarda dağınık saç, kalın siyah bıyık, uykusuz göz altı, çizgili pijama
+KARAKTERLER.hasanabi = {
+  ...KARAKTERLER.hasan, ten: "#d89a6e", tenKoyu: "#bc7e54", kasRenk: "#141010",
+  kol: "#b0c890", kolKoyu: "#98b078",
+  govde: (k) => KARAKTERLER.hasan.govde(k).replace('fill="#9cbde0"', 'fill="#b0c890"').replace('stroke="#3e5f8c"', 'stroke="#5a7a3e"').replace('stroke="#3e5f8c"', 'stroke="#5a7a3e"')
+    .replace('fill="#c8dcf0"', 'fill="#d4e4bc"').replace('fill="#b4cde8"', 'fill="#c4d8a8"'),
+  pantolon: "#98b078",
+  sacOn: `<path ${CIZGI} d="M-158 50 Q-172 -10 -150 -70 Q-136 -96 -118 -84 Q-128 -50 -122 -10 Q-136 20 -140 50Z M158 50 Q172 -10 150 -70 Q136 -96 118 -84 Q128 -50 122 -10 Q136 20 140 50Z" fill="#1e1814"/>
+      <path d="M-148 -60 Q-168 -76 -160 -100 M148 -60 Q170 -74 162 -100" stroke="#1e1814" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M-30 -150 Q-10 -190 6 -160 M10 -156 Q24 -186 34 -150" stroke="#1e1814" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-70 -120 Q0 -150 70 -120" stroke="#fff" stroke-width="7" fill="none" opacity=".25" stroke-linecap="round"/>`,
+  ekstra: `<path d="M-120 60 Q-110 170 0 186 Q110 170 120 60 Q100 130 0 140 Q-100 130 -120 60Z" fill="#1e1814" opacity=".2"/>
+      <path ${CIZGI} d="M-112 100 Q-104 62 -58 68 Q-22 58 0 78 Q22 58 58 68 Q104 62 112 100 Q118 132 98 140 Q90 110 58 106 Q22 112 0 98 Q-22 112 -58 106 Q-90 110 -98 140 Q-118 132 -112 100Z" fill="#141010"/>
+      <path d="M-92 -54 Q-56 -76 -22 -58 M22 -58 Q56 -76 92 -54" stroke="#141010" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M-86 24 Q-58 38 -30 26 M30 26 Q58 38 86 24" stroke="#9a5a3a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>`,
+};
+// Hasan Abi'nin hanımı: saçında bigudiler, alnında uyku bandı, pembe gecelik
+KARAKTERLER.hanim = (() => {
+  const o = KARAKTERLER.esi;
+  return { ...o, kol: "#f2a8c0", kolKoyu: "#dc90aa", ten: "#f0c4a0",
+    govde: k => o.govde(k).replace('fill="#3a9a8e"', 'fill="#f2a8c0"').replaceAll('#2e8278', '#dc90aa'),
+    sacOn: o.sacOn.replace(/<path \S+ d="M84 -148[^>]*>/, "") + `
+      <g ${INCE}>${[[-120, -110], [-60, -150], [0, -164], [60, -150], [120, -110], [-150, -50], [150, -50]].map(([x, y], i) => `<rect x="${x - 22}" y="${y - 14}" width="44" height="28" rx="12" fill="${i % 2 ? "#7cc8f4" : "#f2c744"}"/>`).join("")}</g>
+      <path ${CIZGI} d="M-150 -78 Q0 -116 150 -78 L146 -44 Q0 -80 -146 -44Z" fill="#6a4a9a"/>
+      <path d="M-100 -70 Q-70 -58 -40 -70 M40 -70 Q70 -58 100 -70" stroke="#f4f1ea" stroke-width="5" fill="none" stroke-linecap="round"/>` };
+})();

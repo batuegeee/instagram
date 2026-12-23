@@ -1,0 +1,1558 @@
+{
+ "baslik": "Askerde kontör için portakalcı",
+ "sahne": "standup",
+ "bosluk_kare": 0,
+ "sahne_gecisi": true,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "komedyen",
+  "cem",
+  "cemanne",
+  "hasanabi",
+  "hanim"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; stand-up kesiti, telif sahibine ait)",
+ "baslangic": {
+  "komedyen": 540,
+  "cem": 540,
+  "cemanne": 330,
+  "hasanabi": 460,
+  "hanim": 790
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 2.9,
+   "metin": "Kontör için gece 3.30'da *portakal sattı!*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "Askerde, bizimkiler bana *para* yolluyorlar.",
+   "kamera": "genis",
+   "gizli": [
+    "cem",
+    "cemanne",
+    "hasanabi",
+    "hanim"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "poz": "mikrofon",
+   "ifade": "sinsi"
+  },
+  {
+   "no": 2,
+   "sahne": "ask_birahane",
+   "konusan": "komedyen",
+   "metin": "Ben gidiyorum, Uludağ Birahanesi'nde *bira* içiyorum.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne",
+    "hasanabi",
+    "hanim"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "ask_birahane",
+   "konusan": "komedyen",
+   "metin": "Evi aramayı geçtim artık, kendi telefonumu da *açmıyorum*.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne",
+    "hasanabi",
+    "hanim"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "yan_bakis",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "ask_kapi",
+   "konusan": "komedyen",
+   "metin": "Artık annem geldi, dedi ki,",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "hasanabi",
+    "hanim"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": null,
+    "cemanne": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "cemanne": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "ask_kapi",
+   "konusan": "cemanne",
+   "metin": "\"Oğlum, kurbanım olayım, bir *sesini* duyayım.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "hasanabi",
+    "hanim"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": null,
+    "cemanne": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "aglama",
+   "poz": "yalvar"
+  },
+  {
+   "no": 6,
+   "sahne": "ask_kapi",
+   "konusan": "cem",
+   "metin": "\"Anne,\" dedim, \"orada evinde *askerlik* yapıyorum.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "hasanabi",
+    "hanim"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": null,
+    "cemanne": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cemanne": {
+     "ifade": "aglama",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "normal",
+   "poz": "isaret"
+  },
+  {
+   "no": 7,
+   "sahne": "ask_kapi",
+   "konusan": "cem",
+   "metin": "\"*Sesimi* duysanız ne olacak yani?\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "hasanabi",
+    "hanim"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": null,
+    "cemanne": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cemanne": {
+     "ifade": "aglama",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "soru",
+   "poz": "isaret"
+  },
+  {
+   "no": 8,
+   "sahne": "ask_kampanya",
+   "konusan": "komedyen",
+   "metin": "O arada *Telsim* dedi ki müşterilerine,",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne",
+    "hasanabi",
+    "hanim"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "ask_kampanya",
+   "konusan": "komedyen",
+   "metin": "sanki bana, dedi, \"*Cem*,\" dedi,",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne",
+    "hasanabi",
+    "hanim"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sok",
+     "poz": "eller_havada"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "ask_kampanya",
+   "konusan": "komedyen",
+   "metin": "\"Turkcell'lilerden 5 dakika aranırsan, 5 *kontör* yolluyorum sana.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne",
+    "hasanabi",
+    "hanim"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 11,
+   "sahne": "ask_kampanya",
+   "konusan": "komedyen",
+   "metin": "5 dakika karşıyı, 532 numaraları konuşturacaksın, *5 kontör* verecek.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne",
+    "hasanabi",
+    "hanim"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 12,
+   "sahne": "ask_cagri",
+   "konusan": "komedyen",
+   "metin": "Çağrı attım birine, saat gece *üç buçuk*, dört.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": null,
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sinsi",
+     "poz": "telefon_kulak"
+    },
+    "hasanabi": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 13,
+   "sahne": "ask_cagri",
+   "konusan": "komedyen",
+   "metin": "Aradı.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hasanabi": {
+     "ifade": "uykulu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"*Geldik* abi,\" dedim.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "uykulu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 15,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Nereye geldiniz?\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "uykulu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 16,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"*Hal'e* geldik abi,\" dedim.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "soru",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 17,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Ne hali kardeş?\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 18,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"Abi,\" dedim, \"*portakal* istemedin mi sen?\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 19,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Yok, ben portakal mortakal *istemedim*,\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 20,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"Abi, etme eyleme, bir *kamyon* portakalı yükledik geldik.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 21,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"Adamları al gel,\" dedim.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "sinsi",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 22,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Kardeş,\" dedi, \"*hanım uyuyor*, yapma,\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 23,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"Abi bak, portakalı *yükledim*.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 24,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"Buradan,\" dedim, \"portakalı *boşaltacağım*,\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "yan_bakis",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 25,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"*Domates* sarıp,\" dedim, \"Bitlis'e gideceğim.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "sinsi",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 26,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"Etme eyleme, *gel*.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 27,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Kardeş,\" dedi, \"sen kimi aradığının *farkında* değilsin herhalde,\" dedi. \"Kapatıyorum.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 28,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"Bak kapatırsan,\" dedim, \"getiririm portakalı *evin önüne* indiririm,\" dedim.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "sinsi",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 29,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Lan, mahalleye *rezil* mi edeceksin beni?\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 30,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"O zaman *gel al*,\" dedim.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "sinsi",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 31,
+   "sahne": "ask_cagri",
+   "konusan": "komedyen",
+   "metin": "Baktım *5 dakikayı* geçti.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hasanabi": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 32,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"Ahmet abi,\" dedim, \"*ayıp* ediyorsun,\" dedim.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "sinsi",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 33,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Ahmet abinizin s\\*\\*\\*\\*\\*\\*,\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 34,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Beni de uykudan ettiniz. Benim adım *Hasan*,\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 35,
+   "sahne": "ask_cagri",
+   "konusan": "komedyen",
+   "metin": "Telefonu *kapattı*.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    },
+    "hasanabi": {
+     "ifade": "kizgin",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 36,
+   "sahne": "ask_cagri",
+   "konusan": "komedyen",
+   "metin": "*Portakalcı* diye kaydettim bunu.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": null,
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sinsi",
+     "poz": "telefon_kulak"
+    },
+    "hasanabi": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 37,
+   "sahne": "standup",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "gizli": [
+    "cem",
+    "cemanne",
+    "hasanabi",
+    "hanim"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "efekt": "kahkaha",
+   "tepkiler": {
+    "komedyen": {
+     "ifade": "mutlu",
+     "poz": "mikrofon"
+    }
+   }
+  },
+  {
+   "no": 38,
+   "sahne": "ask_cagri",
+   "konusan": "komedyen",
+   "metin": "Bir hafta geçti. Yine saat *üç buçuk*, dört.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": null,
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sinsi",
+     "poz": "telefon_kulak"
+    },
+    "hasanabi": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 39,
+   "sahne": "ask_cagri",
+   "konusan": "komedyen",
+   "metin": "Çağrı attım, aradı.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sinsi",
+     "poz": "telefon_kulak"
+    },
+    "hasanabi": {
+     "ifade": "uykulu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 40,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "\"Abi,\" dedim, \"*portakal*,\" dedim.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "uykulu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 41,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Hay,\" dedi, \"g\\*\\*\\*\\*\\* girse o *portakal*,\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 42,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Bir haftadır satamadın mı, dönüp dolaşıp beni *arıyorsun*,\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "goz_devir",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 43,
+   "sahne": "ask_cagri",
+   "konusan": "komedyen",
+   "metin": "İkimiz *yırtılıyoruz* gülmekten artık.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hasanabi": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 44,
+   "sahne": "ask_cagri",
+   "konusan": "komedyen",
+   "metin": "O gülüyor, ben gülüyorum ha.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "dis_ses": true,
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hasanabi": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 45,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"*Kimsin* lan sen?\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 46,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "Dedim, \"Abi, *askerim* ya,\" dedim.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 47,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Niye böyle bir şey *yapıyorsun*?\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "normal",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "soru",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 48,
+   "sahne": "ask_cagri",
+   "konusan": "cem",
+   "metin": "Dedim ki, \"Abi, *kontör* kazanıyorum ya. Sen,\" dedim, \"böyle 5 dakika konuşunca...\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hasanabi": {
+     "ifade": "goz_devir",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 49,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"E,\" dedi, \"o\\*\\*\\*\\*\\* ç\\*\\*\\*\\*\\*, söylesen *500 kontörü* yüklesem.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "sok",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "uyku",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 50,
+   "sahne": "ask_cagri",
+   "konusan": "hasanabi",
+   "metin": "\"Bir haftadır kamyon sesi geldikçe hanım, *'Geldiler mi?'*\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "cemanne"
+   ],
+   "efekt": "pk",
+   "esya": {
+    "cem": "telefon",
+    "hasanabi": "telefon",
+    "hanim": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "cem": {
+     "ifade": "mutlu",
+     "poz": "telefon_kulak"
+    },
+    "hanim": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "goz_devir",
+   "poz": "telefon_kulak"
+  },
+  {
+   "no": 51,
+   "sahne": "standup",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kahkaha",
+   "gizli": [
+    "cem",
+    "cemanne",
+    "hasanabi",
+    "hanim"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "tepkiler": {
+    "komedyen": {
+     "ifade": "mutlu",
+     "poz": "mikrofon"
+    }
+   }
+  },
+  {
+   "no": 52,
+   "sahne": "standup",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kapanis",
+   "gizli": [
+    "cem",
+    "cemanne",
+    "hasanabi",
+    "hanim"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "tepkiler": {
+    "komedyen": {
+     "ifade": "mutlu",
+     "poz": "mikrofon"
+    }
+   },
+   "kanca": false
+  }
+ ]
+}

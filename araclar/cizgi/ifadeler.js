@@ -12,6 +12,8 @@ const IFADE = {
   mutlu:     { kas: [-6, -12], kapak: 0,   gozOlcek: 1.05, bebek: [0, 0, 1],    agiz: "gulumse", yanak: .7, altkapak: .3 },
   unlem:     { kas: [-6, -30], kapak: 0,   gozOlcek: 1.25, bebek: [0, 0, .6],   agiz: "sok", isaret: "!", zipla: 1 },
   huzunlu:   { kas: [-16, -4], kapak: .42, gozOlcek: 1,    bebek: [0, 9, .9],   agiz: "duz", yanak: .15 },
+  uyku:      { kas: [-4, 4],   kapak: 1,   gozOlcek: 1,    bebek: [0, 0, 1],    agiz: "duz" },
+  uykulu:    { kas: [-8, 2],   kapak: .62, gozOlcek: 1,    bebek: [0, 4, .9],   agiz: "yamuk" },
   soru:      { kas: [6, 0],    kapak: .15, gozOlcek: 1,    bebek: [8, -8, 1],   agiz: "yamuk", kas2Ek: -26, isaret: "?", egim: 8 },
 };
 // [üst kol, ön kol] açıları; pozitif = dışa/yukarı. sol / sag ayrı.
