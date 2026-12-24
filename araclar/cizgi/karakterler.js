@@ -1117,8 +1117,8 @@ function karakterSVG(id) {
       <ellipse ${CIZGI} cx="0" cy="0" rx="${k.kafaRx || 152}" ry="${k.kafaRy || 168}" fill="${k.ten}"/>
       <ellipse class="kizillik" cx="0" cy="0" rx="${(k.kafaRx || 152) - 3}" ry="${(k.kafaRy || 168) - 3}" fill="#e3242b" opacity="0"/>
       <ellipse cx="-40" cy="-110" rx="50" ry="22" fill="#fff" opacity=".35" transform="rotate(-12 -40 -110)"/>
-      <ellipse class="yanak" cx="-92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".2"/>
-      <ellipse class="yanak" cx="92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".2"/>
+      ${k.allikYok ? "" : `<ellipse class="yanak" cx="-92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".2"/>
+      <ellipse class="yanak" cx="92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".2"/>`}
       ${cil}
       ${goz(k, id, -1)}${goz(k, id, 1)}
       <g class="kas1" transform="translate(${-k.gozX} ${k.gozY - 58})"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${k.kasRenk ? k.kasRenk : id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : id === 'genc' ? '#0f0f12' : id === 'selim' ? '#16110e' : id === 'komutan' ? '#8f8f8f' : (id === 'anlatici' || id === 'asker') ? '#6a341a' : id === 'komutan' ? '#8f8f8f' : (id === 'anlatici' || id === 'asker') ? '#6a341a' : '#1f1a17'}"/></g>
@@ -1583,6 +1583,7 @@ KARAKTERLER.cipli = {
 // --- 034 "Narkoz" stand-up hikâyesi: 15 yaşındaki tombul çocuk, hemşire, doçent, iki asistan ---
 // Sişko: anlatıcının 15 yaşındaki hâli. Yuvarlak iri kafa, tombul yanaklar, alna düşen düz kesim siyah saç, açık mavi hasta önlüğü
 KARAKTERLER.sisko = {
+  allikYok: true,
   x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 168, kafaRy: 160, omuz: 170,
   kalca: 760, uyluk: 230, baldir: 210, pantolon: "#a8c4e0", ayakkabi: "#f4f4f6",
   ten: "#f0c098", tenKoyu: "#d6a078", gozR: 28, gozX: 58, gozY: -10, agizY: 104, agizOlcek: 0.86, kasRenk: "#1a1410",
@@ -1597,14 +1598,13 @@ KARAKTERLER.sisko = {
   sacArka: ``,
   sacOn: `<path ${CIZGI} d="M-166 10 Q-186 -140 -50 -176 Q90 -196 160 -110 Q186 -60 166 10 Q150 -50 120 -64 L108 -36 L84 -70 L60 -40 L36 -76 L10 -44 L-16 -78 L-40 -44 L-66 -76 L-90 -40 L-116 -66 Q-150 -50 -166 10Z" fill="#1a1612"/>
       <path d="M-90 -150 Q-20 -178 50 -164" stroke="#3a3430" stroke-width="7" fill="none" stroke-linecap="round"/>`,
-  ekstra: `<g fill="#e88a7a" opacity=".4"><ellipse cx="-104" cy="54" rx="34" ry="22"/><ellipse cx="104" cy="54" rx="34" ry="22"/></g>
-      <path d="M-70 150 Q0 186 70 150" stroke="#d6a078" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+  ekstra: `<path d="M-70 150 Q0 186 70 150" stroke="#d6a078" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
       <path d="M-86 -50 Q-62 -64 -34 -54 M34 -54 Q62 -64 86 -50" stroke="#1a1410" stroke-width="9" fill="none" stroke-linecap="round"/>`,
 };
 // Hemşire: topuz saç, yeşil cerrahi forma, boynunda kimlik kartı
 KARAKTERLER.hemsire = (() => {
   const o = KARAKTERLER.esi;
-  return { ...o, kol: "#5ab49a", kolKoyu: "#469c84", pantolon: "#4aa088", ayakkabi: "#f4f4f6", ten: "#f2c6a2",
+  return { ...o, allikYok: true, kol: "#5ab49a", kolKoyu: "#469c84", pantolon: "#4aa088", ayakkabi: "#f4f4f6", ten: "#f2c6a2",
     govde: k => `
       <path ${CIZGI} d="M-118 215 Q-154 210 -174 264 Q-204 520 -206 780 L206 780 Q204 520 174 264 Q154 210 118 215 Q0 245 -118 215Z" fill="#5ab49a"/>
       <path ${CIZGI} d="M-70 214 L0 320 L70 214 Q0 240 -70 214Z" fill="#469c84"/>
@@ -1614,11 +1614,11 @@ KARAKTERLER.hemsire = (() => {
     sacArka: `<circle cx="0" cy="-190" r="62" fill="#5a3422" stroke="#2a1a10" stroke-width="6"/><path d="M-40 -200 Q0 -230 40 -200" stroke="#7a4a32" stroke-width="6" fill="none"/>`,
     sacOn: `<path ${CIZGI} d="M-164 20 Q-180 -150 -10 -178 Q160 -180 166 -20 Q168 10 160 30 Q140 -70 40 -110 Q-40 -80 -100 -110 Q-150 -60 -164 20Z" fill="#5a3422"/>
       <path d="M-70 -140 Q20 -168 100 -130" stroke="#7a4a32" stroke-width="7" fill="none" stroke-linecap="round"/>`,
-    ekstra: `<path d="M-84 34 Q-60 44 -38 38 M38 38 Q60 44 84 34" stroke="#d09a78" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/>
-      <g fill="#e88a7a" opacity=".3"><ellipse cx="-96" cy="60" rx="28" ry="18"/><ellipse cx="96" cy="60" rx="28" ry="18"/></g>` };
+    ekstra: `<path d="M-84 34 Q-60 44 -38 38 M38 38 Q60 44 84 34" stroke="#d09a78" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/>` };
 })();
 // Doçent: anestezi uzmanı. Tepesi kel, yanlarda beyaz saç, kalın gözlük, beyaz bıyık, beyaz önlük + steteskop
 KARAKTERLER.docent = {
+  allikYok: true,
   ...KARAKTERLER.veli, ten: "#eab894", tenKoyu: "#d29a74", kasRenk: "#e4e4e8", gozR: 24,
   kol: "#f8f8fa", kolKoyu: "#dcdce2", pantolon: "#3a4058",
   govde: (k) => `
@@ -1640,6 +1640,7 @@ KARAKTERLER.docent = {
 };
 // Asistanlar: yeşil forma, cerrahi bone. Erkek (bıyıklı) ve kadın (atkuyruğu)
 KARAKTERLER.asistan1 = {
+  allikYok: true,
   ...KARAKTERLER.delikanli, ten: "#d8a074", tenKoyu: "#bc845a", kol: "#5ab49a", kolKoyu: "#469c84", pantolon: "#4aa088", ayakkabi: "#f4f4f6",
   govde: (k) => KARAKTERLER.hemsire.govde(k).replace(/<rect x="-84" y="378"[^]*$/, ""),
   sacOn: `<path ${CIZGI} d="M-156 -6 Q-170 -150 -10 -180 Q150 -184 160 -6 Q120 -40 0 -44 Q-120 -40 -156 -6Z" fill="#5ab49a"/>
