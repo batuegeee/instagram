@@ -967,6 +967,17 @@ const ESYA_SVG = `
       <rect ${CIZGI} x="-20" y="-80" width="40" height="96" rx="10" fill="#1d1d24"/>
       <rect x="-13" y="-70" width="26" height="70" rx="4" fill="#3fa9f5"/>
     </g>
+    <g class="e-igne" opacity="0"><g transform="rotate(-35) scale(.9)">
+      <rect ${CIZGI} x="-14" y="-150" width="28" height="110" rx="5" fill="#eef4f8"/><rect x="-10" y="-120" width="20" height="74" fill="#bfe4f4"/>
+      <path d="M-10 -100 L-2 -100 M-10 -80 L-2 -80 M-10 -60 L-2 -60" stroke="#5a7a8a" stroke-width="3"/>
+      <path d="M0 -150 L0 -200" stroke="#9aa4ac" stroke-width="5"/><rect ${CIZGI} x="-20" y="-44" width="40" height="10" rx="3" fill="#c8ccd4"/>
+      <path d="M0 -34 L0 10" stroke="#6a7078" stroke-width="10"/><rect ${CIZGI} x="-22" y="6" width="44" height="12" rx="4" fill="#c8ccd4"/></g></g>
+    <g class="e-yesil_igne" opacity="0"><g transform="rotate(-35) scale(1.25)">
+      <ellipse cx="0" cy="-95" rx="40" ry="90" fill="#6aff5a" opacity=".25"/>
+      <rect ${CIZGI} x="-16" y="-150" width="32" height="110" rx="5" fill="#eef4f8"/><rect x="-12" y="-124" width="24" height="80" fill="#3ad13a"/>
+      <path d="M-12 -100 L-3 -100 M-12 -80 L-3 -80 M-12 -60 L-3 -60" stroke="#1a6a1a" stroke-width="3"/>
+      <path d="M0 -150 L0 -210" stroke="#9aa4ac" stroke-width="5"/><circle cx="0" cy="-214" r="5" fill="#6aff5a"/><rect ${CIZGI} x="-22" y="-44" width="44" height="10" rx="3" fill="#c8ccd4"/>
+      <path d="M0 -34 L0 10" stroke="#6a7078" stroke-width="10"/><rect ${CIZGI} x="-24" y="6" width="48" height="12" rx="4" fill="#c8ccd4"/></g></g>
     <g class="e-telefon" opacity="0">
       <rect ${CIZGI} x="-46" y="-178" width="92" height="160" rx="14" fill="#1d1d24"/>
       <rect x="-38" y="-166" width="76" height="136" rx="6" fill="#ece5dd"/>
@@ -1568,3 +1579,82 @@ KARAKTERLER.cipli = {
       <path ${INCE} d="M-56 90 Q-30 78 0 86 Q30 78 56 90 Q36 100 0 96 Q-36 100 -56 90Z" fill="#d0d0d6"/>
       <path d="M-100 40 Q-80 50 -60 44 M60 44 Q80 50 100 40 M-40 150 Q0 160 40 150" stroke="#c08a64" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>`,
 };
+
+// --- 034 "Narkoz" stand-up hikâyesi: 15 yaşındaki tombul çocuk, hemşire, doçent, iki asistan ---
+// Sişko: anlatıcının 15 yaşındaki hâli. Yuvarlak iri kafa, tombul yanaklar, alna düşen düz kesim siyah saç, açık mavi hasta önlüğü
+KARAKTERLER.sisko = {
+  x: 540, y: 625, olcek: 1.0, ayakta: { y: 733, olcek: 0.8 }, kafaRx: 168, kafaRy: 160, omuz: 170,
+  kalca: 760, uyluk: 230, baldir: 210, pantolon: "#a8c4e0", ayakkabi: "#f4f4f6",
+  ten: "#f0c098", tenKoyu: "#d6a078", gozR: 28, gozX: 58, gozY: -10, agizY: 104, agizOlcek: 0.86, kasRenk: "#1a1410",
+  kol: "#a8c4e0", kolKoyu: "#8eaccc",
+  govde: (k) => `
+      <path ${CIZGI} d="M-150 210 Q-226 204 -250 300 Q-300 540 -250 780 L250 780 Q300 540 250 300 Q226 204 150 210 Q0 250 -150 210Z" fill="#a8c4e0"/>
+      <path d="M-240 420 Q0 520 240 420" stroke="#8eaccc" stroke-width="6" fill="none"/>
+      <g fill="#7a9cc0" opacity=".55">${[[-150, 330], [-40, 300], [80, 340], [180, 300], [-120, 600], [10, 640], [140, 600], [-200, 470], [210, 480]].map(([x, y]) => `<path d="M${x} ${y - 10} L${x + 9} ${y} L${x} ${y + 10} L${x - 9} ${y}Z"/>`).join("")}</g>
+      <path ${CIZGI} d="M-80 212 Q0 262 80 212 L70 236 Q0 286 -70 236Z" fill="#8eaccc"/>
+      <path d="M-140 560 Q0 640 140 560" stroke="#7a9cc0" stroke-width="5" fill="none" opacity=".7"/>
+      <rect x="120" y="300" width="80" height="34" rx="6" fill="#f4f4f6" stroke="#2a1a10" stroke-width="3"/><text x="160" y="324" text-anchor="middle" font-family="Baloo2EB, DejaVu Sans" font-weight="800" font-size="19" fill="#3a6a9a">103</text>`,
+  sacArka: ``,
+  sacOn: `<path ${CIZGI} d="M-166 10 Q-186 -140 -50 -176 Q90 -196 160 -110 Q186 -60 166 10 Q150 -50 120 -64 L108 -36 L84 -70 L60 -40 L36 -76 L10 -44 L-16 -78 L-40 -44 L-66 -76 L-90 -40 L-116 -66 Q-150 -50 -166 10Z" fill="#1a1612"/>
+      <path d="M-90 -150 Q-20 -178 50 -164" stroke="#3a3430" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+  ekstra: `<g fill="#e88a7a" opacity=".4"><ellipse cx="-104" cy="54" rx="34" ry="22"/><ellipse cx="104" cy="54" rx="34" ry="22"/></g>
+      <path d="M-70 150 Q0 186 70 150" stroke="#d6a078" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M-86 -50 Q-62 -64 -34 -54 M34 -54 Q62 -64 86 -50" stroke="#1a1410" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+};
+// Hemşire: topuz saç, yeşil cerrahi forma, boynunda kimlik kartı
+KARAKTERLER.hemsire = (() => {
+  const o = KARAKTERLER.esi;
+  return { ...o, kol: "#5ab49a", kolKoyu: "#469c84", pantolon: "#4aa088", ayakkabi: "#f4f4f6", ten: "#f2c6a2",
+    govde: k => `
+      <path ${CIZGI} d="M-118 215 Q-154 210 -174 264 Q-204 520 -206 780 L206 780 Q204 520 174 264 Q154 210 118 215 Q0 245 -118 215Z" fill="#5ab49a"/>
+      <path ${CIZGI} d="M-70 214 L0 320 L70 214 Q0 240 -70 214Z" fill="#469c84"/>
+      <path ${INCE} d="M60 420 L150 420 L150 500 L60 500Z" fill="#469c84"/><path d="M80 420 L80 390 M100 420 L100 380" stroke="#2a5a9a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-40 240 Q-30 330 -60 380 M40 240 Q30 330 -40 380" stroke="#2a6a9a" stroke-width="4" fill="none"/>
+      <rect x="-84" y="378" width="56" height="74" rx="6" fill="#f4f4f6" stroke="#2a1a10" stroke-width="3"/><circle cx="-56" cy="404" r="12" fill="#d6a078"/><path d="M-74 432 L-38 432 M-74 442 L-46 442" stroke="#6a6a72" stroke-width="3"/>`,
+    sacArka: `<circle cx="0" cy="-190" r="62" fill="#5a3422" stroke="#2a1a10" stroke-width="6"/><path d="M-40 -200 Q0 -230 40 -200" stroke="#7a4a32" stroke-width="6" fill="none"/>`,
+    sacOn: `<path ${CIZGI} d="M-164 20 Q-180 -150 -10 -178 Q160 -180 166 -20 Q168 10 160 30 Q140 -70 40 -110 Q-40 -80 -100 -110 Q-150 -60 -164 20Z" fill="#5a3422"/>
+      <path d="M-70 -140 Q20 -168 100 -130" stroke="#7a4a32" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    ekstra: `<path d="M-84 34 Q-60 44 -38 38 M38 38 Q60 44 84 34" stroke="#d09a78" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/>
+      <g fill="#e88a7a" opacity=".3"><ellipse cx="-96" cy="60" rx="28" ry="18"/><ellipse cx="96" cy="60" rx="28" ry="18"/></g>` };
+})();
+// Doçent: anestezi uzmanı. Tepesi kel, yanlarda beyaz saç, kalın gözlük, beyaz bıyık, beyaz önlük + steteskop
+KARAKTERLER.docent = {
+  ...KARAKTERLER.veli, ten: "#eab894", tenKoyu: "#d29a74", kasRenk: "#e4e4e8", gozR: 24,
+  kol: "#f8f8fa", kolKoyu: "#dcdce2", pantolon: "#3a4058",
+  govde: (k) => `
+      <path ${CIZGI} d="M-126 212 Q-184 206 -206 286 Q-250 540 -208 780 L208 780 Q250 540 206 286 Q184 206 126 212 Q0 248 -126 212Z" fill="#f8f8fa"/>
+      <path ${CIZGI} d="M-60 214 L0 320 L60 214 Q0 240 -60 214Z" fill="#9ac0e4"/>
+      <path ${CIZGI} d="M-70 210 L-24 330 L-50 520 L-110 236Z M70 210 L24 330 L50 520 L110 236Z" fill="#ececf0"/>
+      <path ${INCE} d="M-160 540 L-80 540 L-82 620 L-158 620Z M160 540 L80 540 L82 620 L158 620Z" fill="#ececf0"/>
+      <path d="M-56 240 Q-110 360 -60 460 Q-20 500 20 470" stroke="#3a3a44" stroke-width="7" fill="none"/><path d="M56 240 Q90 330 60 400" stroke="#3a3a44" stroke-width="7" fill="none"/>
+      <circle cx="26" cy="468" r="20" fill="#c8ccd4" stroke="#2a1a10" stroke-width="4"/>
+      <path ${INCE} d="M110 340 L170 334 L168 354 L112 360Z" fill="#2a5a9a"/><rect x="128" y="300" width="10" height="40" rx="4" fill="#c83a3a"/>
+      <text x="-130" y="380" text-anchor="middle" font-family="Baloo2EB, DejaVu Sans" font-weight="800" font-size="20" fill="#2a5a9a">DOÇ. DR.</text>`,
+  sacArka: `<path ${CIZGI} d="M-158 -30 Q-182 30 -156 100 Q-132 60 -130 0Z M158 -30 Q182 30 156 100 Q132 60 130 0Z" fill="#ececf0"/>`,
+  sacOn: `<path ${CIZGI} d="M-160 -10 Q-170 -70 -138 -100 Q-128 -60 -130 -10Z M160 -10 Q170 -70 138 -100 Q128 -60 130 -10Z" fill="#ececf0"/>
+      <path d="M-60 -140 Q0 -160 60 -140" stroke="#fff" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round"/>`,
+  ekstra: `<g fill="none" stroke="#2a2a30" stroke-width="9"><rect x="-108" y="-46" width="96" height="76" rx="22"/><rect x="12" y="-46" width="96" height="76" rx="22"/><path d="M-12 -14 Q0 -22 12 -14"/><path d="M-108 -20 L-146 -30 M108 -20 L146 -30"/></g>
+      <path ${CIZGI} d="M-100 96 Q-80 66 -40 72 Q-16 64 0 78 Q16 64 40 72 Q80 66 100 96 Q86 116 64 104 Q40 118 18 104 Q0 116 -18 104 Q-40 118 -64 104 Q-86 116 -100 96Z" fill="#f4f4f6"/>
+      <path d="M-86 -66 Q-58 -80 -26 -68 M26 -68 Q58 -80 86 -66" stroke="#e4e4e8" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M-112 40 Q-100 62 -112 84 M112 40 Q100 62 112 84 M-30 -110 Q0 -118 30 -110" stroke="#c48a5c" stroke-width="4" fill="none" opacity=".5"/>`,
+};
+// Asistanlar: yeşil forma, cerrahi bone. Erkek (bıyıklı) ve kadın (atkuyruğu)
+KARAKTERLER.asistan1 = {
+  ...KARAKTERLER.delikanli, ten: "#d8a074", tenKoyu: "#bc845a", kol: "#5ab49a", kolKoyu: "#469c84", pantolon: "#4aa088", ayakkabi: "#f4f4f6",
+  govde: (k) => KARAKTERLER.hemsire.govde(k).replace(/<rect x="-84" y="378"[^]*$/, ""),
+  sacOn: `<path ${CIZGI} d="M-156 -6 Q-170 -150 -10 -180 Q150 -184 160 -6 Q120 -40 0 -44 Q-120 -40 -156 -6Z" fill="#5ab49a"/>
+      <g fill="#469c84" opacity=".7">${[-110, -60, -10, 40, 90].map(x => `<circle cx="${x}" cy="-110" r="7"/>`).join("")}</g>
+      <path d="M-156 -6 Q0 -60 160 -6" stroke="#2a1a10" stroke-width="6" fill="none"/>`,
+  ekstra: `<path ${CIZGI} d="M-80 84 Q-50 66 0 78 Q50 66 80 84 Q60 100 0 94 Q-60 100 -80 84Z" fill="#1e1612"/>
+      <path d="M-88 -54 Q-60 -68 -28 -58 M28 -58 Q60 -68 88 -54" stroke="#1e1612" stroke-width="10" fill="none" stroke-linecap="round"/>`,
+};
+KARAKTERLER.asistan2 = (() => {
+  const o = KARAKTERLER.hemsire;
+  return { ...o, ten: "#f4cca8", kol: "#5ab49a", kolKoyu: "#469c84",
+    govde: k => o.govde(k).replace(/<rect x="-84" y="378"[^]*$/, ""),
+    sacArka: `<path ${CIZGI} d="M120 -60 Q230 -20 210 120 Q200 200 150 230 Q190 120 130 0Z" fill="#2a1a14"/>`,
+    sacOn: `<path ${CIZGI} d="M-162 10 Q-178 -150 -10 -180 Q160 -182 166 0 Q120 -36 0 -40 Q-120 -36 -162 10Z" fill="#7ab4e0"/>
+      <g fill="#5a9acc" opacity=".7">${[-110, -60, -10, 40, 90].map(x => `<circle cx="${x}" cy="-110" r="7"/>`).join("")}</g>
+      <path d="M-162 10 Q0 -50 166 0" stroke="#2a1a10" stroke-width="6" fill="none"/>
+      <path ${INCE} d="M-150 10 Q-140 -30 -100 -36 Q-130 0 -136 30Z" fill="#2a1a14"/>` };
+})();

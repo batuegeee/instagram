@@ -1,0 +1,1074 @@
+{
+ "baslik": "Narkoz bana işlemedi",
+ "sahne": "standup",
+ "bosluk_kare": 0,
+ "sahne_gecisi": true,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "komedyen",
+  "sisko",
+  "hemsire",
+  "docent",
+  "asistan1",
+  "asistan2"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; stand-up kesiti, telif sahibine ait)",
+ "baslangic": {
+  "komedyen": 540,
+  "sisko": 540,
+  "hemsire": 230,
+  "docent": 850,
+  "asistan1": 720,
+  "asistan2": 960
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 2.7,
+   "metin": "Narkoz işlemedi, doçent *\"yeşili getirin\"* dedi!",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "Kadın dedi ki, \"Kaç *yaşındasın*?\"",
+   "kamera": "genis",
+   "gizli": [
+    "sisko",
+    "hemsire",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "poz": "mikrofon",
+   "ifade": "normal"
+  },
+  {
+   "no": 2,
+   "sahne": "nz_ameliyat",
+   "konusan": "sisko",
+   "metin": "Dedik ki, \"*15* yaşındayız.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "hemsire": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 3,
+   "sahne": "nz_ameliyat",
+   "konusan": "komedyen",
+   "metin": "Kadın bir tane *iğne* vurdu.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "nz_ameliyat",
+   "konusan": "hemsire",
+   "metin": "Dedi ki, \"*Anestezi*. Bacağını *oynatabiliyor* musun?\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "normal",
+   "poz": "dinlen"
+  },
+  {
+   "no": 5,
+   "sahne": "nz_ameliyat",
+   "konusan": "komedyen",
+   "metin": "Ben bacağı *tak* diye kaldırdım.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "nz_ameliyat",
+   "konusan": "hemsire",
+   "metin": "Bir tane *daha* vurdu. \"Oynatabiliyor musun?\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "yan_bakis",
+   "poz": "dinlen"
+  },
+  {
+   "no": 7,
+   "sahne": "nz_ameliyat",
+   "konusan": "komedyen",
+   "metin": "*Tak* diye kaldırdım.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "nz_ameliyat",
+   "konusan": "komedyen",
+   "metin": "Sonra *yaşlı* bir adam geldi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "asistan1",
+    "asistan2"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "nz_ameliyat",
+   "konusan": "komedyen",
+   "metin": "*Doçent* miymiş neymiş? Anestezi uzmanı.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "yan_bakis",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "asistan1": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "asistan2": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 10,
+   "sahne": "nz_ameliyat",
+   "konusan": "docent",
+   "metin": "\"Ne oldu?\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "asistan1": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "asistan2": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "soru",
+   "poz": "dinlen"
+  },
+  {
+   "no": 11,
+   "sahne": "nz_ameliyat",
+   "konusan": "asistan1",
+   "metin": "Dediler ki, \"Çocuk *uyuşmuyor*.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "asistan2": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "huzunlu",
+   "poz": "eller_havada"
+  },
+  {
+   "no": 12,
+   "sahne": "nz_ameliyat",
+   "konusan": "asistan2",
+   "metin": "\"Çocuk *uyuşmuyor*,\" dediler.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "utanc",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "asistan1": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "huzunlu",
+   "poz": "isaret"
+  },
+  {
+   "no": 13,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "Ama ne kadar *vücut* uyuşmuyor ya.",
+   "kamera": "genis",
+   "gizli": [
+    "sisko",
+    "hemsire",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "poz": "mikrofon",
+   "ifade": "mutlu"
+  },
+  {
+   "no": 14,
+   "sahne": "nz_ameliyat",
+   "konusan": "komedyen",
+   "metin": "Adam kara kara *düşündü*.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "huzunlu",
+     "poz": "kafa_kasi"
+    },
+    "asistan1": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    },
+    "asistan2": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "sahne": "nz_ameliyat",
+   "konusan": "komedyen",
+   "metin": "*Ezine peyniri* gibi oldu. *Bembeyaz* oldu.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "asistan1": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "asistan2": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 16,
+   "sahne": "nz_ameliyat",
+   "konusan": "docent",
+   "metin": "\"Dolaptan,\" dedi, \"*yeşili* getirin,\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "asistan1": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "asistan2": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "isaret"
+  },
+  {
+   "no": 17,
+   "sahne": "nz_ameliyat",
+   "konusan": "komedyen",
+   "metin": "Yeşil deyince *diğerleri*:",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    },
+    "asistan1": {
+     "ifade": "sok",
+     "poz": "eller_havada"
+    },
+    "asistan2": {
+     "ifade": "sok",
+     "poz": "eller_havada"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "sahne": "nz_ameliyat",
+   "konusan": "asistan1",
+   "metin": "\"Hocam, *emin* misiniz?\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    },
+    "asistan2": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "huzunlu",
+   "poz": "yalvar"
+  },
+  {
+   "no": 19,
+   "sahne": "nz_ameliyat",
+   "konusan": "asistan2",
+   "metin": "\"Çocuk daha *ufak*. Yapmayın.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    },
+    "asistan1": {
+     "ifade": "huzunlu",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "aglama",
+   "poz": "yalvar"
+  },
+  {
+   "no": 20,
+   "sahne": "nz_ameliyat",
+   "konusan": "docent",
+   "metin": "\"*Yeşili* getirin,\" dedi.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "asistan1": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "asistan2": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "isaret"
+  },
+  {
+   "no": 21,
+   "sahne": "nz_ameliyat",
+   "konusan": "komedyen",
+   "metin": "Yeşili bana bir *koydu*.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    },
+    "asistan1": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "asistan2": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 22,
+   "sahne": "nz_ameliyat",
+   "konusan": "komedyen",
+   "metin": "Ben bir anda *felç*.",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "hemsire": null,
+    "docent": null,
+    "asistan1": null,
+    "asistan2": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "hemsire": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    },
+    "asistan1": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "asistan2": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 23,
+   "sahne": "nz_koridor",
+   "konusan": "komedyen",
+   "metin": "Adam ben giderken diyor ki,",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "hemsire",
+    "asistan1",
+    "asistan2"
+   ],
+   "dis_ses": true,
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "docent": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    },
+    "docent": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 24,
+   "sahne": "nz_koridor",
+   "konusan": "docent",
+   "metin": "\"*Ameliyata* gidiyorum ha.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "hemsire",
+    "asistan1",
+    "asistan2"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "docent": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 25,
+   "sahne": "nz_koridor",
+   "konusan": "docent",
+   "metin": "\"Ölümle *cebelleşeceğim*.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "hemsire",
+    "asistan1",
+    "asistan2"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "docent": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "sinsi",
+   "poz": "belde"
+  },
+  {
+   "no": 26,
+   "sahne": "nz_koridor",
+   "konusan": "docent",
+   "metin": "Bunu diyor: \"*File* vurayım, fil *devrilir*.\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "hemsire",
+    "asistan1",
+    "asistan2"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "docent": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "sisko": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "isaret"
+  },
+  {
+   "no": 27,
+   "sahne": "nz_koridor",
+   "konusan": "sisko",
+   "metin": "\"Böyle mi *moral* veriyorsun hastaneye ya?\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "hemsire",
+    "asistan1",
+    "asistan2"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "docent": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "docent": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "eller_havada"
+  },
+  {
+   "no": 28,
+   "sahne": "nz_koridor",
+   "konusan": "sisko",
+   "metin": "\"Ya, *sedyedeyim* ya!\"",
+   "kamera": "genis",
+   "gizli": [
+    "komedyen",
+    "hemsire",
+    "asistan1",
+    "asistan2"
+   ],
+   "efekt": "nz",
+   "esya": {
+    "sisko": null,
+    "docent": null,
+    "komedyen": null
+   },
+   "tepkiler": {
+    "docent": {
+     "ifade": "soru",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "kizgin",
+   "poz": "isaret"
+  },
+  {
+   "no": 29,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "Ama işte şişman adam toplumun *freak show*'udur.",
+   "kamera": "genis",
+   "gizli": [
+    "sisko",
+    "hemsire",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "poz": "mikrofon",
+   "ifade": "sinsi"
+  },
+  {
+   "no": 30,
+   "sahne": "standup",
+   "konusan": "komedyen",
+   "metin": "Kimse önemsemez, o adamın *duyguları* var mı?",
+   "kamera": "genis",
+   "gizli": [
+    "sisko",
+    "hemsire",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "poz": "mikrofon",
+   "ifade": "huzunlu"
+  },
+  {
+   "no": 31,
+   "sahne": "standup",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kahkaha",
+   "gizli": [
+    "sisko",
+    "hemsire",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "tepkiler": {
+    "komedyen": {
+     "ifade": "mutlu",
+     "poz": "mikrofon"
+    }
+   }
+  },
+  {
+   "no": 32,
+   "sahne": "standup",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kapanis",
+   "gizli": [
+    "sisko",
+    "hemsire",
+    "docent",
+    "asistan1",
+    "asistan2"
+   ],
+   "konum": {
+    "komedyen": 540
+   },
+   "esya": {
+    "komedyen": "mikrofon"
+   },
+   "tepkiler": {
+    "komedyen": {
+     "ifade": "mutlu",
+     "poz": "mikrofon"
+    }
+   },
+   "kanca": false
+  }
+ ]
+}
