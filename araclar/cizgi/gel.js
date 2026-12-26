@@ -412,7 +412,7 @@
       ok.setAttribute("transform", `translate(${(ax + 380).toFixed(1)} 1360) scale(${(0.36 + 0.03 * Math.sin(t * 6)).toFixed(3)} 1)`);
       const lab = (id, r0, t0) => goster(id, rp === r0 ? ar(t0, t0 + 0.2, s) * (1 - ar(sure - 0.25, sure, s)) : 0, rp === r0 ? 0.9 * pp(ar(t0, t0 + 0.4, s)) : 0.9);
       lab("glSuKadar", 6, 0.3); lab("glKurban", 8, 1.2); lab("glSivas", 11, 0.2); lab("glSinav", 23, 0.6);
-      goster("glKafaDur", rp >= 32 ? 0 *  ar(0.8, 1.0, rp === 33 ? 9 : s) : rp === 13 || rp === 14 ? ar(0.3, 0.5, s) * (1 - ar(sure - 0.2, sure, s)) : 0, 1 + 0.06 * Math.sin(t * 8));
+      goster("glKafaDur", rp >= 32 ? ar(0.8, 1.0, rp === 33 ? 9 : s) : rp === 13 || rp === 14 ? ar(0.3, 0.5, s) * (1 - ar(sure - 0.2, sure, s)) : 0, 1 + 0.06 * Math.sin(t * 8));
       goster("glOne", rp === 30 ? ar(0.1, 0.25, s) * (1 - ar(sure - 0.3, sure, s)) : 0, rp === 30 ? pp(ar(0.1, 0.4, s)) : 1);
       if (rp === 29 && s > 1.0 && s < 1.3) sars = 6;
     }
@@ -437,7 +437,7 @@
       goster("glSivas", 0);
       const ms = el("glMesafe"); ms.setAttribute("opacity", (rp === 6 ? ar(0.3, 0.5, s) * (1 - ar(sure - 0.2, sure, s)) : 0).toFixed(3));
       ms.setAttribute("transform", `translate(540 1080) scale(${(1 + 0.04 * Math.sin(t * 6)).toFixed(3)})`);
-      goster("glKafaDur", rp >= 32 ? 0 *  ar(0.8, 1.0, rp === 33 ? 9 : s) : rp === 13 || rp === 14 ? ar(0.3, 0.5, s) : 0, 1 + 0.06 * Math.sin(t * 8));
+      goster("glKafaDur", rp >= 32 ? ar(0.8, 1.0, rp === 33 ? 9 : s) : rp === 13 || rp === 14 ? ar(0.3, 0.5, s) : 0, 1 + 0.06 * Math.sin(t * 8));
     }
     if (S === "gl_arka") {
       kamera("glKam", 560, 980, 1.0 + 0.05 * yum(u));
