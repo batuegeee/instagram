@@ -1112,8 +1112,8 @@ function karakterSVG(id) {
     ${k.sirtGovde ? `<g class="sirt" opacity="0">${k.sirtGovde}</g>` : ''}
     <g class="kafa">
       ${k.sacArka}
-      <ellipse ${CIZGI} cx="${-(k.kafaRx || 152) + 2}" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
-      <ellipse ${CIZGI} cx="${(k.kafaRx || 152) - 2}" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
+      <ellipse class="kulak1" ${CIZGI} cx="${-(k.kafaRx || 152) + 2}" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
+      <ellipse class="kulak2" ${CIZGI} cx="${(k.kafaRx || 152) - 2}" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
       <ellipse ${CIZGI} cx="0" cy="0" rx="${k.kafaRx || 152}" ry="${k.kafaRy || 168}" fill="${k.ten}"/>
 ${k.hacim ? `<clipPath id="${id}-kk"><ellipse cx="0" cy="0" rx="${(k.kafaRx || 152) - 3}" ry="${(k.kafaRy || 168) - 3}"/></clipPath>
       <g clip-path="url(#${id}-kk)">        <path d="M${(k.kafaRx || 152) * 0.45} ${-(k.kafaRy || 168)} Q${(k.kafaRx || 152) * 0.95} -10 ${(k.kafaRx || 152) * 0.2} ${(k.kafaRy || 168)} L${(k.kafaRx || 152) * 1.2} ${(k.kafaRy || 168)} L${(k.kafaRx || 152) * 1.2} ${-(k.kafaRy || 168)}Z" fill="${k.tenKoyu}" opacity=".5"/>
@@ -1123,12 +1123,12 @@ ${k.hacim ? `<clipPath id="${id}-kk"><ellipse cx="0" cy="0" rx="${(k.kafaRx || 1
       ${k.allikYok ? "" : `<ellipse class="yanak" cx="-92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".2"/>
       <ellipse class="yanak" cx="92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".2"/>`}
       ${cil}
-      ${goz(k, id, -1)}${goz(k, id, 1)}
+      <g class="yuz">${goz(k, id, -1)}${goz(k, id, 1)}
       <g class="kas1" transform="translate(${-k.gozX} ${k.gozY - 58})"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${k.kasRenk ? k.kasRenk : id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : id === 'genc' ? '#0f0f12' : id === 'selim' ? '#16110e' : id === 'komutan' ? '#8f8f8f' : (id === 'anlatici' || id === 'asker') ? '#6a341a' : id === 'komutan' ? '#8f8f8f' : (id === 'anlatici' || id === 'asker') ? '#6a341a' : '#1f1a17'}"/></g>
       <g class="kas2" transform="translate(${k.gozX} ${k.gozY - 58}) scale(-1 1)"><path ${INCE} d="M-50 8 Q-44 -22 -20 -18 Q-4 -32 16 -22 Q36 -28 46 -6 Q48 6 38 10 Q0 -4 -50 16Z" fill="${k.kasRenk ? k.kasRenk : id === 'husnu' ? '#4a3426' : id === 'nermin' ? '#6a3320' : id === 'ozgur' ? '#3b2d24' : id === 'gorevli' ? '#3b2418' : id === 'arayan' ? '#3a2a20' : id === 'koylu' ? '#3b2a20' : id === 'polis' ? '#2a1d14' : id === 'genc' ? '#0f0f12' : id === 'selim' ? '#16110e' : '#1f1a17'}"/></g>
       ${k.burun || `<path ${CIZGI} d="M0 10 Q-30 60 -22 78 Q0 92 22 78 Q30 60 0 10Z" fill="${k.tenKoyu}"/>`}
       <g class="agiz" transform="translate(0 ${k.agizY}) scale(${k.agizOlcek})">${agizlar(k)}</g>
-      ${k.ekstra}
+      ${k.ekstra}</g>
       <g class="ofke" opacity="0" fill="none" stroke-linecap="round">
         <path d="M-16 -88 Q-10 -66 -14 -44 M16 -88 Q10 -66 14 -44" stroke="${k.tenKoyu}" stroke-width="7"/>
         <path d="M-60 -116 Q0 -128 60 -116 M-46 -134 Q0 -144 46 -134" stroke="${k.tenKoyu}" stroke-width="5" opacity=".8"/>
@@ -1136,7 +1136,7 @@ ${k.hacim ? `<clipPath id="${id}-kk"><ellipse cx="0" cy="0" rx="${(k.kafaRx || 1
         <path d="M-52 56 Q-74 92 -70 ${k.agizY + 14} M52 56 Q74 92 70 ${k.agizY + 14}" stroke="${k.tenKoyu}" stroke-width="6" opacity=".85"/>
         <ellipse cx="0" cy="20" rx="${(k.kafaRx || 152) - 10}" ry="${(k.kafaRy || 168) - 20}" fill="#d8403a" stroke="none" opacity=".12"/>
       </g>
-      ${k.sacOn}
+      <g class="sacOnG">${k.sacOn}</g>
       <g class="ter" opacity="0"><path ${INCE} d="M118 -110 Q100 -80 108 -66 Q120 -58 130 -68 Q136 -82 118 -110Z" fill="#8fd6ff"/></g>
       <g class="gozyasi" opacity="0">
         <rect x="${-k.gozX - 14}" y="${k.gozY + 20}" width="28" height="160" rx="14" fill="#6cc8ff" opacity=".85"/>

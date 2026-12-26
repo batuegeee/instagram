@@ -33,6 +33,18 @@
     r.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${egim.toFixed(2)}) scale(${sc})`);
     r.bacakKok.forEach(b => b && (b.style.display = "none"));
   }
+  // 3/4 dönüş: yüz (göz, kaş, burun, ağız, bıyık/gözlük) bakılan yöne kayar ve hafif daralır, arka kulak kafanın arkasına girer,
+  // göz bebekleri muhataba bakar. dx > 0: sağa bakar. kasketYon: kasket siperini bakış yönüne çevirir.
+  function don(r, dx, by = 0, kasketYon = false) {
+    if (!r) return;
+    const yz = r.kafa.querySelector(".yuz"), k1 = r.kafa.querySelector(".kulak1"), k2 = r.kafa.querySelector(".kulak2"), so = r.kafa.querySelector(".sacOnG");
+    yz && yz.setAttribute("transform", `translate(${dx.toFixed(1)} 0) scale(${(1 - Math.abs(dx) / 900).toFixed(3)} 1)`);
+    k1 && k1.setAttribute("transform", `translate(${(dx > 0 ? dx * 0.35 : dx * 1.1).toFixed(1)} 0)`);
+    k2 && k2.setAttribute("transform", `translate(${(dx > 0 ? dx * 1.1 : dx * 0.35).toFixed(1)} 0)`);
+    if (so && kasketYon) so.setAttribute("transform", dx < 0 ? "scale(-1 1)" : "");
+    const bx = Math.sign(dx) * 12;
+    for (const gz of r.gozler) gz.bebek.setAttribute("transform", (gz.bebek.getAttribute("transform") || "") + ` translate(${bx} ${by})`);
+  }
   // konuşma balonu / etiket
   const etiket = (id, x, y, t, fs, renk, zemin, rot = 0) => { const w = Math.round(t.length * fs * 0.6 + fs * 1.4);
     return `<g id="${id}" opacity="0" transform="translate(${x} ${y})"><g transform="rotate(${rot})"><rect x="${-w / 2}" y="${-fs * 0.95}" width="${w}" height="${fs * 1.6}" rx="${fs * 0.5}" fill="${zemin}" stroke="#3a2416" stroke-width="5"/>
@@ -147,7 +159,7 @@
         <path ${CI} d="M10 -74 L10 -204 L116 -204 Q138 -204 150 -186 L204 -74Z" fill="#b8d0d4" opacity=".55"/>
         <g id="glArabaKoltuk"><path ${CI} d="M60 -80 L70 -170 Q80 -184 100 -180 L110 -80Z" fill="#8a5a3a"/></g>
         <clipPath id="glKoltukKes"><rect x="-260" y="-240" width="520" height="200"/></clipPath><g clip-path="url(#glKoltukKes)"><g id="glKarAraba"></g></g>
-        <path d="M-150 -170 L-120 -170 L-150 -100Z M30 -196 L56 -196 L30 -130Z" fill="#fff" opacity=".45"/>
+        <path d="M30 -196 L56 -196 L30 -130Z" fill="#fff" opacity=".45"/>
         <!-- gövde -->
         <path ${C} d="M-330 -10 Q-334 -64 -290 -72 L290 -72 Q330 -66 334 -16 L336 30 Q330 44 310 44 L-310 44 Q-332 44 -332 26Z" fill="#c8543a"/>
         <path d="M-320 -30 L326 -30" stroke="#f2e6cc" stroke-width="10"/>
@@ -172,6 +184,11 @@
       ${etiket("glYerVar", 760, 880, "BU KADAR YER VAR!", 34, "#3a2416", "#f2c744", -3)}
       <g id="glYerOk" opacity="0"><path d="M0 0 L300 0" stroke="#f2c744" stroke-width="10" stroke-dasharray="20 14"/><path d="M0 -20 L-30 0 L0 20Z M300 -20 L330 0 L300 20Z" fill="#f2c744" stroke="#3a2416" stroke-width="4"/></g>
       ${patlama("glOne", 300, 900, "ÖNE!", 54, "#fff", "#e8463a", 100)}
+      ${etiket("glKurban", 800, 640, "KURBAN OLAYIM!", 40, "#fff", "#c8463a", -3)}
+      ${etiket("glSivas", 640, 640, "SİVAS'TA GEL NE DEMEK?", 36, "#3a2416", "#f2c744", 2)}
+      ${etiket("glSinav", 800, 640, "SINAV MI BU?!", 40, "#fff", "#3a6aa8", -2)}
+      ${etiket("glSuKadar", 760, 640, "ŞU KADAR YER VAR!", 36, "#3a2416", "#f2c744", -2)}
+      <g id="glKafaDur" opacity="0" transform="translate(840 660)"><text x="0" y="0" text-anchor="middle" ${F} font-size="80" fill="#f2c744" stroke="#3a2416" stroke-width="10" paint-order="stroke">?!</text></g>
       </g>`;
   }
   function kadin() {
@@ -356,30 +373,38 @@
       c.setAttribute("transform", `${m} rotate(${(Math.sin(t * 1.8 + i) * 5).toFixed(1)})`); });
 
     if (S === "gl_yan") {
-      const [x0, x1] = ARABA[rp] || [380, 380];
-      let k = rp === 4 ? ar(1.0, 1.9, s) : rp === 20 ? ar(1.0, 2.4, s) * 0.5 : rp === 29 ? ar(1.0, 1.3, s) : rp === 30 ? ar(0, 0.8, s) : rp === 32 ? ar(1.0, sure, s) : 0;
-      const ax = L2(x0, x1, k);
+      // araba: hep aynı yerde bekler; abla "geliyorum" der ama gelmez. Sonda öne fırlar ve gider.
+      const ax = rp <= 3 ? 380 : rp === 4 ? L2(380, 420, ar(1.0, 1.9, s)) : rp < 20 ? 420 : rp === 20 ? L2(420, 436, ar(1.0, 2.4, s)) : rp < 29 ? 436
+        : rp === 29 ? L2(436, 330, ar(1.0, 1.3, s)) : rp === 30 ? L2(330, 250, ar(0, 0.8, s)) : rp === 31 ? 250 : L2(250, -1000, ar(1.0, sure, s));
       const silk = (rp === 29 && s > 1.0 && s < 1.5) || (rp === 30 && s < 0.6) ? Math.sin(t * 40) * 3 : 0;
-      el("glAraba").setAttribute("transform", `translate(${ax.toFixed(1)} 1296) scale(1.3)`);
+      el("glAraba").setAttribute("transform", `translate(${ax.toFixed(1)} 1300) scale(1.1)`);
       el("glArabaGovde").setAttribute("transform", `translate(0 ${(Math.sin(t * 30) * 1.2 + silk).toFixed(1)}) rotate(${(rp === 29 && s > 1 && s < 1.4 ? -1.5 : 0)})`);
       el("glAraba").querySelectorAll(".jant").forEach(j => j.setAttribute("transform", `rotate(${(ax * 1.4).toFixed(1)})`));
-      // toz (öne fırlayınca)
       const tz = rp === 29 ? ar(1.0, 1.1, s) * (1 - ar(1.8, 2.2, s)) : rp === 30 ? 1 - ar(0.8, 1.4, s) : rp === 32 ? ar(1.0, 1.2, s) : 0;
       el("glToz").setAttribute("opacity", tz.toFixed(3));
       el("glToz").querySelectorAll(".tz").forEach(c => { const i = +c.dataset.i, f = (t * 1.6 + i / 7) % 1; c.setAttribute("cx", (330 + f * 160 + i * 6).toFixed(1)); c.setAttribute("cy", (40 - f * 50 - (i % 3) * 10).toFixed(1)); c.setAttribute("opacity", (1 - f).toFixed(2)); });
-      if (ab) yarim(ab, -90, -150, 0.3, 0);
-      // amca: arabanın arkasında yön verir; öne gidince şaşırır, sonda kalakalır
+      // abla: şoför camında, başını sağa (amcaya) çevirmiş
+      if (ab) { yarim(ab, -84, -146, 0.31, 4); don(ab, 46, -2); }
+      // amca: arabanın arkasında, 3/4 dönük arabaya bakar; gel gel derken iki eliyle kendine çağırır
       if (am) {
         const hop = rp === 30 ? Math.abs(Math.sin(ar(0, 0.6, s) * Math.PI)) * 40 : 0;
-        koy(am, "gelamca", 900, 1390 - hop, 0.36, Math.sin(t * 3) * 1.5);
-        if (rp === 4 || rp === 20 || rp === 29) { const c = Math.sin(t * 7); kolKoy(am.kolSol, 70 + c * 30, 60 + c * 30); kolKoy(am.kolSag, 70 + c * 30, 60 + c * 30); }
+        const amx = rp >= 32 ? L2(840, 780, ar(1.4, 3.0, s)) : 840;
+        koy(am, "gelamca", amx, 1392 - hop, 0.42, Math.sin(t * 3) * 1.2 - 2);
+        if ([4, 7, 20, 29].includes(rp)) { const c = Math.sin(t * 7); kolKoy(am.kolSol, 70 + c * 30, 60 + c * 30); kolKoy(am.kolSag, 70 + c * 30, 60 + c * 30); }
+        if (rp === 6) { kolKoy(am.kolSol, 72, 40); kolKoy(am.kolSag, 72, 40); }
+        don(am, -44, 4, true);
       }
-      // kamera
-      const kz = rp === 32 ? 1.0 : 1.02 + 0.03 * u, kfx = rp === 32 ? L2(600, 560, u) : rp === 29 || rp === 30 ? 560 : 640;
-      kamera("glKam", kfx, 1060, kz);
-      goster("glYerVar", rp === 4 ? ar(2.0, 2.2, s) : rp === 20 ? ar(0.4, 0.6, s) * (1 - ar(sure - 0.3, sure, s)) : 0, rp === 4 ? pp(ar(2.0, 2.4, s)) : 1);
-      const ok = el("glYerOk"); ok.setAttribute("opacity", (rp === 4 ? ar(2.0, 2.2, s) : rp === 20 ? ar(0.4, 0.6, s) * (1 - ar(sure - 0.3, sure, s)) : 0).toFixed(3));
-      ok.setAttribute("transform", `translate(${(ax + 450).toFixed(1)} 1230) scale(${(0.5 + 0.06 * Math.sin(t * 6)).toFixed(3)} 1)`);
+      // kamera: hep geniş plan (iki karakter de kadrajda); konuşana doğru hafifçe kayar
+      const fxH = a.konusan === "abla" ? 480 : 580;
+      const kz = rp === 32 ? L2(1.3, 1.05, ar(1.0, sure, s)) : 1.3 + 0.03 * yum(u);
+      kamera("glKam", rp === 32 ? L2(560, 520, u) : rp >= 29 && rp <= 31 ? L2(fxH, 470, ar(0.8, 1.6, rp === 29 ? s : 9)) : fxH, 1230, kz);
+      const yerVar = rp === 4 ? ar(2.0, 2.2, s) : rp === 20 ? ar(0.4, 0.6, s) * (1 - ar(sure - 0.3, sure, s)) : rp === 11 ? ar(1.6, 1.8, s) * (1 - ar(sure - 0.2, sure, s)) : 0;
+      goster("glYerVar", 0);
+      const ok = el("glYerOk"); ok.setAttribute("opacity", yerVar.toFixed(3));
+      ok.setAttribute("transform", `translate(${(ax + 380).toFixed(1)} 1360) scale(${(0.36 + 0.03 * Math.sin(t * 6)).toFixed(3)} 1)`);
+      const lab = (id, r0, t0) => goster(id, rp === r0 ? ar(t0, t0 + 0.2, s) * (1 - ar(sure - 0.25, sure, s)) : 0, rp === r0 ? 0.9 * pp(ar(t0, t0 + 0.4, s)) : 0.9);
+      lab("glSuKadar", 6, 0.3); lab("glKurban", 8, 1.2); lab("glSivas", 11, 0.2); lab("glSinav", 23, 0.6);
+      goster("glKafaDur", rp === 13 || rp === 14 ? ar(0.3, 0.5, s) * (1 - ar(sure - 0.2, sure, s)) : 0, 1 + 0.06 * Math.sin(t * 8));
       goster("glOne", rp === 30 ? ar(0.1, 0.25, s) * (1 - ar(sure - 0.3, sure, s)) : 0, rp === 30 ? pp(ar(0.1, 0.4, s)) : 1);
       if (rp === 29 && s > 1.0 && s < 1.3) sars = 6;
     }
@@ -414,7 +439,7 @@
     }
     if (S === "gl_kalabalik") {
       kamera("glKam", 540, 980, 1.0 + 0.06 * yum(u));
-      if (am) { yarim(am, 540, 1180, 0.6, 0); const c = Math.sin(t * 7); kolKoy(am.kolSol, 90 + c * 30, 60 + c * 30); kolKoy(am.kolSag, 90 + c * 30, 60 + c * 30); }
+      if (am) { yarim(am, 540, 1180, 0.6, 0); don(am, -30, 0, true); const c = Math.sin(t * 7); kolKoy(am.kolSol, 90 + c * 30, 60 + c * 30); kolKoy(am.kolSag, 90 + c * 30, 60 + c * 30); }
       // kişiler sırayla belirir: önce 3, sonra 5, sonra herkes
       const n = Math.floor(L2(3, 18, ar(0.2, 3.0, s)));
       document.querySelectorAll("#arkaGel .kisi").forEach(k => { const i = +k.dataset.i, sira = [7, 8, 9, 2, 3, 13, 14, 15, 1, 4, 10, 11, 0, 5, 6, 12, 16, 17].indexOf(i);
@@ -428,7 +453,7 @@
     }
     if (S === "gl_nikah") {
       kamera("glKam", 560, 900, 1.0 + 0.05 * yum(u));
-      if (am) { yarim(am, 760, 700, 0.75, -3); }
+      if (am) { yarim(am, 760, 700, 0.75, -3); don(am, -40, 0, true); }
       el("glDamat").setAttribute("transform", `translate(760 ${(700 + 212 * 0.75).toFixed(1)}) scale(0.75)`);
     }
     if (S === "gl_vites") {
