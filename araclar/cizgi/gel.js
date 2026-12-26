@@ -188,7 +188,7 @@
       ${etiket("glSivas", 700, 840, "SİVAS'TA GEL NE DEMEK?", 36, "#3a2416", "#f2c744", 2)}
       ${etiket("glSinav", 860, 840, "SINAV MI BU?!", 40, "#fff", "#3a6aa8", -2)}
       ${etiket("glSuKadar", 820, 840, "ŞU KADAR YER VAR!", 36, "#3a2416", "#f2c744", -2)}
-      <g id="glKafaDur" opacity="0" transform="translate(960 880)"><text x="0" y="0" text-anchor="middle" ${F} font-size="80" fill="#f2c744" stroke="#3a2416" stroke-width="10" paint-order="stroke">?!</text></g>
+      <g id="glKafaDur" opacity="0" transform="translate(950 860)"><text x="0" y="0" text-anchor="middle" ${F} font-size="80" fill="#f2c744" stroke="#3a2416" stroke-width="10" paint-order="stroke">?!</text></g>
       </g>`;
   }
   function kadin() {
@@ -388,23 +388,31 @@
       // amca: arabanın arkasında, 3/4 dönük arabaya bakar; gel gel derken iki eliyle kendine çağırır
       if (am) {
         const hop = rp === 30 ? Math.abs(Math.sin(ar(0, 0.6, s) * Math.PI)) * 40 : 0;
-        const amx = rp >= 32 ? L2(945, 890, ar(1.4, 3.0, s)) : 945;
+        const amx = 945;
         koy(am, "gelamca", amx, 1392 - hop, 0.29, Math.sin(t * 3) * 1.2 - 2);
         if ([4, 7, 20, 29].includes(rp)) { const c = Math.sin(t * 7); kolKoy(am.kolSol, 70 + c * 30, 60 + c * 30); kolKoy(am.kolSag, 70 + c * 30, 60 + c * 30); }
         if (rp === 6) { kolKoy(am.kolSol, 72, 40); kolKoy(am.kolSag, 72, 40); }
         don(am, -44, 4, true);
+        // "ben başka yere park ederim" → amca şaşkın: irkilir, gözler büyür, kollar iki yana açılır
+        if (rp >= 32) {
+          const k = rp === 33 ? 1 : ar(0.7, 1.0, s), irk = rp === 32 ? Math.exp(-Math.max(0, s - 0.7) * 5) * Math.sin(Math.max(0, s - 0.7) * 14) * (s > 0.7 ? 1 : 0) : 0;
+          kolKoy(am.kolSol, L2(10, 105, k), L2(10, 35, k)); kolKoy(am.kolSag, L2(10, 105, k), L2(10, 35, k));
+          for (const gz of am.gozler) { const sc = 1 + 0.4 * k; gz.e.setAttribute("transform", `translate(${gz.cx} ${gz.cy}) scale(${sc}) translate(${-gz.cx} ${-gz.cy})`); }
+          am.kafa.setAttribute("transform", (am.kafa.getAttribute("transform") || "") + ` translate(0 ${(-30 * Math.abs(irk)).toFixed(1)})`);
+          const m = am.g.getAttribute("transform"); am.g.setAttribute("transform", m.replace(/translate\(([-\d.]+) ([-\d.]+)\)/, (q, x, y) => `translate(${x} ${(+y - 40 * Math.abs(irk)).toFixed(1)})`));
+        }
       }
       // kamera: hep geniş plan (iki karakter de kadrajda); konuşana doğru hafifçe kayar
       const fxH = a.konusan === "abla" ? 560 : 610;
-      const kz = rp === 32 ? L2(1.2, 1.0, ar(1.0, sure, s)) : 1.2 + 0.03 * yum(u);
-      kamera("glKam", rp === 32 ? L2(560, 520, u) : rp >= 29 && rp <= 31 ? L2(fxH, 470, ar(0.8, 1.6, rp === 29 ? s : 9)) : fxH, 1270, kz);
+      const kz = rp === 32 ? L2(1.2, 1.9, ar(1.2, 2.4, s)) : rp === 33 ? 1.9 : 1.2 + 0.03 * yum(u);
+      kamera("glKam", rp >= 32 ? L2(fxH, 860, ar(1.2, 2.4, rp === 33 ? 9 : s)) : rp >= 29 && rp <= 31 ? L2(fxH, 470, ar(0.8, 1.6, rp === 29 ? s : 9)) : fxH, rp >= 32 ? L2(1270, 1180, ar(1.2, 2.4, rp === 33 ? 9 : s)) : 1270, kz);
       const yerVar = rp === 4 ? ar(2.0, 2.2, s) : rp === 20 ? ar(0.4, 0.6, s) * (1 - ar(sure - 0.3, sure, s)) : rp === 11 ? ar(1.6, 1.8, s) * (1 - ar(sure - 0.2, sure, s)) : 0;
       goster("glYerVar", 0);
       const ok = el("glYerOk"); ok.setAttribute("opacity", yerVar.toFixed(3));
       ok.setAttribute("transform", `translate(${(ax + 380).toFixed(1)} 1360) scale(${(0.36 + 0.03 * Math.sin(t * 6)).toFixed(3)} 1)`);
       const lab = (id, r0, t0) => goster(id, rp === r0 ? ar(t0, t0 + 0.2, s) * (1 - ar(sure - 0.25, sure, s)) : 0, rp === r0 ? 0.9 * pp(ar(t0, t0 + 0.4, s)) : 0.9);
       lab("glSuKadar", 6, 0.3); lab("glKurban", 8, 1.2); lab("glSivas", 11, 0.2); lab("glSinav", 23, 0.6);
-      goster("glKafaDur", rp === 13 || rp === 14 ? ar(0.3, 0.5, s) * (1 - ar(sure - 0.2, sure, s)) : 0, 1 + 0.06 * Math.sin(t * 8));
+      goster("glKafaDur", rp >= 32 ? 0 *  ar(0.8, 1.0, rp === 33 ? 9 : s) : rp === 13 || rp === 14 ? ar(0.3, 0.5, s) * (1 - ar(sure - 0.2, sure, s)) : 0, 1 + 0.06 * Math.sin(t * 8));
       goster("glOne", rp === 30 ? ar(0.1, 0.25, s) * (1 - ar(sure - 0.3, sure, s)) : 0, rp === 30 ? pp(ar(0.1, 0.4, s)) : 1);
       if (rp === 29 && s > 1.0 && s < 1.3) sars = 6;
     }
@@ -429,7 +437,7 @@
       goster("glSivas", 0);
       const ms = el("glMesafe"); ms.setAttribute("opacity", (rp === 6 ? ar(0.3, 0.5, s) * (1 - ar(sure - 0.2, sure, s)) : 0).toFixed(3));
       ms.setAttribute("transform", `translate(540 1080) scale(${(1 + 0.04 * Math.sin(t * 6)).toFixed(3)})`);
-      goster("glKafaDur", rp === 13 || rp === 14 ? ar(0.3, 0.5, s) : 0, 1 + 0.06 * Math.sin(t * 8));
+      goster("glKafaDur", rp >= 32 ? 0 *  ar(0.8, 1.0, rp === 33 ? 9 : s) : rp === 13 || rp === 14 ? ar(0.3, 0.5, s) : 0, 1 + 0.06 * Math.sin(t * 8));
     }
     if (S === "gl_arka") {
       kamera("glKam", 560, 980, 1.0 + 0.05 * yum(u));
