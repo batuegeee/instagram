@@ -184,11 +184,11 @@
       ${etiket("glYerVar", 760, 880, "BU KADAR YER VAR!", 34, "#3a2416", "#f2c744", -3)}
       <g id="glYerOk" opacity="0"><path d="M0 0 L300 0" stroke="#f2c744" stroke-width="10" stroke-dasharray="20 14"/><path d="M0 -20 L-30 0 L0 20Z M300 -20 L330 0 L300 20Z" fill="#f2c744" stroke="#3a2416" stroke-width="4"/></g>
       ${patlama("glOne", 300, 900, "ÖNE!", 54, "#fff", "#e8463a", 100)}
-      ${etiket("glKurban", 800, 640, "KURBAN OLAYIM!", 40, "#fff", "#c8463a", -3)}
-      ${etiket("glSivas", 640, 640, "SİVAS'TA GEL NE DEMEK?", 36, "#3a2416", "#f2c744", 2)}
-      ${etiket("glSinav", 800, 640, "SINAV MI BU?!", 40, "#fff", "#3a6aa8", -2)}
-      ${etiket("glSuKadar", 760, 640, "ŞU KADAR YER VAR!", 36, "#3a2416", "#f2c744", -2)}
-      <g id="glKafaDur" opacity="0" transform="translate(840 660)"><text x="0" y="0" text-anchor="middle" ${F} font-size="80" fill="#f2c744" stroke="#3a2416" stroke-width="10" paint-order="stroke">?!</text></g>
+      ${etiket("glKurban", 780, 840, "KURBAN OLAYIM!", 40, "#fff", "#c8463a", -3)}
+      ${etiket("glSivas", 640, 840, "SİVAS'TA GEL NE DEMEK?", 36, "#3a2416", "#f2c744", 2)}
+      ${etiket("glSinav", 780, 840, "SINAV MI BU?!", 40, "#fff", "#3a6aa8", -2)}
+      ${etiket("glSuKadar", 740, 840, "ŞU KADAR YER VAR!", 36, "#3a2416", "#f2c744", -2)}
+      <g id="glKafaDur" opacity="0" transform="translate(840 880)"><text x="0" y="0" text-anchor="middle" ${F} font-size="80" fill="#f2c744" stroke="#3a2416" stroke-width="10" paint-order="stroke">?!</text></g>
       </g>`;
   }
   function kadin() {
@@ -389,7 +389,7 @@
       if (am) {
         const hop = rp === 30 ? Math.abs(Math.sin(ar(0, 0.6, s) * Math.PI)) * 40 : 0;
         const amx = rp >= 32 ? L2(840, 780, ar(1.4, 3.0, s)) : 840;
-        koy(am, "gelamca", amx, 1392 - hop, 0.42, Math.sin(t * 3) * 1.2 - 2);
+        koy(am, "gelamca", amx, 1392 - hop, 0.29, Math.sin(t * 3) * 1.2 - 2);
         if ([4, 7, 20, 29].includes(rp)) { const c = Math.sin(t * 7); kolKoy(am.kolSol, 70 + c * 30, 60 + c * 30); kolKoy(am.kolSag, 70 + c * 30, 60 + c * 30); }
         if (rp === 6) { kolKoy(am.kolSol, 72, 40); kolKoy(am.kolSag, 72, 40); }
         don(am, -44, 4, true);
@@ -397,7 +397,7 @@
       // kamera: hep geniş plan (iki karakter de kadrajda); konuşana doğru hafifçe kayar
       const fxH = a.konusan === "abla" ? 480 : 580;
       const kz = rp === 32 ? L2(1.3, 1.05, ar(1.0, sure, s)) : 1.3 + 0.03 * yum(u);
-      kamera("glKam", rp === 32 ? L2(560, 520, u) : rp >= 29 && rp <= 31 ? L2(fxH, 470, ar(0.8, 1.6, rp === 29 ? s : 9)) : fxH, 1230, kz);
+      kamera("glKam", rp === 32 ? L2(560, 520, u) : rp >= 29 && rp <= 31 ? L2(fxH, 470, ar(0.8, 1.6, rp === 29 ? s : 9)) : fxH, 1270, kz);
       const yerVar = rp === 4 ? ar(2.0, 2.2, s) : rp === 20 ? ar(0.4, 0.6, s) * (1 - ar(sure - 0.3, sure, s)) : rp === 11 ? ar(1.6, 1.8, s) * (1 - ar(sure - 0.2, sure, s)) : 0;
       goster("glYerVar", 0);
       const ok = el("glYerOk"); ok.setAttribute("opacity", yerVar.toFixed(3));
