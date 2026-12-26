@@ -1074,9 +1074,9 @@ function kol(k, taraf) {
   return `
   <g class="${ad}" transform="translate(${taraf * (k.omuz || 118)} 245)${taraf > 0 ? ' scale(-1 1)' : ''}">
     <g class="ust">
-      <rect ${CIZGI} x="-40" y="-26" width="80" height="200" rx="38" fill="${k.kol}"/>
+      <rect ${CIZGI} x="-40" y="-26" width="80" height="200" rx="38" fill="${k.kol}"/>${k.hacim ? `<rect x="8" y="-14" width="28" height="178" rx="14" fill="${k.kolKoyu}" opacity=".7"/>` : ""}
       <g class="alt" transform="translate(0 165)">
-        <rect ${CIZGI} x="-35" y="-20" width="70" height="175" rx="33" fill="${k.kol}"/>
+        <rect ${CIZGI} x="-35" y="-20" width="70" height="175" rx="33" fill="${k.kol}"/>${k.hacim ? `<rect x="6" y="-8" width="25" height="155" rx="12" fill="${k.kolKoyu}" opacity=".7"/>` : ""}
         <g transform="translate(0 182)">
           ${taraf < 0 ? ESYA_SVG : ''}
           ${insanEli(k)}
@@ -1091,9 +1091,9 @@ function bacak(k, taraf) {
   return `
   <g class="bacak${taraf < 0 ? 'Sol' : 'Sag'}" transform="translate(${taraf * (k.kalca > 700 ? 78 : 62)} ${k.kalca})">
     <g class="uyluk">
-      <rect ${CIZGI} x="-52" y="-30" width="104" height="${k.uyluk + 30}" rx="44" fill="${k.pantolon}"/>
+      <rect ${CIZGI} x="-52" y="-30" width="104" height="${k.uyluk + 30}" rx="44" fill="${k.pantolon}"/>${k.hacim ? `<rect x="14" y="-20" width="34" height="${k.uyluk + 10}" rx="17" fill="#000" opacity=".16"/>` : ""}
       <g class="diz" transform="translate(0 ${k.uyluk})">
-        <rect ${CIZGI} x="-46" y="-20" width="92" height="${k.baldir + 20}" rx="40" fill="${k.pantolon}"/>
+        <rect ${CIZGI} x="-46" y="-20" width="92" height="${k.baldir + 20}" rx="40" fill="${k.pantolon}"/>${k.hacim ? `<rect x="12" y="-10" width="30" height="${k.baldir}" rx="15" fill="#000" opacity=".16"/>` : ""}
         ${taraf < 0 && k.corapSol ? `<ellipse ${CIZGI} cx="${taraf * 12}" cy="${k.baldir + 4}" rx="56" ry="28" fill="${k.corapSol}"/><path d="M${taraf * 12 - 30} ${k.baldir - 6} L${taraf * 12 + 30} ${k.baldir - 6}" stroke="#8e2219" stroke-width="5"/>` : `<ellipse ${CIZGI} cx="${taraf * 18}" cy="${k.baldir + 8}" rx="70" ry="34" fill="${k.ayakkabi}"/>`}
       </g>
     </g>
@@ -1115,6 +1115,9 @@ function karakterSVG(id) {
       <ellipse ${CIZGI} cx="${-(k.kafaRx || 152) + 2}" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
       <ellipse ${CIZGI} cx="${(k.kafaRx || 152) - 2}" cy="10" rx="32" ry="46" fill="${k.tenKoyu}"/>
       <ellipse ${CIZGI} cx="0" cy="0" rx="${k.kafaRx || 152}" ry="${k.kafaRy || 168}" fill="${k.ten}"/>
+${k.hacim ? `<clipPath id="${id}-kk"><ellipse cx="0" cy="0" rx="${(k.kafaRx || 152) - 3}" ry="${(k.kafaRy || 168) - 3}"/></clipPath>
+      <g clip-path="url(#${id}-kk)">        <path d="M${(k.kafaRx || 152) * 0.45} ${-(k.kafaRy || 168)} Q${(k.kafaRx || 152) * 0.95} -10 ${(k.kafaRx || 152) * 0.2} ${(k.kafaRy || 168)} L${(k.kafaRx || 152) * 1.2} ${(k.kafaRy || 168)} L${(k.kafaRx || 152) * 1.2} ${-(k.kafaRy || 168)}Z" fill="${k.tenKoyu}" opacity=".5"/>
+        <path d="M${-(k.kafaRx || 152) * 1.2} ${(k.kafaRy || 168) * 0.55} Q0 ${(k.kafaRy || 168) * 1.15} ${(k.kafaRx || 152) * 1.2} ${(k.kafaRy || 168) * 0.55} L${(k.kafaRx || 152) * 1.2} ${(k.kafaRy || 168) * 1.2} L${-(k.kafaRx || 152) * 1.2} ${(k.kafaRy || 168) * 1.2}Z" fill="${k.tenKoyu}" opacity=".35"/></g>` : ""}
       <ellipse class="kizillik" cx="0" cy="0" rx="${(k.kafaRx || 152) - 3}" ry="${(k.kafaRy || 168) - 3}" fill="#e3242b" opacity="0"/>
       <ellipse cx="-40" cy="-110" rx="50" ry="22" fill="#fff" opacity=".35" transform="rotate(-12 -40 -110)"/>
       ${k.allikYok ? "" : `<ellipse class="yanak" cx="-92" cy="62" rx="36" ry="22" fill="#ea7f63" opacity=".2"/>
@@ -1659,3 +1662,54 @@ KARAKTERLER.asistan2 = (() => {
       <path d="M-162 10 Q0 -50 166 0" stroke="#2a1a10" stroke-width="6" fill="none"/>
       <path ${INCE} d="M-150 10 Q-140 -30 -100 -36 Q-130 0 -136 30Z" fill="#2a1a14"/>` };
 })();
+
+// --- 035 "Gel abla gel" (park hikâyesi): kaliteli, gölgeli iki tip (hacim: true) ---
+// Abla: kabarık bordo-kızıl perma saç, kırmızı kedi gözü gözlük, altın halka küpe, mürdüm bluz (krem puantiye), inci kolye
+KARAKTERLER.abla = (() => {
+  const o = KARAKTERLER.esi;
+  const kivir = (pts, r, c, k2) => pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${r + (i % 3) * 5}" fill="${c}"/>`).join("") +
+    pts.map(([x, y]) => `<path d="M${x - r * 0.5} ${y + 4} Q${x} ${y - r * 0.6} ${x + r * 0.5} ${y + 4}" stroke="${k2}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("");
+  return { ...o, hacim: true, allikYok: false, ten: "#f2c4a0", tenKoyu: "#d89c78", kol: "#b03a6a", kolKoyu: "#8a2a52", pantolon: "#4a3a52", ayakkabi: "#6a2a3a",
+    gozR: 26, gozY: -2, agizY: 104, kasRenk: "#6a2a1a",
+    govde: k => `
+      <path ${CIZGI} d="M-120 215 Q-158 210 -178 264 Q-208 520 -210 780 L210 780 Q208 520 178 264 Q158 210 120 215 Q0 245 -120 215Z" fill="#b03a6a"/>
+      <path d="M100 260 Q150 520 140 776 L206 776 Q206 520 176 268Z" fill="#7a2048" opacity=".45"/>
+      <g fill="#f4e4cc">${[[-150, 320], [-90, 380], [-30, 330], [40, 390], [110, 340], [-140, 470], [-60, 520], [20, 470], [100, 520], [160, 460], [-120, 620], [-40, 660], [50, 610], [130, 650], [-150, 740], [80, 740]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9"/>`).join("")}</g>
+      <path ${CIZGI} d="M-74 214 L-10 300 L-40 214Z M74 214 L10 300 L40 214Z" fill="#f4e4cc"/>
+      <g fill="#fbf6ee" stroke="#b8a890" stroke-width="2">${Array.from({ length: 11 }, (_, i) => { const a = (i / 10) * Math.PI; return `<circle cx="${(-62 * Math.cos(a)).toFixed(1)}" cy="${(222 + 44 * Math.sin(a)).toFixed(1)}" r="9"/>`; }).join("")}</g>`,
+    sacArka: `<g stroke="#3a1a10" stroke-width="5">${kivir([[-190, -40], [-200, 30], [-186, 100], [-150, 150], [190, -40], [200, 30], [186, 100], [150, 150], [-160, -120], [160, -120]], 46, "#7a2a1a", "#a8452a")}</g>`,
+    sacOn: `<g stroke="#3a1a10" stroke-width="5">${kivir([[-150, -110], [-100, -160], [-40, -186], [24, -190], [86, -170], [140, -124], [-170, -50], [170, -50], [-70, -130], [0, -150], [64, -134]], 44, "#8a3220", "#b8542e")}</g>
+      <path d="M-120 -170 Q-40 -220 60 -200" stroke="#d8784a" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/>`,
+    ekstra: `<g fill="none" stroke="#c8303a" stroke-width="10" stroke-linejoin="round"><path d="M-112 -40 Q-60 -54 -14 -34 Q-10 20 -58 30 Q-104 28 -112 -10Z"/><path d="M112 -40 Q60 -54 14 -34 Q10 20 58 30 Q104 28 112 -10Z"/><path d="M-14 -24 Q0 -32 14 -24"/></g>
+      <path d="M-118 -46 L-132 -58 M118 -46 L132 -58" stroke="#c8303a" stroke-width="9" stroke-linecap="round"/>
+      <g fill="#fff" opacity=".4"><path d="M-96 -32 L-70 -36 L-92 10Z"/><path d="M34 -34 L58 -36 L40 8Z"/></g>
+      <g fill="none" stroke="#e0b440" stroke-width="7"><circle cx="-160" cy="96" r="20"/><circle cx="160" cy="96" r="20"/></g>
+      <path d="M-84 36 Q-60 46 -38 40 M38 40 Q60 46 84 36" stroke="#c88a68" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".6"/>` };
+})();
+// Gel Amca: gri yünlü kasket, kalın kır düşmüş bıyık, iri kırmızımsı burun, beyaz gömlek, haki-yeşil baklava desenli yelek
+KARAKTERLER.gelamca = {
+  ...KARAKTERLER.veli, hacim: true, allikYok: true,
+  ten: "#dca070", tenKoyu: "#b87c50", kasRenk: "#3a2a20", gozR: 27, gozX: 58, gozY: -6, agizY: 128, agizOlcek: 0.84,
+  kol: "#f6f2e8", kolKoyu: "#d8d0c0", pantolon: "#5e5248", ayakkabi: "#4a2e1e",
+  burun: `<ellipse stroke="#3a2416" stroke-width="6" cx="4" cy="54" rx="40" ry="34" fill="#d07a58"/><ellipse cx="-10" cy="42" rx="12" ry="8" fill="#fff" opacity=".45"/><path d="M-18 76 Q4 88 26 76" stroke="#9a4a30" stroke-width="4" fill="none" opacity=".6"/>`,
+  govde: (k) => `
+      <path ${CIZGI} d="M-126 212 Q-184 206 -206 286 Q-250 540 -208 780 L208 780 Q250 540 206 286 Q184 206 126 212 Q0 248 -126 212Z" fill="#f6f2e8"/>
+      <path ${CIZGI} d="M-150 250 Q-182 520 -176 780 L176 780 Q182 520 150 250 Q110 236 70 300 L0 440 L-70 300 Q-110 236 -150 250Z" fill="#5a6a42"/>
+      <clipPath id="gaYelek"><path d="M-150 250 Q-182 520 -176 780 L176 780 Q182 520 150 250 Q110 236 70 300 L0 440 L-70 300 Q-110 236 -150 250Z"/></clipPath>
+      <g clip-path="url(#gaYelek)">${Array.from({ length: 5 }, (_, r) => Array.from({ length: 7 }, (_, c) => { const x = -180 + c * 60 + (r % 2) * 30, y = 330 + r * 80;
+        return `<path d="M${x} ${y - 34} L${x + 22} ${y} L${x} ${y + 34} L${x - 22} ${y}Z" fill="${(r + c) % 2 ? "#d8a840" : "#efe2c4"}" opacity=".9"/>`; }).join("")).join("")}
+        <path d="M90 250 Q150 520 140 780 L200 780 Q200 520 160 250Z" fill="#000" opacity=".22"/></g>
+      <path d="M-70 300 L0 440 L70 300" stroke="#d8a840" stroke-width="6" fill="none"/>
+      <path ${CIZGI} d="M-60 210 L-18 300 L0 250 L18 300 L60 210 Q0 236 -60 210Z" fill="#ffffff"/>
+      <g fill="#e8e0d0" stroke="#3a2416" stroke-width="3">${[470, 560, 650, 740].map(y => `<circle cx="0" cy="${y}" r="9"/>`).join("")}</g>`,
+  sacArka: `<path ${CIZGI} d="M-156 -20 Q-178 40 -152 100 Q-132 60 -130 4Z M156 -20 Q178 40 152 100 Q132 60 130 4Z" fill="#a8a29a"/>`,
+  sacOn: `<path ${CIZGI} d="M-176 -30 Q-190 -150 -30 -186 Q140 -200 184 -80 Q194 -40 170 -30 Q40 -90 -176 -30Z" fill="#7c7e86"/>
+      <g stroke="#5e6068" stroke-width="4" opacity=".8">${Array.from({ length: 9 }, (_, i) => `<path d="M${-140 + i * 36} -150 l14 18 l-14 18 l14 18 l-14 18" fill="none"/>`).join("")}</g>
+      <path ${CIZGI} d="M-176 -30 Q0 -84 170 -30 Q210 -20 236 0 Q176 -8 150 -10 Q0 -40 -176 -16Z" fill="#62646c"/>
+      <circle cx="-20" cy="-178" r="10" fill="#62646c" stroke="#3a2416" stroke-width="4"/>
+      <path d="M-120 -150 Q-40 -186 60 -170" stroke="#9a9ca4" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/>`,
+  ekstra: `<path ${CIZGI} d="M-118 112 Q-110 76 -60 82 Q-24 70 4 90 Q32 70 68 82 Q118 76 126 112 Q132 144 108 150 Q96 122 66 120 Q30 128 4 112 Q-22 128 -58 120 Q-88 122 -100 150 Q-124 144 -118 112Z" fill="#3a2a20"/>
+      <path d="M-80 96 Q-40 92 -10 104 M18 104 Q50 92 90 96" stroke="#8a7a6a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-96 -58 Q-64 -84 -26 -62 M26 -62 Q64 -84 96 -58" stroke="#3a2a20" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <path d="M-112 30 Q-100 54 -112 78 M112 30 Q100 54 112 78" stroke="#9a5a36" stroke-width="4" fill="none" opacity=".5"/>`,
+};

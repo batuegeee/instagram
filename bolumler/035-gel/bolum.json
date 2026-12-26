@@ -1,0 +1,622 @@
+{
+ "baslik": "Gel abla gel",
+ "sahne": "gl_yan",
+ "bosluk_kare": 0,
+ "sahne_gecisi": true,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "abla",
+  "gelamca"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "abla": 540,
+  "gelamca": 880
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 2.9,
+   "metin": "Gel abla gel... *Gelmiyor!*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "gl_yan",
+   "konusan": "abla",
+   "metin": "Pardon, bir bakar mısınız?",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "tepkiler": {
+    "gelamca": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 2,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "Park edeceğim de, bir *arkaya* bakar mısınız?",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 3,
+   "sahne": "gl_amca",
+   "konusan": "gelamca",
+   "metin": "Tabii abla, bakarım, *sıkıntı yok*.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "mutlu",
+   "poz": "el_salla"
+  },
+  {
+   "no": 4,
+   "sahne": "gl_yan",
+   "konusan": "gelamca",
+   "metin": "Gel abla, gel. Gel gel, daha *yer var*.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "tepkiler": {
+    "abla": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 5,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "*Geliyorum*.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 6,
+   "sahne": "gl_amca",
+   "konusan": "gelamca",
+   "metin": "*Şu kadar* yer var, gel.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "normal",
+   "poz": "dinlen"
+  },
+  {
+   "no": 7,
+   "sahne": "gl_yan",
+   "konusan": "gelamca",
+   "metin": "Gel abla, *gelsene*.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "tepkiler": {
+    "abla": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "soru",
+   "poz": "dinlen"
+  },
+  {
+   "no": 8,
+   "sahne": "gl_amca",
+   "konusan": "gelamca",
+   "metin": "Abla gel artık ya, gel *kurban olayım* ya.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "huzunlu",
+   "poz": "yalvar"
+  },
+  {
+   "no": 9,
+   "sahne": "gl_amca",
+   "konusan": "gelamca",
+   "metin": "Ya sen *nerelisin* abla, kurban olduğum?",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "soru",
+   "poz": "isaret"
+  },
+  {
+   "no": 10,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "*Sivaslıyım*.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 11,
+   "sahne": "gl_arka",
+   "konusan": "gelamca",
+   "metin": "Lan Sivaslı, *gel* ne demek? Sana gel diyorum, arkanda daha *bu kadar* yer var diyorum ya.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "kizgin",
+   "poz": "dinlen"
+  },
+  {
+   "no": 12,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "Ne bileyim, *vururum* diye korkuyorum.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "utanc",
+   "poz": "dinlen"
+  },
+  {
+   "no": 13,
+   "sahne": "gl_amca",
+   "konusan": "gelamca",
+   "metin": "Ya vuracak olsan, ben niye *duruyorum* orada o zaman?",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "soru",
+   "poz": "eller_havada"
+  },
+  {
+   "no": 14,
+   "sahne": "gl_amca",
+   "konusan": "gelamca",
+   "metin": "Sen beni niye koydun oraya, arkaya? *Vurmayayım* diye koymadın mı?",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "kizgin",
+   "poz": "isaret"
+  },
+  {
+   "no": 15,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "*Ne?*",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "soru",
+   "poz": "dinlen"
+  },
+  {
+   "no": 16,
+   "sahne": "gl_amca",
+   "konusan": "gelamca",
+   "metin": "Sana *gel* diyorum ben.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "kizgin",
+   "poz": "isaret"
+  },
+  {
+   "no": 17,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "Ne bileyim, işimi *garantiye* almak istiyorum.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "sinsi",
+   "poz": "dinlen"
+  },
+  {
+   "no": 18,
+   "sahne": "gl_kalabalik",
+   "konusan": "gelamca",
+   "metin": "O zaman iki üç kişi daha çağırak, üç beş kişi daha çağırak, herkes sana *gel gel* diye bağırsın arkadan.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "kizgin",
+   "poz": "dinlen"
+  },
+  {
+   "no": 19,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "Tamam tamam, bu sefer *geleceğim*.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 20,
+   "sahne": "gl_yan",
+   "konusan": "gelamca",
+   "metin": "Gel bak ha, hadi gel, gel bu kadar, gel bu kadar, gel bak, gel. Gel *diyorum*!",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "tepkiler": {
+    "abla": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 21,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "*Geliyorum*.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 22,
+   "sahne": "gl_amca",
+   "konusan": "gelamca",
+   "metin": "Bak, gene *gelmiyor* ya.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "goz_devir",
+   "poz": "yuz_kapat"
+  },
+  {
+   "no": 23,
+   "sahne": "gl_amca",
+   "konusan": "gelamca",
+   "metin": "Abla, sen beni mi *sınıyorsun*, kurban olduğum?",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "huzunlu",
+   "poz": "eller_havada"
+  },
+  {
+   "no": 24,
+   "sahne": "gl_nikah",
+   "konusan": "gelamca",
+   "metin": "Lan ben başka kadına bu kadar gel desem, *nikâhını* kıyardım karının ya.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 25,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "Valla bu sefer ben gelmek istedim de, *araba* gelmek istemedi.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "huzunlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 26,
+   "sahne": "gl_vites",
+   "konusan": "gelamca",
+   "metin": "Bakayım... Da abla, *boş viteste*, kurban olduğum.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla",
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "dis_ses": true
+  },
+  {
+   "no": 27,
+   "sahne": "gl_vites",
+   "konusan": "gelamca",
+   "metin": "Şunu *vitese* tak da gel.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "abla",
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "dis_ses": true
+  },
+  {
+   "no": 28,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "Ay, *pardon*.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "utanc",
+   "poz": "dinlen"
+  },
+  {
+   "no": 29,
+   "sahne": "gl_yan",
+   "konusan": "gelamca",
+   "metin": "Gel şimdi abla, gel, gel.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "tepkiler": {
+    "abla": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 30,
+   "sahne": "gl_yan",
+   "konusan": "gelamca",
+   "metin": "Lan, lan! Bu sefer de *öne* gidiyor!",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "tepkiler": {
+    "abla": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "sok",
+   "poz": "dinlen"
+  },
+  {
+   "no": 31,
+   "sahne": "gl_kadin",
+   "konusan": "abla",
+   "metin": "Ay, bu sefer de *öne* gidiyorum ben.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [
+    "gelamca"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "ifade": "sok",
+   "poz": "dinlen"
+  },
+  {
+   "no": 32,
+   "sahne": "gl_yan",
+   "konusan": "abla",
+   "metin": "Neyse, ben başka yere park ederim. *Sağ ol*.",
+   "kamera": "genis",
+   "efekt": "gl",
+   "gizli": [],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "tepkiler": {
+    "gelamca": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen"
+  },
+  {
+   "no": 33,
+   "sahne": "gl_yan",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kapanis",
+   "gizli": [
+    "abla"
+   ],
+   "esya": {
+    "abla": null,
+    "gelamca": null
+   },
+   "tepkiler": {
+    "gelamca": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   },
+   "kanca": false
+  }
+ ]
+}
