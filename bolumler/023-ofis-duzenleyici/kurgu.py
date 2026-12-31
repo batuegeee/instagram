@@ -320,13 +320,13 @@ def sahne_kaos(t):
 
 
 ORG_KUTU = (430, 600)
-PLAKA_KUTU = (453, 593)
+PLAKA_KUTU = (470, 603)
 
 
 def sahne_kutu(t):
-    art = yuzleri_oynat(gorsel("g_kutu.png").copy(), "kutu", t)
+    art = yuzleri_oynat(gorsel("g_kutu2.png").copy(), "kutu", t)
     cx, cy, z = kamera_yolu([(6.8, 300, 420, 2.4), (7.6, 330, 520, 1.9), (9.4, 360, 560, 1.7),
-                             (10.0, 453, 595, 3.0), (11.6, 455, 595, 3.15)], t)
+                             (10.0, 470, 600, 3.0), (11.6, 472, 600, 3.15)], t)
     img, kp = kam(art, cx, cy, z)
     ox, oy = ekran(ORG_KUTU, kp)
     patlama(img, t, 7.25, ox, oy, sure=0.9, n=18, r=420, seed=3, boy=20)
@@ -342,7 +342,7 @@ def sahne_kutu(t):
 
 
 def sahne_duzen(t):
-    art = yuzleri_oynat(gorsel("g_duzen.png").copy(), "duzen", t)
+    art = yuzleri_oynat(gorsel("g_duzen2.png").copy(), "duzen", t)
     cx, cy, z = kamera_yolu([(11.6, 470, 980, 2.0), (12.4, 460, 960, 1.75), (14.0, 450, 940, 1.75),
                              (14.6, 470, 330, 2.0), (16.1, 470, 330, 2.05), (16.6, 330, 500, 1.7), (17.2, 340, 560, 1.6)], t)
     img, kp = kam(art, cx, cy, z)
@@ -351,7 +351,7 @@ def sahne_duzen(t):
         for (metin, nokta, hedef, t0, renk) in (
                 ("Telefon standı", (290, 860), (280, 690), 12.6, PEMBE),
                 ("Kalemlik", (650, 840), (720, 700), 13.05, LACI),
-                ("Masa düzenleyici", (480, 1080), (420, 1210), 13.5, (90, 60, 140))):
+                ("İsme özel isimlik", (480, 1080), (420, 1210), 13.5, (90, 60, 140))):
             hx, hy = ekran(nokta, kp)
             ex, ey = ekran(hedef, kp)
             etiket(img, metin, min(max(ex, 260), W - 260), ey, hx, hy, t, t0, renk)
@@ -372,7 +372,7 @@ RENKLER = [("Pembe", PEMBE, (80, 800)), ("Siyah", SIYAH, (283, 800)), ("Lacivert
 
 
 def sahne_ekip(t):
-    art = yuzleri_oynat(gorsel("g_ekip.png").copy(), "ekip", t)
+    art = yuzleri_oynat(gorsel("g_ekip2.png").copy(), "ekip", t)
     cx, cy, z = kamera_yolu([(17.2, 120, 790, 2.6), (18.5, 560, 790, 2.6), (18.95, 360, 600, 1.75),
                              (21.4, 360, 560, 1.6)], t)
     dx, dy = sarsinti(t, 19.0, 8)
