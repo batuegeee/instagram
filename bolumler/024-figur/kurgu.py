@@ -1,7 +1,8 @@
-"""024 · Figür — 3dmafyalari, ikili figür seti (~26 sn).
+"""024 · Figür — 3dmafyalari, ikili figür seti (~32 sn).
 
 Konuşma yok, az ses. Elif ofiste ışık saçan kargoyu açar → kullanıcının gerçek ürün fotoğrafları
-(ken-burns) → Elif'in "Hi hi!" tepkisi → "Yaaay!" + konfeti → Instagram / Shopier kapanışı.
+(ken-burns) → Elif "Hi hi!" → evde iki kardeş hediye kutusunu açar → ev fotoğrafları → kardeşler
+"Yaaay!" + konfeti → "Ofiste, evde, her yerde!" → Instagram / Shopier kapanışı.
 """
 import math
 import sys
@@ -16,7 +17,7 @@ import kukla  # noqa: E402
 from kukla import kamera_yolu  # noqa: E402
 
 W, H = 1080, 1920
-SURE = 26.0
+SURE = 32.0
 BANT = 0
 GREN = 0
 VINYET = 0.0
@@ -33,21 +34,29 @@ YAZILAR = []
 S = "ses/"
 CUMLELER = [  # (dosya, kaynak başla, kaynak bitir, videodaki yer)
     (S + "e_ooh.wav", 0, 1.80, 1.55),
-    (S + "e_hihi.wav", 0, 0.65, 15.05),
-    (S + "e_yay.wav", 0, 1.19, 17.45),
+    (S + "e_hihi.wav", 0, 0.65, 10.0),
+    (S + "k_vay.wav", 0, 1.30, 13.0),
+    (S + "o_ooo.wav", 0, 1.45, 14.25),
+    (S + "k_yay.wav", 0, 1.32, 22.0),
+    (S + "o_yay.wav", 0, 1.47, 22.05),
 ]
-KONUSANLAR = [["elif"], ["elif"], []]
+KONUSANLAR = [["elif"], ["elif"], ["kiz"], ["oglan"], ["kiz"], ["oglan"]]
 
-ACILIS, VITRIN, TEPKI, YAY, KAPANIS = 0.0, 4.6, 14.6, 17.2, 20.4
-TAKIP, SHOP = 21.65, 22.45
+ACILIS, VITRIN, TEPKI, EV, VITRIN2, EVYAY, VITRIN3, KAPANIS = 0.0, 4.6, 9.6, 12.0, 16.4, 21.4, 24.4, 26.2
+TAKIP, SHOP = 27.45, 28.25
 
 SESLER = [
-    ("dosya", 0.0, S + "muzik.mp3", 0.8, 0.0, 0.6),
+    ("dosya", 0.0, S + "muzik_k.wav", 0.8, 0.0, 0.6),
     ("nota", 1.5, 1568.0, 0.25), ("nota", 1.62, 2093.0, 0.25), ("nota", 1.74, 2637.0, 0.2),
     ("whoosh", VITRIN - 0.25, 0.5, 0.3),
     ("whoosh", TEPKI, 0.35, 0.25),
-    ("pop", 15.1, 1100.0, 0.35),
-    ("boom", YAY + 0.25, 0.1),
+    ("pop", 10.05, 1100.0, 0.35),
+    ("whoosh", EV, 0.4, 0.3),
+    ("nota", 12.9, 1318.5, 0.22), ("nota", 13.02, 1760.0, 0.22), ("nota", 13.14, 2349.0, 0.2),
+    ("whoosh", VITRIN2 - 0.25, 0.5, 0.3),
+    ("whoosh", EVYAY, 0.35, 0.25),
+    ("boom", 22.0, 0.1),
+    ("whoosh", VITRIN3, 0.35, 0.25),
     ("whoosh", KAPANIS, 0.4, 0.3),
     ("pop", TAKIP, 1000.0, 0.5), ("nota", TAKIP + 0.05, 1568.0, 0.3),
     ("pop", SHOP, 850.0, 0.4),
@@ -205,6 +214,8 @@ def etiket(img, metin, x, y, hx, hy, t, t0, renk=PEMBE):
 # ---------------------------------------------------------------- yüzler
 YUZ = {
     "acilis": dict(elif_=([(245, 364, 30, 20), (356, 343, 28, 19)], (300, 438, 44, 30))),
+    "ev": dict(kiz=([(220, 537, 18, 15), (300, 532, 18, 15)], (257, 596, 26, 18)),
+               oglan=([(440, 465, 18, 13), (524, 455, 17, 13)], (500, 523, 28, 18))),
 }
 FPS_Z = 60
 _ZARF = {}
@@ -373,16 +384,18 @@ def sahne_acilis(t):
     return img
 
 
-# (foto, başla, (t, cx, cy, z) yolu, başlık satırları)
+# (foto, başla, (t, cx, cy, z) yolu, başlık satırları) — 2.5 sn'lik ken-burns
 VITRINLER = [
     ("f2.jpg", 4.6, [(0, 650, 1120, 1.05), (2.5, 690, 1180, 1.16)], [("Şirin Baba", (255, 255, 255)),
                                                                       ("& Şirine", (255, 214, 64))]),
     ("f3.jpg", 7.1, [(0, 760, 1000, 1.18), (2.5, 700, 1060, 1.04)], [("Her detay", (255, 255, 255)),
                                                                       ("özenle!", (255, 214, 64))]),
-    ("f1.jpg", 9.6, [(0, 680, 900, 1.0), (2.5, 700, 980, 1.13)], [("Masana", (255, 255, 255)),
-                                                                   ("renk kat!", (255, 214, 64))]),
-    ("f6.jpg", 12.1, [(0, 860, 1100, 1.14), (2.5, 800, 1020, 1.02)], [("Ofisin yeni", (255, 255, 255)),
-                                                                       ("maskotları!", (255, 214, 64))]),
+    ("f1.jpg", 16.4, [(0, 680, 900, 1.0), (2.5, 700, 980, 1.13)], [("Odana", (255, 255, 255)),
+                                                                    ("renk kat!", (255, 214, 64))]),
+    ("f7.jpg", 18.9, [(0, 760, 900, 1.14), (2.5, 720, 960, 1.02)], [("Rafına", (255, 255, 255)),
+                                                                     ("çok yakışır!", (255, 214, 64))]),
+    ("f6.jpg", 24.4, [(0, 860, 1100, 1.14), (1.8, 800, 1020, 1.04)], [("Ofiste, evde,", (255, 255, 255)),
+                                                                       ("her yerde!", (255, 214, 64))]),
 ]
 
 
@@ -390,9 +403,9 @@ def sahne_vitrin(t):
     i = max(k for k, v in enumerate(VITRINLER) if v[1] <= t)
     foto, t0, yol, satirlar = VITRINLER[i]
     (a, x0, y0, z0), (b, x1, y1, z1) = yol
-    u = yum((t - t0) / 2.5)
+    u = yum((t - t0) / b)
     img, _ = kam(gorsel(foto), x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u)
-    if i > 0 and t - t0 < 0.3:
+    if i > 0 and t - t0 < 0.3 and abs(VITRINLER[i - 1][1] + 2.5 - t0) < 0.01:
         onceki = sahne_vitrin(t0 - 0.001)
         img = Image.blend(onceki, img, yum((t - t0) / 0.3))
     # üst gölge + başlık
@@ -405,36 +418,58 @@ def sahne_vitrin(t):
         _G[("gol",)] = gol
     img.alpha_composite(gol)
     for j, (metin, renk) in enumerate(satirlar):
-        baslik(img, metin, 200 + j * 115, 100, renk, (t - t0 - 0.25 - j * 0.15) / 0.3, (t - t0 - 2.3) / 0.2)
+        baslik(img, metin, 200 + j * 115, 100, renk, (t - t0 - 0.25 - j * 0.15) / 0.3, (t - t0 - b + 0.2) / 0.2)
     marka(img, t, VITRIN + 0.3)
     return img
 
 
 def sahne_tepki(t):
     art = yuzleri_oynat(gorsel("g_acilis.png").copy(), "acilis", t)
-    cx, cy, z = kamera_yolu([(TEPKI, 300, 420, 2.6), (YAY, 300, 410, 2.85)], t)
+    cx, cy, z = kamera_yolu([(TEPKI, 300, 420, 2.6), (EV, 300, 410, 2.85)], t)
     img, kp = kam(art, cx, cy, z)
     e = YUZ["acilis"]["elif_"][1]
     ex, ey = ekran((e[0], e[1]), kp)
-    balon(img, "Hi hi!", 760, ey - 520, t, 15.05, 1.4, boyut=84, renk=(200, 40, 110), kuyruk=(-0.6, 1))
-    kalpler(img, t, 15.1, W / 2, ey + 520, n=9)
-    if t > 15.7:
-        baslik(img, "Bayıldım!", 1640, 110, (255, 255, 255), (t - 15.7) / 0.3, kontur=(200, 40, 110))
+    balon(img, "Hi hi!", 760, ey - 520, t, 10.0, 1.4, boyut=84, renk=(200, 40, 110), kuyruk=(-0.6, 1))
+    kalpler(img, t, 10.05, W / 2, ey + 520, n=9)
+    if t > 10.6:
+        baslik(img, "Bayıldım!", 1640, 110, (255, 255, 255), (t - 10.6) / 0.3, kontur=(200, 40, 110))
     return img
 
 
-def sahne_yay(t):
-    u = yum((t - YAY) / (KAPANIS - YAY))
-    img, _ = kam(gorsel("f5.jpg"), 760, 1080 - 60 * u, 1.04 + 0.12 * u)
-    dx, dy = sarsinti(t, YAY + 0.25, 8)
-    if dx or dy:
-        img = img.transform(img.size, Image.AFFINE, (1, 0, -dx, 0, 1, -dy))
-    if t >= YAY + 0.25:
-        baslik(img, "Yaaay!", 330, 150, (255, 214, 64), (t - YAY - 0.25) / 0.3, (t - YAY - 1.5) / 0.3, kontur=PEMBE)
-        konfeti(img, t, YAY + 0.25)
-    if t >= YAY + 1.4:
-        baslik(img, "Sevdiklerine", 1500, 92, (255, 255, 255), (t - YAY - 1.4) / 0.3)
-        baslik(img, "harika hediye!", 1610, 92, (255, 214, 64), (t - YAY - 1.6) / 0.3)
+EV_KUTU = (420, 860)
+
+
+def sahne_ev(t):
+    art = yuzleri_oynat(gorsel("g_ev.png").copy(), "ev", t)
+    cx, cy, z = kamera_yolu([(EV, 410, 900, 2.3), (12.8, 370, 640, 1.75), (14.2, 380, 560, 1.85),
+                             (VITRIN2, 400, 700, 1.55)], t)
+    img, kp = kam(art, cx, cy, z)
+    bx, by = ekran(EV_KUTU, kp)
+    pariltilar(img, t, [(bx - 140, by - 80), (bx + 120, by - 160), (bx + 20, by + 40)], renk=(255, 230, 140), seed=6,
+               boy=14, yay=120)
+    baslik(img, "Evde de...", 1620, 110, (255, 255, 255), (t - EV - 0.15) / 0.3, (t - 12.85) / 0.2, kontur=(90, 40, 20))
+    k, o = YUZ["ev"]["kiz"][1], YUZ["ev"]["oglan"][1]
+    kx, ky = ekran((k[0], k[1]), kp)
+    ox, oy = ekran((o[0], o[1]), kp)
+    balon(img, "Vaaay!", max(kx - 60, 190), ky - 560, t, 13.0, 1.5, boyut=80, renk=(200, 40, 110), kuyruk=(0.3, 1))
+    balon(img, "Ooo!", min(ox + 120, W - 160), oy - 470, t, 14.25, 1.6, boyut=80, renk=(35, 70, 160),
+          kuyruk=(-0.4, 1))
+    if t > 15.0:
+        baslik(img, "Çocuklar bayılacak!", 1640, 90, (255, 214, 64), (t - 15.0) / 0.3, kontur=(90, 40, 20))
+    return img
+
+
+def sahne_evyay(t):
+    art = yuzleri_oynat(gorsel("g_ev.png").copy(), "ev", t)
+    cx, cy, z = kamera_yolu([(EVYAY, 370, 560, 1.9), (VITRIN3, 375, 600, 1.7)], t)
+    dx, dy = sarsinti(t, 22.0, 8)
+    img, kp = kam(art, cx + dx, cy + dy, z)
+    if t >= 22.0:
+        baslik(img, "Yaaay!", 300, 150, (255, 214, 64), (t - 22.0) / 0.3, (t - 23.2) / 0.3, kontur=PEMBE)
+        konfeti(img, t, 22.0)
+    if t >= 22.9:
+        baslik(img, "Sevdiklerine", 1500, 92, (255, 255, 255), (t - 22.9) / 0.3)
+        baslik(img, "harika hediye!", 1610, 92, (255, 214, 64), (t - 23.1) / 0.3)
     return img
 
 
@@ -502,8 +537,10 @@ def kapanis(t):
     return img
 
 
-SAHNELER = [(ACILIS, VITRIN, sahne_acilis), (VITRIN, TEPKI, sahne_vitrin), (TEPKI, YAY, sahne_tepki),
-            (YAY, KAPANIS, sahne_yay), (KAPANIS, SURE + 1, kapanis)]
+SAHNELER = [(ACILIS, VITRIN, sahne_acilis), (VITRIN, TEPKI, sahne_vitrin), (TEPKI, EV, sahne_tepki),
+            (EV, VITRIN2, sahne_ev), (VITRIN2, EVYAY, sahne_vitrin), (EVYAY, VITRIN3, sahne_evyay),
+            (VITRIN3, KAPANIS, sahne_vitrin), (KAPANIS, SURE + 1, kapanis)]
+PARLAMA = (VITRIN, VITRIN2)  # kutudan çıkan ışıkla fotoğraflara geçiş
 GECIS = 0.25
 
 
@@ -511,10 +548,10 @@ def sahne_kare(t):
     i = next(k for k, (a, b, _) in enumerate(SAHNELER) if a <= t < b)
     a, _, fn = SAHNELER[i]
     img = fn(t).convert("RGBA")
-    if i > 0 and t - a < GECIS and i != 1:
+    if i > 0 and t - a < GECIS and a not in PARLAMA:
         img = Image.blend(SAHNELER[i - 1][2](a - 0.001).convert("RGBA"), img, yum((t - a) / GECIS))
     # açılışta kutudan beyaz-altın parlama ile ürünlere geçiş
-    p = 1 - abs(t - VITRIN) / 0.35
+    p = max(1 - abs(t - x) / 0.35 for x in PARLAMA)
     if p > 0:
         img.alpha_composite(Image.new("RGBA", (W, H), (255, 245, 215, int(255 * yum(p)))))
     if t < 0.4:
