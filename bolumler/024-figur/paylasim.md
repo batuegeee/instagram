@@ -1,8 +1,8 @@
 # 024 · Şirin Baba & Şirine — paylaşım metni
 
 ## Kısa açıklama
-Kargodan sevimli bir ikili çıktı! 💙❤️ Şirin Baba & Şirine figürleri masana renk katmaya geldi ✨
-Sevdiklerine harika bir hediye 🎁 Sipariş için DM 📩 veya shopier.com/3dmafyalari 🛒
+Ofiste, evde, her yerde! 💙❤️ Şirin Baba & Şirine figürleri ile çocuklar da büyükler de bayılacak ✨
+Sevdiklerine harika hediye 🎁 Sipariş için DM 📩 veya shopier.com/3dmafyalari 🛒
 
 ## Hashtagler
-#3dmafyalari #şirinler #şirinbaba #şirine #figür #koleksiyon #masaüstüdekor #ofisdekorasyonu #hediyefikri #yılbaşıhediyesi #shopier
+#3dmafyalari #şirinler #şirinbaba #şirine #figür #koleksiyon #çocukodası #ofisdekorasyonu #hediyefikri #yılbaşıhediyesi #shopier
