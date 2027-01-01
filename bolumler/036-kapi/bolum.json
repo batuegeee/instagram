@@ -1,0 +1,211 @@
+{
+ "baslik": "Araba mı kıymetli, ben mi?",
+ "sahne": "kp_sokak",
+ "bosluk_kare": 0,
+ "sahne_gecisi": true,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "husnu",
+  "nermin"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "husnu": 700,
+  "nermin": 190
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 2.7,
+   "metin": "Araba mı kıymetli, *ben mi?*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "kp_sokak",
+   "konusan": "husnu",
+   "metin": "Kapıyı *böyle*...",
+   "kamera": "genis",
+   "efekt": "kp",
+   "esya": {
+    "husnu": null,
+    "nermin": null
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "kp_sokak",
+   "konusan": "husnu",
+   "metin": "Şöyle yaparsan da *kapanıyor*.",
+   "kamera": "genis",
+   "efekt": "kp",
+   "esya": {
+    "husnu": null,
+    "nermin": null
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "kp_sokak",
+   "konusan": "husnu",
+   "metin": "Bu kapıyı böyle *dönüp de*...",
+   "kamera": "genis",
+   "efekt": "kp",
+   "esya": {
+    "husnu": null,
+    "nermin": null
+   },
+   "ifade": "kizgin",
+   "poz": "dinlen",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "goz_devir",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "kp_sokak",
+   "konusan": "husnu",
+   "metin": "...böyle yapmanın bir *anlamı yok*.",
+   "kamera": "genis",
+   "efekt": "kp",
+   "esya": {
+    "husnu": null,
+    "nermin": null
+   },
+   "ifade": "kizgin",
+   "poz": "eller_havada",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "goz_devir",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "kp_sokak",
+   "konusan": "husnu",
+   "metin": "Bir de *çekiyorsun*.",
+   "kamera": "genis",
+   "efekt": "kp",
+   "esya": {
+    "husnu": null,
+    "nermin": null
+   },
+   "ifade": "normal",
+   "poz": "dinlen",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "kizgin",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "kp_sokak",
+   "konusan": "nermin",
+   "metin": "Şu... şu araba *benden kıymetliyse*...",
+   "kamera": "genis",
+   "efekt": "kp",
+   "esya": {
+    "husnu": null,
+    "nermin": null
+   },
+   "ifade": "kizgin",
+   "poz": "belde",
+   "tepkiler": {
+    "husnu": {
+     "ifade": "sok",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 7,
+   "sahne": "kp_sokak",
+   "konusan": "husnu",
+   "metin": "*Senden* kıymetli değil.",
+   "kamera": "genis",
+   "efekt": "kp",
+   "esya": {
+    "husnu": null,
+    "nermin": null
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 8,
+   "sahne": "kp_sokak",
+   "konusan": "husnu",
+   "metin": "Malımız var diye içine mi *s\\*çalım*?",
+   "kamera": "genis",
+   "efekt": "kp",
+   "esya": {
+    "husnu": null,
+    "nermin": null
+   },
+   "ifade": "soru",
+   "poz": "dinlen",
+   "tepkiler": {
+    "nermin": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 9,
+   "sahne": "kp_sokak",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kapanis",
+   "esya": {
+    "husnu": null,
+    "nermin": null
+   },
+   "tepkiler": {
+    "husnu": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    },
+    "nermin": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   },
+   "kanca": false
+  }
+ ]
+}

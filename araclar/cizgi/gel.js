@@ -478,4 +478,6 @@
     }
     return sars;
   };
+  // başka sahne modülleri (kapi.js) aynı mahalleyi ve yardımcıları kullanır
+  window.GL_ORTAK = { evler, doku, kedi, etiket, patlama, yum, ar, L2, koy, yarim, kolKoy, goster, kamera, don, pp, rnd, C, CI, F };
 })();
