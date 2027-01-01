@@ -1,0 +1,151 @@
+{
+ "baslik": "Yeni yıl bizi kutlasın",
+ "sahne": "yy_kahve",
+ "bosluk_kare": 0,
+ "sahne_gecisi": true,
+ "dogal": true,
+ "kanca": false,
+ "ultra": true,
+ "karakterler": [
+  "dede",
+  "muhabir"
+ ],
+ "kaynak": "Hazır ses kaydı (kanal sahibi tarafından sağlandı; telif sahibine ait)",
+ "baslangic": {
+  "dede": 360,
+  "muhabir": 730
+ },
+ "ara_yazilar": [
+  {
+   "bas": 0.2,
+   "bit": 2.7,
+   "metin": "Yeni yıl bizi *kutlasın!*",
+   "ust": true
+  }
+ ],
+ "replikler": [
+  {
+   "no": 1,
+   "sahne": "yy_kahve",
+   "konusan": "muhabir",
+   "metin": "Efendim, yeni yıl *kutluyor musunuz?*",
+   "kamera": "genis",
+   "efekt": "yy",
+   "esya": {
+    "dede": "cay",
+    "muhabir": "mikrofon"
+   },
+   "ifade": "mutlu",
+   "poz": "mikrofon",
+   "tepkiler": {
+    "dede": {
+     "ifade": "normal",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 2,
+   "sahne": "yy_kahve",
+   "konusan": "dede",
+   "metin": "Ne yeni yılı yeğenim, yeni yıl *bizi kutlasın*,",
+   "kamera": "genis",
+   "efekt": "yy",
+   "esya": {
+    "dede": "cay",
+    "muhabir": "mikrofon"
+   },
+   "ifade": "sinsi",
+   "poz": "dinlen",
+   "tepkiler": {
+    "muhabir": {
+     "ifade": "soru",
+     "poz": "mikrofon"
+    }
+   }
+  },
+  {
+   "no": 3,
+   "sahne": "yy_kahve",
+   "konusan": "dede",
+   "metin": "eski yıldan nasıl *sağ çıktınız* diye.",
+   "kamera": "genis",
+   "efekt": "yy",
+   "esya": {
+    "dede": "cay",
+    "muhabir": "mikrofon"
+   },
+   "ifade": "sok",
+   "poz": "dinlen",
+   "tepkiler": {
+    "muhabir": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    }
+   }
+  },
+  {
+   "no": 4,
+   "sahne": "yy_kahve",
+   "konusan": "dede",
+   "metin": "[gülüşmeler]",
+   "kamera": "genis",
+   "efekt": "yy",
+   "esya": {
+    "dede": "cay",
+    "muhabir": "mikrofon"
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen",
+   "tepkiler": {
+    "muhabir": {
+     "ifade": "mutlu",
+     "poz": "mikrofon"
+    }
+   }
+  },
+  {
+   "no": 5,
+   "sahne": "yy_kahve",
+   "konusan": "dede",
+   "metin": "[gülüşmeler]",
+   "kamera": "genis",
+   "efekt": "yy",
+   "esya": {
+    "dede": "cay",
+    "muhabir": "mikrofon"
+   },
+   "ifade": "mutlu",
+   "poz": "dinlen",
+   "tepkiler": {
+    "muhabir": {
+     "ifade": "mutlu",
+     "poz": "mikrofon"
+    }
+   }
+  },
+  {
+   "no": 6,
+   "sahne": "yy_kahve",
+   "konusan": null,
+   "metin": "",
+   "kamera": "genis",
+   "efekt": "kapanis",
+   "esya": {
+    "dede": "cay",
+    "muhabir": "mikrofon"
+   },
+   "tepkiler": {
+    "dede": {
+     "ifade": "mutlu",
+     "poz": "dinlen"
+    },
+    "muhabir": {
+     "ifade": "sinsi",
+     "poz": "dinlen"
+    }
+   },
+   "kanca": false
+  }
+ ]
+}

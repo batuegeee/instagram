@@ -967,6 +967,13 @@ const ESYA_SVG = `
       <rect ${CIZGI} x="-20" y="-80" width="40" height="96" rx="10" fill="#1d1d24"/>
       <rect x="-13" y="-70" width="26" height="70" rx="4" fill="#3fa9f5"/>
     </g>
+    <g class="e-cay" opacity="0"><g transform="translate(0 -20) scale(1.1)">
+      <ellipse ${CIZGI} cx="0" cy="-8" rx="52" ry="14" fill="#f2f2f4"/><ellipse cx="0" cy="-10" rx="40" ry="8" fill="#d8d8de"/>
+      <path ${CIZGI} d="M-30 -140 Q-40 -110 -22 -80 Q-34 -50 -24 -16 L24 -16 Q34 -50 22 -80 Q40 -110 30 -140Z" fill="#fff" fill-opacity=".35"/>
+      <path d="M-26 -118 Q-34 -104 -20 -80 Q-30 -50 -21 -20 L21 -20 Q30 -50 20 -80 Q34 -104 26 -118Z" fill="#b8321a"/>
+      <path d="M-20 -112 Q-26 -100 -14 -82 L-10 -30" stroke="#fff" stroke-width="5" fill="none" opacity=".5"/>
+      <ellipse cx="0" cy="-118" rx="26" ry="5" fill="#d8582a"/>
+      <g class="buharCay" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"><path d="M-10 -150 Q-20 -175 -8 -195 Q4 -215 -6 -240"/><path d="M12 -152 Q4 -180 16 -200"/></g></g></g>
     <g class="e-igne" opacity="0"><g transform="rotate(-35) scale(.9)">
       <rect ${CIZGI} x="-14" y="-150" width="28" height="110" rx="5" fill="#eef4f8"/><rect x="-10" y="-120" width="20" height="74" fill="#bfe4f4"/>
       <path d="M-10 -100 L-2 -100 M-10 -80 L-2 -80 M-10 -60 L-2 -60" stroke="#5a7a8a" stroke-width="3"/>
@@ -1712,4 +1719,68 @@ KARAKTERLER.gelamca = {
       <path d="M-80 96 Q-40 92 -10 104 M18 104 Q50 92 90 96" stroke="#8a7a6a" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path d="M-96 -58 Q-64 -84 -26 -62 M26 -62 Q64 -84 96 -58" stroke="#3a2a20" stroke-width="15" fill="none" stroke-linecap="round"/>
       <path d="M-112 30 Q-100 54 -112 78 M112 30 Q100 54 112 78" stroke="#9a5a36" stroke-width="4" fill="none" opacity=".5"/>`,
+};
+
+// --- 037 "Yeni yıl bizi kutlasın" (kıraathane önü sokak röportajı): kaliteli, gölgeli iki yeni tip ---
+// Dede: kahverengi balıksırtı kasket, gür beyaz bıyık ve kaşlar, yanlarda beyaz saç, krem atkı,
+// yeşil yün palto (yakalı), altında bordo-hardal baklava desenli yelek, elinde ince belli çay bardağı
+KARAKTERLER.dede = {
+  ...KARAKTERLER.gelamca, hacim: true, allikYok: true,
+  ten: "#eab892", tenKoyu: "#cc9270", kasRenk: "#f4f0ea", gozR: 25, gozX: 56, gozY: -4, agizY: 132, agizOlcek: 0.82,
+  kol: "#4e7a4a", kolKoyu: "#3c6238", pantolon: "#3e3a40", ayakkabi: "#3a2418",
+  burun: `<ellipse stroke="#3a2416" stroke-width="6" cx="2" cy="56" rx="38" ry="32" fill="#e09a7a"/><ellipse cx="-12" cy="44" rx="12" ry="8" fill="#fff" opacity=".45"/>`,
+  govde: (k) => `
+      <path ${CIZGI} d="M-130 212 Q-190 206 -212 290 Q-254 540 -214 780 L214 780 Q254 540 212 290 Q190 206 130 212 Q0 248 -130 212Z" fill="#4e7a4a"/>
+      <path d="M100 250 Q170 520 150 780 L210 780 Q246 520 200 280Z" fill="#2e4e2c" opacity=".45"/>
+      <clipPath id="dedeYelek"><path d="M-96 240 L96 240 L110 780 L-110 780Z"/></clipPath>
+      <path ${CIZGI} d="M-96 240 L96 240 L110 780 L-110 780Z" fill="#8a2a2a"/>
+      <g clip-path="url(#dedeYelek)">${Array.from({ length: 7 }, (_, r) => Array.from({ length: 5 }, (_, c) => { const x = -120 + c * 60 + (r % 2) * 30, y = 280 + r * 76;
+        return `<path d="M${x} ${y - 32} L${x + 22} ${y} L${x} ${y + 32} L${x - 22} ${y}Z" fill="${(r + c) % 2 ? "#d8a840" : "#6a1a1e"}" opacity=".9"/>`; }).join("")).join("")}</g>
+      <path ${CIZGI} d="M-96 240 L-60 780 L-214 780 Q-254 540 -212 290 Q-190 206 -130 212Z" fill="#4e7a4a"/>
+      <path ${CIZGI} d="M96 240 L60 780 L214 780 Q254 540 212 290 Q190 206 130 212Z" fill="#4e7a4a"/>
+      <path ${CIZGI} d="M-130 212 L-70 420 L-150 330Z M130 212 L70 420 L150 330Z" fill="#5e8c58"/>
+      <path d="M160 300 Q200 520 180 776" stroke="#2e4e2c" stroke-width="30" opacity=".35" fill="none"/>
+      <g fill="#c8b890" stroke="#3a2416" stroke-width="3">${[500, 620, 740].map(y => `<circle cx="-78" cy="${y}" r="11"/>`).join("")}</g>
+      <rect ${CIZGI} x="120" y="520" width="70" height="60" rx="8" fill="#426c3e"/>
+      <!-- atkı -->
+      <path ${CIZGI} d="M-110 200 Q0 250 110 200 L118 246 Q0 300 -118 246Z" fill="#efe4c8"/>
+      <path ${CIZGI} d="M-60 240 L-86 470 L-30 474 L-20 256Z" fill="#efe4c8"/>
+      <g stroke="#c8b890" stroke-width="4">${[300, 340, 380, 420].map(y => `<line x1="${-80 + (y - 240) * -0.02}" y1="${y}" x2="${-26}" y2="${y + 4}"/>`).join("")}</g>
+      <g stroke="#c8b890" stroke-width="5">${[-80, -70, -60, -50, -40].map(x => `<line x1="${x}" y1="474" x2="${x - 2}" y2="500"/>`).join("")}</g>`,
+  sacArka: `<g>${[[-150, 0], [-158, 50], [-146, 96], [150, 0], [158, 50], [146, 96]].map(([x, y]) => `<ellipse stroke="#3a2416" stroke-width="5" cx="${x}" cy="${y}" rx="26" ry="34" fill="#f2efea"/>`).join("")}</g>`,
+  sacOn: `<path ${CIZGI} d="M-180 -26 Q-196 -150 -30 -190 Q146 -204 190 -84 Q200 -40 176 -28 Q40 -92 -180 -26Z" fill="#7a5638"/>
+      <g stroke="#5a3c24" stroke-width="4" opacity=".85">${Array.from({ length: 10 }, (_, i) => `<path d="M${-150 + i * 34} -160 l12 16 l-12 16 l12 16 l-12 16 l12 16" fill="none"/>`).join("")}</g>
+      <path ${CIZGI} d="M-180 -26 Q0 -86 176 -28 Q214 -18 242 4 Q180 -4 152 -6 Q0 -38 -180 -12Z" fill="#5e4028"/>
+      <circle cx="-20" cy="-182" r="11" fill="#5e4028" stroke="#3a2416" stroke-width="4"/>
+      <path d="M-120 -152 Q-40 -190 60 -174" stroke="#a8825e" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/>`,
+  ekstra: `<path ${CIZGI} d="M-138 118 Q-132 74 -70 80 Q-30 64 4 88 Q36 64 76 80 Q138 74 146 118 Q152 158 122 162 Q108 128 70 124 Q32 132 4 114 Q-24 132 -62 124 Q-98 128 -114 162 Q-144 158 -138 118Z" fill="#f4f0ea"/>
+      <path d="M-100 100 Q-56 92 -16 106 M22 106 Q62 92 106 100" stroke="#c8c0b4" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path ${INCE} d="M-104 -62 Q-86 -92 -56 -84 Q-36 -96 -18 -74 Q-50 -76 -104 -56Z M104 -62 Q86 -92 56 -84 Q36 -96 18 -74 Q50 -76 104 -56Z" fill="#f4f0ea"/>
+      <path d="M-112 20 Q-98 40 -108 64 M112 20 Q98 40 108 64 M-70 -118 Q0 -130 70 -118" stroke="#b07a58" stroke-width="4" fill="none" opacity=".5"/>`,
+};
+// Muhabir: hardal-sarı ponponlu bere, kısa koyu kâkül + küt saç, kırmızı atkı, petrol yeşili düğmeli kaban, elinde mikrofon
+KARAKTERLER.muhabir = {
+  ...KARAKTERLER.esi, hacim: true, allikYok: true,
+  ten: "#f4cfae", tenKoyu: "#dcaa88", kasRenk: "#2a1a14", gozR: 27, kol: "#2f8a8a", kolKoyu: "#246e6e", pantolon: "#2e3450", ayakkabi: "#6a3a22",
+  burun: `<path stroke="#3a2416" stroke-width="5" stroke-linecap="round" fill="none" d="M4 30 Q-14 62 -2 74 Q10 78 18 72"/>`,
+  govde: (k) => `
+      <path ${CIZGI} d="M-122 215 Q-160 210 -180 266 Q-212 520 -214 780 L214 780 Q212 520 180 266 Q160 210 122 215 Q0 245 -122 215Z" fill="#2f8a8a"/>
+      <path d="M110 260 Q160 520 150 776 L210 776 Q210 520 180 270Z" fill="#1e6464" opacity=".5"/>
+      <line x1="0" y1="250" x2="0" y2="780" stroke="#3a2416" stroke-width="5"/>
+      ${[330, 440, 550, 660].map(y => `<g><rect x="-44" y="${y - 7}" width="30" height="14" rx="7" fill="#efe0b8" stroke="#3a2416" stroke-width="3"/><line x1="-14" y1="${y}" x2="14" y2="${y}" stroke="#3a2416" stroke-width="4"/><circle cx="20" cy="${y}" r="6" fill="#efe0b8" stroke="#3a2416" stroke-width="3"/></g>`).join("")}
+      <rect ${CIZGI} x="-170" y="520" width="80" height="70" rx="10" fill="#287878"/><rect ${CIZGI} x="90" y="520" width="80" height="70" rx="10" fill="#287878"/>
+      <!-- kırmızı atkı -->
+      <path ${CIZGI} d="M-116 196 Q0 256 116 196 L126 250 Q0 308 -126 250Z" fill="#d8383a"/>
+      <path ${CIZGI} d="M40 250 L66 520 L120 510 L88 240Z" fill="#d8383a"/>
+      <g stroke="#a82428" stroke-width="5">${[300, 360, 420, 480].map(y => `<line x1="${50 + (y - 250) * 0.1}" y1="${y}" x2="${100 + (y - 250) * 0.1}" y2="${y - 4}"/>`).join("")}</g>
+      <g stroke="#d8383a" stroke-width="6">${[70, 82, 94, 106].map(x => `<line x1="${x}" y1="516" x2="${x + 2}" y2="546"/>`).join("")}</g>`,
+  sacArka: `<path ${CIZGI} d="M-170 -40 Q-200 80 -176 170 L-110 176 Q-120 60 -150 -20Z M170 -40 Q200 80 176 170 L110 176 Q120 60 150 -20Z" fill="#2a1a14"/>`,
+  sacOn: `<path ${CIZGI} d="M-156 -60 Q-120 -40 -60 -56 Q0 -34 60 -56 Q120 -40 156 -60 Q150 -120 0 -130 Q-150 -120 -156 -60Z" fill="#2a1a14"/>
+      <path d="M-90 -64 Q-60 -50 -30 -60 M20 -60 Q60 -48 100 -62" stroke="#4a3024" stroke-width="5" fill="none"/>
+      <path ${CIZGI} d="M-178 -40 Q-190 -190 0 -206 Q190 -190 178 -40 Q0 -90 -178 -40Z" fill="#e8b42a"/>
+      <g stroke="#c8941a" stroke-width="6" opacity=".8">${Array.from({ length: 11 }, (_, i) => `<line x1="${-150 + i * 30}" y1="-170" x2="${-150 + i * 30}" y2="-66"/>`).join("")}</g>
+      <path ${CIZGI} d="M-184 -36 Q0 -96 184 -36 L184 0 Q0 -56 -184 0Z" fill="#d8a020"/>
+      <circle ${CIZGI} cx="0" cy="-222" r="42" fill="#f2c744"/><path d="M-20 -236 Q-4 -250 14 -240" stroke="#fff" stroke-width="6" fill="none" opacity=".5"/>
+      <path d="M-120 -160 Q-40 -196 50 -186" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".4"/>`,
+  ekstra: `<path d="M-70 24 Q-66 34 -58 38 M70 24 Q66 34 58 38" stroke="#c89a78" stroke-width="3" fill="none" opacity=".5"/>`,
 };
