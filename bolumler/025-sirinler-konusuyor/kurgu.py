@@ -15,7 +15,7 @@ sys.path.insert(0, str(KLASOR.parent.parent / "araclar"))
 sys.path.insert(0, str(KLASOR))
 import kukla  # noqa: E402
 from kukla import kamera_yolu  # noqa: E402
-from agiz import baba_konus, sirine_konus  # noqa: E402
+from agiz import baba_konus, hareket, sirine_konus  # noqa: E402
 
 W, H = 1080, 1920
 SURE = 30.0
@@ -293,7 +293,7 @@ def kart(img, g, cx, cy, gw, aci=0.0):
 
 # ---------------------------------------------------------------- sahne
 ISIM = {"baba": ("Şirin Baba", (210, 40, 50)), "sirine": ("Şirine", (230, 170, 20))}
-HEDEF = {"baba": (800, 1080, 1.07), "sirine": (580, 1080, 1.07), None: (756, 1040, 0.98)}
+HEDEF = {"baba": (850, 1150, 1.38), "sirine": (420, 1110, 1.42), None: (640, 1120, 1.12)}
 
 
 def konusan(t):
@@ -340,6 +340,15 @@ def altyazi(img, t):
     img.alpha_composite(k)
 
 
+def zarf(kim, t):
+    """Replik boyunca 1, başında/sonunda yumuşak geçişli 0..1."""
+    e = 0.0
+    for f, d, yer, k, _ in REPLIKLER:
+        if k == kim:
+            e = max(e, yum((t - yer + 0.35) / 0.35) * (1 - yum((t - yer - d) / 0.45)))
+    return e
+
+
 def sahne_foto(t):
     foto = gorsel("u_sirinler.jpg")
     ab, asr = acik("baba", t), acik("sirine", t)
@@ -347,6 +356,7 @@ def sahne_foto(t):
         foto = baba_konus(foto, ab)
     if asr is not None:
         foto = sirine_konus(foto, asr)
+    foto = hareket(foto, t, zarf("baba", t), zarf("sirine", t), ab or 0.0)
     cx, cy, z = _kam_durumu(t)
     img, _ = kam(foto, cx, cy, z)
     altyazi(img, t)

@@ -48,3 +48,59 @@ def sirine_konus(img, a):
     m = m.filter(ImageFilter.GaussianBlur(2.2))
     gen.paste(Image.new("RGB", img.size, (45, 40, 75)), (0, 0), m)
     return gen
+
+
+# ---------------------------------------------------------------- gövde / kol / ayak hareketi
+import math
+import cv2
+
+_GW, _GH = 1512, 2016
+_gy, _gx = np.mgrid[0:_GH, 0:_GW].astype(np.float32)
+
+
+def _elips(cx, cy, rx, ry, yay=0.45):
+    r = np.sqrt(((_gx - cx) / rx) ** 2 + ((_gy - cy) / ry) ** 2)
+    return _ss((1 - r) / yay)
+
+
+def _bant(x0, x1, y0, y1, yay=50):
+    return (_ss((_gx - x0) / yay) * _ss((x1 - _gx) / yay) * _ss((_gy - y0) / yay) * _ss((y1 - _gy) / yay))
+
+
+# ağırlık haritaları (bir kez)
+_W_EL = _elips(232, 1112, 105, 80)                                  # Şirine'nin salladığı el
+_W_CICEK = _elips(500, 1160, 120, 90)                               # çiçekli kol
+_W_S_GOVDE = _bant(150, 660, 730, 1430) * _ss((1405 - _gy) / 620)   # Şirine: ayakta 0, başta 1
+_W_S_AYAK = _elips(352, 1385, 60, 48, 0.5)                          # Şirine sol ayak
+_W_B_GOVDE = _bant(560, 1160, 700, 1540) * _ss((1505 - _gy) / 700)
+_W_B_DIZ = _bant(560, 1160, 700, 1540) * _ss((1450 - _gy) / 220)    # diz üstü aşağı iner
+
+
+def _don(dx, dy, px, py, aci, w):
+    a = -math.radians(aci) * w
+    c, s = np.cos(a), np.sin(a)
+    rx, ry = _gx - px, _gy - py
+    dx += (c * rx - s * ry) - rx
+    dy += (s * rx + c * ry) - ry
+    return dx, dy
+
+
+def hareket(img, t, e_baba, e_sirine, a_baba):
+    """e_*: konuşma zarfı 0..1 (replik boyunca), a_baba: anlık ses genliği."""
+    dx = np.zeros((_GH, _GW), np.float32)
+    dy = np.zeros((_GH, _GW), np.float32)
+    # Şirine: el sallama (dirsek çevresinde), hafif sallanma, ayak vuruşu
+    el = 14.0 * math.sin(2 * math.pi * 1.7 * t) * (0.25 + 0.75 * e_sirine)
+    dx, dy = _don(dx, dy, 300, 1165, el, _W_EL)
+    dx, dy = _don(dx, dy, 430, 1185, 3.0 * math.sin(2 * math.pi * 0.9 * t + 1.0), _W_CICEK)
+    sal = 1.3 * math.sin(2 * math.pi * 0.75 * t) * (0.35 + 0.65 * e_sirine)
+    dx, dy = _don(dx, dy, 405, 1405, sal, _W_S_GOVDE)
+    ayak = max(0.0, math.sin(2 * math.pi * 1.1 * t)) ** 2 * e_sirine
+    dy += 11.0 * ayak * _W_S_AYAK
+    # Şirin Baba: ağırlık aktarma (ayaklar üzerinde sallanma) + konuşurken dizlerde yaylanma
+    sal_b = 1.6 * math.sin(2 * math.pi * 0.6 * t + 0.7) * (0.35 + 0.65 * e_baba)
+    dx, dy = _don(dx, dy, 865, 1505, sal_b, _W_B_GOVDE)
+    dy -= 7.0 * a_baba * _W_B_DIZ
+    arr = np.asarray(img)
+    out = cv2.remap(arr, _gx + dx, _gy + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return Image.fromarray(out)
